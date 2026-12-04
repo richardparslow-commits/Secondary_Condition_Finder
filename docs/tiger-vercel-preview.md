@@ -8,11 +8,11 @@ change in medical evidence semantics, or a new production data source.
 
 - Authoritative reference: checked-in `data/conditions/*.json` and
   `data/knowledge-base/*.json` (or validated embedded equivalents).
-- DEV fixture source: `llw8r9xm7v`,
+- DEV fixture source: `tm27sgdhai`,
   `secondary-condition-finder-fixture-source`.
-- DEV validation destination: `m8vrpmo6ec`,
+- DEV validation destination: `lntiisvfhb`,
   `secondary-condition-finder-test`. The protected Vercel Preview endpoint
-  **only** accepts this destination's direct PostgreSQL port 30902.
+  **only** accepts this destination's direct PostgreSQL port 30169.
 - PROD-tagged Tiger service `yc5kzxwazj` (`db-41579`) is **not used**.
   The local Mac Codex `tiger_db41579` MCP configuration is separate from the
   Vercel runtime and is not a production application connection.
@@ -32,10 +32,10 @@ environment before connecting, and it does not retry SQL after uncertain
 disconnects:
 
 ```sh
-node scripts/test-tiger-catalog.mjs seed llw8r9xm7v
-node scripts/test-tiger-catalog.mjs verify llw8r9xm7v
-node scripts/test-tiger-catalog.mjs verify m8vrpmo6ec
-node scripts/test-tiger-catalog.mjs verify m8vrpmo6ec --pooled
+node scripts/test-tiger-catalog.mjs seed tm27sgdhai
+node scripts/test-tiger-catalog.mjs verify tm27sgdhai
+node scripts/test-tiger-catalog.mjs verify lntiisvfhb
+node scripts/test-tiger-catalog.mjs verify lntiisvfhb --pooled
 ```
 
 Seeding is idempotent and creates immutable snapshot-keyed rows; a new
