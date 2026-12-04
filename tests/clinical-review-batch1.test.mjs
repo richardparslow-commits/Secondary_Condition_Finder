@@ -7,20 +7,20 @@ import {
 } from "../scripts/clinical-review-tiger-dev.mjs";
 
 const DEV = {
-  PGHOST:"m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-  PGPORT:"30902",PGUSER:"tsdbadmin",PGDATABASE:"tsdb",
+  PGHOST:"lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+  PGPORT:"30169",PGUSER:"tsdbadmin",PGDATABASE:"tsdb",
   TIGER_LAB_ENDPOINT:"direct",PGPASSWORD:"synthetic-test-only",
 };
 const STAGED = "/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
 const sample = () => JSON.parse(fs.readFileSync(STAGED,"utf8"));
 
 test("isolated DEV connection refuses unexpected Production hosts and pooled writes", () => {
-  assertDev("m8vrpmo6ec", DEV);
+  assertDev("lntiisvfhb", DEV);
   assert.throws(() => assertDev("yc5kzxwazj", DEV));
-  assert.throws(() => assertDev("m8vrpmo6ec", {...DEV,
+  assert.throws(() => assertDev("lntiisvfhb", {...DEV,
     PGHOST:"yc5kzxwazj.xtb16bcthd.tsdb.cloud.timescale.com"}));
-  assert.throws(() => assertDev("m8vrpmo6ec", {...DEV,TIGER_LAB_ENDPOINT:"pooled"}));
-  assert.throws(() => assertDev("m8vrpmo6ec", {...DEV,PGPASSWORD:""}));
+  assert.throws(() => assertDev("lntiisvfhb", {...DEV,TIGER_LAB_ENDPOINT:"pooled"}));
+  assert.throws(() => assertDev("lntiisvfhb", {...DEV,PGPASSWORD:""}));
 });
 
 test("content digest canonicalizes key order and rejects edits", () => {

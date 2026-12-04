@@ -5,7 +5,7 @@ import { performance } from "node:perf_hooks";
 import { Client } from "pg";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 
-const SERVICE = "m8vrpmo6ec";
+const SERVICE = "lntiisvfhb";
 const SNAP = "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7";
 const SCHEMA = "scf_medical_ontology_dev";
 const statements = [
@@ -22,13 +22,13 @@ const statements = [
     ".app_pathways WHERE snapshot=$1", [SNAP]],
 ];
 const conn = getLabConnection(SERVICE, "verify");
-assert.equal(conn.PGHOST, "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com");
-assert.equal(conn.PGPORT, "30902");
+assert.equal(conn.PGHOST, "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com");
+assert.equal(conn.PGPORT, "30169");
 assert.equal(conn.PGUSER, "tsdbadmin");
 assert.equal(conn.TIGER_LAB_ENDPOINT, "direct");
 
 const db = new Client({
-  host: conn.PGHOST, port: 30902, database: "tsdb",
+  host: conn.PGHOST, port: 30169, database: "tsdb",
   user: conn.PGUSER, password: conn.PGPASSWORD,
   ssl: { rejectUnauthorized: true },
   connectionTimeoutMillis: 7000, query_timeout: 12000,

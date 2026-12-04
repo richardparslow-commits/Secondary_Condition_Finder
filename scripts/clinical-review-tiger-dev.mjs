@@ -6,8 +6,8 @@ import fs from "node:fs";
 import { Client } from "pg";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 
-const SERVICE = "m8vrpmo6ec";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SERVICE = "lntiisvfhb";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA = "scf_clinical_review_dev";
 const ONTOLOGY = "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7";
 const INPUT = "/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
@@ -30,7 +30,7 @@ export function digest(v) {
 export function assertDev(service, conn) {
   assert.equal(service, SERVICE, "Refuse non-DEV service");
   assert.equal(conn.PGHOST, HOST, "Refuse unknown or PROD host");
-  assert.equal(conn.PGPORT, "30902");
+  assert.equal(conn.PGPORT, "30169");
   assert.equal(conn.PGDATABASE, "tsdb");
   assert.equal(conn.PGUSER, "tsdbadmin");
   assert.equal(conn.TIGER_LAB_ENDPOINT, "direct");
@@ -186,7 +186,7 @@ function ddl() {
 export async function openDev() {
   const conn = getLabConnection(SERVICE,"verify");
   assertDev(SERVICE,conn);
-  const db = new Client({host:HOST,port:30902,database:"tsdb",
+  const db = new Client({host:HOST,port:30169,database:"tsdb",
     user:conn.PGUSER,password:conn.PGPASSWORD,
     ssl:{rejectUnauthorized:true},connectionTimeoutMillis:8000,
     statement_timeout:22000,query_timeout:28000,

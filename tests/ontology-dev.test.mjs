@@ -8,8 +8,8 @@ import { validateCitationAudit } from "../scripts/load-ontology-citations-dev.mj
 const STAGED = "/tmp/scf-mondo-20261006/staged";
 const MONDO_SNAPSHOT = "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7";
 const goodConnection = {
-  PGHOST: "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-  PGPORT: "30902", PGUSER: "tsdbadmin", PGDATABASE: "tsdb",
+  PGHOST: "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+  PGPORT: "30169", PGUSER: "tsdbadmin", PGDATABASE: "tsdb",
   PGSSLMODE: "require", PGPASSWORD: "synthetic-test-only",
   TIGER_LAB_ENDPOINT: "direct",
 };
@@ -36,11 +36,11 @@ function sampleEnrichment() {
 }
 
 test("DEV-only connection is pinned; rejects PROD, pooled and admin host substitution", () => {
-  assertDev("m8vrpmo6ec", goodConnection);
+  assertDev("lntiisvfhb", goodConnection);
   assert.throws(() => assertDev("yc5kzxwazj", goodConnection));
-  assert.throws(() => assertDev("m8vrpmo6ec",
+  assert.throws(() => assertDev("lntiisvfhb",
     { ...goodConnection, PGHOST: "yc5kzxwazj.xtb16bcthd.tsdb.cloud.timescale.com" }));
-  assert.throws(() => assertDev("m8vrpmo6ec",
+  assert.throws(() => assertDev("lntiisvfhb",
     { ...goodConnection, TIGER_LAB_ENDPOINT: "pooled" }));
 });
 

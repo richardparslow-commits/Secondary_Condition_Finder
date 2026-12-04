@@ -12,9 +12,9 @@ import { Client } from "pg";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 
 const SCHEMA = "scf_medical_ontology_dev";
-const SERVICE = "m8vrpmo6ec";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
-const PORT = "30902";
+const SERVICE = "lntiisvfhb";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
+const PORT = "30169";
 const RELEASE = "v2026-10-06";
 const SOURCE_SHA = "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b";
 const ROOT = "/tmp/scf-mondo-20261006/staged";

@@ -8,8 +8,8 @@ import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 
 const FILE = "/tmp/scf-mondo-20261006/staged/enrichment.json";
 const SCHEMA = "scf_medical_ontology_dev";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
-const SERVICE = "m8vrpmo6ec";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
+const SERVICE = "lntiisvfhb";
 const PROVIDERS = ["ols4", "icd10cm", "monarch", "pubtator3", "hpo_ols4", "opentargets"];
 const SAFE_STATES = new Set(["EXACT_LABEL_REVIEW", "SEARCH_CANDIDATE_REVIEW",
   "CODING_CANDIDATE_REVIEW", "KG_ASSOCIATION_REVIEW", "TEXT_MINED_REVIEW",
@@ -73,13 +73,13 @@ export function validateEnrichment(doc) {
 async function openClient() {
   const conn = getLabConnection(SERVICE, "verify");
   assert.equal(conn.PGHOST, HOST);
-  assert.equal(conn.PGPORT, "30902");
+  assert.equal(conn.PGPORT, "30169");
   assert.equal(conn.PGDATABASE, "tsdb");
   assert.equal(conn.PGUSER, "tsdbadmin");
   assert.equal(conn.TIGER_LAB_ENDPOINT, "direct");
   assert.ok(conn.PGPASSWORD);
   const db = new Client({
-    host: conn.PGHOST, port: 30902, database: "tsdb",
+    host: conn.PGHOST, port: 30169, database: "tsdb",
     user: conn.PGUSER, password: conn.PGPASSWORD,
     ssl: { rejectUnauthorized: true }, connectionTimeoutMillis: 8000,
     statement_timeout: 12000, query_timeout: 15000,

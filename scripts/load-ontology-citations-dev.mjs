@@ -9,8 +9,8 @@ import { canonical, sha } from "./load-ontology-enrichment-dev.mjs";
 const ROOT = "/tmp/scf-mondo-20261006/staged";
 const FILE = ROOT + "/pathway-citation-audit.json";
 const SCHEMA = "scf_medical_ontology_dev";
-const SERVICE = "m8vrpmo6ec";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SERVICE = "lntiisvfhb";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 
 export function validateCitationAudit(audit) {
   assert.equal(audit.schemaVersion, 1);
@@ -37,12 +37,12 @@ export function validateCitationAudit(audit) {
 async function open() {
   const conn = getLabConnection(SERVICE, "verify");
   assert.equal(conn.PGHOST, HOST);
-  assert.equal(conn.PGPORT, "30902");
+  assert.equal(conn.PGPORT, "30169");
   assert.equal(conn.PGUSER, "tsdbadmin");
   assert.equal(conn.PGDATABASE, "tsdb");
   assert.equal(conn.TIGER_LAB_ENDPOINT, "direct");
   const db = new Client({
-    host: HOST, port: 30902, database: "tsdb", user: "tsdbadmin",
+    host: HOST, port: 30169, database: "tsdb", user: "tsdbadmin",
     password: conn.PGPASSWORD, ssl: { rejectUnauthorized: true },
     connectionTimeoutMillis: 8000, query_timeout: 20000,
     statement_timeout: 15000, application_name: "scf_ontology_citation_review_dev",
