@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getSharp, optimizeImage } from "next/dist/server/image-optimizer/transform";
+import { getSharp, optimizeImage } from "next/dist/server/image-optimizer/sharp";
 
 import {
   openSessionPayload,
@@ -64,24 +64,23 @@ describe("security remediation contracts", () => {
       '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8">' +
       '<rect width="16" height="8" fill="#ff0000"/></svg>',
     );
-    const png = await optimizeImage({
-      buffer: svg,
-      contentType: "image/png",
-      quality: 100,
-      width: 8,
-    });
+    // Next 16.5 moved this rasterizer behind its own module: the public
+    // transform entry (`image-optimizer/transform`) now lists SVG among the
+    // types it passes through untouched, so the guarantee that Next's *native*
+    // raster path is sharp with patched librsvg has to be asserted against the
+    // `optimizeImage` that entry calls for every real raster. Same call shape
+    // 16.4 exposed, with the `timeoutInSeconds` Next's transform supplies.
+    const rasterize = (buffer: Buffer, contentType: string, width: number) =>
+      optimizeImage({ buffer, contentType, quality: 100, width, timeoutInSeconds: 7 });
+
+    const png = await rasterize(svg, "image/png", 8);
     expect(await sharp(png).metadata()).toMatchObject({
       format: "png", width: 8, height: 4,
     });
     const pixels = await sharp(png).removeAlpha().raw().toBuffer();
     expect(pixels).toEqual(Buffer.from(Array.from({ length: 32 }, () => [255, 0, 0]).flat()));
 
-    const webp = await optimizeImage({
-      buffer: png,
-      contentType: "image/webp",
-      quality: 100,
-      width: 4,
-    });
+    const webp = await rasterize(png, "image/webp", 4);
     expect(await sharp(webp).metadata()).toMatchObject({
       format: "webp", width: 4, height: 2,
     });

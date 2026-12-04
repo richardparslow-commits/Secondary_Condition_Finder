@@ -357,11 +357,11 @@ describe("no workflow downloads an artifact from a job that cannot have uploaded
       "  report-drift:",
       "    needs: probe",
       "    steps:",
-      "      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5",
+      "      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2",
       "  upload-drift-artifact:",
       "    needs: probe",
       "    steps:",
-      "      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5",
+      "      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2",
     ].join("\n");
 
     expect(unsafeDownloads(preFix)).toEqual(["report-drift"]);
@@ -372,11 +372,11 @@ describe("no workflow downloads an artifact from a job that cannot have uploaded
       "jobs:",
       "  probe:",
       "    steps:",
-      "      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5",
+      "      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2",
       "  track:",
       "    needs: [probe, other]",
       "    steps:",
-      "      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5",
+      "      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2",
     ].join("\n");
 
     expect(unsafeDownloads(uploadInProducer)).toEqual([]);
