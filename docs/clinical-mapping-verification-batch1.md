@@ -1,5 +1,7 @@
 # Clinical Mapping Verification — Batch 1 (Tiger Cloud DEV)
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Status:** Complete initial automated contradiction screening and versioned full-review ledger. **No condition identity, secondary pathway, citation verification flag, or production recommendation was changed.** Batch 1 records potential issues for qualified-human review; it does **not** clinically verify mapping accuracy.
 
 ## Exact scope and inputs
@@ -38,7 +40,7 @@ If `ontology:fetch:dev` detects a hash mismatch, STOP. This pipeline requires th
 
 ## Tiger Cloud isolation and exact validation
 
-Service `secondary-condition-finder-test`, ID `m8vrpmo6ec`, is the only permitted DEV destination. The existing Tiger Cloud lab helper verifies READY, service ID/name, environment=DEV, endpoint and TLS. This module independently pins direct port 30902, host `m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com`, and database `tsdb`. The Tiger CLI safeguard `read_only: prod` remains in place.
+Service `secondary-condition-finder-test`, ID `lntiisvfhb`, is the only permitted DEV destination. The existing Tiger Cloud lab helper verifies READY, service ID/name, environment=DEV, endpoint and TLS. This module independently pins direct port 30169, host `lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com`, and database `tsdb`. The Tiger CLI safeguard `read_only: prod` remains in place.
 
 Schema `scf_clinical_review_dev`:
 - `runs`: immutable SHA256 review snapshot, ontology release, source catalog/KB/registry digests, frozen counts, compulsory `UNREVIEWED_ONLY` state.

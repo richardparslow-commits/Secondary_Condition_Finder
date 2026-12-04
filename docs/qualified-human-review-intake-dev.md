@@ -1,5 +1,7 @@
 # Qualified-human clinical study review intake — Tiger Cloud DEV only
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Implementation scope:** authenticated preliminary study-screening receipts only, never an automated medical finding, individual VA nexus opinion or Production publication grant. The 21 published-condition pathways and their 244 distinct PubMed candidates (249 source-to-claim study links at the November 9 run) remain NOT_ASSESSED until independently reviewed.
 
 ## Trust boundaries
@@ -13,7 +15,7 @@
 
 ## One-time DEV-only gate bootstrap (already tested)
 
-Use the approved Tiger DEV service m8vrpmo6ec and the existing authorized administrator's local Tiger CLI. From the repository root:
+Use the approved Tiger DEV service lntiisvfhb and the existing authorized administrator's local Tiger CLI. From the repository root:
 
     node scripts/automation/reviewer-intake-dev.mjs setup-gates --dev-write
     node scripts/automation/reviewer-intake-dev.mjs audit-gates

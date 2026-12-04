@@ -1,5 +1,7 @@
 # Autonomous Tiger Cloud DEV directional-evidence campaign
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Research-only. No clinical approvals, VA nexus decisions, medical content publication, private patient data, or Production migration.**
 
 ## Confirmed scope
@@ -26,9 +28,9 @@ GitHub can delay or occasionally drop scheduled executions. Inspect Actions hist
 
 ## Security
 
-Existing DEV Tiger service: `secondary-condition-finder-test`, ID `m8vrpmo6ec`, port `30902`, `tsdb` database, verified TLS. Never uses PROD-tagged `db-41579` or Vercel Production.
+Existing DEV Tiger service: `secondary-condition-finder-test`, ID `lntiisvfhb`, port `30169`, `tsdb` database, verified TLS. Never uses PROD-tagged `db-41579` or Vercel Production.
 
-Dedicated role `scf_evidence_ci_writer` is restricted to schema `scf_autonomous_evidence_dev`. Verified privileges: **SELECT, INSERT allowed; schema CREATE, UPDATE, DELETE denied**. No role/database creation. Credentials are stored in a Mac Keychain item and as encrypted GitHub Actions environment-only secret `TIGER_AUTOMATION_DEV_URL`. The secret is not exposed in source, logs, the PR, or artifacts. A one-time operator script, `scripts/automation/setup-evidence-dev.mjs`, provisions schema/role; GitHub Actions never runs it.
+Dedicated role `scf_evidence_ci_writer` has SELECT/INSERT access to the designated research tables, including `scf_autonomous_evidence_dev`, and no mutation permissions. Verified privileges: **SELECT, INSERT allowed; schema CREATE, UPDATE, DELETE denied**. No role/database creation. The hosted credential is stored as encrypted GitHub Actions environment-only secret `TIGER_AUTOMATION_NEW_DEV_URL`. The secret is not exposed in source, logs, the PR, or artifacts. A one-time operator script, `scripts/automation/setup-evidence-dev.mjs`, provisions schema/role; GitHub Actions never runs it. Do not rerun credential setup against the working hosted writer during migration; local reader/writer authentication must be verified separately.
 
 Database tables:
 

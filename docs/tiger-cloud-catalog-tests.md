@@ -1,5 +1,7 @@
 # Secondary Condition Finder Tiger Cloud lab
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 The app serves versioned catalog and knowledge-base files. The Tiger lab checks that data and the application's exact lookup. The lab uses only condition IDs, names, normalized search terms, publication status and pathway edge identifiers and ranks. Keep veteran records, uploaded documents, credentials and VA API traffic outside this lab.
 
 ## Run the catalog checks
@@ -30,7 +32,7 @@ Historical campaign evidence is immutable. Its 18-second credential-resolution d
 ## Repeatable hypertable recovery drill (SCF-017)
 
 ```sh
-node scripts/test-tiger-recovery.mjs m8vrpmo6ec /absolute/path/to/new-recovery-run
+node scripts/test-tiger-recovery.mjs lntiisvfhb /absolute/path/to/new-recovery-run
 ```
 
 This fixed synthetic drill runs only on the designated DEV Timescale test service. It creates 10,000 synthetic audit rows across multiple daily chunks, saves the table definition, ordered CSV and checksum manifest, and removes only its own generated source schema. It recreates the hypertable in a fresh scratch schema, reloads the saved CSV in a transaction, and verifies the exact count, distinct IDs, content digest, primary key and hypertable status. The run rejects an empty schema-only restore and a truncated backup before it can claim success. Both scratch schemas are removed; local artifacts remain private. A pre-existing output directory is refused.
@@ -42,8 +44,8 @@ This procedure covers this drill's known audit schema and data. It is not a gene
 ## Transaction-pooler verification (SCF-018)
 
 ```sh
-node scripts/test-tiger-catalog.mjs verify m8vrpmo6ec --pooled
-node scripts/test-tiger-pooler.mjs m8vrpmo6ec /absolute/path/to/new-pooler-result.json
+node scripts/test-tiger-catalog.mjs verify lntiisvfhb --pooled
+node scripts/test-tiger-pooler.mjs lntiisvfhb /absolute/path/to/new-pooler-result.json
 ```
 
 The shared client validates the pooler host/port from the designated DEV service metadata. It clears startup `PGOPTIONS`, including inherited values, and uses `SET LOCAL statement_timeout` and `SET LOCAL lock_timeout` inside the same transaction as the work. Raw pooled scripts are refused: callers use `executeLabTransaction` with a body that has no transaction-control commands. Catalog verification creates its temporary probe table with `ON COMMIT DROP` so it does not leave pooled-backend temporary state.

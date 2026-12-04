@@ -1,10 +1,12 @@
 # Tiger Cloud DEV: immutable candidate research and qualified-reviewer receipt ledger
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Scope: development research only.** Extends PR #677's 21 original published pathways and 244 official PubMed IDs (249 links in the verified November 9 run). It never changes medical mappings, VA nexus logic, or Production.
 
 ## Stored data and provenance
 
-Existing protected Tiger DEV service: m8vrpmo6ec. New isolated schema: scf_candidate_review_dev. Each research snapshot is keyed to the SHA-256 of the current checked candidate-metadata.json and the original 21-pathway source ledger.
+Existing protected Tiger DEV service: lntiisvfhb. New isolated schema: scf_candidate_review_dev. Each research snapshot is keyed to the SHA-256 of the current checked candidate-metadata.json and the original 21-pathway source ledger.
 
 - runs: snapshot SHA, source search SHA, exact publication/link counts, approval state permanently NOT_GRANTED.
 - publications: one immutable official PubMed record per PMID per run; bibliographic metadata, correction flags, and no clinical approvals.
@@ -25,7 +27,7 @@ Research inserts are additive, transaction-scoped and idempotent. Independent ve
 
     SCF_CANDIDATE_METADATA_FILE=/absolute/path/to/candidate-metadata.json node scripts/automation/candidate-review-tiger-dev.mjs setup --dev-write
 
-The setup mode requires the pinned existing DEV service/host/port/database, and existing DEV tsdbadmin rights solely for the schema/grants. There is NO administrator fallback in the weekly automated apply/verify modes. Run those with the protected TIGER_AUTOMATION_DEV_URL secret on the GitHub Actions DEV environment. Never put a database connection string into the PR, logs, or chat.
+The setup mode requires the pinned existing DEV service/host/port/database, and existing DEV tsdbadmin rights solely for the schema/grants. There is NO administrator fallback in the weekly automated apply/verify modes. Run those with the protected TIGER_AUTOMATION_NEW_DEV_URL secret (runtime variable TIGER_AUTOMATION_DEV_URL) on the GitHub Actions DEV environment. Never put a database connection string into the PR, logs, or chat.
 
 The protected main-only weekly workflow runs apply --dev-write using the existing least-privilege writer, then verifies every official PubMed record and original pathway-to-PMID link in an independent read-only transaction. If the schema or role is missing or changed, the workflow fails closed and does not publish any clinical content.
 
