@@ -25,10 +25,10 @@ export type PreviewCatalogResult = {
 };
 
 // This is the isolated DEV verification service, never the PROD-tagged db-41579.
-const EXPECTED_HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const EXPECTED_HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const ROLE = "preview_catalog_reader";
 const DATABASE = "tsdb";
-const PORT = 30902;
+const PORT = 30169;
 
 /** No credentials are logged, returned to callers, or sent to client components. */
 export function parseTigerPreviewConnection(raw: string) {

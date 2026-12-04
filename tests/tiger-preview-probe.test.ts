@@ -7,23 +7,23 @@ import {
 } from "@/lib/tiger/preview-catalog-probe";
 
 const baseUrl =
-  "postgres://preview_catalog_reader:example-placeholder@m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com:30902/tsdb?sslmode=require";
+  "postgres://preview_catalog_reader:example-placeholder@lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com:30169/tsdb?sslmode=require";
 
 describe("Tiger DEV Preview connection safety", () => {
   it("pins the non-production service, dedicated reader and TLS", () => {
     const config = parseTigerPreviewConnection(baseUrl);
     expect(config.user).toBe("preview_catalog_reader");
     expect(config.database).toBe("tsdb");
-    expect(config.host.startsWith("m8vrpmo6ec.")).toBe(true);
+    expect(config.host.startsWith("lntiisvfhb.")).toBe(true);
     expect(config.ssl.rejectUnauthorized).toBe(true);
     expect(config.query_timeout).toBeLessThanOrEqual(8000);
   });
 
   it.each([
     baseUrl.replace("preview_catalog_reader", "tsdbadmin"),
-    baseUrl.replace("m8vrpmo6ec.", "yc5kzxwazj."),
-    baseUrl.replace("m8vrpmo6ec.", "untrusted01."),
-    baseUrl.replace("30902", "5432"),
+    baseUrl.replace("lntiisvfhb.", "yc5kzxwazj."),
+    baseUrl.replace("lntiisvfhb.", "untrusted01."),
+    baseUrl.replace("30169", "5432"),
     baseUrl.replace("sslmode=require", "sslmode=disable"),
     baseUrl.replace("example-placeholder", ""),
   ])("rejects unsafe Preview connection settings", (url) => {
