@@ -9,6 +9,11 @@ on:
         required: true
         type: string
         default: "0"
+      through:
+        description: "Optional final batch (inclusive; empty means one batch)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -19,7 +24,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+    steps:
+      - name: Validate bounded batch range
+        id: plan
+        env:
+          START_BATCH: ${{ inputs.batch }}
+          END_BATCH: ${{ inputs.through }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          end="${END_BATCH:-$START_BATCH}"
+          [[ "$START_BATCH" =~ ^([0-9]|1[0-4])$ && "$end" =~ ^([0-9]|1[0-4])$ ]]
+          (( START_BATCH <= end ))
+          printf 'batches=%s\n' "$(jq -cn --argjson s "$START_BATCH" --argjson e "$end" '[range($s;$e+1)|tostring]')" >> "$GITHUB_OUTPUT"
   replay:
+    needs: plan
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: tiger-dev-research
@@ -39,10 +69,10 @@ jobs:
       - name: Download and verify frozen artifact identities
         env:
           GH_TOKEN: ${{ github.token }}
-          RECOVERY_BATCH: ${{ inputs.batch }}
+          RECOVERY_BATCH: ${{ matrix.batch }}
         run: node scripts/automation/replay-tiger-historical-evidence.mjs download "$RECOVERY_BATCH" "$RUNNER_TEMP/tiger-historical-replay"
       - name: Replay and independently verify research records
         env:
           TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
-          RECOVERY_BATCH: ${{ inputs.batch }}
+          RECOVERY_BATCH: ${{ matrix.batch }}
         run: node scripts/automation/replay-tiger-historical-evidence.mjs replay "$RECOVERY_BATCH" "$RUNNER_TEMP/tiger-historical-replay"
