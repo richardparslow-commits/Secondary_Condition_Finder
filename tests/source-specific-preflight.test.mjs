@@ -70,6 +70,6 @@ test("weekly DEV workflow uses protected role, independent parity, no Production
   assert.match(yaml,/source_specific_preflight\.py/);
   assert.match(yaml,/source-specific-tiger-dev\.mjs apply --dev-write/);
   assert.match(yaml,/source-specific-tiger-dev\.mjs verify/);
-  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_DEV_URL \}\}/);
+  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_NEW_DEV_URL \}\}/);
   assert.doesNotMatch(yaml,/gh pr merge|tsdbadmin|contents: write|PRODUCTION_DATABASE_URL/i);
 });

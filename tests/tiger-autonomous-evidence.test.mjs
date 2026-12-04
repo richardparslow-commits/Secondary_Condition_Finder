@@ -97,7 +97,7 @@ test("GitHub workflow is scheduled, main-only and read-only to the repo", () => 
   assert.match(yaml,/github.ref == 'refs\/heads\/main'/);
   assert.match(yaml,/environment: tiger-dev-research/);
   assert.match(yaml,/permissions:\s*contents: read/);
-  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_DEV_URL \}\}/);
+  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_NEW_DEV_URL \}\}/);
   assert.doesNotMatch(yaml,/pull_request:\s*|contents: write|gh pr merge|tsdbadmin/i);
   assert.match(yaml,/  track-evidence:/);
   assert.match(yaml,/needs: public-evidence-review/);

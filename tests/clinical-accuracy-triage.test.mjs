@@ -91,7 +91,7 @@ test("weekly protected DEV workflow preserves human review and least privilege",
   assert.match(yaml,/environment: tiger-dev-research/);
   assert.match(yaml,/github.ref == 'refs\/heads\/main'/);
   assert.match(yaml,/permissions:\s*contents: read/);
-  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_DEV_URL \}\}/);
+  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_NEW_DEV_URL \}\}/);
   assert.match(yaml,/clinical_accuracy_triage.py/);
   assert.match(yaml,/clinical-accuracy-tiger-dev.mjs verify/);
   assert.match(yaml,/issues: write/);
