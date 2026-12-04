@@ -10,13 +10,13 @@ const CIT = "c420c158e39900af777e11a233b19873c8cda08edd2e22bd6c1da88c52117704";
 const RESEARCH = "f9f6a8c742973d90ae42bde74faa055e761240241abbc418a225cc3f1a6eb6d1";
 const PREFIX = "scf_medical_ontology_dev";
 const OUT = "/tmp/scf-mondo-20261006/review-queue";
-const conn = getLabConnection("m8vrpmo6ec", "verify");
-assert.equal(conn.PGHOST, "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com");
-assert.equal(conn.PGPORT, "30902");
+const conn = getLabConnection("lntiisvfhb", "verify");
+assert.equal(conn.PGHOST, "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com");
+assert.equal(conn.PGPORT, "30169");
 assert.equal(conn.PGUSER, "tsdbadmin");
 assert.equal(conn.TIGER_LAB_ENDPOINT, "direct");
 const db = new Client({
-  host: conn.PGHOST, port: 30902, database: "tsdb",
+  host: conn.PGHOST, port: 30169, database: "tsdb",
   user: conn.PGUSER, password: conn.PGPASSWORD,
   ssl: { rejectUnauthorized: true }, connectionTimeoutMillis: 7000,
   query_timeout: 20000, statement_timeout: 15000,

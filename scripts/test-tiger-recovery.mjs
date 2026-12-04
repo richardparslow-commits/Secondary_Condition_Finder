@@ -57,7 +57,7 @@ function inspectSql(schema) {
 
 export function runRecoveryDrill(service, outputDirectory, { connect = getLabConnection, execute = executeLabSql } = {}) {
   // This is a fixed synthetic drill, never an arbitrary database restore tool.
-  assert.equal(service, "m8vrpmo6ec", "Recovery drill is restricted to the designated Tiger test service");
+  assert.equal(service, "lntiisvfhb", "Recovery drill is restricted to the designated Tiger test service");
   const connection = connect(service, "verify");
   const sql = (input) => execute(connection, input);
   const id = randomUUID().replaceAll("-", "").slice(0, 16);
