@@ -458,7 +458,7 @@ jobs:
           cat ci-diagnostic-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload diagnostic logs
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-diagnostics-${{ github.run_id }}
           path: |
@@ -708,7 +708,7 @@ jobs:
           fi
       - name: Upload the sentinel evidence
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: priv01-sentinel-evidence-${{ github.run_id }}
           if-no-files-found: warn
@@ -760,7 +760,7 @@ jobs:
             --report "$PWD/acceptance-sentinel-evidence.json" 2>&1 | tee acceptance-sentinel.log
       - name: Upload the acceptance evidence
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: acceptance-sentinel-evidence
           if-no-files-found: warn
