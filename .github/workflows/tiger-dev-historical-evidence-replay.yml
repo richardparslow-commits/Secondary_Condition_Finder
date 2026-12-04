@@ -1,0 +1,48 @@
+name: Tiger DEV Historical Evidence Replay
+
+# Manual only; immutable historical public-research archives. No publication or clinical approval.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "Frozen historical recovery batch (0–14; maximum ten archives)"
+        required: true
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: tiger-dev-historical-evidence-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: tiger-dev-research
+    timeout-minutes: 25
+    steps:
+      - name: Checkout reviewed main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Setup Node 22
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download and verify frozen artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVERY_BATCH: ${{ inputs.batch }}
+        run: node scripts/automation/replay-tiger-historical-evidence.mjs download "$RECOVERY_BATCH" "$RUNNER_TEMP/tiger-historical-replay"
+      - name: Replay and independently verify research records
+        env:
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
+          RECOVERY_BATCH: ${{ inputs.batch }}
+        run: node scripts/automation/replay-tiger-historical-evidence.mjs replay "$RECOVERY_BATCH" "$RUNNER_TEMP/tiger-historical-replay"

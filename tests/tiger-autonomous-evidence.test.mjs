@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {selectBatch,checkedDoc} from "../scripts/automation/replay-tiger-historical-evidence.mjs";
 import { canonical, parseDevConnection, rows, sha, validate } from
   "../scripts/automation/tiger-evidence-dev.mjs";
 
@@ -111,4 +114,44 @@ test("resolved PubMed sources require signed metadata fields", () => {
   doc.articles[0].metadataHash="";
   doc.runId=sha(Object.fromEntries(Object.entries(doc).filter(([k])=>k!=="runId")));
   assert.throws(()=>validate(doc));
+});
+
+test("historical replay has exactly 149 immutable archived run identities", () => {
+  const all = Array.from({length:15},(_,i)=>selectBatch(String(i))).flat();
+  assert.equal(all.length,149);
+  assert.equal(new Set(all.map(r=>r.runId)).size,149);
+  assert.equal(all.reduce((n,r)=>n+r.pathways+r.articles,0),53016);
+  assert.equal(selectBatch("14").length,9);
+  for(const bad of ["-1","15","00","1.0","1; echo bad","", " 1"]) assert.throws(()=>selectBatch(bad));
+});
+test("replay rejects wrong identity, tampered research, altered counts and symlinks", () => {
+  const d=fs.mkdtempSync(path.join(os.tmpdir(),"scf-replay-test-"));
+  try {
+    const doc=fixture(), file=path.join(d,"evidence-run.json");
+    const record={runId:doc.runId,pathways:1,articles:1};
+    fs.writeFileSync(file,JSON.stringify(doc));
+    assert.equal(checkedDoc(file,record).runId,doc.runId);
+    assert.throws(()=>checkedDoc(file,{...record,runId:"b".repeat(64)}));
+    assert.throws(()=>checkedDoc(file,{...record,articles:2}));
+    const link=path.join(d,"link.json");
+    fs.symlinkSync(file,link);
+    assert.throws(()=>checkedDoc(link,record));
+    doc.articles[0].title="Modified";
+    fs.writeFileSync(file,JSON.stringify(doc));
+    assert.throws(()=>checkedDoc(file,record));
+  } finally { fs.rmSync(d,{recursive:true,force:true}); }
+});
+test("historical replay workflow is manual, main-only, protected and bounded", () => {
+  const y=fs.readFileSync(".github/workflows/tiger-dev-historical-evidence-replay.yml","utf8");
+  assert.ok(y.includes("workflow_dispatch:"));
+  assert.ok(y.includes("github.ref == 'refs/heads/main'"));
+  assert.ok(y.includes("environment: tiger-dev-research"));
+  assert.ok(y.includes("timeout-minutes: 25"));
+  assert.ok(y.includes("cancel-in-progress: false"));
+  assert.ok(y.includes("actions: read"));
+  assert.ok(!y.includes("schedule:")&&!y.includes("pull_request:")&&!y.includes("contents: write"));
+  const download=y.split("      - name: Download and verify frozen artifact identities")[1].split("      - name: Replay and independently verify research records")[0];
+  assert.ok(download.includes("GH_TOKEN:")&&!download.includes("TIGER_AUTOMATION_DEV_URL"));
+  const apply=y.split("      - name: Replay and independently verify research records")[1];
+  assert.ok(apply.includes("secrets.TIGER_AUTOMATION_NEW_DEV_URL")&&!apply.includes("GH_TOKEN:"));
 });
