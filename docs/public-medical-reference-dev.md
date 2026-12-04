@@ -67,7 +67,7 @@ associations establish individual causation or VA nexus/eligibility.
 
 ## Tiger Cloud containment
 
-Only existing service `m8vrpmo6ec`,
+Only existing service `lntiisvfhb`,
 `secondary-condition-finder-test`, may be used. The shared Tiger lab helper
 verifies READY + DEV classification, exact name and endpoint. The new module
 independently pins the DEV hostname/port/database and refuses other services.

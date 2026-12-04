@@ -4,9 +4,9 @@ import { Client } from "pg";
 import { getLabConnection } from "./tiger-lab-client.mjs";
 import { assertSnapshot } from "./public-medical-reference.mjs";
 
-export const DEV_SERVICE = "m8vrpmo6ec";
-export const DEV_HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
-export const DEV_PORT = "30902";
+export const DEV_SERVICE = "lntiisvfhb";
+export const DEV_HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
+export const DEV_PORT = "30169";
 export const RESEARCH_SCHEMA = "scf_medical_reference_dev";
 
 export function assertDevTarget(service, connection) {
@@ -43,7 +43,7 @@ async function openDevClient(service, { readOnly = false, connect } = {}) {
         identity.rows[0].username !== "tsdbadmin") {
       throw new Error("Unexpected research DEV database identity");
     }
-  } catch {
+  } catch (error) {
     await client.end().catch(() => {});
     throw error;
   }
