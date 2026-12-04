@@ -83,15 +83,15 @@ test("tampered content digest fails even if all other fields remain valid",()=>{
 });
 test("reviewer connection rejects admin, CI, pooled and non-DEV URLs",()=>{
   const good="postgresql://scf_review_verified1:"+("x".repeat(28))+
-    "@m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com:30902/tsdb?sslmode=require";
+    "@lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com:30169/tsdb?sslmode=require";
   const r=parseReviewerConnection(good);
   assert.equal(r.user,"scf_review_verified1");
   assert.equal(r.ssl.rejectUnauthorized,true);
   for(const raw of [
     good.replace("scf_review_verified1","tsdbadmin"),
     good.replace("scf_review_verified1","scf_evidence_ci_writer"),
-    good.replace("m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com","evil.db.internal"),
-    good.replace(":30902",":5432"),
+    good.replace("lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com","evil.db.internal"),
+    good.replace(":30169",":5432"),
     good.replace("tsdb?","production?"),
     good.replace("sslmode=require","sslmode=disable"),
     good+"&options=-csearch_path%3Dpublic",

@@ -17,22 +17,22 @@ const recalc=(obj,key)=>sha(Object.fromEntries(
 
 test("DEV database admin accepts only the pinned, non-production endpoint",()=>{
   const fake={
-    PGHOST:"m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-    PGPORT:"30902",PGUSER:"tsdbadmin",PGDATABASE:"tsdb",
+    PGHOST:"lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+    PGPORT:"30169",PGUSER:"tsdbadmin",PGDATABASE:"tsdb",
     TIGER_LAB_ENDPOINT:"direct",PGPASSWORD:"synthetic-test",
   };
-  assertDevAdmin("m8vrpmo6ec",fake);
+  assertDevAdmin("lntiisvfhb",fake);
   assert.throws(()=>assertDevAdmin("yc5kzxwazj",fake));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{
     ...fake,PGHOST:"yc5kzxwazj.xtb16bcthd.tsdb.cloud.timescale.com",
   }));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{
     ...fake,PGUSER:"scf_evidence_ci_writer",
   }));
 });
 
 test("full pinned 375-condition fixture validates with zero approved mappings",()=>{
-  const {identity}=data();
+  const identity=JSON.parse(fs.readFileSync(FIXTURE,"utf8"));
   assert.equal(identity.records.length,375);
   assert.equal(identity.automaticOntologyDecisions,0);
   assert.ok(identity.records.every(r=>r.humanIdentityReviewState==="NOT_ASSESSED"));

@@ -86,14 +86,14 @@ test("reject duplicate ranks, unlinked publications and fabricated source PMIDs"
 });
 
 test("correct DEV endpoint is mandatory for privileged schema setup",()=>{
-  const c={PGHOST:"m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-    PGPORT:"30902",PGDATABASE:"tsdb",PGUSER:"tsdbadmin",
+  const c={PGHOST:"lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+    PGPORT:"30169",PGDATABASE:"tsdb",PGUSER:"tsdbadmin",
     TIGER_LAB_ENDPOINT:"direct",PGPASSWORD:"synthetic-test-secret"};
-  assertDevAdmin("m8vrpmo6ec",c);
+  assertDevAdmin("lntiisvfhb",c);
   assert.throws(()=>assertDevAdmin("yc5kzxwazj",c));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...c,PGHOST:"another-timescale-server.com"}));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...c,PGUSER:"postgres"}));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...c,PGDATABASE:"production"}));
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...c,PGHOST:"another-timescale-server.com"}));
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...c,PGUSER:"postgres"}));
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...c,PGDATABASE:"production"}));
 });
 
 test("DDL restricts automation role to immutable research and human reviews stay private",()=>{

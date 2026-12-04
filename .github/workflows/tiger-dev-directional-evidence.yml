@@ -63,12 +63,12 @@ jobs:
 
       - name: Insert immutable research data into Tiger Cloud DEV
         env:
-          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_DEV_URL }}
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
         run: node scripts/automation/tiger-evidence-dev.mjs apply --dev-write
 
       - name: Verify all stored article and pathway review rows
         env:
-          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_DEV_URL }}
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
         run: |
           node scripts/automation/tiger-evidence-dev.mjs verify > /tmp/scf-autonomous-directional-evidence/tiger-parity.json
           cat /tmp/scf-autonomous-directional-evidence/tiger-parity.json

@@ -13,15 +13,15 @@ const rehash=doc=>{
 };
 
 test("DEV administrator setup rejects any Production host or alternate service",()=>{
-  const safe={PGHOST:"m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-    PGPORT:"30902",PGDATABASE:"tsdb",PGUSER:"tsdbadmin",
+  const safe={PGHOST:"lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+    PGPORT:"30169",PGDATABASE:"tsdb",PGUSER:"tsdbadmin",
     TIGER_LAB_ENDPOINT:"direct",PGPASSWORD:"synthetic-test-credential"};
-  assertDevAdmin("m8vrpmo6ec",safe);
+  assertDevAdmin("lntiisvfhb",safe);
   assert.throws(()=>assertDevAdmin("yc5kzxwazj",safe));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...safe,
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...safe,
     PGHOST:"yc5kzxwazj.xtb16bcthd.tsdb.cloud.timescale.com"}));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...safe,PGDATABASE:"prod"}));
-  assert.throws(()=>assertDevAdmin("m8vrpmo6ec",{...safe,TIGER_LAB_ENDPOINT:"pooled"}));
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...safe,PGDATABASE:"prod"}));
+  assert.throws(()=>assertDevAdmin("lntiisvfhb",{...safe,TIGER_LAB_ENDPOINT:"pooled"}));
 });
 
 test("canonical metadata digest is deterministic",()=>{
