@@ -7,8 +7,8 @@ import { Client } from "pg";
 import { getLabConnection } from "../lib/tiger-lab-client.mjs";
 import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 
-const SERVICE="m8vrpmo6ec";
-const HOST="m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SERVICE="lntiisvfhb";
+const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const DB="tsdb";
 const SCHEMA="scf_clinical_triage_dev";
 const DIR="/tmp/scf-clinical-accuracy-triage";
@@ -117,7 +117,7 @@ function sourceRows(identity,run) {
     })),
   };
 }
-function ddl() {
+export function ddl() {
   return [
     `CREATE SCHEMA IF NOT EXISTS ${SCHEMA}`,
     `CREATE TABLE IF NOT EXISTS ${SCHEMA}.runs (
@@ -175,7 +175,7 @@ function ddl() {
 export function assertDevAdmin(service,conn) {
   assert.equal(service,SERVICE);
   assert.equal(conn.PGHOST,HOST);
-  assert.equal(conn.PGPORT,"30902");
+  assert.equal(conn.PGPORT,"30169");
   assert.equal(conn.PGUSER,"tsdbadmin");
   assert.equal(conn.PGDATABASE,DB);
   assert.equal(conn.TIGER_LAB_ENDPOINT,"direct");
@@ -187,7 +187,7 @@ async function connect(mode) {
     const conn=getLabConnection(SERVICE,"verify");
     assertDevAdmin(SERVICE,conn);
     cfg={
-      host:HOST,port:30902,database:DB,user:conn.PGUSER,
+      host:HOST,port:30169,database:DB,user:conn.PGUSER,
       password:conn.PGPASSWORD,ssl:{rejectUnauthorized:true},
       connectionTimeoutMillis:8000,query_timeout:25000,
       statement_timeout:22000,application_name:"scf_clinical_triage_dev",

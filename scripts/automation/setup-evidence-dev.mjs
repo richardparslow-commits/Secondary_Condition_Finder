@@ -8,10 +8,10 @@ import { Client } from "pg";
 import { getLabConnection } from "../lib/tiger-lab-client.mjs";
 import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 
-const SID = "m8vrpmo6ec";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SID = "lntiisvfhb";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const USER = "scf_evidence_ci_writer";
-const SERVICE = "SCF-Tiger-Autonomous-Evidence-DEV-URL";
+const SERVICE = "SCF-Tiger-Autonomous-Evidence-DEV-URL-a7rfekzmk7";
 const ACCOUNT = "richardparslow";
 const REPO = "richardparslow-commits/Secondary_Condition_Finder";
 const ENVIRONMENT = "tiger-dev-research";
@@ -25,12 +25,12 @@ async function main() {
   assert.deepEqual(process.argv.slice(2),["--create-dev-only"]);
   const config = getLabConnection(SID,"verify"); // exact READY/DEV identity first
   assert.equal(config.PGHOST,HOST);
-  assert.equal(config.PGPORT,"30902");
+  assert.equal(config.PGPORT,"30169");
   assert.equal(config.PGUSER,"tsdbadmin");
   assert.equal(config.PGDATABASE,"tsdb");
   assert.equal(config.TIGER_LAB_ENDPOINT,"direct");
   const admin = new Client({
-    host:HOST,port:30902,database:"tsdb",user:config.PGUSER,
+    host:HOST,port:30169,database:"tsdb",user:config.PGUSER,
     password:config.PGPASSWORD,ssl:{rejectUnauthorized:true},
     connectionTimeoutMillis:8000,statement_timeout:15000,
     application_name:"scf_evidence_dev_provision_once",
@@ -52,7 +52,7 @@ async function main() {
       console.log("Existing dedicated DEV role and Keychain secret verified");
     } else {
       password=randomBytes(42).toString("base64url");
-      url="postgresql://"+USER+":"+encodeURIComponent(password)+"@"+HOST+":30902/tsdb?sslmode=require";
+      url="postgresql://"+USER+":"+encodeURIComponent(password)+"@"+HOST+":30169/tsdb?sslmode=require";
       parseDevConnection(url);
       await admin.query("BEGIN");
       try {
@@ -100,10 +100,10 @@ async function main() {
   }
   // GitHub CLI uses repo public key encryption before upload. Secret never
   // appears in argv, stdout, source, artifact, logs or GitHub PR.
-  run("gh",["secret","set","TIGER_AUTOMATION_DEV_URL",
+  run("gh",["secret","set","TIGER_AUTOMATION_NEW_DEV_URL",
     "--env",ENVIRONMENT,"--repo",REPO],{input:url+"\n"});
   const listed=run("gh",["secret","list","--env",ENVIRONMENT,"--repo",REPO]);
-  assert.ok(listed.split("\n").some((s)=>s.startsWith("TIGER_AUTOMATION_DEV_URL\t")));
+  assert.ok(listed.split("\n").some((s)=>s.startsWith("TIGER_AUTOMATION_NEW_DEV_URL\t")));
   console.log("Encrypted GitHub Actions DEV-environment secret saved; value withheld");
   console.log("Environment restricted to main branch; Production credentials untouched");
 }

@@ -166,8 +166,8 @@ test("forged snapshots cannot add arbitrary personal or full-text fields", () =>
 
 test("Tiger DB isolation refuses Production, unexpected hosts and pooled writes", () => {
   const connection = {
-    PGHOST: "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com",
-    PGPORT: "30902", PGDATABASE: "tsdb", PGUSER: "tsdbadmin",
+    PGHOST: "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+    PGPORT: "30169", PGDATABASE: "tsdb", PGUSER: "tsdbadmin",
     PGPASSWORD: "test-placeholder-not-a-real-secret", TIGER_LAB_ENDPOINT: "direct",
   };
   assertDevTarget(DEV_SERVICE, connection);

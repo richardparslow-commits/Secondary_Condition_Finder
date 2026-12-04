@@ -109,7 +109,7 @@ test("scope is documented and workflow uses a protected DEV-only environment",()
   assert.match(yaml,/environment: tiger-dev-research/);
   assert.match(yaml,/github.ref == 'refs\/heads\/main'/);
   assert.match(yaml,/permissions:\s*contents: read/);
-  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_DEV_URL \}\}/);
+  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_NEW_DEV_URL \}\}/);
   assert.match(yaml,/expanded_evidence_campaign.py/);
   assert.match(yaml,/expanded-evidence-coverage.mjs/);
   assert.doesNotMatch(yaml,/gh pr merge|contents: write|tsdbadmin|PRODUCTION_DATABASE_URL/i);

@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { getLabConnection, executeLabSql, executeLabTransaction } from "./lib/tiger-lab-client.mjs";
 
 export function runPoolerCheck(service) {
-  assert.equal(service, "m8vrpmo6ec", "Pooler check is restricted to the designated test service");
+  assert.equal(service, "lntiisvfhb", "Pooler check is restricted to the designated test service");
   const direct = getLabConnection(service, "verify");
   const pooled = getLabConnection(service, "verify", { pooled: true });
   const schema = `scf_pooler_${randomUUID().replaceAll("-", "").slice(0, 16)}`;

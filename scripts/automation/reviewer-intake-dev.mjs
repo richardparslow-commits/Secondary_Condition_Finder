@@ -12,8 +12,8 @@ import { Client } from "pg";
 import { getLabConnection } from "../lib/tiger-lab-client.mjs";
 import { assertDevAdmin } from "./candidate-review-tiger-dev.mjs";
 
-const SERVICE="m8vrpmo6ec";
-const HOST="m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SERVICE="lntiisvfhb";
+const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA="scf_candidate_review_dev";
 const SQL=fileURLToPath(new URL("./reviewer-intake-setup-dev.sql",import.meta.url));
 const SCOPE="QUALIFIED_HUMAN_STUDY_SCREENING_DEV_ONLY";
@@ -107,7 +107,7 @@ export function parseReviewerConnection(raw){
   const u=new URL(raw);
   assert.ok(["postgres:","postgresql:"].includes(u.protocol));
   assert.equal(u.hostname,HOST,"Reject non-DEV PostgreSQL host");
-  assert.equal(u.port,"30902");
+  assert.equal(u.port,"30169");
   assert.equal(u.pathname,"/tsdb");
   assert.deepEqual([...u.searchParams.keys()],["sslmode"]);
   assert.equal(u.searchParams.get("sslmode"),"require");
@@ -115,7 +115,7 @@ export function parseReviewerConnection(raw){
   assert.match(user,LOGIN,"Dedicated named reviewer login required");
   const password=decodeURIComponent(u.password);
   assert.ok(password.length>=24,"Weak or absent credential");
-  return {host:HOST,port:30902,database:"tsdb",user,password,
+  return {host:HOST,port:30169,database:"tsdb",user,password,
     ssl:{rejectUnauthorized:true},connectionTimeoutMillis:7000,
     query_timeout:16000,statement_timeout:12000,
     application_name:"scf_human_candidate_receipt_dev"};
@@ -172,7 +172,7 @@ export const gateAuditSql=()=>
 async function adminDb(){
   const conn=getLabConnection(SERVICE,"verify");
   assertDevAdmin(SERVICE,conn);
-  const db=new Client({host:HOST,port:30902,database:"tsdb",user:conn.PGUSER,
+  const db=new Client({host:HOST,port:30169,database:"tsdb",user:conn.PGUSER,
     password:conn.PGPASSWORD,ssl:{rejectUnauthorized:true},
     connectionTimeoutMillis:8000,query_timeout:26000,statement_timeout:22000,
     application_name:"scf_human_review_dev_gate_admin"});

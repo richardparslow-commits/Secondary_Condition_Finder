@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { Client } from "pg";
 
 const SCHEMA = "scf_autonomous_evidence_dev";
-const HOST = "m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const ROLE = "scf_evidence_ci_writer";
 const INPUT = "/tmp/scf-autonomous-directional-evidence/evidence-run.json";
 
@@ -24,14 +24,14 @@ export function parseDevConnection(raw) {
   const url = new URL(raw);
   assert.ok(["postgres:","postgresql:"].includes(url.protocol));
   assert.equal(url.hostname, HOST, "Reject non-DEV database");
-  assert.equal(url.port, "30902");
+  assert.equal(url.port, "30169");
   assert.equal(url.pathname, "/tsdb");
   assert.equal(decodeURIComponent(url.username), ROLE, "Reject admin DB credentials");
   assert.equal(url.searchParams.get("sslmode"), "require");
   const password = decodeURIComponent(url.password);
   assert.ok(password.length >= 24);
   return {
-    host: HOST, port: 30902, database: "tsdb", user: ROLE, password,
+    host: HOST, port: 30169, database: "tsdb", user: ROLE, password,
     ssl: { rejectUnauthorized: true },
     connectionTimeoutMillis: 7000, query_timeout: 20000,
     statement_timeout: 15000, application_name: "scf_autonomous_evidence_dev",

@@ -7,8 +7,8 @@ import { Client } from "pg";
 import { getLabConnection } from "../lib/tiger-lab-client.mjs";
 import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 
-const SERVICE="m8vrpmo6ec";
-const HOST="m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com";
+const SERVICE="lntiisvfhb";
+const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA="scf_source_claim_preflight_dev";
 const SOURCE="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
 export function canonical(x){
@@ -74,13 +74,13 @@ const project=(doc)=>{
 export function assertDevAdmin(service,conn){
   assert.equal(service,SERVICE);
   assert.equal(conn.PGHOST,HOST);
-  assert.equal(conn.PGPORT,"30902");
+  assert.equal(conn.PGPORT,"30169");
   assert.equal(conn.PGDATABASE,"tsdb");
   assert.equal(conn.PGUSER,"tsdbadmin");
   assert.equal(conn.TIGER_LAB_ENDPOINT,"direct");
   assert.ok(conn.PGPASSWORD);
 }
-function statements(){
+export function statements(){
   return [
     `CREATE SCHEMA IF NOT EXISTS ${SCHEMA}`,
     `CREATE TABLE IF NOT EXISTS ${SCHEMA}.runs(
@@ -123,7 +123,7 @@ async function open(mode){
   if(mode==="setup" || !process.env.TIGER_AUTOMATION_DEV_URL){
     const conn=getLabConnection(SERVICE,"verify");
     assertDevAdmin(SERVICE,conn);
-    cfg={host:HOST,port:30902,database:"tsdb",user:conn.PGUSER,
+    cfg={host:HOST,port:30169,database:"tsdb",user:conn.PGUSER,
       password:conn.PGPASSWORD,ssl:{rejectUnauthorized:true},
       connectionTimeoutMillis:8000,query_timeout:26000,statement_timeout:22000,
       application_name:"scf_claim_scope_dev"};

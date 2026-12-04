@@ -5,7 +5,7 @@ import { canonical, parseDevConnection, rows, sha, validate } from
   "../scripts/automation/tiger-evidence-dev.mjs";
 
 const url = "postgresql://scf_evidence_ci_writer:synthetic-long-test-password-abcdefghijklmnop" +
-  "@m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com:30902/tsdb?sslmode=require";
+  "@lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com:30169/tsdb?sslmode=require";
 
 function fixture() {
   const article = {
@@ -33,13 +33,13 @@ function fixture() {
 }
 test("Tiger DEV URL pins role, host, database and verified TLS", () => {
   const settings = parseDevConnection(url);
-  assert.equal(settings.host,"m8vrpmo6ec.xtb16bcthd.tsdb.cloud.timescale.com");
+  assert.equal(settings.host,"lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com");
   assert.equal(settings.user,"scf_evidence_ci_writer");
   assert.equal(settings.ssl.rejectUnauthorized,true);
   for(const changed of [
     url.replace("scf_evidence_ci_writer","tsdbadmin"),
-    url.replace("m8vrpmo6ec","yc5kzxwazj"),
-    url.replace("30902","37615"),
+    url.replace("lntiisvfhb","yc5kzxwazj"),
+    url.replace("30169","37615"),
     url.replace("sslmode=require","sslmode=disable"),
     url.replace("synthetic-long-test-password-abcdefghijklmnop","short"),
   ]) assert.throws(()=>parseDevConnection(changed));
@@ -97,7 +97,7 @@ test("GitHub workflow is scheduled, main-only and read-only to the repo", () => 
   assert.match(yaml,/github.ref == 'refs\/heads\/main'/);
   assert.match(yaml,/environment: tiger-dev-research/);
   assert.match(yaml,/permissions:\s*contents: read/);
-  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_DEV_URL \}\}/);
+  assert.match(yaml,/TIGER_AUTOMATION_DEV_URL: \$\{\{ secrets.TIGER_AUTOMATION_NEW_DEV_URL \}\}/);
   assert.doesNotMatch(yaml,/pull_request:\s*|contents: write|gh pr merge|tsdbadmin/i);
   assert.match(yaml,/  track-evidence:/);
   assert.match(yaml,/needs: public-evidence-review/);

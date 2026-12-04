@@ -74,13 +74,13 @@ jobs:
 
       - name: Append immutable batch to Tiger Cloud DEV
         env:
-          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_DEV_URL }}
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
           SCF_EVIDENCE_FILE: /tmp/scf-autonomous-expanded-evidence/evidence-run.json
         run: node scripts/automation/tiger-evidence-dev.mjs apply --dev-write
 
       - name: Independently verify Tiger DEV rows and cumulative coverage
         env:
-          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_DEV_URL }}
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
           SCF_EVIDENCE_FILE: /tmp/scf-autonomous-expanded-evidence/evidence-run.json
         run: |
           node scripts/automation/tiger-evidence-dev.mjs verify \
