@@ -117,7 +117,7 @@ function sourceRows(identity,run) {
     })),
   };
 }
-function ddl() {
+export function ddl() {
   return [
     `CREATE SCHEMA IF NOT EXISTS ${SCHEMA}`,
     `CREATE TABLE IF NOT EXISTS ${SCHEMA}.runs (

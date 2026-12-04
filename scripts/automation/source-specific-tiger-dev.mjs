@@ -80,7 +80,7 @@ export function assertDevAdmin(service,conn){
   assert.equal(conn.TIGER_LAB_ENDPOINT,"direct");
   assert.ok(conn.PGPASSWORD);
 }
-function statements(){
+export function statements(){
   return [
     `CREATE SCHEMA IF NOT EXISTS ${SCHEMA}`,
     `CREATE TABLE IF NOT EXISTS ${SCHEMA}.runs(
