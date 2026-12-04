@@ -56,7 +56,7 @@ describe("automation and CI hardening", () => {
       "actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
     );
     expect(source).toContain(
-      "actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4",
+      "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
     );
     expect(source).not.toMatch(/actions\/(?:checkout|setup-node|upload-artifact)@v\d+/);
   });
