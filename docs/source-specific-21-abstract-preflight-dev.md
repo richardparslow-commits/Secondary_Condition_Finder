@@ -1,5 +1,7 @@
 # Clinical accuracy phase — 21 original cited sources, abstract-scope preflight
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Status:** Preliminary source-context research and bounded metadata screening on **Tiger Cloud DEV**, not clinical verification, individual VA nexus evaluation, or authorization to modify published recommendations.
 
 ## Why this phase exists
@@ -54,9 +56,9 @@ The checks enforce 21 original authored edges, exactly 20 matching official PMID
 
 ## Tiger Cloud DEV architecture
 
-Source-specific results are isolated in `scf_source_claim_preflight_dev` on the existing READY **DEV** service `m8vrpmo6ec`. Versioned tables `runs`, `cases`, and `publications` contain exactly 21 and 20 review records per immutable run.
+Source-specific results are isolated in `scf_source_claim_preflight_dev` on the existing READY **DEV** service `lntiisvfhb`. Versioned tables `runs`, `cases`, and `publications` contain exactly 21 and 20 review records per immutable run.
 
-- The existing GitHub Actions environment `tiger-dev-research` provides an encrypted `TIGER_AUTOMATION_DEV_URL`, scoped to the **least-privileged** `scf_evidence_ci_writer`.
+- The existing GitHub Actions environment `tiger-dev-research` provides an encrypted `TIGER_AUTOMATION_NEW_DEV_URL`, scoped to the **least-privileged** `scf_evidence_ci_writer`.
 - The writer is granted **SELECT and INSERT only** on the new isolated schema. Tiger Cloud independently confirms **no UPDATE or DELETE** access on the case records.
 - DB CHECK constraints prohibit setting `medicalClaimVerification`, `publicationAuthorization`, or `humanReviewerDecision` to approved states.
 - The tool verifies source content digests, then checks every stored row byte-for-byte logically against the source JSON in a separate `BEGIN READ ONLY` transaction.

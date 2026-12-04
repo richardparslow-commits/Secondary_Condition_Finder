@@ -1,5 +1,7 @@
 # Tiger Cloud DEV — clinical evidence and ontology-identity triage
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Research triage implemented, NOT clinical verification.** This stage follows the successful 875/875 autonomous PubMed metadata-collection campaign and the 875 full source-to-claim reviewer packets from PR #671. It does not change clinical content, citation verification flags, condition IDs, ranking, diagnosis claims or Production behavior.
 
 ## Scope
@@ -32,7 +34,7 @@ The new immutable DEV-only schema `scf_clinical_triage_dev` contains:
 - `publications`: 20 PubMed bibliographic/correction metadata records;
 - `identities`: 375 unresolved identity-review entries.
 
-The ingestion uses TLS verification and a strict exact host/service/port/database guard for existing DEV service `m8vrpmo6ec`. Only explicit operator setup uses the existing DEV admin through the guarded Tiger CLI; continuous GitHub Actions uses the existing encrypted **least-privilege** login `scf_evidence_ci_writer`, granted only SELECT/INSERT to this separate schema, not UPDATE/DELETE/CREATE. SQL parameterization, immutable run hashes, FK/PK constraints, transactional ingestion, and exact full-field independent `BEGIN READ ONLY` verification are implemented. A missing/new catalog or invalid digest fails closed. The PROD-tagged Tiger service is never accessed.
+The ingestion uses TLS verification and a strict exact host/service/port/database guard for existing DEV service `lntiisvfhb`. Only explicit operator setup uses the existing DEV admin through the guarded Tiger CLI; continuous GitHub Actions uses the existing encrypted **least-privilege** login `scf_evidence_ci_writer`, granted only SELECT/INSERT to this separate schema, not UPDATE/DELETE/CREATE. SQL parameterization, immutable run hashes, FK/PK constraints, transactional ingestion, and exact full-field independent `BEGIN READ ONLY` verification are implemented. A missing/new catalog or invalid digest fails closed. The PROD-tagged Tiger service is never accessed.
 
 ## Autonomous screening
 

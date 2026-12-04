@@ -1,5 +1,7 @@
 # Tiger Cloud DEV — ontology expansion and mapping validation
 
+> **December 4, 2026 DEV cutover:** Current operator commands target project `a7rfekzmk7`, service `lntiisvfhb`, direct port `30169` (pooler `37188`). Dated verification results below describe their original execution; this update does not reclassify historical results. Use the protected GitHub environment secret `TIGER_AUTOMATION_NEW_DEV_URL`, mapped to the existing process variable `TIGER_AUTOMATION_DEV_URL`. No Production access or clinical approval is authorized.
+
 **Status, November 8, 2026 (America/Chicago): MONDO full-release import, exact-row parity, six-source enrichment, citation review audit, review queue export and read-only benchmark completed.** This is public research content, not a medical opinion, clinical approval, patient-record store, diagnosis generator, or production migration.
 
 ## Design: two separate graphs
@@ -23,7 +25,7 @@ PubMed, RxNorm and openFDA research are covered separately in draft PR #662 and 
 
 ## Tiger Cloud isolation
 
-Designated pre-existing READY/DEV service: `secondary-condition-finder-test`, ID `m8vrpmo6ec`, direct port `30902`. Service-ID, DEV tag, host, database and TLS certificate are verified before every DB command. Tiger CLI protection `read_only: prod` remains enabled. Production-tagged `db-41579` is not used. No new billable database was created.
+Designated pre-existing READY/DEV service: `secondary-condition-finder-test`, ID `lntiisvfhb`, direct port `30169`. Service-ID, DEV tag, host, database and TLS certificate are verified before every DB command. Tiger CLI protection `read_only: prod` remains enabled. Production-tagged `db-41579` is not used. The November 8 original import reused the then-existing DEV service. The December 4 restoration used the replacement DEV service without provisioning another database for the ontology.
 
 Dedicated new DEV schema `scf_medical_ontology_dev` contains:
 
