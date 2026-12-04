@@ -155,3 +155,16 @@ test("historical replay workflow is manual, main-only, protected and bounded", (
   const apply=y.split("      - name: Replay and independently verify research records")[1];
   assert.ok(apply.includes("secrets.TIGER_AUTOMATION_NEW_DEV_URL")&&!apply.includes("GH_TOKEN:"));
 });
+
+test("historical replay range is sequential, bounded and fail-closed", () => {
+  const y=fs.readFileSync(".github/workflows/tiger-dev-historical-evidence-replay.yml","utf8");
+  assert.ok(y.includes("needs: plan"));
+  assert.ok(y.includes("max-parallel: 1"));
+  assert.ok(y.includes("fail-fast: true"));
+  assert.ok(y.includes("fromJSON(needs.plan.outputs.batches)"));
+  assert.ok(y.includes("START_BATCH <= end"));
+  assert.ok(y.includes("range($s;$e+1)"));
+  assert.equal(y.split("RECOVERY_BATCH: ${{ matrix.batch }}").length,3);
+  const plan=y.split("  plan:")[1].split("  replay:")[0];
+  assert.ok(!plan.includes("secrets.")&&!plan.includes("environment: tiger-dev-research"));
+});
