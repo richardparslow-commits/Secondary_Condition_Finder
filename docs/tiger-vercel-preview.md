@@ -13,9 +13,13 @@ change in medical evidence semantics, or a new production data source.
 - DEV validation destination: `lntiisvfhb`,
   `secondary-condition-finder-test`. The protected Vercel Preview endpoint
   **only** accepts this destination's direct PostgreSQL port 30169.
-- PROD-tagged Tiger service `yc5kzxwazj` (`db-41579`) is **not used**.
-  The local Mac Codex `tiger_db41579` MCP configuration is separate from the
-  Vercel runtime and is not a production application connection.
+- PROD-tagged Tiger service `yc5kzxwazj` (`db-41579`) in the original project
+  `xtb16bcthd` is **not used** and is not reachable from the replacement
+  account. The former local Mac Codex MCP entry `tiger_db41579`, which pinned
+  that original PROD service, was removed on 2026-12-04 and replaced by
+  `tiger_scf_validation`, pinned to DEV service `lntiisvfhb`. Neither local
+  MCP entry is a Vercel runtime or production application connection, and the
+  CLI safeguard `read_only: prod` remains in force.
 
 In Vercel `secondary-condition-finder`, both secrets must be Preview-only:
 `TIGER_DATABASE_URL` is the PostgreSQL URL for the DEV destination with
