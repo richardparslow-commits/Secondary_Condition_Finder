@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { authorizeBearerRequest } from "@/lib/security/bearer-auth";
-import { probePreviewCatalog } from "@/lib/tiger/preview-catalog-probe";
+import { probePreviewCatalog, safePreviewFailure, type PreviewProbeStage } from "@/lib/tiger/preview-catalog-probe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,16 +28,18 @@ export async function POST(request: Request) {
       { status: 503, headers },
     );
   }
+  let stage: PreviewProbeStage = "reference";
   try {
-    const result = await probePreviewCatalog(connection);
+    const result = await probePreviewCatalog(connection, (next) => { stage = next; });
     return NextResponse.json(result, {
       status: result.catalog === "parity_verified" ? 200 : 409,
       headers,
     });
-  } catch {
+  } catch (error) {
     // No exception detail, SQL statement, database URL, or password in the response/logs.
     return NextResponse.json(
-      { connection: "unavailable", catalog: "not_checked" },
+      { connection: "unavailable", catalog: "not_checked",
+        failureStage: stage, failureCategory: safePreviewFailure(stage, error) },
       { status: 503, headers },
     );
   }
