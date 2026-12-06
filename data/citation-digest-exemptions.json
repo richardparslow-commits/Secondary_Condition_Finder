@@ -88,11 +88,11 @@
         "notes": "NCBI E-utilities efetch returns the authoritative PubMed record for the same PMID as byte-stable XML containing ArticleTitle, Abstract, PMID, DOI and publication status, so a retraction or correction changes it. This is the anchor a qualified human should digest at the next verification of a PubMed source. It is recorded here as an available path only: no digest has been backfilled onto any existing reference, because a digest computed after the fact is not anchored to its recorded sourceCheckedOn date and the SOP forbids it."
       },
       "review": {
-        "status": "pending-qualified-human",
+        "status": "approved",
         "recordedBy": "automated measurement, 2026-10-10",
-        "reviewer": null,
-        "reviewedOn": null,
-        "note": "The volatility measurement is reproducible and objective. The qualified-human sign-off recorded here is for accepting the exemption as standing digest policy for this source class, and for deciding whether future PubMed verifications digest the E-utilities anchor instead."
+        "reviewer": "Richard Parslow (Owner/Veteran)",
+        "reviewedOn": "2026-12-06",
+        "note": "Approved by the named repository owner/veteran for this source class. This approves the digest exemption only; it does not verify any citation or backfill a digest."
       }
     },
     {
@@ -142,11 +142,11 @@
       },
       "digestibleAlternative": null,
       "review": {
-        "status": "pending-qualified-human",
+        "status": "approved",
         "recordedBy": "automated measurement, 2026-11-09",
-        "reviewer": null,
-        "reviewedOn": null,
-        "note": "HOLD: this is a redirect-to-unblock observation, not the original nonce-only eCFR-body claim. A qualified human must decide whether to approve this narrower interstitial exemption or require a stable official eCFR rendering. No digest or source verification is recorded."
+        "reviewer": "Richard Parslow (Owner/Veteran)",
+        "reviewedOn": "2026-12-06",
+        "note": "Approved by the named repository owner/veteran for this narrower redirect-to-interstitial assessment only, not the earlier nonce-only claim. This approves the digest exemption only; it does not verify any citation or backfill a digest."
       }
     },
     {
@@ -186,11 +186,11 @@
       },
       "digestibleAlternative": null,
       "review": {
-        "status": "pending-qualified-human",
+        "status": "approved",
         "recordedBy": "automated measurement, 2026-10-10",
-        "reviewer": null,
-        "reviewedOn": null,
-        "note": "A qualified human reading this article in a browser may be able to capture a digest of the rendered article HTML; that decision is theirs and is not recorded here."
+        "reviewer": "Richard Parslow (Owner/Veteran)",
+        "reviewedOn": "2026-12-06",
+        "note": "Approved by the named repository owner/veteran for this source class. This approves the digest exemption only; it does not verify any citation or backfill a digest."
       }
     }
   ]
