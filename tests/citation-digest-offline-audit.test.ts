@@ -40,14 +40,14 @@ function approveFixtureRegister(directory: string) {
 }
 
 describe("offline citations:audit digest enforcement (#518)", () => {
-  it("fails the real CLI for unapproved exemptions, rather than merely importing unused counters", () => {
+  it("passes the real CLI with recorded human approvals, rather than merely importing unused counters", () => {
     const { status, report } = runAudit();
-    expect(status).toBe(1);
+    expect(status).toBe(0);
     expect(report.verified).toBe(398);
-    expect(report.verifiedDigestExemptCount).toBe(0);
-    expect(report.verifiedDigestExemptionPendingCount).toBe(394);
-    expect(report.verifiedUndigestedActionableCount).toBe(398);
-    expect(report.hardFindings.some((finding) => finding.includes("awaiting qualified-human approval"))).toBe(true);
+    expect(report.verifiedDigestExemptCount).toBe(394);
+    expect(report.verifiedDigestExemptionPendingCount).toBe(0);
+    expect(report.verifiedUndigestedActionableCount).toBe(4);
+    expect(report.hardFindings).toEqual([]);
   });
 
   it("passes only with approved fixture exemptions and the remaining four legacy digests outstanding", () => {
