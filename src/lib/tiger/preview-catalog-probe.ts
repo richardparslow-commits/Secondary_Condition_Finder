@@ -98,18 +98,44 @@ export function buildCatalogReference() {
  * values, rather than accepting matching counts, a hash alone, or a few probes.
  * No schema creation, writes, migrations or replica changes.
  */
-export async function probePreviewCatalog(raw: string): Promise<PreviewCatalogResult> {
+export type PreviewProbeStage = "reference" | "configuration" | "connection" | "session" | "catalog";
+
+/** Fixed categories only: never serialize an exception, message, URL or SQL. */
+export function safePreviewFailure(stage: PreviewProbeStage, error: unknown) {
+  if (stage === "configuration") return "invalid_configuration";
+  const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
+  const categories: Record<string, string> = {
+    "28P01": "authentication_failed", "42501": "permission_denied",
+    "42P01": "missing_relation", "42703": "missing_column",
+    "57014": "query_timeout", ETIMEDOUT: "connection_timeout",
+    ECONNREFUSED: "connection_refused", ENOTFOUND: "dns_failure",
+    CERT_HAS_EXPIRED: "tls_verification_failed",
+    UNABLE_TO_VERIFY_LEAF_SIGNATURE: "tls_verification_failed",
+    SELF_SIGNED_CERT_IN_CHAIN: "tls_verification_failed",
+    ERR_TLS_CERT_ALTNAME_INVALID: "tls_verification_failed",
+  };
+  return typeof code === "string" && Object.hasOwn(categories, code)
+    ? categories[code] : "check_failed";
+}
+
+export async function probePreviewCatalog(
+  raw: string, onStage: (stage: PreviewProbeStage) => void = () => {},
+): Promise<PreviewCatalogResult> {
+  onStage("reference");
   const { snapshot, conditions, terms, edges } = buildCatalogReference();
   const counts = {
     referenceConditions: conditions.length,
     referenceTerms: terms.length,
     referenceEdges: edges.length,
   };
+  onStage("configuration");
   const client = new Client(parseTigerPreviewConnection(raw));
   let connected = false;
   try {
+    onStage("connection");
     await client.connect();
     connected = true;
+    onStage("session");
     await client.query("BEGIN READ ONLY");
     const identity = await client.query<{ db: string; username: string; read_only: string }>(
       "SELECT current_database() AS db, current_user AS username, current_setting('transaction_read_only') AS read_only",
@@ -121,6 +147,7 @@ export async function probePreviewCatalog(raw: string): Promise<PreviewCatalogRe
       identity.rows[0].read_only !== "on"
     ) throw new Error("Tiger DEV role or read-only mode mismatch.");
 
+    onStage("catalog");
     const tables = await client.query<{ relname: string }>(
       "SELECT c.relname FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='scf_tiger_lab' AND c.relkind IN ('r','p') AND c.relname=ANY($1::text[])",
       [["conditions", "terms", "edges"]],

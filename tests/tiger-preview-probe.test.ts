@@ -4,6 +4,7 @@ import {
   buildCatalogReference,
   exactRowsMatch,
   parseTigerPreviewConnection,
+  safePreviewFailure,
 } from "@/lib/tiger/preview-catalog-probe";
 
 const baseUrl =
@@ -155,5 +156,17 @@ describe("Preview-only Tiger parity endpoint", () => {
     const result = await POST(makeRequest(true));
     expect(result.status).toBe(503);
     expect(JSON.stringify(await result.json())).not.toContain("sensitive");
+  });
+});
+
+
+describe("Preview failure redaction", () => {
+  it("reports only fixed categories even for private messages and hostile codes", () => {
+    expect(safePreviewFailure("configuration", new Error("private-url"))).toBe("invalid_configuration");
+    expect(safePreviewFailure("connection", {code:"28P01",message:"private-password"})).toBe("authentication_failed");
+    expect(safePreviewFailure("connection", {code:"UNABLE_TO_VERIFY_LEAF_SIGNATURE"})).toBe("tls_verification_failed");
+    expect(safePreviewFailure("catalog", {code:"42501",query:"private-sql"})).toBe("permission_denied");
+    expect(safePreviewFailure("connection", {code:"toString"})).toBe("check_failed");
+    expect(safePreviewFailure("reference", new Error("private-path"))).toBe("check_failed");
   });
 });
