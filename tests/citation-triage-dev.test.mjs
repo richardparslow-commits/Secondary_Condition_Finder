@@ -39,6 +39,7 @@ test("setup is pinned to the designated DEV-only service and endpoint", () => {
 test("hypertable schema preserves time-key, retention, refresh and append-only boundaries", () => {
   const sql = statements().join("\n");
   assert.match(sql, /checked_at TIMESTAMPTZ NOT NULL/);
+  assert.match(sql, /epmc_found BOOLEAN NOT NULL/);
   assert.match(sql, /PRIMARY KEY \(pmid, checked_at\)/);
   assert.match(sql, /by_range\('checked_at', INTERVAL '30 days'\)/);
   assert.match(sql, /start_offset => INTERVAL '30 days'/);
@@ -70,4 +71,7 @@ test("manifest validation and row projection preserve PubMed and Europe PMC flag
   assert.equal(projected.epmc_has_fulltext, true);
   assert.equal(projected.needs_review, false);
   assert.equal(projected.http_status, 200);
+  const tampered = structuredClone(manifest);
+  tampered.records[0].title = "altered after collection";
+  assert.throws(() => validateManifest(tampered), /record metadata hash mismatch/);
 });
