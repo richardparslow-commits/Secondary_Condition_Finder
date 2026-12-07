@@ -14,7 +14,14 @@ const PUBMED_BATCH = 200;
 const USER_AGENT = "SecondaryConditionFinderCitationTriage/1.0 (public metadata verification)";
 const NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 const EPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
-const sha256 = (value) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value && typeof value === "object") return "{" +
+    Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
+  return JSON.stringify(value);
+}
+const sha256 = (value) => createHash("sha256").update(typeof value === "string" ? value : canonical(value)).digest("hex");
+export const hashMetadata = (value) => sha256(canonical(value));
 function stableRunId(value) {
   const bytes = createHash("sha256").update(value).digest().subarray(0, 16);
   bytes[6] = (bytes[6] & 0x0f) | 0x50;
@@ -82,7 +89,7 @@ async function inventoryKnowledgeBase(directory = KB_DIR) {
     uniqueUrlCount: rows.length,
     pmidCount: pmids.length,
     doiCount: dois.length,
-    inventorySha256: sha256(JSON.stringify(rows)),
+    inventorySha256: sha256(canonical(rows)),
     references: rows,
     pmids,
     dois,
@@ -202,7 +209,7 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
       disagreement,
       needsReview: !p || !e || epmcRetracted === null || disagreement,
     };
-    return { ...metadata, metadataSha256: sha256(JSON.stringify(metadata)) };
+    return { ...metadata, metadataSha256: hashMetadata(metadata) };
   });
   const run = {
     schemaVersion: 1,
@@ -254,4 +261,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { inventoryKnowledgeBase, extractPmid, extractDoi, publicationTypes, retractionFlag };
+export { inventoryKnowledgeBase, extractPmid, extractDoi, publicationTypes, retractionFlag, canonical };
