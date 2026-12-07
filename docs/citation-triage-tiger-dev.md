@@ -4,7 +4,7 @@ This pipeline records **bibliographic metadata and availability signals only**. 
 
 ## Scope and source handling
 
-The collector scans sorted `data/knowledge-base/*.json` files, deduplicates normalized HTTP(S) citation URLs, and extracts PMID and DOI identifiers. It queries PubMed ESummary in batches of at most 200 PMIDs and Europe PMC in bounded batches. PubMed requests are spaced at no more than 3 requests/second without an NCBI key; setting `NCBI_API_KEY` permits up to 10 requests/second.
+The collector scans sorted `data/knowledge-base/*.json` files, deduplicates normalized HTTP(S) citation URLs, and extracts PMID and DOI identifiers. It queries PubMed ESummary in batches of at most 200 PMIDs and Europe PMC in bounded PMID and DOI batches; DOI-resolved PMIDs are added to the PubMed cohort. PubMed requests are spaced at no more than 3 requests/second without an NCBI key; setting `NCBI_API_KEY` permits up to 10 requests/second.
 
 Retraction status is true when PubMed publication types include `Retracted Publication` or `Retraction Notice`. The old `Retraction of Publication` label is not used as the sole criterion. Missing records, absent cross-source records, and disagreements are queued for review. No abstracts are persisted.
 
@@ -26,7 +26,7 @@ node scripts/tiger-citation-triage-dev.mjs setup --dev-write
 
 The setup creates schema `scf_citation_triage_dev`, a 30-day-chunk hypertable, a weekly continuous aggregate, a latest-state view, a partial flagged-row index, 60-day compression, and 730-day raw retention. It grants the existing `scf_evidence_ci_writer` only schema usage and SELECT/INSERT access to the raw table plus read access to the summary and latest-state view. The raw table is append-only by pipeline behavior; conflicts are ignored, never updated.
 
-The weekly workflow then collects, inserts a manifest in one transaction, refreshes the recent continuous-aggregate range, verifies exact manifest-to-row parity in a read-only transaction, and prints the triage summary. GitHub Actions uses the existing `tiger-dev-research` environment secret `TIGER_AUTOMATION_NEW_DEV_URL` for the restricted writer. The workflow starts after it is merged to `main`; a branch or draft PR does not write to Tiger.
+A narrowly scoped SECURITY DEFINER procedure refreshes only complete weekly buckets within the most recent 30 days; the CI writer can execute that fixed operation but cannot pass arbitrary SQL or a wider time range. The weekly workflow collects, inserts a manifest in one transaction, refreshes that bounded continuous-aggregate range, verifies exact manifest-to-row parity in a read-only transaction, and prints the triage summary. GitHub Actions uses the existing `tiger-dev-research` environment secret `TIGER_AUTOMATION_NEW_DEV_URL` for the restricted writer. The workflow starts after it is merged to `main`; a branch or draft PR does not write to Tiger.
 
 For a manual local apply/verification after schema setup:
 
