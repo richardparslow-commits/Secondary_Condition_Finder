@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <main className="max-w-4xl mx-auto px-4 py-8 text-gray-900">
       <h1 className="text-3xl font-bold mb-4">Privacy Policy</h1>
-      <p className="text-sm text-gray-600 mb-6">Last updated: November 7, 2026</p>
+      <p className="text-sm text-gray-600 mb-6">Last updated: December 6, 2026</p>
 
       <section className="space-y-4 text-sm leading-relaxed">
         <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded">
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
         <h2 className="text-xl font-semibold mt-6">1. Workflow session state</h2>
         <p>
-          Diagnosed-condition selections, service-connected selections, rating choices, document-checklist choices, optional bounded medication/treatment context, selected service locations, and service dates stay in your browser tab. Neither workflow submits them to the application server: they are held in a versioned, schema-bounded browser record that the page reads locally, and the application sets no workflow cookie. A determined, corrupt or out-of-range record is rejected rather than processed, and a record that cannot be written reports the failure instead of continuing as if it had been saved.
+          Your choices in both workflows stay in your browser tab. Those include diagnosed conditions, service-connected conditions, rating choices, document-checklist answers, optional medication or treatment context, selected service locations, and service dates. Neither workflow sends them to the application server. They are kept in a versioned, schema-bounded browser record that the page reads locally, and the application sets no workflow cookie. A corrupt or out-of-range record is rejected rather than processed. If the record cannot be written, the app reports the failure instead of carrying on as if it had been saved.
         </p>
         <p>
           Both workflows also provide explicit clearing controls. Choosing Finish Review or Start a new review clears the browser-local secondary-workflow record before redirecting, and the presumptive results page provides Clear saved service history, which removes the browser-local service-history record. These controls are additive to the tab-scoped lifetime rather than a replacement for it: both records are also discarded when you close the tab.
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           The current application does not initialize Application Insights or another client analytics/telemetry SDK and does not authorize third-party browser telemetry egress. The production Content Security Policy restricts browser network connections to the application&apos;s own origin.
         </p>
         <p>
-          The server runtime does not currently enable automatic server trace export. Automatic HTTP tracing can attach full request URLs (including query strings), span names, and exception text without passing through the application&apos;s log redaction, so it stays disabled until URL/name/exception sanitization and collector retention are reviewed. The application does not add condition selections, disability ratings, medication/treatment context, local evidence excerpts, or decrypted workflow-cookie contents as custom telemetry attributes.
+          The server runtime does not currently enable automatic server trace export. Automatic HTTP tracing can attach full request URLs, span names, and exception text, and those would bypass log redaction in this application. So tracing stays disabled until URL, name, and exception sanitization and collector retention are reviewed. The application does not add your conditions, ratings, medication or treatment context, local evidence excerpts, or decrypted workflow-cookie contents as telemetry attributes.
         </p>
         <p>
           The application emits allowlisted operational workflow and recommendation events containing action, route, status, counts and duration to server stdout/stderr, which hosting platforms may retain. Error boundaries emit only a fixed content-free event; exception messages, stacks and digests are not logged. Recommendation errors sent to optional LangSmith tracing are replaced with a fixed message before the SDK records them. These events are not a medical-record database, but they are event logging; deployed tracing configuration and hosting retention/access controls still require operator review. The sandbox account adapter does not log tokens, OAuth callback values, identity subjects or API response content. Any new telemetry fields require an explicit event-schema allowlist and privacy/security review.
@@ -105,6 +105,9 @@ export default function PrivacyPage() {
           <strong>Read-only sandbox account connections.</strong> Sign-in navigates to the VA-authorized sandbox identity flow; this application does not collect passwords or MFA codes. Separate service scopes authorize only rating summaries or existing claim reads. OAuth access/refresh tokens and identity subject binding are encrypted in an isolated server-side session store, not browser storage or workflow cookies. The browser holds an opaque HttpOnly connection handle; a five-minute SameSite=Lax callback cookie binds the one-use login transaction, while the connected session cookie is SameSite=Strict. Account sessions expire after 30 minutes without extending on refresh. Displayed results omit ICNs, claim/rating identifiers and diagnosis text, are not cached by this application, and do not influence recommendations. Disconnect invalidates the application session and attempts provider token revocation, reporting when cleanup or revocation cannot be confirmed; it does not sign you out of VA. Production account access, representatives, submissions and uploads remain disabled. Callback URLs necessarily contain temporary OAuth code/state: hosting request-log scrubbing and retention must be reviewed before any credentialed hosted use.
         </p>
         <p>
+          The two read-only account scopes are <code>disability_rating_summary.read</code> for a rating summary and <code>claim.read</code> for existing claim statuses. VA connections use TLS encryption in transit, and stored session data is encrypted at rest. Veteran data is never sold or shared with advertisers or ad networks.
+        </p>
+        <p>
           A credentialed VA sandbox or production integration must be objectively verified before it is described as live connectivity. Any future scope that transmits Veteran-specific workflow or evidence data to a VA API requires a separately reviewed privacy and security change. Local fallback behavior or mock data must not be described as proof of live VA connectivity.
         </p>
         <p>
@@ -144,6 +147,10 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>How to reach a human.</strong> {contactEmail ? <>Send requests, or any privacy question, to <a href={`mailto:${contactEmail}`} className="font-medium text-blue-700 hover:underline">{contactEmail}</a>. The operator handles requests through this mailbox and provides acknowledgment and completion confirmation by the same channel.</> : <>Privacy contact unavailable: the operator has not configured a monitored mailbox. No email request can be started here yet. Browser-local clearing controls remain available.</>} VA resources remain independent of this application and are provided for completeness: VA&apos;s privacy program at <a href="https://www.va.gov/privacy/" className="font-medium text-blue-700 hover:underline" target="_blank" rel="noopener noreferrer">https://www.va.gov/privacy/</a> and VA&apos;s main phone line, 1-800-827-1000 (VA benefits main line; not a privacy-request intake channel).
+        </p>
+
+        <p>
+          <strong>Ownership or change of control.</strong> If this application is acquired, merged, or its ownership or control otherwise changes, we notify affected Veterans before any Veteran data is transferred, and we offer the same deletion and opt-out choices described above. A successor is bound by this policy unless it is revised with notice.
         </p>
 
         <h2 className="text-xl font-semibold mt-6">9. Policy changes</h2>

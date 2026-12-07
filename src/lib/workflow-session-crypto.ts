@@ -210,3 +210,35 @@ export function workflowSessionRuntimeReady(): boolean {
     return false;
   }
 }
+
+/**
+ * Sandbox account session secret readiness. Mirrors `workflowSessionRuntimeReady()`
+ * for `VA_ACCOUNT_SESSION_SECRET`, the key `SharedAccountStore` and the encrypted
+ * in-memory fallback use to seal OAuth tokens and identity subjects. It seals and
+ * reopens a fixed probe and reports only whether that round trip succeeded — never
+ * the secret itself, its length, or any token.
+ */
+export function vaAccountSessionRuntimeReady(): boolean {
+  const configured = process.env.VA_ACCOUNT_SESSION_SECRET;
+  if (!configured || configured.length < MIN_WORKFLOW_SESSION_SECRET_LENGTH) return false;
+
+  try {
+    const probe = {
+      kind: "va-account-session-readiness",
+      version: 1,
+    };
+    const sealed = sealSessionPayload(probe, configured);
+    const opened = openSessionPayload(sealed, configured);
+
+    return (
+      typeof opened === "object" &&
+      opened !== null &&
+      "kind" in opened &&
+      opened.kind === probe.kind &&
+      "version" in opened &&
+      opened.version === probe.version
+    );
+  } catch {
+    return false;
+  }
+}
