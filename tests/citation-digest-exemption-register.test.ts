@@ -74,7 +74,7 @@ describe("digest-exemption register validation", () => {
     // A stable body should carry a digest, not an exemption; allowing this would
     // turn the register into a way to waive real, retireable debt.
     const entry = volatileEntry({
-      assessment: { ...(volatileEntry().assessment as object), deterministic: true, distinctBodyDigests: 1 },
+      assessment: { ...(volatileEntry().assessment as object), deterministic: true, distinctBodyDigests: 1, bodySha256: Array(3).fill("a".repeat(64)) },
     });
     const problems = validateEntry(entry, 0).join("\n");
     expect(problems).toMatch(/deterministic must be false/);
@@ -100,7 +100,49 @@ describe("digest-exemption register validation", () => {
       reason: "bot-walled-body-unavailable",
       assessment: { ...(volatileEntry().assessment as object), httpStatuses: [200, 200, 200] },
     });
-    expect(validateEntry(entry, 0).join("\n")).toMatch(/every observed status to be >= 400/);
+    expect(validateEntry(entry, 0).join("\n")).toMatch(/recognized bot-wall status/);
+  });
+
+  it.each([404, 410, 500, 502, 503])("does not accept HTTP %i as bot-wall evidence", (status) => {
+    const entry = volatileEntry({
+      reason: "bot-walled-body-unavailable",
+      assessment: { ...(volatileEntry().assessment as object), httpStatuses: [403, status, 406] },
+    });
+    expect(register([entry]).compiled).toEqual([]);
+    expect(classifyDigestPosition({ sourceUrl: VOLATILE_URL }, register([entry]).compiled, TODAY).state).toBe("actionable");
+  });
+
+  it("accepts only recognized bot-wall statuses", () => {
+    const entry = volatileEntry({
+      reason: "bot-walled-body-unavailable",
+      assessment: { ...(volatileEntry().assessment as object), httpStatuses: [403, 405, 406] },
+    });
+    expect(validateEntry(entry, 0)).toEqual([]);
+  });
+
+  it("requires complete, valid hashes and a truthful distinct count for volatility", () => {
+    for (const bodySha256 of [undefined, ["a".repeat(64)], ["invalid", "b".repeat(64), "c".repeat(64)]]) {
+      const entry = volatileEntry({ assessment: { ...(volatileEntry().assessment as object), bodySha256 } });
+      expect(validateEntry(entry, 0).join("\n")).toMatch(/one valid SHA-256 body hash per sample/);
+      expect(register([entry]).compiled).toEqual([]);
+    }
+    const entry = volatileEntry({
+      assessment: { ...(volatileEntry().assessment as object), bodySha256: ["a".repeat(64), `sha256-${"A".repeat(64)}`, "a".repeat(64)] },
+    });
+    expect(validateEntry(entry, 0).join("\n")).toMatch(/must match the actual distinct body hashes/);
+    expect(register([entry]).compiled).toEqual([]);
+  });
+
+  it("requires differing hashes from repeated samples of the same URL", () => {
+    const other = "https://pubmed.ncbi.nlm.nih.gov/32552169/";
+    const assessment = { ...(volatileEntry().assessment as object), sampleUrls: [VOLATILE_URL, other, other],
+      bodySha256: ["a".repeat(64), "b".repeat(64), "b".repeat(64)], distinctBodyDigests: 2 };
+    const entry = volatileEntry({ assessment });
+    expect(validateEntry(entry, 0).join("\n")).toMatch(/repeated samples of the same URL/);
+    expect(register([entry]).compiled).toEqual([]);
+    expect(validateEntry(volatileEntry({ assessment: { ...assessment, bodySha256: ["a".repeat(64), "b".repeat(64), "a".repeat(64)] } }), 0)).toEqual([]);
+    expect(validateEntry(volatileEntry({ assessment: { ...assessment, sampleUrls: [VOLATILE_URL, other] } }), 0).join("\n"))
+      .toMatch(/one sample URL per sample/);
   });
 
   it("rejects a reason outside the closed vocabulary", () => {

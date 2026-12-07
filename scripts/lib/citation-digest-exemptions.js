@@ -121,12 +121,31 @@ function validateEntry(entry, index) {
     }
     if (entry.reason === "bot-walled-body-unavailable") {
       const allBlocked = Array.isArray(a.httpStatuses) && a.httpStatuses.length > 0 && a.httpStatuses.every((s) => [403, 405, 406].includes(s));
-      if (!allBlocked) at("reason bot-walled-body-unavailable requires every observed status to be >= 400 and one of the recognized bot-wall statuses (403/405/406)");
+      if (!allBlocked) at("reason bot-walled-body-unavailable requires every observed status to be a recognized bot-wall status (403/405/406)");
     }
-    if (entry.reason === "volatile-body-per-fetch" &&
-        Number.isInteger(a.sampleCount) && Number.isInteger(a.distinctBodyDigests) &&
-        a.sampleCount >= 2 && a.distinctBodyDigests < 2) {
-      at("reason volatile-body-per-fetch requires at least two distinct body digests across the samples");
+    if (entry.reason === "volatile-body-per-fetch") {
+      const hashesValid = Array.isArray(a.bodySha256) && a.bodySha256.length === a.sampleCount &&
+        a.bodySha256.every((hash) => typeof hash === "string" && /^(?:sha256-)?[a-f0-9]{64}$/i.test(hash));
+      const urlsValid = Array.isArray(a.sampleUrls) &&
+        (a.sampleUrls.length === 1 || a.sampleUrls.length === a.sampleCount);
+      if (!hashesValid) at("reason volatile-body-per-fetch requires one valid SHA-256 body hash per sample");
+      if (!urlsValid) at("reason volatile-body-per-fetch requires one sample URL per sample, or one URL shared by all samples");
+      if (hashesValid) {
+        const hashes = a.bodySha256.map((hash) => hash.replace(/^sha256-/i, "").toLowerCase());
+        const distinct = new Set(hashes).size;
+        if (distinct !== a.distinctBodyDigests) at("assessment.distinctBodyDigests must match the actual distinct body hashes");
+        if (urlsValid) {
+          const byUrl = new Map();
+          hashes.forEach((hash, i) => {
+            const url = a.sampleUrls.length === 1 ? a.sampleUrls[0] : a.sampleUrls[i];
+            if (!byUrl.has(url)) byUrl.set(url, new Set());
+            byUrl.get(url).add(hash);
+          });
+          if (![...byUrl.values()].some((digests) => digests.size >= 2)) {
+            at("reason volatile-body-per-fetch requires at least two distinct body digests for repeated samples of the same URL");
+          }
+        }
+      }
     }
     if (entry.reason === "redirected-to-interstitial") {
       const finalUrls = a.finalUrls;

@@ -2,6 +2,8 @@
 
 **PREPARED — UNREVIEWED. No approvals or new source-verification decisions recorded.**
 
+**Historical snapshot:** The register subsequently recorded approvals on 2026-12-06. This packet and its snapshot predate those decisions and do not bind the current register or code; do not sign this stale packet. The E1 hash list does not associate each sample with a URL, so the strengthened validator rejects E1 until that evidence is supplied. The invalid register grants no exemptions, including E2 and E3, and fails the audits. No approval or source-verification state is changed by this update.
+
 Prepared: **2026-11-08** · E2 corrected: **2026-11-09** · Packet ID: `citation-decay-518-review-2026-10-11`.
 Issue: [Citation decay detected — re-verification required #518](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/518).
 
@@ -145,6 +147,15 @@ retirement of 394 digests. E1–E3 are proposed standing source-class policies:
 as written they may waive future matching uses too. Review that prospective
 scope, not just today's count. Independent source verification, tiered
 staleness, and link-rot maintenance still apply to exempt uses.
+
+The two gates use different registers and both must pass: the measured-class
+register excludes its declared ineligible classes from the separate maximum of
+five undigested eligible verified uses; the approval-gated register excludes
+only valid, current, approved exemptions from the maximum of four actionable
+undigested verified uses. Invalid or expired registers fail structurally, and
+neither register substitutes for the other. The four-use rule is added to,
+not a replacement for, the five-use rule. The figures below are historical
+illustrations and require valid evidence as well as approval.
 
 If all three proposals were genuinely approved as currently scoped, today's
 split would be 394 exempt / 4 actionable / 0 digested. Only after all four

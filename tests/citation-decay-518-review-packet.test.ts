@@ -120,6 +120,8 @@ describe("#518 unsigned qualified-human review packet", () => {
     for (const limit of ["No approvals or new source-verification decisions recorded", "carried-forward claims", "does not identify an exact sample PMID", "No raw response/hash set", "policy/denominator change", "not a runtime input or an approval file", "separate applicability decision", "Do not backfill", "not an extra machine status"]) {
       expect(packet).toContain(limit);
     }
+    expect(packet).toContain("not a replacement for, the five-use rule");
+    expect(packet).toContain("maximum of four actionable");
   });
 
   it("has resolvable local evidence links and is discoverable from the existing handoff", () => {

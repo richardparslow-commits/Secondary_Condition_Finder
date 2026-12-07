@@ -33,6 +33,9 @@ function runAudit(mutate?: (directory: string) => void) {
 function approveFixtureRegister(directory: string) {
   const file = path.join(directory, "data/citation-digest-exemptions.json");
   const data = JSON.parse(readFileSync(file, "utf8"));
+  // Synthetic associations exercise the gate, not the historical measurement.
+  const assessment = data.exemptions[0].assessment;
+  assessment.sampleUrls = Array(assessment.sampleCount).fill(assessment.sampleUrls[0]);
   for (const entry of data.exemptions) {
     entry.review = { status: "approved", reviewer: "Synthetic test approval only", reviewedOn: new Date().toISOString().slice(0, 10) };
   }
@@ -40,14 +43,14 @@ function approveFixtureRegister(directory: string) {
 }
 
 describe("offline citations:audit digest enforcement (#518)", () => {
-  it("passes the real CLI with recorded human approvals, rather than merely importing unused counters", () => {
+  it("fails the real CLI when approved volatility evidence lacks per-sample URLs", () => {
     const { status, report } = runAudit();
-    expect(status).toBe(0);
+    expect(status).toBe(1);
     expect(report.verified).toBe(398);
-    expect(report.verifiedDigestExemptCount).toBe(394);
+    expect(report.verifiedDigestExemptCount).toBe(0);
     expect(report.verifiedDigestExemptionPendingCount).toBe(0);
-    expect(report.verifiedUndigestedActionableCount).toBe(4);
-    expect(report.hardFindings).toEqual([]);
+    expect(report.verifiedUndigestedActionableCount).toBe(398);
+    expect(report.hardFindings.some((finding) => finding.includes("one sample URL per sample"))).toBe(true);
   });
 
   it("passes only with approved fixture exemptions and the remaining four legacy digests outstanding", () => {

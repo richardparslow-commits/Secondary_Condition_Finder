@@ -150,47 +150,36 @@ describe("the committed register against the real corpus", () => {
     file: f,
     data: JSON.parse(readFileSync(path.join(kbDir, f), "utf8")),
   }));
-  // E2 was re-measured on 2026-11-09; evaluate the register on that date, not
-  // the older synthetic-fixture date, so the fresh assessment is not future-dated.
-  const result = buildReport(files, new Map(), "2026-11-09", loaded);
+  const result = buildReport(files, new Map(), "2026-12-06", loaded);
 
-  it("is itself valid", () => {
+  it("rejects the unassociated PubMed samples without waiving any debt", () => {
     expect(loaded.present).toBe(true);
-    expect(loaded.problems).toEqual([]);
+    expect(loaded.problems.join("\n")).toMatch(/one sample URL per sample/);
+    expect(loaded.compiled).toEqual([]);
     expect(loaded.entries).toHaveLength(3);
   });
 
-  it("keeps all 398 as debt while the proposed exemptions await human approval", () => {
+  it("keeps all 398 as debt while the register is invalid", () => {
     expect(result.verifiedReferenceCount).toBe(398);
     expect(result.verifiedWithDigestCount).toBe(0);
     expect(result.verifiedDigestExemptCount).toBe(0);
-    expect(result.verifiedDigestExemptionPendingCount).toBe(394);
+    expect(result.verifiedDigestExemptionPendingCount).toBe(0);
     expect(result.verifiedUndigestedActionableCount).toBe(398);
   });
 
-  it("does not falsely close #518 by applying unapproved exemptions", () => {
+  it("fails structurally when the register is invalid", () => {
     expect(MAX_UNDIGESTED_VERIFIED_REFS).toBe(4);
     expect(result.status).toBe("FAIL");
-    expect(result.structuralFlags.some((f: { reason: string }) => f.reason.includes("awaiting qualified-human approval"))).toBe(true);
+    expect(result.structuralFlags.some((f: { reason: string }) => f.reason.includes("one sample URL per sample"))).toBe(true);
   });
 
-  it("attributes the exempt population to the three measured source classes", () => {
-    const byId = Object.fromEntries(
-      result.digestExemptions.map((e: { id: string; pendingReferences: number }) => [e.id, e.pendingReferences]),
-    );
-    expect(byId["pubmed-article-html-bot-challenge"]).toBe(392);
-    expect(byId["ecfr-current-section-html-csp-nonce"]).toBe(1);
-    expect(byId["oup-article-html-bot-wall"]).toBe(1);
-  });
-
-  it("names the actionable four as the Cornell CFR references a human can still digest", () => {
-    const withoutProposal = result.actionableUndigested.filter((r: { pendingExemptionId: string | null }) => !r.pendingExemptionId);
-    expect(withoutProposal).toHaveLength(4);
-    expect(withoutProposal.every((r: { sourceUrl: string }) => r.sourceUrl === STABLE_URL)).toBe(true);
+  it("retains the four Cornell CFR references in the worklist", () => {
+    const cornell = result.actionableUndigested.filter((r: { sourceUrl: string }) => r.sourceUrl === STABLE_URL);
+    expect(cornell).toHaveLength(4);
     // Recorded 2026-08-11, before the digest field existed. A digest computed
     // now would not be anchored to that date, so this stays human work and is
     // reported as debt rather than quietly written off.
-    expect(withoutProposal.every((r: { sourceCheckedOn: string }) => r.sourceCheckedOn === "2026-08-11")).toBe(true);
+    expect(cornell.every((r: { sourceCheckedOn: string }) => r.sourceCheckedOn === "2026-08-11")).toBe(true);
   });
 
   it("still reports drift as undetectable, so the blindness is never implied to be coverage", () => {
@@ -199,7 +188,7 @@ describe("the committed register against the real corpus", () => {
     expect(result.contentDriftCount).toBe(0);
   });
 
-  it("keeps measured-volatile sources in the worklist until approval", () => {
+  it("keeps measured-volatile sources in the worklist despite approval", () => {
     expect(result.actionableUndigested.some((r: { sourceUrl: string }) => r.sourceUrl.startsWith(VOLATILE_URL))).toBe(true);
   });
 });

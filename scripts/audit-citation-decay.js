@@ -637,6 +637,15 @@ function probeFailure(status, response = {}) {
   };
 }
 
+function resolveRedirect(location, base) {
+  try {
+    const target = new URL(location, base);
+    return target.protocol === "http:" || target.protocol === "https:" ? target.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * True when a probe result should be retried after a delay (throttling and
  * transient gateway failures) rather than reported as a probe verdict.
@@ -674,7 +683,8 @@ async function probeUrlWithContent(url, expectedDigestHex) {
     const head = await requestOnce(normalized, "HEAD");
     if ([301, 302, 303, 307, 308].includes(head.status) && head.location && redirects < MAX_REDIRECTS) {
       redirects += 1;
-      const next = new URL(head.location, normalized).toString();
+      const next = resolveRedirect(head.location, normalized);
+      if (!next) return probeFailure(head.status, { ...head, errorCode: "invalid-redirect" });
       const blockedReason = blockedRedirectReason(normalized, next);
       if (blockedReason) return { ok: false, status: head.status, blocked: true, blockedReason };
       normalized = next;
@@ -689,7 +699,8 @@ async function probeUrlWithContent(url, expectedDigestHex) {
       // within the same budget, rather than treating a live source as dead.
       if (get.status >= 300 && get.status < 400 && get.location) {
         if (redirects >= MAX_REDIRECTS) return probeFailure(get.status, get);
-        const next = new URL(get.location, normalized).toString();
+        const next = resolveRedirect(get.location, normalized);
+        if (!next) return probeFailure(get.status, { ...get, errorCode: "invalid-redirect" });
         const blockedReason = blockedRedirectReason(normalized, next);
         if (blockedReason) return { ok: false, status: get.status, blocked: true, blockedReason };
         normalized = next;

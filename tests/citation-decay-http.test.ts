@@ -1,11 +1,15 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hashContent, probeUrlWithContent } from "../scripts/audit-citation-decay";
+import { hashContent, mapWithConcurrency, probeUrlWithContent } from "../scripts/audit-citation-decay";
 
 const article = "<html><body>Authoritative source fixture</body></html>";
 let redirectCycleGetRequests = 0;
 const server = createServer((req, res) => {
+  if (req.url?.startsWith("/bad-head-")) {
+    res.writeHead(302, { location: req.url.endsWith("malformed") ? "https://[" : "ftp://example.org/file" }).end();
+    return;
+  }
   if (req.url === "/unblock-redirect") {
     res.writeHead(302, { location: "https://unblock.federalregister.gov/" }).end();
     return;
@@ -14,6 +18,8 @@ const server = createServer((req, res) => {
   switch (req.url) {
     case "/challenge": res.writeHead(203).end('<script>const challengeId = "fixture";</script>'); break;
     case "/redirect": res.writeHead(302, { location: "/article" }).end(); break;
+    case "/bad-get-malformed": res.writeHead(302, { location: "https://[" }).end(); break;
+    case "/bad-get-scheme": res.writeHead(302, { location: "file:///etc/passwd" }).end(); break;
     case "/redirect-cycle":
       redirectCycleGetRequests += 1;
       res.writeHead(302, { location: "/redirect-cycle" }).end();
@@ -49,6 +55,24 @@ describe("citation-decay HTTP interface", () => {
     redirectCycleGetRequests = 0;
     expect(await probeUrlWithContent(`${base}/redirect-cycle`, null)).toMatchObject({ ok: false, status: 302 });
     expect(redirectCycleGetRequests).toBe(6);
+  });
+  it.each(["head", "get"])("isolates malformed and non-HTTP %s redirects", async (method) => {
+    for (const kind of ["malformed", "scheme"]) {
+      expect(await probeUrlWithContent(`${base}/bad-${method}-${kind}`, null)).toMatchObject({
+        ok: false, status: 302, errorCode: "invalid-redirect",
+      });
+    }
+    expect(await probeUrlWithContent(`${base}/article`, null)).toMatchObject({ ok: true, status: 200 });
+  });
+  it("completes a concurrent sweep containing an invalid redirect", async () => {
+    const results = await mapWithConcurrency(
+      [`${base}/bad-head-malformed`, `${base}/article`].map((url) => () => probeUrlWithContent(url, null)),
+      2,
+    );
+    expect(results).toMatchObject([
+      { ok: false, status: 302, errorCode: "invalid-redirect" },
+      { ok: true, status: 200, body: article },
+    ]);
   });
   it("still flags real link rot", async () => {
     expect(await probeUrlWithContent(`${base}/missing`, null)).toMatchObject({ ok: false, status: 404 });

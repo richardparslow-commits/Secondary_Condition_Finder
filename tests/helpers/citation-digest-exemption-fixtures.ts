@@ -38,6 +38,7 @@ function volatileEntry(overrides: Entry = {}): Entry {
       sampleUrls: [VOLATILE_URL],
       sampleCount: 3,
       distinctBodyDigests: 3,
+      bodySha256: ["a".repeat(64), "b".repeat(64), "c".repeat(64)],
       deterministic: false,
       httpStatuses: [203, 203, 203],
     },
