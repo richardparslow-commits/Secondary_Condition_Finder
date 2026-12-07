@@ -131,3 +131,44 @@ test("workflow gives the human handoff issue scope write access and keeps probes
   assert.match(yaml, /cron: "17 6 \* \* 2,5"/);
   assert.match(yaml, /No section text or personal information is included/);
 });
+
+test("uses versioner name for heading instead of CFR title number and scopes correction review to lookback window", () => {
+  const latest = collapseVersions([
+    { identifier: "4.71a", title: "38", name: "Schedule of ratings-musculoskeletal system.", amendment_date: "2025-01-14", issue_date: "2025-04-01" },
+  ], 4);
+  assert.equal(latest.get("4.71a").heading, "Schedule of ratings-musculoskeletal system.");
+
+  const references = [{ part: 4, sectionId: "4.71a", kbCount: 1 }];
+  const inventory = {
+    knowledgeBaseFileCount: 1, regulatoryActionFileCount: 0,
+    referencedPart3SectionCount: 0, referencedPart4SectionCount: 1,
+    inventorySha256: createHash("sha256").update(canonical(references)).digest("hex"),
+    references,
+  };
+  const xmlByPart = new Map([[3, new Map()], [4, new Map([["4.71a", { sectionId: "4.71a", sectionType: "section", contentSha256: "b".repeat(64), diagnosticCodes: ["5002"] }]])]]);
+  const historical = buildManifest({
+    checkedAt,
+    title38: { upToDateAsOf: "2026-12-03", latestAmendedOn: "2026-08-27", latestIssueDate: "2026-08-27" },
+    inventory,
+    versionsByPart: new Map([[3, new Map()], [4, latest]]),
+    xmlByPart,
+    corrections: { ecfr_corrections: [{ cfr_references: [{ cfr_reference: "38 CFR 4.71a" }], error_corrected: "2021-02-09" }] },
+    lookbackDays: 30,
+  });
+  validateManifest(historical);
+  assert.equal(historical.records[0].latestCorrectionDate, "2021-02-09");
+  assert.equal(historical.records[0].needsReview, false);
+
+  const recent = buildManifest({
+    checkedAt,
+    title38: { upToDateAsOf: "2026-12-03", latestAmendedOn: "2026-08-27", latestIssueDate: "2026-08-27" },
+    inventory,
+    versionsByPart: new Map([[3, new Map()], [4, latest]]),
+    xmlByPart,
+    corrections: { ecfr_corrections: [{ cfr_references: [{ cfr_reference: "38 CFR 4.71a" }], error_corrected: "2026-11-25" }] },
+    lookbackDays: 30,
+  });
+  validateManifest(recent);
+  assert.equal(recent.records[0].latestCorrectionDate, "2026-11-25");
+  assert.equal(recent.records[0].needsReview, true);
+});
