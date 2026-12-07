@@ -114,7 +114,13 @@
     "ecfr-title38:setup:dev": "node scripts/tiger-ecfr-title38-dev.mjs setup --dev-write",
     "ecfr-title38:apply:dev": "node scripts/tiger-ecfr-title38-dev.mjs apply --dev-write",
     "ecfr-title38:verify:dev": "node scripts/tiger-ecfr-title38-dev.mjs verify",
-    "ecfr-title38:test:dev": "node --test tests/ecfr-title38-dev.test.mjs"
+    "ecfr-title38:test:dev": "node --test tests/ecfr-title38-dev.test.mjs",
+    "openfda-faers:cohort:verify:dev": "node scripts/lib/openfda-faers-collect.mjs --verify-cohort",
+    "openfda-faers:collect:dev": "node scripts/lib/openfda-faers-collect.mjs",
+    "openfda-faers:setup:dev": "node scripts/tiger-openfda-faers-dev.mjs setup --dev-write",
+    "openfda-faers:apply:dev": "node scripts/tiger-openfda-faers-dev.mjs apply --dev-write",
+    "openfda-faers:verify:dev": "node scripts/tiger-openfda-faers-dev.mjs verify",
+    "openfda-faers:test:dev": "node --test tests/openfda-faers-dev.test.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",

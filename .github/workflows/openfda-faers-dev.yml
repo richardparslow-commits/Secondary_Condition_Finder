@@ -1,0 +1,133 @@
+name: openFDA FAERS DEV
+
+# Exploratory pharmacovigilance counts only: no report records, case IDs, narratives, or patient details.
+on:
+  pull_request:
+    paths:
+      - "data/openfda-faers-cohort.json"
+      - "scripts/lib/openfda-faers-collect.mjs"
+      - "scripts/tiger-openfda-faers-dev.mjs"
+      - "tests/openfda-faers-dev.test.mjs"
+      - ".github/workflows/openfda-faers-dev.yml"
+  schedule:
+    - cron: "41 7 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfda-faers-dev-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run openFDA FAERS contract tests
+        run: npm run openfda-faers:test:dev
+
+  collect-and-verify:
+    needs: contract-tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: tiger-dev-research
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect aggregate openFDA FAERS signals
+        env:
+          SCF_OPENFDA_FAERS_MANIFEST: ${{ runner.temp }}/openfda-faers-manifest.json
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: npm run openfda-faers:collect:dev
+      - name: Apply append-only probes and verify Tiger DEV parity
+        env:
+          SCF_OPENFDA_FAERS_MANIFEST: ${{ runner.temp }}/openfda-faers-manifest.json
+          TIGER_AUTOMATION_NEW_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
+        run: |
+          npm run openfda-faers:apply:dev
+          npm run openfda-faers:verify:dev
+      - name: Upload aggregate openFDA FAERS manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openfda-faers-${{ github.run_id }}
+          path: ${{ runner.temp }}/openfda-faers-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  track-faers:
+    needs: collect-and-verify
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download aggregate openFDA FAERS manifest
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openfda-faers-${{ github.run_id }}
+      - name: Maintain zero-PHI human-review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.collect-and-verify.result }}
+        run: |
+          set -o pipefail
+          node --input-type=module - <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const title = "openFDA FAERS DEV — human review required";
+          const marker = "<!-- openfda-faers-dev -->";
+          const outcome = process.env.PROBE_RESULT || "unknown";
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          let manifest = null;
+          try { manifest = JSON.parse(readFileSync("openfda-faers-manifest.json", "utf8")); } catch { /* failed or gated probe */ }
+          const records = Array.isArray(manifest?.records) ? manifest.records : [];
+          const flagged = records.filter((row) => row.needsReview);
+          const failed = outcome !== "success" || !manifest;
+          const matches = JSON.parse(gh(["issue", "list", "--state", "open", "--search", `${title} in:title`, "--json", "number,title"]) || "[]")
+            .filter((issue) => issue.title === title);
+
+          if (!failed && flagged.length === 0) {
+            if (matches.length) {
+              const greenBody = [marker,
+                "The aggregate FAERS DEV probe succeeded with zero flagged pathways.",
+                `Pairs checked: ${records.length}; FAERS last updated: ${manifest.faers.lastUpdated}.`,
+                "Aggregate public counts only; no individual safety reports or personal information are included.", "", `Run: ${runUrl}`].join("\n");
+              gh(["issue", "edit", String(matches[0].number), "--body", greenBody]);
+              gh(["issue", "close", String(matches[0].number), "--reason", "completed",
+                "--comment", "Closing automatically: the aggregate FAERS DEV probe is green with zero flagged pathways."]);
+            }
+            process.exit(0);
+          }
+
+          const list = flagged.length ? flagged.slice(0, 15).map((row) =>
+            `- \`${row.drugGenericName}\` + \`${row.meddraPt}\` (${row.reviewReason ?? "review"}; aggregate reports: ${row.pairReportCount}; PRR: ${row.prr ?? "n/a"}; KB citation co-mentions: ${row.kbReferenceCount})`) : ["- No aggregate manifest was produced; inspect the workflow run and term-verification gate."];
+          const body = [marker,
+            "The aggregate openFDA FAERS DEV probe requires human review. FAERS voluntary reports do not establish causation; do not auto-edit knowledge-base files.",
+            "Aggregate public counts only; zero individual reports or personal information are included.", "",
+            `Probe outcome: \`${outcome}\``, `FAERS last updated: \`${manifest?.faers?.lastUpdated ?? "unknown"}\``,
+            `Pairs checked: ${records.length}`, `Flagged pairs: ${flagged.length}`, "", "## Review queue (up to 15 pairs)", ...list, "", `Run: ${runUrl}`].join("\n");
+          if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
+          else gh(["issue", "create", "--title", title, "--body", body]);
+          NODE
