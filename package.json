@@ -104,7 +104,12 @@
     "research:directional:collect:dev": "python3 scripts/automation/directional_evidence_campaign.py",
     "research:directional:apply:dev": "node scripts/automation/tiger-evidence-dev.mjs apply --dev-write",
     "research:directional:verify:dev": "node scripts/automation/tiger-evidence-dev.mjs verify",
-    "test:research:directional": "python3 -m unittest discover -s tests -p 'test_directional_evidence_campaign.py' && node --test tests/tiger-autonomous-evidence.test.mjs"
+    "test:research:directional": "python3 -m unittest discover -s tests -p 'test_directional_evidence_campaign.py' && node --test tests/tiger-autonomous-evidence.test.mjs",
+    "citation-triage:collect:dev": "node scripts/lib/citation-triage-collect.mjs --out /tmp/scf-citation-triage-manifest.json",
+    "citation-triage:setup:dev": "node scripts/tiger-citation-triage-dev.mjs setup --dev-write",
+    "citation-triage:apply:dev": "node scripts/tiger-citation-triage-dev.mjs apply --dev-write",
+    "citation-triage:verify:dev": "node scripts/tiger-citation-triage-dev.mjs verify",
+    "citation-triage:test:dev": "node --test tests/citation-triage-dev.test.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",
