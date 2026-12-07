@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  extractDoi, extractPmid, publicationTypes, retractionFlag,
+  extractDoi, extractPmid, hashMetadata, publicationTypes, retractionFlag,
 } from "../scripts/lib/citation-triage-collect.mjs";
 import {
   assertDevAdmin, recordRows, statements, validateManifest,
@@ -55,8 +55,9 @@ test("manifest validation and row projection preserve PubMed and Europe PMC flag
     epmcOpenAccess: true, epmcHasTextMinedTerms: true, epmcInEpmc: true,
     fullTextUrl: "https://europepmc.org/articles/PMC123456", title: "Example title",
     journal: "Example Journal", pubYear: 2024, disagreement: false,
-    needsReview: false, metadataSha256: "a".repeat(64),
+    needsReview: false,
   };
+  row.metadataSha256 = hashMetadata(row);
   const manifest = {
     schemaVersion: 1, checkedAt: "2026-12-07T00:00:00.000Z",
     runId: "123e4567-e89b-42d3-a456-426614174000",
@@ -65,6 +66,7 @@ test("manifest validation and row projection preserve PubMed and Europe PMC flag
   assert.equal(validateManifest(manifest), manifest);
   const projected = recordRows(manifest)[0];
   assert.equal(projected.pmid, "12345678");
+  assert.equal(projected.epmc_found, true);
   assert.equal(projected.epmc_has_fulltext, true);
   assert.equal(projected.needs_review, false);
   assert.equal(projected.http_status, 200);
