@@ -91,3 +91,14 @@ When a citation cannot be verified during a PR, retain the citation and explicit
 ## PR requirements
 
 Knowledge-base and catalog PRs must reference this SOP and must document whether citation content or verification state changed. The PR must also identify remaining unverified citations and any previously verified citations retired in the change, and must pass the automated KB/data checks before merge.
+
+
+## Proposed approval-gated exemptions in PR #527
+
+**Measured exemptions require qualified-human approval.** `data/citation-digest-exemptions.json` records reproducible source-transport measurements, not citation verification. An exemption must have a valid reason, host-bound URL pattern, sample URLs/statuses, dated assessment, and review disposition. It becomes active only with `review.status: "approved"`, a named qualified reviewer, and a real `reviewedOn` date at or after the assessment. Pending, rejected, invalid, future-dated, or expired entries grant no waiver. Assessments must be re-measured after 365 days. A register/schema failure fails the audit; pending matches remain debt and explicitly request approval. Automation must never supply the human approval.
+
+For `volatile-body-per-fetch`, record one SHA-256 body hash per sample in `bodySha256`, and either one shared URL in `sampleUrls` or one URL per sample in the same order as the hashes and statuses. The declared distinct count must equal the actual distinct hashes, and at least one URL must have different hashes across repeated samples. `bot-walled-body-unavailable` requires every sampled status to be 403, 405, or 406; dead links and unrelated server errors are not bot-wall evidence.
+
+A `redirected-to-interstitial` entry records a source URL that redirects to a block or unblock page rather than the source itself. It must record per-sample final URLs, the 3xx source responses, and `articleContentPresent: false`; it is not evidence that the source body merely varies per fetch.
+
+The measured-class register above remains independently enforced. PR #527 additionally fails closed on pending proposals and its proposed four-reference ratchet; no existing measurement is a qualified-human approval of this proposal.
