@@ -94,6 +94,20 @@ export function statements() {
     `SELECT add_retention_policy(
       '${SCHEMA}.pubmed_probe_runs', INTERVAL '730 days', if_not_exists => TRUE
     )`,
+    `CREATE OR REPLACE FUNCTION ${SCHEMA}.refresh_recent_summary()
+      RETURNS void LANGUAGE plpgsql SECURITY DEFINER
+      SET search_path = pg_catalog
+      AS $
+      BEGIN
+        PERFORM refresh_continuous_aggregate(
+          '${SCHEMA}.weekly_triage_summary'::regclass,
+          date_trunc('week', now() - INTERVAL '30 days'),
+          date_trunc('week', now())
+        );
+      END
+      $`,
+    `REVOKE ALL ON FUNCTION ${SCHEMA}.refresh_recent_summary() FROM PUBLIC`,
+    `GRANT EXECUTE ON FUNCTION ${SCHEMA}.refresh_recent_summary() TO ${WRITER}`,
     `REVOKE ALL ON SCHEMA ${SCHEMA} FROM PUBLIC`,
     `REVOKE ALL ON ALL TABLES IN SCHEMA ${SCHEMA} FROM PUBLIC`,
     `GRANT USAGE ON SCHEMA ${SCHEMA} TO ${WRITER}`,
@@ -202,14 +216,7 @@ async function applyManifest(db, manifest) {
        ON CONFLICT (pmid, checked_at) DO NOTHING`,
       [JSON.stringify(recordRows(manifest))],
     );
-    await db.query(
-      `CALL refresh_continuous_aggregate(
-        '${SCHEMA}.weekly_triage_summary',
-        date_trunc('week', $1::timestamptz - INTERVAL '30 days'),
-        date_trunc('week', $1::timestamptz)
-      )`,
-      [manifest.checkedAt],
-    );
+    await db.query(`SELECT ${SCHEMA}.refresh_recent_summary()`);
     await db.query("COMMIT");
   } catch (error) {
     await db.query("ROLLBACK");
