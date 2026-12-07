@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  extractDoi, extractPmid, hashMetadata, publicationTypes, retractionFlag,
+  epmcRetractionFlag, extractDoi, extractPmid, hashMetadata, publicationTypes, retractionFlag,
 } from "../scripts/lib/citation-triage-collect.mjs";
 import {
   assertDevAdmin, recordRows, statements, validateManifest,
@@ -74,4 +74,19 @@ test("manifest validation and row projection preserve PubMed and Europe PMC flag
   const tampered = structuredClone(manifest);
   tampered.records[0].title = "altered after collection";
   assert.throws(() => validateManifest(tampered), /record metadata hash mismatch/);
+});
+
+test("detects Europe PMC retractions from core pubTypeList and commentCorrectionList", () => {
+  assert.equal(epmcRetractionFlag(undefined), null);
+  assert.equal(epmcRetractionFlag({ isRetracted: "Y" }), true);
+  assert.equal(epmcRetractionFlag({ isRetracted: "N" }), false);
+  assert.equal(epmcRetractionFlag({ pubTypeList: { pubType: ["Journal Article"] } }), false);
+  assert.equal(epmcRetractionFlag({ pubTypeList: { pubType: ["Retracted Publication", "Journal Article"] } }), true);
+  assert.equal(
+    epmcRetractionFlag({
+      pubTypeList: { pubType: ["Journal Article"] },
+      commentCorrectionList: { commentCorrection: [{ type: "Retraction in" }] },
+    }),
+    true,
+  );
 });

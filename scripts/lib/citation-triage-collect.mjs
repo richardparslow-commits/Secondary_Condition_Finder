@@ -191,6 +191,27 @@ function retractionFlag(types) {
   return types.some((value) => value === "Retracted Publication" || value === "Retraction Notice");
 }
 
+function epmcRetractionFlag(record) {
+  if (!record || typeof record !== "object") return null;
+  const explicit = String(record.isRetracted ?? "").toUpperCase();
+  if (explicit === "Y") return true;
+  if (explicit === "N") return false;
+  const rawPubTypes = record.pubTypeList?.pubType;
+  const pubTypes = Array.isArray(rawPubTypes)
+    ? rawPubTypes.map(String)
+    : rawPubTypes ? [String(rawPubTypes)] : [];
+  if (retractionFlag(pubTypes)) return true;
+  const rawComments = record.commentCorrectionList?.commentCorrection;
+  const comments = Array.isArray(rawComments)
+    ? rawComments
+    : rawComments ? [rawComments] : [];
+  if (comments.some((c) => /^retractions+(?:in|of)$/i.test(String(c?.type ?? "").trim()))) {
+    return true;
+  }
+  if (pubTypes.length > 0) return false;
+  return null;
+}
+
 export async function collect({ directory = KB_DIR, checkedAt = new Date().toISOString() } = {}) {
   const inventory = await inventoryKnowledgeBase(directory);
   const epmc = await fetchEuropePmc(inventory.pmids, inventory.dois);
@@ -209,8 +230,7 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
     const e = epmc.byPmid.get(pmid);
     const pubTypes = publicationTypes(p);
     const pubmedRetracted = retractionFlag(pubTypes);
-    const epmcRetractionValue = String(e?.isRetracted ?? "").toUpperCase();
-    const epmcRetracted = epmcRetractionValue === "Y" ? true : epmcRetractionValue === "N" ? false : null;
+    const epmcRetracted = epmcRetractionFlag(e);
     const disagreement = epmcRetracted !== null && pubmedRetracted !== epmcRetracted;
     const epmcOpenAccess = String(e?.isOpenAccess ?? "").toUpperCase() === "Y";
     const epmcHasTextMinedTerms = String(e?.hasTextMinedTerms ?? "").toUpperCase() === "Y";
@@ -287,4 +307,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { inventoryKnowledgeBase, extractPmid, extractDoi, publicationTypes, retractionFlag, canonical };
+export { inventoryKnowledgeBase, extractPmid, extractDoi, publicationTypes, retractionFlag, epmcRetractionFlag, canonical };
