@@ -11,6 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const KB_DIR = join(process.cwd(), "data", "knowledge-base");
 const PUBMED_BATCH = 200;
+const EPMC_BATCH = 50;
 const USER_AGENT = "SecondaryConditionFinderCitationTriage/1.0 (public metadata verification)";
 const NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 const EPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
@@ -97,12 +98,32 @@ async function inventoryKnowledgeBase(directory = KB_DIR) {
 }
 
 async function fetchJson(url, options = {}) {
-  const response = await fetch(url, {
-    headers: { "user-agent": USER_AGENT, accept: "application/json", ...options.headers },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) throw new Error(`Public metadata endpoint returned HTTP ${response.status}`);
-  return response.json();
+  const maxAttempts = 4;
+  let lastError = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        method: options.method ?? "GET",
+        body: options.body,
+        headers: { "user-agent": USER_AGENT, accept: "application/json", ...options.headers },
+        signal: AbortSignal.timeout(45_000),
+      });
+      if (response.ok) return response.json();
+      const retryable = response.status === 429 || response.status >= 500;
+      lastError = new Error(`Public metadata endpoint (${new URL(url).pathname}) returned HTTP ${response.status}`);
+      if (!retryable || attempt === maxAttempts) throw lastError;
+      const retryAfterSec = Number(response.headers.get("retry-after"));
+      const backoffMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0
+        ? Math.min(retryAfterSec * 1000, 15_000)
+        : 1000 * (2 ** (attempt - 1));
+      await delay(backoffMs);
+    } catch (error) {
+      lastError = error;
+      if (attempt === maxAttempts) throw error;
+      await delay(1000 * (2 ** (attempt - 1)));
+    }
+  }
+  throw lastError;
 }
 
 async function fetchPubmed(pmids) {
@@ -131,20 +152,25 @@ async function fetchEuropePmc(pmids, dois) {
   const byPmid = new Map();
   const byDoi = new Map();
   const batches = [
-    ...Array.from({ length: Math.ceil(pmids.length / PUBMED_BATCH) }, (_, i) => ({
-      kind: "pmid", ids: pmids.slice(i * PUBMED_BATCH, (i + 1) * PUBMED_BATCH),
+    ...Array.from({ length: Math.ceil(pmids.length / EPMC_BATCH) }, (_, i) => ({
+      kind: "pmid", ids: pmids.slice(i * EPMC_BATCH, (i + 1) * EPMC_BATCH),
     })),
-    ...Array.from({ length: Math.ceil(dois.length / PUBMED_BATCH) }, (_, i) => ({
-      kind: "doi", ids: dois.slice(i * PUBMED_BATCH, (i + 1) * PUBMED_BATCH),
+    ...Array.from({ length: Math.ceil(dois.length / EPMC_BATCH) }, (_, i) => ({
+      kind: "doi", ids: dois.slice(i * EPMC_BATCH, (i + 1) * EPMC_BATCH),
     })),
   ];
   for (const batch of batches) {
     const terms = batch.kind === "pmid"
       ? batch.ids.map((pmid) => `EXT_ID:${pmid}`)
-      : batch.ids.map((doi) => `DOI:${doi}`);
+      : batch.ids.map((doi) => `DOI:"${doi.replace(/"/g, "")}"`);
     const query = `SRC:MED AND (${terms.join(" OR ")})`;
-    const params = new URLSearchParams({ query, format: "json", resultType: "core", pageSize: String(PUBMED_BATCH) });
-    const payload = await fetchJson(`${EPMC_BASE}?${params}`);
+    const params = new URLSearchParams({ query, format: "json", resultType: "core", pageSize: String(EPMC_BATCH) });
+    const epmcPostUrl = EPMC_BASE.endsWith("/search") ? `${EPMC_BASE}POST` : EPMC_BASE;
+    const payload = await fetchJson(epmcPostUrl, {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+    });
     for (const item of payload?.resultList?.result ?? []) {
       const pmid = String(item.pmid ?? (item.source === "MED" ? item.id : ""));
       const doi = String(item.doi ?? "").toLowerCase();
@@ -170,7 +196,7 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
   const epmc = await fetchEuropePmc(inventory.pmids, inventory.dois);
   const doiResolvedPmids = [...new Set([...epmc.byDoi.values()]
     .map((item) => String(item.pmid ?? (item.source === "MED" ? item.id : "")))
-    .filter((pmid) => /^\\d{4,9}$/.test(pmid)))];
+    .filter((pmid) => /^\d{4,9}$/.test(pmid)))];
   const queriedPmids = [...new Set([...inventory.pmids, ...doiResolvedPmids])]
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const pubmed = await fetchPubmed(queriedPmids);

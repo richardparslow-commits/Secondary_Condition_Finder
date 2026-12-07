@@ -31,9 +31,9 @@ describe("Priority 1B direct browser-local document ingestion", () => {
     // The install step now also builds the public client corpus that the
     // browser-local workflow steps fetch; both scripts are required artifacts.
     expect(pkg.scripts.postinstall).toBe(
-      "node scripts/copy-pdf-worker.mjs && node scripts/build-client-corpus.mjs && node scripts/build-embedded-data.mjs && node scripts/patch-opennext-turbopack.mjs",
+      "node scripts/copy-pdf-worker.mjs && NODE_OPTIONS=--disable-warning=MODULE_TYPELESS_PACKAGE_JSON node scripts/build-client-corpus.mjs && node scripts/build-embedded-data.mjs && node scripts/patch-opennext-turbopack.mjs",
     );
-    expect(pkg.scripts["build:client-corpus"]).toBe("node scripts/build-client-corpus.mjs");
+    expect(pkg.scripts["build:client-corpus"]).toBe("NODE_OPTIONS=--disable-warning=MODULE_TYPELESS_PACKAGE_JSON node scripts/build-client-corpus.mjs");
     expect(pkg.scripts["build:embedded-data"]).toBe("node scripts/build-embedded-data.mjs");
 
     const workerScript = fs.readFileSync(path.join(process.cwd(), "scripts/copy-pdf-worker.mjs"), "utf8");
