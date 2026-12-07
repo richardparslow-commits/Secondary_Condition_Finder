@@ -1,0 +1,227 @@
+#!/usr/bin/env node
+/**
+ * Collect bibliographic status only. This script never stores abstracts or
+ * makes a clinical/source-to-claim verification decision.
+ */
+import assert from "node:assert/strict";
+import { createHash, randomUUID } from "node:crypto";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+
+const KB_DIR = join(process.cwd(), "data", "knowledge-base");
+const PUBMED_BATCH = 200;
+const USER_AGENT = "SecondaryConditionFinderCitationTriage/1.0 (public metadata verification)";
+const NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
+const EPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
+const canonical = (value) => JSON.stringify(value, Object.keys(value ?? {}).sort());
+const sha256 = (value) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
+
+function normalizedUrl(raw) {
+  try {
+    const url = new URL(raw);
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function extractPmid(raw) {
+  if (!raw) return null;
+  const text = String(raw);
+  const match = text.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{4,9})|(?:[?&](?:term|pmid)=)(\d{4,9})/i);
+  return match?.[1] ?? match?.[2] ?? null;
+}
+
+function extractDoi(raw, citation = "") {
+  const text = `${raw ?? ""} ${citation ?? ""}`;
+  const match = text.match(/(?:doi\.org\/|\bdoi\s*:\s*|\b)(10\.\d{4,9}\/[a-z0-9._;()/:+-]+)/i);
+  return match?.[1]?.replace(/[.,;]+$/, "").toLowerCase() ?? null;
+}
+
+async function inventoryKnowledgeBase(directory = KB_DIR) {
+  const files = (await readdir(directory)).filter((name) => name.endsWith(".json")).sort();
+  const references = new Map();
+  for (const file of files) {
+    const data = JSON.parse(await readFile(join(directory, file), "utf8"));
+    for (const suggestion of data.suggestions ?? []) {
+      for (const reference of suggestion.sourceReferences ?? []) {
+        const url = normalizedUrl(reference.sourceUrl);
+        if (!url) continue;
+        if (!references.has(url)) {
+          references.set(url, {
+            url,
+            pmid: extractPmid(url),
+            doi: extractDoi(url, reference.citation),
+            citationFiles: [],
+          });
+        } else {
+          const row = references.get(url);
+          row.pmid ??= extractPmid(url);
+          row.doi ??= extractDoi(url, reference.citation);
+        }
+        references.get(url).citationFiles.push(file);
+      }
+    }
+  }
+  const rows = [...references.values()]
+    .map((row) => ({ ...row, citationFiles: [...new Set(row.citationFiles)].sort() }))
+    .sort((a, b) => a.url.localeCompare(b.url));
+  const pmids = [...new Set(rows.map((row) => row.pmid).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const dois = [...new Set(rows.map((row) => row.doi).filter(Boolean))].sort();
+  return {
+    knowledgeBaseFileCount: files.length,
+    uniqueUrlCount: rows.length,
+    pmidCount: pmids.length,
+    doiCount: dois.length,
+    inventorySha256: sha256(JSON.stringify(rows)),
+    references: rows,
+    pmids,
+    dois,
+  };
+}
+
+async function fetchJson(url, options = {}) {
+  const response = await fetch(url, {
+    headers: { "user-agent": USER_AGENT, accept: "application/json", ...options.headers },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) throw new Error(`Public metadata endpoint returned HTTP ${response.status}`);
+  return response.json();
+}
+
+async function fetchPubmed(pmids) {
+  const output = new Map();
+  const apiKey = process.env.NCBI_API_KEY;
+  let nextRequestAt = 0;
+  for (let offset = 0; offset < pmids.length; offset += PUBMED_BATCH) {
+    const batch = pmids.slice(offset, offset + PUBMED_BATCH);
+    const waitMs = Math.max(0, nextRequestAt - Date.now());
+    if (waitMs) await delay(waitMs);
+    const params = new URLSearchParams({ db: "pubmed", id: batch.join(","), retmode: "json" });
+    if (apiKey) params.set("api_key", apiKey);
+    const payload = await fetchJson(`${NCBI_BASE}?${params}`);
+    const result = payload?.result;
+    assert.ok(result && Array.isArray(result.uids), "PubMed returned an unexpected esummary response");
+    for (const uid of result.uids) {
+      const item = result[uid];
+      if (item && typeof item === "object") output.set(String(uid), item);
+    }
+    nextRequestAt = Date.now() + (apiKey ? 120 : 400);
+  }
+  return output;
+}
+
+async function fetchEuropePmc(pmids) {
+  const output = new Map();
+  for (let offset = 0; offset < pmids.length; offset += PUBMED_BATCH) {
+    const batch = pmids.slice(offset, offset + PUBMED_BATCH);
+    const query = `SRC:MED AND (${batch.map((pmid) => `EXT_ID:${pmid}`).join(" OR ")})`;
+    const params = new URLSearchParams({ query, format: "json", resultType: "core", pageSize: String(PUBMED_BATCH) });
+    const payload = await fetchJson(`${EPMC_BASE}?${params}`);
+    for (const item of payload?.resultList?.result ?? []) {
+      const pmid = String(item.pmid ?? (item.source === "MED" ? item.id : ""));
+      if (pmid) output.set(pmid, item);
+    }
+    await delay(250);
+  }
+  return output;
+}
+
+function publicationTypes(summary) {
+  const values = summary?.pubtype ?? summary?.pubtypes ?? [];
+  return [...new Set((Array.isArray(values) ? values : [values]).map(String))].sort();
+}
+
+function retractionFlag(types) {
+  return types.some((value) => value === "Retracted Publication" || value === "Retraction Notice");
+}
+
+export async function collect({ directory = KB_DIR, checkedAt = new Date().toISOString() } = {}) {
+  const inventory = await inventoryKnowledgeBase(directory);
+  const [pubmed, epmc] = await Promise.all([
+    fetchPubmed(inventory.pmids),
+    fetchEuropePmc(inventory.pmids),
+  ]);
+  const records = inventory.pmids.map((pmid) => {
+    const p = pubmed.get(pmid);
+    const e = epmc.get(pmid);
+    const pubTypes = publicationTypes(p);
+    const pubmedRetracted = retractionFlag(pubTypes);
+    const epmcRetracted = e ? String(e.isRetracted ?? "").toUpperCase() === "Y" : null;
+    const disagreement = epmcRetracted !== null && pubmedRetracted !== epmcRetracted;
+    const epmcOpenAccess = String(e?.isOpenAccess ?? "").toUpperCase() === "Y";
+    const epmcHasTextMinedTerms = String(e?.hasTextMinedTerms ?? "").toUpperCase() === "Y";
+    const epmcInEpmc = e ? String(e.inEPMC ?? "").toUpperCase() === "Y" : false;
+    const fullTextUrl = (e?.fullTextUrlList?.fullTextUrl ?? [])
+      .map((entry) => entry.url)
+      .find((url) => typeof url === "string" && /^https:\/\//i.test(url)) ?? null;
+    const metadata = {
+      pmid,
+      pubmedFound: Boolean(p),
+      pubTypes,
+      pubmedRetracted,
+      epmcFound: Boolean(e),
+      epmcRetracted,
+      epmcOpenAccess,
+      epmcHasTextMinedTerms,
+      epmcInEpmc,
+      fullTextUrl,
+      title: p?.title ? String(p.title) : null,
+      journal: p?.fulljournalname ? String(p.fulljournalname) : null,
+      pubYear: Number.isInteger(Number(p?.pubdate?.slice?.(0, 4))) ? Number(p.pubdate.slice(0, 4)) : null,
+      disagreement,
+      needsReview: !p || !e || disagreement,
+    };
+    return { ...metadata, metadataSha256: sha256(JSON.stringify(metadata)) };
+  });
+  const run = {
+    schemaVersion: 1,
+    checkedAt,
+    runId: randomUUID(),
+    source: "NCBI PubMed esummary + Europe PMC REST",
+    inventory: {
+      knowledgeBaseFileCount: inventory.knowledgeBaseFileCount,
+      uniqueUrlCount: inventory.uniqueUrlCount,
+      pmidCount: inventory.pmidCount,
+      doiCount: inventory.doiCount,
+      inventorySha256: inventory.inventorySha256,
+      doiLookupStatus: "DOI inventory recorded; PubMed PMIDs are the current queried cohort",
+    },
+    references: inventory.references,
+    records,
+  };
+  return run;
+}
+
+async function main() {
+  const outputIndex = process.argv.indexOf("--out");
+  if (outputIndex < 0 || !process.argv[outputIndex + 1]) {
+    throw new Error("Usage: node scripts/lib/citation-triage-collect.mjs --out <manifest.json>");
+  }
+  const manifest = await collect();
+  await writeFile(process.argv[outputIndex + 1], JSON.stringify(manifest, null, 2) + "\n", { mode: 0o600 });
+  console.log(JSON.stringify({
+    status: "COLLECTED",
+    runId: manifest.runId,
+    checkedAt: manifest.checkedAt,
+    ...manifest.inventory,
+    pubmedFound: manifest.records.filter((row) => row.pubmedFound).length,
+    pubmedMissing: manifest.records.filter((row) => !row.pubmedFound).length,
+    needsReview: manifest.records.filter((row) => row.needsReview).length,
+    retracted: manifest.records.filter((row) => row.pubmedRetracted || row.epmcRetracted === true).length,
+    openAccessFullText: manifest.records.filter((row) => row.epmcOpenAccess && row.fullTextUrl).length,
+    manifest: process.argv[outputIndex + 1],
+  }, null, 2));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((error) => {
+    console.error(JSON.stringify({ status: "FAIL", error: error.message }, null, 2));
+    process.exitCode = 1;
+  });
+}
+
+export { inventoryKnowledgeBase, extractPmid, extractDoi, publicationTypes, retractionFlag };
