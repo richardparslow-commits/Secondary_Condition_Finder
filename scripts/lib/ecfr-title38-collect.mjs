@@ -208,7 +208,7 @@ export function parseXmlSections(xml, part) {
   return sections;
 }
 
-function dateWithinWindow(date, asOf, lookbackDays) {
+export function dateWithinWindow(date, asOf, lookbackDays) {
   if (!date) return false;
   const d = Date.parse(`${date}T00:00:00Z`);
   const end = Date.parse(`${asOf}T00:00:00Z`);
@@ -216,36 +216,48 @@ function dateWithinWindow(date, asOf, lookbackDays) {
 }
 
 function correctionReferences(payload) {
-  const counts = new Map();
-  const visit = (value, inherited = {}) => {
-    if (Array.isArray(value)) { for (const child of value) visit(child, inherited); return; }
-    if (!value || typeof value !== "object") return;
-    const ctx = {
-      title: value.title_number ?? value.cfr_title ?? value.title ?? inherited.title,
-      part: value.part_number ?? value.cfr_part ?? value.part ?? inherited.part,
-    };
-    const sec = value.section_number ?? value.section ?? value.cfr_section;
-    if (Number(ctx.title) === 38 && [3, 4].includes(Number(ctx.part)) && sec != null) {
-      const raw = String(sec).trim().toLowerCase();
-      const id = raw.startsWith(`${ctx.part}.`) ? raw : `${ctx.part}.${raw.replace(/^§+\s*/, "")}`;
-      if (new RegExp(`^${ctx.part}\\.\\d+[a-z]?$`).test(id)) {
-        const date = value.correction_date ?? value.effective_date ?? value.date ?? value.publication_date ?? null;
-        if (!counts.has(id)) counts.set(id, []);
-        counts.get(id).push(date);
-      }
+  const findRecords = (value, depth = 0) => {
+    if (Array.isArray(value)) return value.filter((item) => item && typeof item === "object");
+    if (!value || typeof value !== "object" || depth > 5) return [];
+    for (const [key, child] of Object.entries(value)) {
+      if (/correction|result|item/i.test(key) && Array.isArray(child)) return child.filter((item) => item && typeof item === "object");
     }
-    const refs = extractCfrReferences(JSON.stringify(value));
-    for (const { sectionId } of refs) {
-      if (!counts.has(sectionId)) counts.set(sectionId, []);
-      counts.get(sectionId).push(value.correction_date ?? value.effective_date ?? value.date ?? null);
+    for (const child of Object.values(value)) {
+      const records = findRecords(child, depth + 1);
+      if (records.length) return records;
     }
-    for (const child of Object.values(value)) if (child && typeof child === "object") visit(child, ctx);
+    return [value];
   };
-  visit(payload);
-  return new Map([...counts].map(([id, dates]) => {
-    const valid = dates.filter((date) => date && Number.isFinite(Date.parse(date))).sort();
-    return [id, { correctionCount: dates.length, latestCorrectionDate: valid.at(-1) ?? null }];
-  }));
+  const counts = new Map();
+  for (const record of findRecords(payload)) {
+    const refs = new Map();
+    const visit = (value, inherited = {}) => {
+      if (Array.isArray(value)) { for (const child of value) visit(child, inherited); return; }
+      if (!value || typeof value !== "object") return;
+      const ctx = {
+        title: value.title_number ?? value.cfr_title ?? value.title ?? inherited.title,
+        part: value.part_number ?? value.cfr_part ?? value.part ?? inherited.part,
+      };
+      const sec = value.section_number ?? value.section ?? value.cfr_section;
+      if ((ctx.title == null || Number(ctx.title) === 38) && [3, 4].includes(Number(ctx.part)) && sec != null) {
+        const raw = String(sec).trim().toLowerCase();
+        const id = raw.startsWith(`${ctx.part}.`) ? raw : `${ctx.part}.${raw.replace(/^§+\s*/, "")}`;
+        if (new RegExp(`^${ctx.part}\\.\\d+[a-z]?$`).test(id)) refs.set(id, true);
+      }
+      for (const child of Object.values(value)) if (child && typeof child === "object") visit(child, ctx);
+    };
+    visit(record);
+    for (const { sectionId } of extractCfrReferences(JSON.stringify(record))) refs.set(sectionId, true);
+    const date = JSON.stringify(record).match(/"(?:correction_date|effective_date|publication_date|date)"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i)?.[1] ?? null;
+    for (const id of refs.keys()) {
+      if (!counts.has(id)) counts.set(id, []);
+      counts.get(id).push(date);
+    }
+  }
+  return new Map([...counts].map(([id, dates]) => [id, {
+    correctionCount: dates.length,
+    latestCorrectionDate: dates.filter(Boolean).sort().at(-1) ?? null,
+  }]));
 }
 
 function title38Record(payload) {
@@ -302,6 +314,7 @@ export function buildManifest({ checkedAt, title38, inventory, versionsByPart, x
   const base = {
     schemaVersion: 1,
     checkedAt,
+    lookbackDays,
     source: "eCFR Versioner v1 + Admin Corrections v1 (Title 38 Parts 3 & 4)",
     title38,
     inventory,
