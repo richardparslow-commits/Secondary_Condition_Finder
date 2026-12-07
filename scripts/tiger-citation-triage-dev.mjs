@@ -57,6 +57,8 @@ export function statements() {
       metadata_sha256 TEXT NOT NULL CHECK(metadata_sha256 ~ '^[a-f0-9]{64}$'),
       PRIMARY KEY (pmid, checked_at)
     )`,
+    `ALTER TABLE ${SCHEMA}.pubmed_probe_runs
+      ADD COLUMN IF NOT EXISTS epmc_found BOOLEAN NOT NULL DEFAULT FALSE`,
     `SELECT create_hypertable(
       '${SCHEMA}.pubmed_probe_runs',
       by_range('checked_at', INTERVAL '30 days'),
@@ -86,9 +88,10 @@ export function statements() {
     )`,
     `CREATE OR REPLACE VIEW ${SCHEMA}.latest_citation_status AS
       SELECT DISTINCT ON (pmid) pmid, checked_at, run_id, pubmed_found,
-        pubmed_retracted, epmc_found, epmc_retracted, disagreement, needs_review,
+        pubmed_retracted, epmc_retracted, disagreement, needs_review,
         epmc_open_access, epmc_has_text_mined_terms, epmc_in_epmc,
-        epmc_has_fulltext, epmc_fulltext_url, pub_types, title, journal, pub_year
+        epmc_has_fulltext, epmc_fulltext_url, pub_types, title, journal, pub_year,
+        epmc_found
       FROM ${SCHEMA}.pubmed_probe_runs
       ORDER BY pmid, checked_at DESC`,
     `ALTER TABLE ${SCHEMA}.pubmed_probe_runs SET (
