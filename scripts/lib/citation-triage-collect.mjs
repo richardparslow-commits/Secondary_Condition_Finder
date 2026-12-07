@@ -4,7 +4,7 @@
  * makes a clinical/source-to-claim verification decision.
  */
 import assert from "node:assert/strict";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -176,7 +176,8 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
     const e = epmc.byPmid.get(pmid);
     const pubTypes = publicationTypes(p);
     const pubmedRetracted = retractionFlag(pubTypes);
-    const epmcRetracted = e ? String(e.isRetracted ?? "").toUpperCase() === "Y" : null;
+    const epmcRetractionValue = String(e?.isRetracted ?? "").toUpperCase();
+    const epmcRetracted = epmcRetractionValue === "Y" ? true : epmcRetractionValue === "N" ? false : null;
     const disagreement = epmcRetracted !== null && pubmedRetracted !== epmcRetracted;
     const epmcOpenAccess = String(e?.isOpenAccess ?? "").toUpperCase() === "Y";
     const epmcHasTextMinedTerms = String(e?.hasTextMinedTerms ?? "").toUpperCase() === "Y";
@@ -199,7 +200,7 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
       journal: p?.fulljournalname ? String(p.fulljournalname) : null,
       pubYear: Number.isInteger(Number(p?.pubdate?.slice?.(0, 4))) ? Number(p.pubdate.slice(0, 4)) : null,
       disagreement,
-      needsReview: !p || !e || disagreement,
+      needsReview: !p || !e || epmcRetracted === null || disagreement,
     };
     return { ...metadata, metadataSha256: sha256(JSON.stringify(metadata)) };
   });
