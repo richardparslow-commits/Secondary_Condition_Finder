@@ -233,10 +233,21 @@ async function applyManifest(db, manifest) {
        ON CONFLICT (pmid, checked_at) DO NOTHING`,
       [JSON.stringify(recordRows(manifest))],
     );
-    await db.query(`CALL ${SCHEMA}.refresh_recent_summary()`);
     await db.query("COMMIT");
   } catch (error) {
     await db.query("ROLLBACK");
+    throw error;
+  }
+  try {
+    await db.query(`CALL ${SCHEMA}.refresh_recent_summary()`);
+    return { continuousAggregateRefreshed: true };
+  } catch (error) {
+    if (error?.code === "25001" || /cannot run inside a transaction block/i.test(String(error?.message ?? ""))) {
+      return {
+        continuousAggregateRefreshed: false,
+        continuousAggregateRefreshNote: "Deferred to scheduled continuous aggregate policy (real-time view enabled)",
+      };
+    }
     throw error;
   }
 }
@@ -306,9 +317,9 @@ async function main() {
       await setupSchema(db);
       console.log(JSON.stringify({ status: "SCHEMA_READY", environment: "DEV", service: SERVICE, schema: SCHEMA }, null, 2));
     } else {
-      if (mode === "apply") await applyManifest(db, manifest);
+      const applyInfo = mode === "apply" ? await applyManifest(db, manifest) : {};
       const parity = await verifyManifest(db, manifest);
-      console.log(JSON.stringify({ ...triageSummary(manifest), ...parity }, null, 2));
+      console.log(JSON.stringify({ ...triageSummary(manifest), ...applyInfo, ...parity }, null, 2));
     }
   } finally {
     await db.end();
