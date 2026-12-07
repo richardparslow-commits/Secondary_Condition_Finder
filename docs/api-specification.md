@@ -489,7 +489,7 @@ Clears the process-local VA reference cache and, when a shared KV is configured,
 **Query parameters**:
 | Param | Type | Required | Description |
 |---|---|---|---|
-| `prefix` | `string` | No | Only clear process-local entries whose key starts with this prefix (e.g., `forms-finder:`). If omitted, clears all entries. The shared-tier epoch bump is always store-wide. |
+| `prefix` | `string` | No | Only clear process-local entries whose key starts with this prefix (e.g., `forms-finder:`). If omitted, clears all entries. The shared-tier epoch bump is always store-wide. Allowed characters: alphanumeric, `:`, `_`, `.`, `/`, `-` (max 64). Invalid `prefix` returns `400`. |
 
 **Response** (`200 OK`):
 ```json
@@ -543,6 +543,11 @@ disclosure is in the body rather than in the status code.
 **Response** (`401 Unauthorized`):
 ```json
 { "ok": false, "error": "Unauthorized cache-clear request." }
+```
+
+**Response** (`400 Bad Request` — invalid `prefix`):
+```json
+{ "ok": false, "error": "Invalid cache-clear prefix." }
 ```
 
 **Response** (`429 Too Many Requests`): Rate-limited by application-level limiter.

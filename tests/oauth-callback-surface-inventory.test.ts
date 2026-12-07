@@ -19,10 +19,16 @@ import { describe, expect, it } from "vitest";
  *    `disconnectAccount`). A new callback/initiator route fails this suite
  *    instead of shipping unreviewed, and the inventory in
  *    `docs/hosting-log-and-callback-inventory.md` must be updated with it.
- * 2. **No sink on the callback path.** The callback-path modules (the route
- *    handlers plus the account OAuth/config/store/transport modules) contain
- *    no logging sink at all: no `console.*`, no `createLogger`, no `auditLog`.
- *    The exchange cannot log a code because it cannot log.
+  * 2. **No sink on the callback path (except pinned audit).** The callback-path
+  *    modules (the route handlers plus the account OAuth/config/store/transport
+  *    modules) contain no logging sink at all: no `console.*`, no
+  *    `createLogger`, no `auditLog` — **except** the two callback routes
+  *    (`src/app/api/auth/callback/route.ts` and
+  *    `src/app/va-account/oauth/[service]/[operation]/route.ts`), which may
+  *    emit only the pinned, literal-only audit actions
+  *    `account-oauth-flow-failure` and `account-oauth-callback-failure`. The
+  *    exchange cannot log a code because the only sinks available on the
+  *    callback path are those fixed, request-independent events.
  * 3. **No request-derived text in any sink, corpus-wide.** Every logging call
  *    site under `src/` is inspected: an argument that mentions a request URL,
  *    the query string, or an OAuth `code`/`state` read fails, so a future
@@ -227,6 +233,11 @@ const CALLBACK_ROUTE_FILES = [
   "src/app/va-account/oauth/[service]/[operation]/route.ts",
 ] as const;
 
+/** Type guard for callback route files. */
+function isCallbackRouteFile(file: string): file is (typeof CALLBACK_ROUTE_FILES)[number] {
+  return CALLBACK_ROUTE_FILES.includes(file as (typeof CALLBACK_ROUTE_FILES)[number]);
+}
+
 describe("OAuth callback surface inventory (H-02 gate B)", () => {
   it("redeems an authorization code in exactly the reviewed callback surfaces", () => {
     expect(callersOf("completeAccountLogin")).toEqual([
@@ -249,15 +260,59 @@ describe("OAuth callback surface inventory (H-02 gate B)", () => {
     // The strongest form of "codes are never logged here": there is no sink in
     // the module to log through. `oauth.ts` also has no logger import, so the
     // exchange cannot acquire one without failing this assertion.
+    // The two callback routes (CALLBACK_ROUTE_FILES) are the only exception:
+    // they may emit pinned, literal-only audit events (see the next test).
     for (const file of CALLBACK_PATH_MODULES) {
       const source = read(file);
       expect(source, `${file} must not call console directly`).not.toContain("console.");
       expect(source, `${file} must not construct the logger`).not.toContain("observability/logger");
-      expect(source, `${file} must not emit an audit event`).not.toContain("auditLog(");
-      expect(
-        callArguments(source, new RegExp(SINK_CALL_PATTERN.source, "g")),
-        `${file} must not call a log-shaped sink`,
-      ).toEqual([]);
+      if (!isCallbackRouteFile(file)) {
+        expect(source, `${file} must not emit an audit event`).not.toContain("auditLog(");
+        expect(
+          callArguments(source, new RegExp(SINK_CALL_PATTERN.source, "g")),
+          `${file} must not call a log-shaped sink`,
+        ).toEqual([]);
+      }
+    }
+  });
+
+  it("callback routes may emit only pinned fixed-content audit events", () => {
+    const pinnedActions = new Set([
+      "account-oauth-flow-failure",
+      "account-oauth-callback-failure",
+    ]);
+    const forbiddenInAudit = [
+      "request",
+      "nextUrl",
+      "searchParams",
+      "params",
+      "error",
+      "config.",
+      "handle",
+      "code",
+      "state",
+      "`",
+    ];
+
+    for (const file of CALLBACK_ROUTE_FILES) {
+      const source = read(file);
+
+      // Every auditLog call must use a pinned action with literal-only arguments.
+      const auditCalls = [...source.matchAll(/auditLog\(\s*"([^"]+)"\s*,\s*\{([^}]*)\}\s*\)/g)];
+      expect(auditCalls.length, `${file}: expected at least one pinned auditLog call`).toBeGreaterThan(0);
+      for (const [, action, body] of auditCalls) {
+        expect(pinnedActions.has(action), `${file}: unknown audit action "${action}"`).toBe(true);
+        // Body must contain only safe literal keys/values — no request-derived expressions.
+        for (const forbidden of forbiddenInAudit) {
+          expect(body, `${file}: audit body contains forbidden fragment "${forbidden}"`).not.toContain(forbidden);
+        }
+        // And the sink inventory must contain nothing but these auditLog calls.
+        const sinks = callArguments(source, new RegExp(SINK_CALL_PATTERN.source, "g"));
+        expect(sinks.length, `${file}: sink count must equal auditLog call count`).toBe(auditCalls.length);
+      }
+
+      // The corpus-wide request-derived detector must find nothing.
+      expect(findRequestDerivedSinkArguments(source), `${file}: request-derived sink`).toEqual([]);
     }
   });
 

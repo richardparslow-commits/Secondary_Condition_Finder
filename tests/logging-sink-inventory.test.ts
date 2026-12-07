@@ -97,7 +97,9 @@ describe("logging-sink inventory (B08)", () => {
     expect(importersOf("@/lib/observability/audit")).toEqual(
       [
         "src/app/api/admin/cache-clear/route.ts",
+        "src/app/api/auth/callback/route.ts",
         "src/app/api/regulatory/preflight/route.ts",
+        "src/app/va-account/oauth/[service]/[operation]/route.ts",
         "src/lib/actions/accredited-representatives.ts",
       ].sort(),
     );

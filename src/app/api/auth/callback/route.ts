@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { auditLog } from "@/lib/observability/audit";
 import {
   ACCOUNT_SESSION_SECONDS,
   ACCOUNT_TRANSACTION_COOKIE_PATH,
@@ -80,6 +81,15 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       maxAge: ACCOUNT_SESSION_SECONDS,
     });
   } catch {
+    // Content-free audit event (fixed strings only — no URL, query, code/state,
+    // cookie, or error text; the sink contract lives in
+    // tests/oauth-callback-surface-inventory.test.ts) so a failed
+    // exchange is operator-visible instead of only a redirect notice.
+    auditLog("account-oauth-callback-failure", {
+      status: "failure",
+      route: "/api/auth/callback",
+      outcome: "exchange-failed",
+    });
     response = NextResponse.redirect(new URL(FAILURE_PATH, config.appOrigin), {
       status: 303,
       headers: PRIVATE,

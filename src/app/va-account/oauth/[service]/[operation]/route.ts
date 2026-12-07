@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { auditLog } from "@/lib/observability/audit";
 import {
   ACCOUNT_SESSION_SECONDS, ACCOUNT_TRANSACTION_COOKIE_PATH, ACCOUNT_TRANSACTION_SECONDS, accountCookieName,
   accountCookieSecure, accountTransactionCookieName, isSameOriginAccountPost,
@@ -72,7 +73,18 @@ export async function POST(request: NextRequest, args: Context) {
     response.cookies.set(accountCookieName(config.service), "", { path: "/va-account", maxAge: 0 });
     response.cookies.set(accountTransactionCookieName(config.service), "", { path: ACCOUNT_TRANSACTION_COOKIE_PATH, maxAge: 0 });
     return response;
-  } catch { return notice(config.appOrigin, "unavailable"); }
+  } catch {
+    // Content-free audit event (fixed strings only — no URL, query, code/state,
+    // cookie, or error text; the sink contract lives in
+    // tests/oauth-callback-surface-inventory.test.ts) so a failed
+    // start/disconnect is operator-visible instead of only a redirect notice.
+    auditLog("account-oauth-flow-failure", {
+      status: "failure",
+      route: "/va-account/oauth",
+      outcome: "operation-failed",
+    });
+    return notice(config.appOrigin, "unavailable");
+  }
 }
 
 export async function GET(request: NextRequest, args: Context) {
@@ -98,7 +110,17 @@ export async function GET(request: NextRequest, args: Context) {
         path: "/va-account", maxAge: ACCOUNT_SESSION_SECONDS,
       });
     }
-  } catch { response = notice(config.appOrigin, "connection-failed"); }
+  } catch {
+    // Content-free audit event (see the POST catch above): the exchange failed
+    // for a reason the route deliberately never captures — state mismatch,
+    // replay, or a provider error — with a fixed category only.
+    auditLog("account-oauth-callback-failure", {
+      status: "failure",
+      route: "/va-account/oauth",
+      outcome: "exchange-failed",
+    });
+    response = notice(config.appOrigin, "connection-failed");
+  }
   response.cookies.set(accountTransactionCookieName(config.service), "", { path: ACCOUNT_TRANSACTION_COOKIE_PATH, maxAge: 0 });
   return response;
 }

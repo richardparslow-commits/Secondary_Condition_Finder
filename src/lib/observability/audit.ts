@@ -17,7 +17,14 @@ export type AuditAction =
   | "regulatory-preflight-unauthorized"
   | "accredited-rep-search"
   | "admin-cache-clear-triggered"
-  | "admin-cache-clear-unauthorized";
+  | "admin-cache-clear-unauthorized"
+  | "admin-cache-clear-invalid-request"
+  // Sandbox account flow failures (H-02 posture): the callback routes may emit
+  // these and nothing else — fixed strings only, never a URL, query string,
+  // code/state, cookie, or upstream document (pinned by
+  // tests/oauth-callback-surface-inventory.test.ts).
+  | "account-oauth-flow-failure"
+  | "account-oauth-callback-failure";
 
 export interface AuditFields {
   action: AuditAction;

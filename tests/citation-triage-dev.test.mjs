@@ -62,7 +62,7 @@ test("manifest validation and row projection preserve PubMed and Europe PMC flag
   const manifest = {
     schemaVersion: 1, checkedAt: "2026-12-07T00:00:00.000Z",
     runId: "123e4567-e89b-42d3-a456-426614174000",
-    inventory: { uniqueUrlCount: 1 }, records: [row],
+    inventory: { uniqueUrlCount: 1, inventorySha256: "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945" }, references: [], records: [row],
   };
   assert.equal(validateManifest(manifest), manifest);
   const projected = recordRows(manifest)[0];
