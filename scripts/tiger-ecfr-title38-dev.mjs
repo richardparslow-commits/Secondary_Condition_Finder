@@ -5,6 +5,7 @@ import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
+import { dateWithinWindow } from "./lib/ecfr-title38-collect.mjs";
 
 const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
@@ -90,7 +91,7 @@ export function statements() {
       if_not_exists => TRUE
     )`,
     `CREATE OR REPLACE VIEW ${SCHEMA}.latest_section_status AS
-      SELECT DISTINCT ON (section_probe_runs.part, section_probe_runs.section_id)
+      SELECT DISTINCT ON (section_probe_runs.part, section_probe_runs.section_id COLLATE "C")
         section_probe_runs.part, section_probe_runs.section_id, section_probe_runs.checked_at,
         section_probe_runs.run_id, section_probe_runs.title_up_to_date_as_of,
         section_probe_runs.title_latest_amended_on, section_probe_runs.subpart,
@@ -168,6 +169,7 @@ export function statements() {
 export function validateManifest(doc) {
   assert.equal(doc.schemaVersion, 1);
   assert.ok(Number.isFinite(Date.parse(doc.checkedAt)));
+  assert.ok(Number.isInteger(doc.lookbackDays) && doc.lookbackDays >= 1 && doc.lookbackDays <= 365);
   assert.match(doc.runId, /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
   assert.match(doc.inventory?.inventorySha256 ?? "", /^[a-f0-9]{64}$/);
   assert.equal(doc.inventory.inventorySha256, hashObject(doc.inventory.references));
@@ -192,7 +194,7 @@ export function validateManifest(doc) {
     assert.ok(Number.isInteger(row.versionCount) && row.versionCount >= 0);
     assert.ok(Number.isInteger(row.correctionCount) && row.correctionCount >= 0);
     if (row.contentSha256 != null) assert.match(row.contentSha256, /^[a-f0-9]{64}$/);
-    assert.equal(row.recentlyAmended, row.amendmentDate ? row.recentlyAmended : false);
+    assert.equal(row.recentlyAmended, dateWithinWindow(row.amendmentDate, doc.title38.upToDateAsOf, doc.lookbackDays));
     assert.equal(row.needsReview,
       (row.isKbReferenced && (row.recentlyAmended || row.removed || row.correctionCount > 0)) ||
       (!row.contentSha256 && !row.removed), "needsReview is inconsistent with manifest flags");

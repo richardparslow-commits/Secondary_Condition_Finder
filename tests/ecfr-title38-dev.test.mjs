@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import {
   buildManifest,
   collapseVersions,
+  dateWithinWindow,
   extractCfrReferences,
   extractDiagnosticCodes,
   normalizeXmlSection,
@@ -42,6 +44,13 @@ test("collapses eCFR content versions to the newest revision per section", () =>
   assert.equal(latest.has("4.130"), false);
 });
 
+test("applies the amendment lookback window against the source currency date", () => {
+  assert.equal(dateWithinWindow("2026-11-20", "2026-12-03", 30), true);
+  assert.equal(dateWithinWindow("2026-11-02", "2026-12-03", 30), false);
+  assert.equal(dateWithinWindow("2026-12-04", "2026-12-03", 30), false);
+  assert.equal(dateWithinWindow(null, "2026-12-03", 30), false);
+});
+
 test("hashes DIV8 and DIV9 content independent of formatting and extracts Part 4 codes", () => {
   const one = '<DIV8 N="4.71a" TYPE="SECTION"><HEAD>Diagnostic Code 5237</HEAD><P>Text</P></DIV8>';
   const two = '<DIV8   TYPE="SECTION" N="4.71a">\n <HEAD>Diagnostic   Code 5237</HEAD>\n<P>Text</P>\n</DIV8>';
@@ -75,6 +84,7 @@ test("hypertable DDL keeps time-key, retention, post-commit refresh, and append-
   assert.match(sql, /INTERVAL '730 days'/i);
   assert.match(sql, /SECURITY DEFINER/i);
   assert.match(sql, /recent_part34_changes/i);
+  assert.match(sql, /DISTINCT ON \(section_probe_runs\.part, section_probe_runs\.section_id COLLATE "C"\)/i);
   assert.match(sql, /GRANT SELECT, INSERT ON scf_ecfr_title38_dev\.section_probe_runs/i);
   assert.doesNotMatch(sql, /GRANT\s+(?:ALL|UPDATE|DELETE)[^;]*section_probe_runs/i);
   assert.match(sql, /ORDER BY section_probe_runs\.part, section_probe_runs\.section_id COLLATE "C"/i);
@@ -112,4 +122,12 @@ test("manifest validation, post-commit refresh, row projection, and tamper detec
   const changed = structuredClone(doc);
   changed.records[0].heading = "tampered";
   assert.throws(() => validateManifest(changed), /record metadata hash mismatch/);
+});
+
+test("workflow gives the human handoff issue scope write access and keeps probes on main", async () => {
+  const yaml = await readFile(new URL("../.github/workflows/ecfr-title38-dev.yml", import.meta.url), "utf8");
+  assert.match(yaml, /track-ecfr:[\s\S]*?permissions:[\s\S]*?issues:\s*write/);
+  assert.match(yaml, /collect-and-verify:[\s\S]*?if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'/);
+  assert.match(yaml, /cron: "17 6 \* \* 2,5"/);
+  assert.match(yaml, /No section text or personal information is included/);
 });
