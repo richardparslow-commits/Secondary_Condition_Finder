@@ -136,9 +136,9 @@ with that response. Do not record a candidate against the old verification date.
 
 ## 3. P0 — ratchet denominator and residual-risk decision
 
-**Decision requested:** is it acceptable to change the gate from a maximum of
-383 total verified uses without digests to a maximum of **4 uses lacking either
-a real digest or an approved, current exemption**?
+**Decision requested:** is it acceptable to add a maximum of **4 verified uses
+lacking either a real digest or an approved, current exemption**, while retaining
+the independent measured-class register and five-use digest-eligible backlog ratchet?
 
 This is a **policy/denominator change**, not a measured increase in coverage or
 retirement of 394 digests. E1–E3 are proposed standing source-class policies:
