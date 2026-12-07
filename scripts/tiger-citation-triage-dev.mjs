@@ -63,7 +63,7 @@ export function statements() {
       SELECT time_bucket('7 days', checked_at) AS week_bucket,
         COUNT(DISTINCT pmid) AS distinct_pmids_checked,
         COUNT(*) FILTER (WHERE pubmed_retracted OR COALESCE(epmc_retracted, FALSE)) AS retracted_hits,
-        COUNT(*) FILTER (WHERE disagreement OR needs_review) AS source_disagreements,
+        COUNT(*) FILTER (WHERE disagreement) AS source_disagreements,
         COUNT(*) FILTER (WHERE NOT pubmed_found) AS missing_pmids,
         COUNT(*) FILTER (WHERE epmc_open_access AND epmc_has_fulltext) AS open_access_fulltext_hits
       FROM ${SCHEMA}.pubmed_probe_runs
@@ -129,7 +129,7 @@ function validateManifest(manifest) {
     assert.match(row.metadataSha256, /^[a-f0-9]{64}$/);
     assert.ok(Array.isArray(row.pubTypes));
     assert.ok(Number.isInteger(row.pubYear) || row.pubYear === null);
-    assert.equal(row.needsReview, !row.pubmedFound || !row.epmcFound || row.disagreement);
+    assert.equal(row.needsReview, !row.pubmedFound || !row.epmcFound || row.epmcRetracted === null || row.disagreement);
   }
   return manifest;
 }
