@@ -14,8 +14,14 @@ const PUBMED_BATCH = 200;
 const USER_AGENT = "SecondaryConditionFinderCitationTriage/1.0 (public metadata verification)";
 const NCBI_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 const EPMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
-const canonical = (value) => JSON.stringify(value, Object.keys(value ?? {}).sort());
 const sha256 = (value) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
+function stableRunId(value) {
+  const bytes = createHash("sha256").update(value).digest().subarray(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString("hex");
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
 
 function normalizedUrl(raw) {
   try {
@@ -114,20 +120,33 @@ async function fetchPubmed(pmids) {
   return output;
 }
 
-async function fetchEuropePmc(pmids) {
-  const output = new Map();
-  for (let offset = 0; offset < pmids.length; offset += PUBMED_BATCH) {
-    const batch = pmids.slice(offset, offset + PUBMED_BATCH);
-    const query = `SRC:MED AND (${batch.map((pmid) => `EXT_ID:${pmid}`).join(" OR ")})`;
+async function fetchEuropePmc(pmids, dois) {
+  const byPmid = new Map();
+  const byDoi = new Map();
+  const batches = [
+    ...Array.from({ length: Math.ceil(pmids.length / PUBMED_BATCH) }, (_, i) => ({
+      kind: "pmid", ids: pmids.slice(i * PUBMED_BATCH, (i + 1) * PUBMED_BATCH),
+    })),
+    ...Array.from({ length: Math.ceil(dois.length / PUBMED_BATCH) }, (_, i) => ({
+      kind: "doi", ids: dois.slice(i * PUBMED_BATCH, (i + 1) * PUBMED_BATCH),
+    })),
+  ];
+  for (const batch of batches) {
+    const terms = batch.kind === "pmid"
+      ? batch.ids.map((pmid) => `EXT_ID:${pmid}`)
+      : batch.ids.map((doi) => `DOI:${doi}`);
+    const query = `SRC:MED AND (${terms.join(" OR ")})`;
     const params = new URLSearchParams({ query, format: "json", resultType: "core", pageSize: String(PUBMED_BATCH) });
     const payload = await fetchJson(`${EPMC_BASE}?${params}`);
     for (const item of payload?.resultList?.result ?? []) {
       const pmid = String(item.pmid ?? (item.source === "MED" ? item.id : ""));
-      if (pmid) output.set(pmid, item);
+      const doi = String(item.doi ?? "").toLowerCase();
+      if (pmid) byPmid.set(pmid, item);
+      if (doi) byDoi.set(doi, item);
     }
     await delay(250);
   }
-  return output;
+  return { byPmid, byDoi };
 }
 
 function publicationTypes(summary) {
@@ -141,13 +160,20 @@ function retractionFlag(types) {
 
 export async function collect({ directory = KB_DIR, checkedAt = new Date().toISOString() } = {}) {
   const inventory = await inventoryKnowledgeBase(directory);
-  const [pubmed, epmc] = await Promise.all([
-    fetchPubmed(inventory.pmids),
-    fetchEuropePmc(inventory.pmids),
-  ]);
-  const records = inventory.pmids.map((pmid) => {
+  const epmc = await fetchEuropePmc(inventory.pmids, inventory.dois);
+  const doiResolvedPmids = [...new Set([...epmc.byDoi.values()]
+    .map((item) => String(item.pmid ?? (item.source === "MED" ? item.id : "")))
+    .filter((pmid) => /^\\d{4,9}$/.test(pmid)))];
+  const queriedPmids = [...new Set([...inventory.pmids, ...doiResolvedPmids])]
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const pubmed = await fetchPubmed(queriedPmids);
+  for (const item of epmc.byDoi.values()) {
+    const pmid = String(item.pmid ?? (item.source === "MED" ? item.id : ""));
+    if (pmid && !epmc.byPmid.has(pmid)) epmc.byPmid.set(pmid, item);
+  }
+  const records = queriedPmids.map((pmid) => {
     const p = pubmed.get(pmid);
-    const e = epmc.get(pmid);
+    const e = epmc.byPmid.get(pmid);
     const pubTypes = publicationTypes(p);
     const pubmedRetracted = retractionFlag(pubTypes);
     const epmcRetracted = e ? String(e.isRetracted ?? "").toUpperCase() === "Y" : null;
@@ -180,15 +206,18 @@ export async function collect({ directory = KB_DIR, checkedAt = new Date().toISO
   const run = {
     schemaVersion: 1,
     checkedAt,
-    runId: randomUUID(),
+    runId: stableRunId(`${inventory.inventorySha256}|${checkedAt}`),
     source: "NCBI PubMed esummary + Europe PMC REST",
     inventory: {
       knowledgeBaseFileCount: inventory.knowledgeBaseFileCount,
       uniqueUrlCount: inventory.uniqueUrlCount,
-      pmidCount: inventory.pmidCount,
+      pmidCount: queriedPmids.length,
+      directPmidCount: inventory.pmidCount,
+      doiResolvedPmidCount: doiResolvedPmids.length,
+      unresolvedDoiCount: Math.max(0, inventory.doiCount - epmc.byDoi.size),
       doiCount: inventory.doiCount,
       inventorySha256: inventory.inventorySha256,
-      doiLookupStatus: "DOI inventory recorded; PubMed PMIDs are the current queried cohort",
+      doiLookupStatus: "Europe PMC DOI lookup completed; resolved PMIDs included in PubMed ESummary cohort",
     },
     references: inventory.references,
     records,
