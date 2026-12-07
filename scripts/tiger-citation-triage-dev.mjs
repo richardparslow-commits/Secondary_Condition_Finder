@@ -5,6 +5,7 @@
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { Client } from "pg";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 import { parseDevConnection } from "./automation/tiger-evidence-dev.mjs";
@@ -13,6 +14,12 @@ const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA = "scf_citation_triage_dev";
 const WRITER = "scf_evidence_ci_writer";
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value && typeof value === "object") return "{" + Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
+  return JSON.stringify(value);
+}
+const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
 export function assertDevAdmin(service, conn) {
   assert.equal(service, SERVICE);
@@ -33,6 +40,7 @@ export function statements() {
       run_id UUID NOT NULL,
       http_status SMALLINT NOT NULL,
       pubmed_found BOOLEAN NOT NULL,
+      epmc_found BOOLEAN NOT NULL DEFAULT FALSE,
       pub_types TEXT[] NOT NULL DEFAULT '{}',
       pubmed_retracted BOOLEAN NOT NULL DEFAULT FALSE,
       epmc_retracted BOOLEAN,
@@ -78,7 +86,7 @@ export function statements() {
     )`,
     `CREATE OR REPLACE VIEW ${SCHEMA}.latest_citation_status AS
       SELECT DISTINCT ON (pmid) pmid, checked_at, run_id, pubmed_found,
-        pubmed_retracted, epmc_retracted, disagreement, needs_review,
+        pubmed_retracted, epmc_found, epmc_retracted, disagreement, needs_review,
         epmc_open_access, epmc_has_text_mined_terms, epmc_in_epmc,
         epmc_has_fulltext, epmc_fulltext_url, pub_types, title, journal, pub_year
       FROM ${SCHEMA}.pubmed_probe_runs
@@ -120,6 +128,9 @@ function validateManifest(manifest) {
   assert.equal(manifest.schemaVersion, 1);
   assert.match(manifest.runId, /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
   assert.ok(Number.isFinite(Date.parse(manifest.checkedAt)));
+  assert.ok(Array.isArray(manifest.references));
+  assert.match(manifest.inventory.inventorySha256, /^[a-f0-9]{64}$/);
+  assert.equal(manifest.inventory.inventorySha256, sha256(canonical(manifest.references)));
   assert.ok(Array.isArray(manifest.records) && manifest.records.length > 0);
   const seen = new Set();
   for (const row of manifest.records) {
@@ -127,6 +138,8 @@ function validateManifest(manifest) {
     assert.ok(!seen.has(String(row.pmid)), "manifest contains duplicate PMIDs");
     seen.add(String(row.pmid));
     assert.match(row.metadataSha256, /^[a-f0-9]{64}$/);
+    const metadata = Object.fromEntries(Object.entries(row).filter(([key]) => key !== "metadataSha256"));
+    assert.equal(row.metadataSha256, sha256(canonical(metadata)), "record metadata hash mismatch");
     assert.ok(Array.isArray(row.pubTypes));
     assert.ok(Number.isInteger(row.pubYear) || row.pubYear === null);
     assert.equal(row.needsReview, !row.pubmedFound || !row.epmcFound || row.epmcRetracted === null || row.disagreement);
@@ -141,6 +154,7 @@ function recordRows(manifest) {
     run_id: manifest.runId,
     http_status: 200,
     pubmed_found: row.pubmedFound,
+    epmc_found: row.epmcFound,
     pub_types: row.pubTypes,
     pubmed_retracted: row.pubmedRetracted,
     epmc_retracted: row.epmcRetracted,
@@ -196,7 +210,7 @@ async function setupSchema(db) {
 async function applyManifest(db, manifest) {
   const columns = [
     ["checked_at", "timestamptz"], ["pmid", "bigint"], ["run_id", "uuid"],
-    ["http_status", "smallint"], ["pubmed_found", "boolean"], ["pub_types", "text[]"],
+    ["http_status", "smallint"], ["pubmed_found", "boolean"], ["epmc_found", "boolean"], ["pub_types", "text[]"],
     ["pubmed_retracted", "boolean"], ["epmc_retracted", "boolean"],
     ["epmc_open_access", "boolean"], ["epmc_has_text_mined_terms", "boolean"],
     ["epmc_in_epmc", "boolean"], ["epmc_has_fulltext", "boolean"],
