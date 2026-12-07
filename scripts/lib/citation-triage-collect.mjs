@@ -205,7 +205,7 @@ function epmcRetractionFlag(record) {
   const comments = Array.isArray(rawComments)
     ? rawComments
     : rawComments ? [rawComments] : [];
-  if (comments.some((c) => /^retractions+(?:in|of)$/i.test(String(c?.type ?? "").trim()))) {
+  if (comments.some((c) => /^retraction\s+(?:in|of)$/i.test(String(c?.type ?? "").trim()))) {
     return true;
   }
   if (pubTypes.length > 0) return false;
