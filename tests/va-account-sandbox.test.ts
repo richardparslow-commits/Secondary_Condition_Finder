@@ -175,6 +175,12 @@ describe("read-only veteran data", () => {
     expect(ratingSummarySchema.parse({ data: { attributes: { combined_disability_rating: null, combined_effective_date: null, legal_effective_date: null, individual_ratings: null } } }).combined_disability_rating).toBeNull();
     expect(ratingSummarySchema.safeParse({ data: { attributes: { combined_disability_rating: 101 } } }).success).toBe(false);
     expect(claimStatusesSchema.parse({ data: [{ id: "PRIVATE_CLAIM_ID", attributes: { claim_type: "Compensation", date_filed: "2020-01-01", status: "Complete", open: false, evss_id: 42 } }] })).toEqual([{ claim_type: "Compensation", date_filed: "2020-01-01", status: "Complete", open: false }]);
+    // Claims v1 stage labels are not a fixed enum: an unknown stage label and a
+    // missing filed date still parse, so a newer VA response degrades to a
+    // "not reported" row instead of failing the whole read.
+    expect(claimStatusesSchema.parse({ data: [{ attributes: { claim_type: "Compensation", status: "Awaiting decision", open: true } }] })).toEqual([{ claim_type: "Compensation", status: "Awaiting decision", open: true }]);
+    // Structural claims are still required: attributes with no type or open flag
+    // are not a claim and are rejected.
     expect(claimStatusesSchema.safeParse({ data: [{ attributes: { status: "invented" } }] }).success).toBe(false);
   });
   it.each([403, 429, 500, 503])("handles HTTP %i without a token refresh or upstream exposure", async (status) => {

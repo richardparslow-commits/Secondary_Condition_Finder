@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 
 import { isDistributedRuntime } from "@/lib/runtime-deployment";
 import { openSessionPayload, sealSessionPayload } from "@/lib/workflow-session-crypto";
@@ -93,9 +93,23 @@ export async function boundedAccountJson(response: Response, maxBytes: number): 
 }
 
 class SharedAccountStore implements AccountStore {
-  private observed = new Map<string, string>();
   constructor(private url: string, private token: string, private secret: string) {}
   private key(key: string) { return `va:account:sandbox:${key}`; }
+  // A cleartext HMAC of the plaintext payload (keyed on the session secret) is
+  // stored ahead of the sealed payload. Compare-and-swap compares this token
+  // against whatever the store currently holds, so a refresh that began on one
+  // instance stays correct when the follow-up write lands on another instance —
+  // no process-local record of "the last value this instance read" is required.
+  private casToken(value: unknown): string {
+    return createHmac("sha256", this.secret).update(JSON.stringify(value)).digest("base64url");
+  }
+  private encode(value: unknown, ttlSeconds: number): string {
+    return `${this.casToken(value)}::${sealSessionPayload(value, this.secret, { maxAgeSeconds: ttlSeconds })}`;
+  }
+  private decode(stored: string): string | null {
+    const separator = stored.indexOf("::");
+    return separator < 0 ? null : stored.slice(separator + 2);
+  }
   private async command(command: unknown[]): Promise<{ success: boolean; result: unknown }> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 750);
@@ -115,17 +129,17 @@ class SharedAccountStore implements AccountStore {
     } finally { clearTimeout(timer); }
   }
   async put(key: string, value: unknown, ttlSeconds: number) {
-    const sealed = sealSessionPayload(value, this.secret, { maxAgeSeconds: ttlSeconds });
-    const reply = await this.command(["SET", this.key(key), sealed, "NX", "EX", String(ttlSeconds)]);
+    const reply = await this.command(["SET", this.key(key), this.encode(value, ttlSeconds), "NX", "EX", String(ttlSeconds)]);
     return reply.success && reply.result === "OK";
   }
   async readOutcome(key: string): Promise<AccountReadOutcome> {
     const reply = await this.command(["GET", this.key(key)]);
     if (!reply.success) return { status: "unavailable" };
     if (typeof reply.result !== "string") return { status: "missing" };
-    const opened = openSessionPayload(reply.result, this.secret);
+    const sealed = this.decode(reply.result);
+    if (sealed === null) return { status: "missing" };
+    const opened = openSessionPayload(sealed, this.secret);
     if (opened === null) return { status: "missing" };
-    this.observed.set(key, reply.result);
     return { status: "found", value: opened };
   }
   async read(key: string) {
@@ -135,15 +149,19 @@ class SharedAccountStore implements AccountStore {
   async consume(key: string) {
     // GETDEL is atomic: concurrent/replayed callbacks cannot both redeem.
     const reply = await this.command(["GETDEL", this.key(key)]);
-    return reply.success && typeof reply.result === "string" ? openSessionPayload(reply.result, this.secret) : null;
+    if (!reply.success || typeof reply.result !== "string") return null;
+    const sealed = this.decode(reply.result);
+    return sealed === null ? null : openSessionPayload(sealed, this.secret);
   }
   async replace(key: string, expected: unknown, value: unknown, ttlSeconds: number) {
-    const sealedExpected = this.observed.get(key);
-    this.observed.delete(key);
-    if (!sealedExpected || JSON.stringify(openSessionPayload(sealedExpected, this.secret)) !== JSON.stringify(expected)) return false;
-    const sealed = sealSessionPayload(value, this.secret, { maxAgeSeconds: ttlSeconds });
-    const script = "if redis.call('GET', KEYS[1]) == ARGV[1] then redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3]); return 1 else return 0 end";
-    const reply = await this.command(["EVAL", script, "1", this.key(key), sealedExpected, sealed, String(ttlSeconds)]);
+    // Store-level CAS: the script compares the stored content token against the
+    // token for the value this caller believes is current, then swaps in a single
+    // atomic EVAL. A refresh completed on another instance changes the stored
+    // token first, so a stale writer fails closed instead of resurrecting it.
+    const expectedToken = this.casToken(expected);
+    const encoded = this.encode(value, ttlSeconds);
+    const script = "local current = redis.call('GET', KEYS[1]) if current == false then return 0 end local separator = string.find(current, '::', 1, true) if not separator then return 0 end if string.sub(current, 1, separator - 1) == ARGV[1] then redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3]) return 1 end return 0";
+    const reply = await this.command(["EVAL", script, "1", this.key(key), expectedToken, encoded, String(ttlSeconds)]);
     return reply.success && reply.result === 1;
   }
   async remove(key: string) {

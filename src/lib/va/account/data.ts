@@ -28,8 +28,12 @@ export const claimStatusesSchema = z.object({
   data: z.array(z.object({
     attributes: z.object({
       claim_type: z.string().min(1).max(100),
-      date_filed: date,
-      status: z.enum(["Claim received", "Initial review", "Evidence gathering, review, and decision", "Preparation for notification", "Complete"]),
+      // Claims v1 stage labels and filed dates are not guaranteed across VistA
+      // vs. EHR sources: an unknown stage label parses as its own string, and a
+      // missing filed date parses as null/absent, so a newer response degrades to
+      // a "not reported" row rather than failing the whole read.
+      date_filed: date.nullable().optional(),
+      status: z.string().min(1).max(120),
       open: z.boolean(),
     }),
   })).max(200),
