@@ -109,7 +109,12 @@
     "citation-triage:setup:dev": "node scripts/tiger-citation-triage-dev.mjs setup --dev-write",
     "citation-triage:apply:dev": "node scripts/tiger-citation-triage-dev.mjs apply --dev-write",
     "citation-triage:verify:dev": "node scripts/tiger-citation-triage-dev.mjs verify",
-    "citation-triage:test:dev": "node --test tests/citation-triage-dev.test.mjs"
+    "citation-triage:test:dev": "node --test tests/citation-triage-dev.test.mjs",
+    "ecfr-title38:collect:dev": "node scripts/lib/ecfr-title38-collect.mjs",
+    "ecfr-title38:setup:dev": "node scripts/tiger-ecfr-title38-dev.mjs setup --dev-write",
+    "ecfr-title38:apply:dev": "node scripts/tiger-ecfr-title38-dev.mjs apply --dev-write",
+    "ecfr-title38:verify:dev": "node scripts/tiger-ecfr-title38-dev.mjs verify",
+    "ecfr-title38:test:dev": "node --test tests/ecfr-title38-dev.test.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",
