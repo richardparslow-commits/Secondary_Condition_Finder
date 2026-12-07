@@ -258,7 +258,7 @@ async function verifyManifest(db, manifest) {
     const actual = await db.query(
       `SELECT pmid::text AS pmid, metadata_sha256 AS "metadataSha256"
        FROM ${SCHEMA}.pubmed_probe_runs
-       WHERE run_id = $1::uuid ORDER BY pmid`,
+       WHERE run_id = $1::uuid ORDER BY pubmed_probe_runs.pmid`,
       [manifest.runId],
     );
     const expected = recordRows(manifest).map((row) => ({
