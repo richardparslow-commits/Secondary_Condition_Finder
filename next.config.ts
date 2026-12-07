@@ -127,6 +127,23 @@ export const STATIC_ASSET_CACHE_SOURCES = [
   "/pdf.worker.min.mjs",
 ] as const;
 
+/**
+ * Cache policy for the generated client corpus (`/kb/client-corpus.json`).
+ *
+ * The corpus URL is unversioned while its bytes change with every authoring
+ * deploy (`prebuild` regenerates it from `data/knowledge-base/`), so a CDN or
+ * browser entry that outlives the deploy would pair a stale published-mapping
+ * set with the new page bundle — the same stale-artifact shape the worker
+ * assets guard above exists to prevent. Five minutes bounds the window on both
+ * hosts: this value is mirrored in `public/_headers` for the Sites assets
+ * binding, and `tests/static-asset-delivery.test.ts` pins both copies.
+ * `immutable` is refused for the same reason as the worker assets.
+ */
+export const CLIENT_CORPUS_CACHE_CONTROL = "public,max-age=300,must-revalidate";
+
+/** The corpus path, kept as a constant so the two hosts pin one string. */
+export const CLIENT_CORPUS_SOURCE = "/kb/client-corpus.json";
+
 const isAzureStaticWebAppsBuild = process.env.AZURE_STATIC_WEB_APPS_BUILD === "1";
 
 /**
@@ -168,6 +185,16 @@ function retiredDataTracingExcludes(): string[] {
 const nextConfig: NextConfig = {
   ...(isAzureStaticWebAppsBuild ? { output: "standalone" as const } : {}),
   reactStrictMode: true,
+  /**
+   * Pin the Turbopack root to the project directory.
+   *
+   * Next.js 16 infers the Turbopack root from lockfile/workspace boundaries
+   * and emits a root-inference advisory when it has to guess. Pinning it here
+   * is also a correctness guard: if this repo is ever cloned inside a parent
+   * workspace, module resolution must stay scoped to this project's own
+   * `package-lock.json`, not the parent's.
+   */
+  turbopack: { root: process.cwd() },
   // Do not advertise the exact Next.js version on every response.
   poweredByHeader: false,
   /**
@@ -257,6 +284,10 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Cache-Control", value: STATIC_ASSET_CACHE_CONTROL }],
       })),
+      {
+        source: CLIENT_CORPUS_SOURCE,
+        headers: [{ key: "Cache-Control", value: CLIENT_CORPUS_CACHE_CONTROL }],
+      },
       {
         source: crossOriginIsolationSource(),
         headers: crossOriginIsolationHeaders,

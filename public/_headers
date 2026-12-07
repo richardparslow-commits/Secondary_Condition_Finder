@@ -39,3 +39,16 @@
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public,max-age=3600,must-revalidate
+
+# Generated authored corpus (/kb/client-corpus.json).
+#
+# The URL is fixed while the bytes change with every authoring deploy — the
+# `prebuild` step regenerates the corpus from `data/knowledge-base/` — so a
+# cache entry that outlives a deploy would pair a stale published-mapping set
+# with the new page bundle. Five minutes bounds that window; `must-revalidate`
+# forbids serving the corpus after it closes, and `immutable` is refused for
+# the same reason as the unversioned worker assets above. The identical policy
+# is emitted by next.config.ts `headers()` for Node hosts;
+# tests/static-asset-delivery.test.ts pins both copies.
+/kb/client-corpus.json
+  Cache-Control: public,max-age=300,must-revalidate

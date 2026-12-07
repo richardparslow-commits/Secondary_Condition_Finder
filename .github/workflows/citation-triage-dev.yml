@@ -48,3 +48,121 @@ jobs:
           path: ${{ runner.temp }}/citation-triage-manifest.json
           if-no-files-found: ignore
           retention-days: 30
+
+  track-triage:
+    needs: collect-and-verify
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download triage manifest artifact
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: citation-triage-${{ github.run_id }}
+      - name: Maintain citation triage tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.collect-and-verify.result }}
+        run: |
+          set -o pipefail
+          node --input-type=module - <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const title = "Citation triage DEV flagged — review required";
+          const marker = "<!-- citation-triage-dev -->";
+          const outcome = process.env.PROBE_RESULT || "unknown";
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+
+          let manifest = null;
+          try {
+            manifest = JSON.parse(readFileSync("citation-triage-manifest.json", "utf8"));
+          } catch {
+            manifest = null;
+          }
+
+          const records = Array.isArray(manifest?.records) ? manifest.records : [];
+          const retracted = records.filter((r) => r.pubmedRetracted || r.epmcRetracted);
+          const disagreements = records.filter((r) => r.disagreement);
+          const openAccessCount = records.filter((r) => r.epmcOpenAccess).length;
+          const hasFlags = retracted.length > 0 || disagreements.length > 0;
+          const probeFailed = outcome !== "success";
+
+          const existingRaw = gh([
+            "issue", "list", "--state", "open",
+            "--search", `${title} in:title`,
+            "--json", "number,title",
+          ]).trim();
+          const matches = JSON.parse(existingRaw || "[]").filter((i) => i.title === title);
+
+          if (!probeFailed && !hasFlags) {
+            if (matches.length > 0) {
+              const greenBody = [
+                marker,
+                "The scheduled Citation Triage DEV probe succeeded with zero retracted or disagreed PMIDs.",
+                "",
+                "| metric | count |",
+                "| --- | --- |",
+                `| total PMIDs probed | ${records.length} |`,
+                "| retracted (PubMed or EPMC) | 0 |",
+                "| disagreements (PubMed vs EPMC) | 0 |",
+                `| open access full text available | ${openAccessCount} |`,
+                "",
+                `Run: ${runUrl}`,
+              ].join("\n");
+              gh(["issue", "edit", String(matches[0].number), "--body", greenBody]);
+              gh([
+                "issue", "close", String(matches[0].number),
+                "--reason", "completed",
+                "--comment", "Closing automatically: Citation Triage DEV probe is green with zero flagged PMIDs.",
+              ]);
+              console.log(`Closed tracking issue #${matches[0].number}`);
+            } else {
+              console.log("Probe green with zero flags; no tracking issue change.");
+            }
+            process.exit(0);
+          }
+
+          const formatList = (items) =>
+            items.length > 0
+              ? items.slice(0, 10).map(
+                  (r) => `- PMID \`${r.pmid}\` (PubMed retracted: ${Boolean(r.pubmedRetracted)}, EPMC retracted: ${r.epmcRetracted ?? "unknown"}, disagreement: ${Boolean(r.disagreement)})`
+                )
+              : ["- none"];
+
+          const alertBody = [
+            marker,
+            "The Citation Triage DEV workflow requires human review (either the probe failed or citations were flagged).",
+            "Review under `docs/citation-verification-sop.md`. This issue updates in place and closes automatically on a clean run.",
+            "",
+            "| metric | value |",
+            "| --- | --- |",
+            `| probe outcome | \`${outcome}\` |`,
+            `| total PMIDs probed | ${records.length} |`,
+            `| retracted (PubMed or EPMC) | ${retracted.length} |`,
+            `| disagreements (PubMed vs EPMC) | ${disagreements.length} |`,
+            `| open access full text available | ${openAccessCount} |`,
+            "",
+            "## Retracted citations (up to 10)",
+            ...formatList(retracted),
+            "",
+            "## Disagreements: PubMed vs EPMC (up to 10)",
+            ...formatList(disagreements),
+            "",
+            `Run: ${runUrl}`,
+          ].join("\n");
+
+          if (matches.length > 0) {
+            gh(["issue", "edit", String(matches[0].number), "--body", alertBody]);
+            console.log(`Updated tracking issue #${matches[0].number}`);
+          } else {
+            gh(["issue", "create", "--title", title, "--body", alertBody]);
+            console.log("Opened new Citation Triage DEV tracking issue.");
+          }
+          NODE

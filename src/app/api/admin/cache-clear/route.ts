@@ -11,6 +11,22 @@ import {
   bumpVaSharedCacheEpoch,
   isVaSharedCacheConfigured,
 } from "@/lib/va/reference-shared-cache";
+import { z } from "zod";
+
+/**
+ * Validates the optional `prefix` query parameter for cache-clear.
+ *
+ * Allowed characters match the cache key namespace convention used by
+ * `reference-cache-access.ts` and documented in `docs/api-specification.md`
+ * (e.g., `forms-finder:`, `va-forms`, `benefits-reference-data:`). The length
+ * cap mirrors `VA_REFERENCE_CACHE_MAX_KEY_LENGTH` (256) with a comfortable
+ * margin for a prefix-only value.
+ */
+const cacheClearPrefixSchema = z
+  .string()
+  .min(1)
+  .max(64)
+  .regex(/^[A-Za-z0-9:_./-]+$/);
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -63,7 +79,21 @@ export async function POST(request: Request) {
   }
 
   const url = new URL(request.url);
-  const prefix = url.searchParams.get("prefix") || undefined;
+  const rawPrefix = url.searchParams.get("prefix");
+  let prefix: string | undefined;
+  if (rawPrefix && rawPrefix.length > 0) {
+    const parsed = cacheClearPrefixSchema.safeParse(rawPrefix);
+    if (!parsed.success) {
+      // Content-free audit for invalid prefix (fixed category only).
+      auditLog("admin-cache-clear-invalid-request", {
+        status: "failure",
+        route: "/api/admin/cache-clear",
+        outcome: "invalid-prefix",
+      });
+      return NextResponse.json({ ok: false, error: "Invalid cache-clear prefix." }, { status: 400 });
+    }
+    prefix = parsed.data;
+  }
 
   const { cleared } = clearVaReferenceCache(prefix);
   clearVaReferenceInFlight(prefix);
