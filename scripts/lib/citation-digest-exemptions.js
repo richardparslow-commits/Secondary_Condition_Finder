@@ -120,8 +120,8 @@ function validateEntry(entry, index) {
       at("assessment.distinctBodyDigests exceeds assessment.sampleCount");
     }
     if (entry.reason === "bot-walled-body-unavailable") {
-      const allBlocked = Array.isArray(a.httpStatuses) && a.httpStatuses.length > 0 && a.httpStatuses.every((s) => Number.isInteger(s) && s >= 400);
-      if (!allBlocked) at("reason bot-walled-body-unavailable requires every observed status to be >= 400");
+      const allBlocked = Array.isArray(a.httpStatuses) && a.httpStatuses.length > 0 && a.httpStatuses.every((s) => [403, 405, 406].includes(s));
+      if (!allBlocked) at("reason bot-walled-body-unavailable requires every observed status to be >= 400 and one of the recognized bot-wall statuses (403/405/406)");
     }
     if (entry.reason === "volatile-body-per-fetch" &&
         Number.isInteger(a.sampleCount) && Number.isInteger(a.distinctBodyDigests) &&
