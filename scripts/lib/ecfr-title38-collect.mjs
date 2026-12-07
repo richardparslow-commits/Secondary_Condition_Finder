@@ -69,7 +69,7 @@ export async function inventoryReferences({ kbDir = KB_DIR, actionDir = ACTION_D
   const references = [...counts].map(([key, kbCount]) => {
     const [part, sectionId] = key.split("|");
     return { part: Number(part), sectionId, kbCount };
-  }).sort((a, b) => a.part - b.part || a.sectionId.localeCompare(b.sectionId, "en"));
+  }).sort((a, b) => a.part - b.part || (a.sectionId < b.sectionId ? -1 : a.sectionId > b.sectionId ? 1 : 0));
   return {
     knowledgeBaseFileCount: kbFiles.length,
     regulatoryActionFileCount: actionFiles.length,
@@ -145,7 +145,7 @@ export function collapseVersions(contentVersions, part) {
       sectionId,
       subpart: item.subpart ?? item.subpart_name ?? null,
       sectionType: item.type ?? item.section_type ?? "section",
-      heading: item.heading ?? item.label ?? item.title ?? null,
+      heading: item.heading ?? item.name ?? item.label ?? null,
       amendmentDate: item.amendment_date ?? null,
       issueDate: item.issue_date ?? null,
       versionCount: versions.length,
@@ -248,7 +248,8 @@ function correctionReferences(payload) {
     };
     visit(record);
     for (const { sectionId } of extractCfrReferences(JSON.stringify(record))) refs.set(sectionId, true);
-    const date = JSON.stringify(record).match(/"(?:correction_date|effective_date|publication_date|date)"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i)?.[1] ?? null;
+    const directDate = [record.error_corrected, record.correction_date, record.effective_date, record.publication_date, record.error_occurred, record.last_modified, record.date].find((v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? "")));
+    const date = directDate ?? JSON.stringify(record).match(/"(?:error_corrected|correction_date|effective_date|publication_date|error_occurred|last_modified|date)"\s*:\s*"(\d{4}-\d{2}-\d{2})"/i)?.[1] ?? null;
     for (const id of refs.keys()) {
       if (!counts.has(id)) counts.set(id, []);
       counts.get(id).push(date);
@@ -289,7 +290,8 @@ export function buildManifest({ checkedAt, title38, inventory, versionsByPart, x
     const removed = Boolean(version?.removed);
     const recentlyAmended = dateWithinWindow(amendmentDate, title38.upToDateAsOf, lookbackDays);
     const isKbReferenced = Boolean(ref);
-    const needsReview = (isKbReferenced && (recentlyAmended || removed || correction.correctionCount > 0)) || (!content?.contentSha256 && !removed);
+    const recentlyCorrected = correction.correctionCount > 0 && (!correction.latestCorrectionDate || dateWithinWindow(correction.latestCorrectionDate, title38.upToDateAsOf, lookbackDays));
+    const needsReview = (isKbReferenced && (recentlyAmended || removed || recentlyCorrected)) || (!content?.contentSha256 && !removed);
     const metadata = {
       part, sectionId,
       subpart: version?.subpart ?? null,

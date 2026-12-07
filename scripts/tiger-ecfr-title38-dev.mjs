@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 import { dateWithinWindow } from "./lib/ecfr-title38-collect.mjs";
@@ -195,8 +196,10 @@ export function validateManifest(doc) {
     assert.ok(Number.isInteger(row.correctionCount) && row.correctionCount >= 0);
     if (row.contentSha256 != null) assert.match(row.contentSha256, /^[a-f0-9]{64}$/);
     assert.equal(row.recentlyAmended, dateWithinWindow(row.amendmentDate, doc.title38.upToDateAsOf, doc.lookbackDays));
+    const recentlyCorrected = row.correctionCount > 0 &&
+      (!row.latestCorrectionDate || dateWithinWindow(row.latestCorrectionDate, doc.title38.upToDateAsOf, doc.lookbackDays));
     assert.equal(row.needsReview,
-      (row.isKbReferenced && (row.recentlyAmended || row.removed || row.correctionCount > 0)) ||
+      (row.isKbReferenced && (row.recentlyAmended || row.removed || recentlyCorrected)) ||
       (!row.contentSha256 && !row.removed), "needsReview is inconsistent with manifest flags");
   }
   return doc;
@@ -355,7 +358,7 @@ export async function verifyManifest(db, doc) {
       recentlyAmended: row.recentlyAmended,
       needsReview: row.needsReview,
       metadataSha256: row.metadataSha256,
-    })).sort((a, b) => a.part - b.part || a.sectionId.localeCompare(b.sectionId, "en"));
+    })).sort((a, b) => a.part - b.part || (a.sectionId < b.sectionId ? -1 : a.sectionId > b.sectionId ? 1 : 0));
     const normalizedRows = actual.rows.map((row) => ({
       ...row,
       checkedAt: new Date(row.checkedAt).toISOString(),
@@ -423,7 +426,7 @@ async function main(argv) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.cwd() + "/" + process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(`eCFR DEV pipeline failed: ${error.message}`);
     process.exitCode = 1;
