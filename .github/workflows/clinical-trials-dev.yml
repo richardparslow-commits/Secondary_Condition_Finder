@@ -1,0 +1,135 @@
+name: ClinicalTrials VA DoD NIH DEV
+
+# Public ClinicalTrials.gov API v2 federal study metadata only. Pull requests run
+# contract tests; database writes are limited to scheduled or manually dispatched runs on main.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/clinical-trials-dev.yml"
+      - "scripts/lib/clinical-trials-collect.mjs"
+      - "scripts/tiger-clinical-trials-dev.mjs"
+      - "tests/clinical-trials-dev.test.mjs"
+  schedule:
+    - cron: "29 7 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clinical-trials-dev
+  cancel-in-progress: false
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run ClinicalTrials.gov contract tests
+        run: npm run clinical-trials:test:dev
+
+  collect-and-verify:
+    needs: contract-tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: tiger-dev-research
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect public ClinicalTrials.gov VA/DoD/NIH metadata
+        env:
+          CLINICAL_TRIALS_MANIFEST: ${{ runner.temp }}/clinical-trials-manifest.json
+        run: node scripts/lib/clinical-trials-collect.mjs --out "$CLINICAL_TRIALS_MANIFEST"
+      - name: Apply append-only probe and verify Tiger DEV parity
+        env:
+          CLINICAL_TRIALS_MANIFEST: ${{ runner.temp }}/clinical-trials-manifest.json
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
+        run: |
+          node scripts/tiger-clinical-trials-dev.mjs apply --dev-write
+          node scripts/tiger-clinical-trials-dev.mjs verify
+      - name: Upload public ClinicalTrials.gov metadata manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clinical-trials-${{ github.run_id }}
+          path: ${{ runner.temp }}/clinical-trials-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  track-clinical-trials:
+    needs: collect-and-verify
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download ClinicalTrials.gov manifest artifact
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: clinical-trials-${{ github.run_id }}
+          path: ${{ runner.temp }}/clinical-trials-artifact
+      - name: Maintain zero-PHI ClinicalTrials.gov human-review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.collect-and-verify.result }}
+          MANIFEST_PATH: ${{ runner.temp }}/clinical-trials-artifact/clinical-trials-manifest.json
+        run: |
+          node --input-type=module - <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const title = "ClinicalTrials.gov VA/DoD/NIH DEV — human review required";
+          const marker = "<!-- clinical-trials-dev -->";
+          const outcome = process.env.PROBE_RESULT || "unknown";
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          let manifest = null;
+          try { manifest = JSON.parse(readFileSync(process.env.MANIFEST_PATH, "utf8")); } catch { manifest = null; }
+          const records = Array.isArray(manifest?.records) ? manifest.records : [];
+          const flagged = records.filter((row) => row.needsReview);
+          const prePubmed = records.filter((row) => row.reviewReasons.includes("pre-pubmed-results"));
+          const failed = outcome !== "success" || !manifest;
+          const matches = JSON.parse(gh([
+            "issue", "list", "--state", "open", "--search", `${title} in:title`,
+            "--json", "number,title",
+          ]) || "[]").filter((issue) => issue.title === title);
+          if (!failed && flagged.length === 0) {
+            if (matches.length) {
+              const body = [marker, "The scheduled ClinicalTrials.gov VA/DoD/NIH DEV probe completed with no newly resulted trials requiring review.", "",
+                `Studies checked: ${records.length}; window since ${manifest.sinceDate}. No personal information is included.`, "", `Run: ${runUrl}`].join("\n");
+              gh(["issue", "edit", String(matches[0].number), "--body", body]);
+              gh(["issue", "close", String(matches[0].number), "--reason", "completed",
+                "--comment", "Closing automatically after a clean ClinicalTrials.gov DEV probe."]);
+            }
+            process.exit(0);
+          }
+          const list = (rows) => rows.length ? rows.slice(0, 20).map((row) =>
+            `- ${row.nctId} (${row.sponsorAgency}, results ${row.resultsFirstPostDate ?? "n/a"}): ${row.reviewReasons.join(", ")}`) : ["- none"];
+          const body = [marker,
+            "The ClinicalTrials.gov VA/DoD/NIH DEV probe surfaced newly posted clinical trial results or did not complete.",
+            "This issue is maintained in place and closes after a clean probe. Only public NCT identifiers and status counts are included.", "",
+            "| metric | value |", "| --- | --- |",
+            `| probe outcome | \`${outcome}\` |`, `| studies checked | ${records.length} |`,
+            `| window since | ${manifest?.sinceDate ?? "unavailable"} |`,
+            `| newly resulted studies | ${flagged.length} |`, `| pre-PubMed results | ${prePubmed.length} |`, "",
+            "## Newly resulted review queue (up to 20 NCT IDs)", ...list(flagged), "", `Run: ${runUrl}`].join("\n");
+          if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
+          else gh(["issue", "create", "--title", title, "--body", body]);
+          NODE

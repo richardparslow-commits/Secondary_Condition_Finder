@@ -135,7 +135,12 @@
     "fda-labels:setup:dev": "node scripts/tiger-fda-labels-dev.mjs setup --dev-write",
     "fda-labels:apply:dev": "node scripts/tiger-fda-labels-dev.mjs apply --dev-write",
     "fda-labels:verify:dev": "node scripts/tiger-fda-labels-dev.mjs verify",
-    "fda-labels:test:dev": "node --test tests/fda-labels-dev.test.mjs"
+    "fda-labels:test:dev": "node --test tests/fda-labels-dev.test.mjs",
+    "clinical-trials:collect:dev": "node scripts/lib/clinical-trials-collect.mjs",
+    "clinical-trials:setup:dev": "node scripts/tiger-clinical-trials-dev.mjs setup --dev-write",
+    "clinical-trials:apply:dev": "node scripts/tiger-clinical-trials-dev.mjs apply --dev-write",
+    "clinical-trials:verify:dev": "node scripts/tiger-clinical-trials-dev.mjs verify",
+    "clinical-trials:test:dev": "node --test tests/clinical-trials-dev.test.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",
