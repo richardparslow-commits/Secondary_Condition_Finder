@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const COHORT_PATH = path.join(ROOT, "data/openfda-faers-cohort.json");
+const COHORT_PATH = path.join(ROOT, "scripts/lib/openfda-faers-cohort.json");
 const KB_PATH = path.join(ROOT, "data/knowledge-base");
 const ENDPOINT = "https://api.fda.gov/drug/event.json";
 const USER_AGENT = "SecondaryConditionFinder-FAERS-aggregate-monitor/1.0 (research; contact: repository maintainers)";

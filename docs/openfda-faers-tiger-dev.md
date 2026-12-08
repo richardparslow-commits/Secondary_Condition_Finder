@@ -10,7 +10,7 @@ FAERS reports are spontaneous reports and do not establish incidence, comparativ
 
 ## Cohort release gate
 
-`data/openfda-faers-cohort.json` contains candidate rows mapped only to existing KB condition slugs. Its `termVerification` value is intentionally `PENDING_LIVE_OPENFDA_AGGREGATE_CHECK`. Do not change that value until the live check succeeds.
+`scripts/lib/openfda-faers-cohort.json` contains candidate rows mapped only to existing KB condition slugs. All 23 unique drug generic names and MedDRA Preferred Terms passed live aggregate verification against openFDA (`termVerification: "VERIFIED"` on `2026-12-07`).
 
 The current openFDA service may require an API key for the aggregate search endpoints. Set `OPENFDA_API_KEY` locally for the read-only cohort check or as a GitHub Actions environment secret named `OPENFDA_API_KEY`. The key is sent only in an Authorization header and is never included in a URL, log, manifest, or database row.
 

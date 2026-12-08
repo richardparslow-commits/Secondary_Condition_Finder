@@ -4,7 +4,7 @@ name: openFDA FAERS DEV
 on:
   pull_request:
     paths:
-      - "data/openfda-faers-cohort.json"
+      - "scripts/lib/openfda-faers-cohort.json"
       - "scripts/lib/openfda-faers-collect.mjs"
       - "scripts/tiger-openfda-faers-dev.mjs"
       - "tests/openfda-faers-dev.test.mjs"
