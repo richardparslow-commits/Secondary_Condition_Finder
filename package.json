@@ -125,7 +125,12 @@
     "federal-register:setup:dev": "node scripts/tiger-federal-register-dev.mjs setup --dev-write",
     "federal-register:apply:dev": "node scripts/tiger-federal-register-dev.mjs apply --dev-write",
     "federal-register:verify:dev": "node scripts/tiger-federal-register-dev.mjs verify",
-    "federal-register:test:dev": "node --test tests/federal-register-dev.test.mjs"
+    "federal-register:test:dev": "node --test tests/federal-register-dev.test.mjs",
+    "rxnorm-taxonomy:collect:dev": "node scripts/lib/rxnorm-taxonomy-collect.mjs",
+    "rxnorm-taxonomy:setup:dev": "node scripts/tiger-rxnorm-taxonomy-dev.mjs setup --dev-write",
+    "rxnorm-taxonomy:apply:dev": "node scripts/tiger-rxnorm-taxonomy-dev.mjs apply --dev-write",
+    "rxnorm-taxonomy:verify:dev": "node scripts/tiger-rxnorm-taxonomy-dev.mjs verify",
+    "rxnorm-taxonomy:test:dev": "node --test tests/rxnorm-taxonomy-dev.test.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "1.10.0",
