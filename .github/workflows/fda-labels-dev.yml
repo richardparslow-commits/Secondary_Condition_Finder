@@ -1,0 +1,138 @@
+name: DailyMed and openFDA Drug Labels DEV
+
+# Public FDA Structured Product Labeling & openFDA label section digests only.
+# Pull requests run contract tests; database writes are limited to scheduled or manually dispatched runs on main.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/fda-labels-dev.yml"
+      - "scripts/lib/fda-labels-collect.mjs"
+      - "scripts/lib/openfda-faers-cohort.json"
+      - "scripts/tiger-fda-labels-dev.mjs"
+      - "tests/fda-labels-dev.test.mjs"
+  schedule:
+    - cron: "53 6 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fda-labels-dev
+  cancel-in-progress: false
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run DailyMed & openFDA Drug Labels contract tests
+        run: npm run fda-labels:test:dev
+
+  collect-and-verify:
+    needs: contract-tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: tiger-dev-research
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect public DailyMed & openFDA Drug Label metadata
+        env:
+          FDA_LABELS_MANIFEST: ${{ runner.temp }}/fda-labels-manifest.json
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: node scripts/lib/fda-labels-collect.mjs --out "$FDA_LABELS_MANIFEST"
+      - name: Apply append-only probe and verify Tiger DEV parity
+        env:
+          FDA_LABELS_MANIFEST: ${{ runner.temp }}/fda-labels-manifest.json
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
+        run: |
+          node scripts/tiger-fda-labels-dev.mjs apply --dev-write
+          node scripts/tiger-fda-labels-dev.mjs verify
+      - name: Upload public FDA labels metadata manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fda-labels-${{ github.run_id }}
+          path: ${{ runner.temp }}/fda-labels-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  track-fda-labels:
+    needs: collect-and-verify
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download FDA labels manifest artifact
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fda-labels-${{ github.run_id }}
+          path: ${{ runner.temp }}/fda-labels-artifact
+      - name: Maintain zero-PHI FDA labels human-review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.collect-and-verify.result }}
+          MANIFEST_PATH: ${{ runner.temp }}/fda-labels-artifact/fda-labels-manifest.json
+        run: |
+          node --input-type=module - <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const title = "DailyMed & openFDA Drug Labels DEV — human review required";
+          const marker = "<!-- fda-labels-dev -->";
+          const outcome = process.env.PROBE_RESULT || "unknown";
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          let manifest = null;
+          try { manifest = JSON.parse(readFileSync(process.env.MANIFEST_PATH, "utf8")); } catch { manifest = null; }
+          const records = Array.isArray(manifest?.records) ? manifest.records : [];
+          const flagged = records.filter((row) => row.needsReview);
+          const boxedHits = records.filter((row) => row.boxedWarningCohortMatch);
+          const lagHits = records.filter((row) => row.labelCurrencyLagDays > 30);
+          const failed = outcome !== "success" || !manifest;
+          const matches = JSON.parse(gh([
+            "issue", "list", "--state", "open", "--search", `${title} in:title`,
+            "--json", "number,title",
+          ]) || "[]").filter((issue) => issue.title === title);
+          if (!failed && flagged.length === 0) {
+            if (matches.length) {
+              const body = [marker, "The scheduled DailyMed & openFDA Drug Labels DEV probe completed with no review flags.", "",
+                `Cohort drugs checked: ${records.length}. No personal information is included in this issue.`, "", `Run: ${runUrl}`].join("\n");
+              gh(["issue", "edit", String(matches[0].number), "--body", body]);
+              gh(["issue", "close", String(matches[0].number), "--reason", "completed",
+                "--comment", "Closing automatically after a clean DailyMed & openFDA Drug Labels DEV probe."]);
+            }
+            process.exit(0);
+          }
+          const list = (rows) => rows.length ? rows.slice(0, 20).map((row) =>
+            `- ${row.drugGenericName} (${row.cohortDrugClass}): ${row.reviewReasons.join(", ")}`) : ["- none"];
+          const body = [marker,
+            "The DailyMed & openFDA Drug Labels DEV probe requires human review or did not complete.",
+            "This issue is maintained in place and closes after a clean probe. Only public cohort drug names and status counts are included.", "",
+            "| metric | value |", "| --- | --- |",
+            `| probe outcome | \`${outcome}\` |`, `| drugs checked | ${records.length} |`,
+            `| boxed warning cohort hits | ${boxedHits.length} |`, `| label currency lag (>30d) | ${lagHits.length} |`,
+            `| review flags | ${flagged.length} |`, "",
+            "## Review queue", ...list(flagged), "", `Run: ${runUrl}`].join("\n");
+          if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
+          else gh(["issue", "create", "--title", title, "--body", body]);
+          NODE
