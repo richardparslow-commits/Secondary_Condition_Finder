@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { canonical, sha, validate, project, schemaStatements, compare,
+import { sha, validate, project, schemaStatements, compare,
   assertDevAdmin, processCandidate } from "../scripts/automation/candidate-review-tiger-dev.mjs";
 
 const LEDGER="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
@@ -115,7 +115,7 @@ function queryMock(doc, tamper){
   const data=project(doc),calls=[];
   const db={
     calls,
-    async query(sql,params=[]){
+    async query(sql){
       calls.push(sql);
       if(sql.startsWith("SELECT source_ledger"))return {rows:[{
         source_ledger:LEDGER,source_candidate_run:doc.sourceCandidateRunSha256,
