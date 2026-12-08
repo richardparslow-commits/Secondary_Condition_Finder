@@ -12,11 +12,12 @@ const ROOT = process.cwd();
 const COHORT_PATH = join(ROOT, "scripts", "lib", "openfda-faers-cohort.json");
 const DAILYMED_API = "https://dailymed.nlm.nih.gov/dailymed/services/v2";
 const OPENFDA_LABEL_API = "https://api.fda.gov/drug/label.json";
+const HUMAN_PRESCRIPTION_PRODUCT_TYPE = "HUMAN PRESCRIPTION DRUG";
 const USER_AGENT = "SecondaryConditionFinder-FDALabels/1.0 (public DailyMed & openFDA Drug Label monitor)";
 
 const CONDITION_LABEL_PATTERNS = {
   "peptic-ulcer-disease": /\b(?:peptic|gastric|duodenal)\s+ulcer|\bgastrointestinal\s+(?:bleeding|haemorrhage|hemorrhage|ulceration|perforation)\b|\bgi\s+(?:bleeding|ulcer)\b/i,
-  "chronic-kidney-disease": /\bchronic\s+kidney|\brenal\s+(?:impairment|failure|insufficiency|injury|toxicity)\b|\bnephrotoxicity\b|\binterstitial\s+nephritis\b/i,
+  "chronic-kidney-disease": /\bchronic\s+kidney|\brenal\s+(?:impairment|failure|insufficiency|injury|toxicity)\b|\bnephrotoxicity\b|\b(?:tubulo)?interstitial\s+nephritis\b/i,
   "osteoporosis": /\bosteoporosis\b|\bbone\s+mineral\s+density\b|\b(?:hip|wrist|spine|vertebral|osteoporotic)\s+fracture/i,
   "diabetes-mellitus-type-2": /\bdiabetes\s+mellitus\b|\bhyperglycemia\b|\bblood\s+glucose\s+increased\b|\bdiabetic\b/i,
   "cataracts": /\bcataract/i,
@@ -163,6 +164,25 @@ export function digestSection(value) {
   return normalized ? sha256(normalized) : null;
 }
 
+export function buildOpenFdaLabelQueries({ drugGenericName, baseIngredientName, dailymedSetId = null }) {
+  const rxFilter = `openfda.product_type:"${HUMAN_PRESCRIPTION_PRODUCT_TYPE}"`;
+  const primaryExpr = `openfda.generic_name:"${drugGenericName}" OR openfda.substance_name:"${baseIngredientName}"`;
+  const baseExpr = `openfda.generic_name:"${baseIngredientName}" OR openfda.substance_name:"${baseIngredientName}"`;
+
+  const queries = [`${rxFilter} AND (${primaryExpr})`];
+  if (baseIngredientName !== drugGenericName) {
+    queries.push(`${rxFilter} AND (${baseExpr})`);
+  }
+  queries.push(primaryExpr);
+  if (baseIngredientName !== drugGenericName) {
+    queries.push(baseExpr);
+  }
+  if (dailymedSetId) {
+    queries.push(`set_id:"${dailymedSetId}"`);
+  }
+  return queries;
+}
+
 export function selectLatestDailyMedSpl(payload) {
   const rows = Array.isArray(payload?.data) ? payload.data : [];
   const totalCount = Number.isInteger(payload?.metadata?.total_elements)
@@ -225,6 +245,12 @@ export function selectBestOpenFdaLabel(payload, { drugGenericName, baseIngredien
   const wantedBase = baseIngredientName.toUpperCase();
 
   const scored = results.map((item) => {
+    const productTypes = (Array.isArray(item?.openfda?.product_type) ? item.openfda.product_type : [])
+      .map((p) => String(p).trim().toUpperCase());
+    const isPrescription = productTypes.includes(HUMAN_PRESCRIPTION_PRODUCT_TYPE);
+    const isOtc = !isPrescription && productTypes.some((p) => p.includes("OTC"));
+    const productTypeRank = isPrescription ? 2 : (isOtc ? 0 : 1);
+
     const generics = (Array.isArray(item?.openfda?.generic_name) ? item.openfda.generic_name : [])
       .map((g) => String(g).trim().toUpperCase());
     const substances = (Array.isArray(item?.openfda?.substance_name) ? item.openfda.substance_name : [])
@@ -233,16 +259,29 @@ export function selectBestOpenFdaLabel(payload, { drugGenericName, baseIngredien
       (generics.length === 1 && (generics[0] === wantedGeneric || generics[0] === wantedBase)) ||
       (substances.length === 1 && (substances[0] === wantedGeneric || substances[0] === wantedBase));
     const singleIngredient = generics.length <= 1 && substances.length <= 1;
+    const hasClinicalSafetySections = Boolean(
+      (item?.warnings_and_cautions || item?.warnings) && item?.adverse_reactions
+    );
     const effectiveTime = normalizeDateIso(item?.effective_time) ?? "";
     const richness =
       (item?.boxed_warning ? 4 : 0) +
       (item?.warnings_and_cautions || item?.warnings ? 2 : 0) +
       (item?.adverse_reactions ? 2 : 0) +
       (item?.drug_interactions ? 1 : 0);
-    return { item, exactSingleIngredient, singleIngredient, effectiveTime, richness };
+    return {
+      item,
+      productTypeRank,
+      exactSingleIngredient,
+      singleIngredient,
+      hasClinicalSafetySections,
+      effectiveTime,
+      richness,
+    };
   }).sort((a, b) =>
+    b.productTypeRank - a.productTypeRank ||
     Number(b.exactSingleIngredient) - Number(a.exactSingleIngredient) ||
     Number(b.singleIngredient) - Number(a.singleIngredient) ||
+    Number(b.hasClinicalSafetySections) - Number(a.hasClinicalSafetySections) ||
     b.effectiveTime.localeCompare(a.effectiveTime, "en") ||
     b.richness - a.richness
   );
@@ -309,22 +348,16 @@ export async function collectDrugLabelStatus(
     dailymedHistoryVersions = historyRows.length;
   }
 
-  const labelQueries = [
-    `openfda.generic_name:"${drugEntry.drugGenericName}" OR openfda.substance_name:"${drugEntry.baseIngredientName}"`,
-  ];
-  if (drugEntry.baseIngredientName !== drugEntry.drugGenericName) {
-    labelQueries.push(
-      `openfda.generic_name:"${drugEntry.baseIngredientName}" OR openfda.substance_name:"${drugEntry.baseIngredientName}"`,
-    );
-  }
-  if (dm.dailymedSetId) {
-    labelQueries.push(`set_id:"${dm.dailymedSetId}"`);
-  }
+  const labelQueries = buildOpenFdaLabelQueries({
+    drugGenericName: drugEntry.drugGenericName,
+    baseIngredientName: drugEntry.baseIngredientName,
+    dailymedSetId: dm.dailymedSetId,
+  });
 
   let openfdaPayload = null;
   for (const searchExpr of labelQueries) {
     await pace();
-    const url = `${OPENFDA_LABEL_API}?search=${encodeURIComponent(searchExpr)}&sort=effective_time:desc&limit=5`;
+    const url = `${OPENFDA_LABEL_API}?search=${encodeURIComponent(searchExpr)}&sort=effective_time:desc&limit=15`;
     const candidate = await fetchJson(url, { apiKey, allowNotFound: true, fetchImpl, wait });
     if (Array.isArray(candidate?.results) && candidate.results.length > 0) {
       openfdaPayload = candidate;
