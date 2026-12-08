@@ -310,10 +310,15 @@ export async function collectDrugLabelStatus(
   }
 
   const labelQueries = [
-    `openfda.generic_name:"${drugEntry.drugGenericName}"+OR+openfda.substance_name:"${drugEntry.baseIngredientName}"`,
+    `openfda.generic_name:"${drugEntry.drugGenericName}" OR openfda.substance_name:"${drugEntry.baseIngredientName}"`,
   ];
   if (drugEntry.baseIngredientName !== drugEntry.drugGenericName) {
-    labelQueries.push(`openfda.generic_name:"${drugEntry.baseIngredientName}"`);
+    labelQueries.push(
+      `openfda.generic_name:"${drugEntry.baseIngredientName}" OR openfda.substance_name:"${drugEntry.baseIngredientName}"`,
+    );
+  }
+  if (dm.dailymedSetId) {
+    labelQueries.push(`set_id:"${dm.dailymedSetId}"`);
   }
 
   let openfdaPayload = null;

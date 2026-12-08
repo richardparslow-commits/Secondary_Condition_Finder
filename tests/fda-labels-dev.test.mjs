@@ -129,6 +129,7 @@ test("collects full manifest, validates digests, applies append-only, and verifi
         return new Response(JSON.stringify({ data: { history: [{ spl_version: 3 }, { spl_version: 2 }] } }), { status: 200 });
       }
       if (url.hostname === "api.fda.gov") {
+        assert.equal(reqUrl.includes("%2BOR%2B"), false, "openFDA search query must not encode +OR+ literally");
         return new Response(
           JSON.stringify({
             meta: { last_updated: "2026-12-06", results: { total: 1 } },
