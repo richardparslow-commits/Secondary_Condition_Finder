@@ -1,0 +1,137 @@
+name: RxNorm and RxClass Taxonomy DEV
+
+# Public NLM drug normalization metadata only. Pull requests run contract tests;
+# database writes are limited to scheduled or manually dispatched runs on main.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/rxnorm-taxonomy-dev.yml"
+      - "scripts/lib/rxnorm-taxonomy-collect.mjs"
+      - "scripts/lib/openfda-faers-cohort.json"
+      - "scripts/tiger-rxnorm-taxonomy-dev.mjs"
+      - "tests/rxnorm-taxonomy-dev.test.mjs"
+  schedule:
+    - cron: "47 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rxnorm-taxonomy-dev
+  cancel-in-progress: false
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run RxNorm & RxClass contract tests
+        run: npm run rxnorm-taxonomy:test:dev
+
+  collect-and-verify:
+    needs: contract-tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: tiger-dev-research
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Collect public NLM RxNorm & RxClass taxonomy metadata
+        env:
+          RXNORM_TAXONOMY_MANIFEST: ${{ runner.temp }}/rxnorm-taxonomy-manifest.json
+        run: node scripts/lib/rxnorm-taxonomy-collect.mjs --out "$RXNORM_TAXONOMY_MANIFEST"
+      - name: Apply append-only probe and verify Tiger DEV parity
+        env:
+          RXNORM_TAXONOMY_MANIFEST: ${{ runner.temp }}/rxnorm-taxonomy-manifest.json
+          TIGER_AUTOMATION_DEV_URL: ${{ secrets.TIGER_AUTOMATION_NEW_DEV_URL }}
+        run: |
+          node scripts/tiger-rxnorm-taxonomy-dev.mjs apply --dev-write
+          node scripts/tiger-rxnorm-taxonomy-dev.mjs verify
+      - name: Upload public RxNorm taxonomy manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rxnorm-taxonomy-${{ github.run_id }}
+          path: ${{ runner.temp }}/rxnorm-taxonomy-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  track-rxnorm-taxonomy:
+    needs: collect-and-verify
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Download RxNorm taxonomy manifest artifact
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rxnorm-taxonomy-${{ github.run_id }}
+          path: ${{ runner.temp }}/rxnorm-artifact
+      - name: Maintain zero-PHI RxNorm taxonomy human-review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_RESULT: ${{ needs.collect-and-verify.result }}
+          MANIFEST_PATH: ${{ runner.temp }}/rxnorm-artifact/rxnorm-taxonomy-manifest.json
+        run: |
+          node --input-type=module - <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const title = "RxNorm & RxClass Taxonomy DEV — human review required";
+          const marker = "<!-- rxnorm-taxonomy-dev -->";
+          const outcome = process.env.PROBE_RESULT || "unknown";
+          const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+          let manifest = null;
+          try { manifest = JSON.parse(readFileSync(process.env.MANIFEST_PATH, "utf8")); } catch { manifest = null; }
+          const records = Array.isArray(manifest?.records) ? manifest.records : [];
+          const flagged = records.filter((row) => row.needsReview);
+          const aligned = records.filter((row) => row.classAligned);
+          const failed = outcome !== "success" || !manifest;
+          const matches = JSON.parse(gh([
+            "issue", "list", "--state", "open", "--search", `${title} in:title`,
+            "--json", "number,title",
+          ]) || "[]").filter((issue) => issue.title === title);
+          if (!failed && flagged.length === 0) {
+            if (matches.length) {
+              const body = [marker, "The scheduled RxNorm & RxClass Taxonomy DEV probe completed with no review flags.", "",
+                `Cohort drugs normalized: ${records.length}; RxNorm release ${manifest.rxnormReleaseVersion ?? "unknown"}.`,
+                "No personal information is included in this issue.", "", `Run: ${runUrl}`].join("\n");
+              gh(["issue", "edit", String(matches[0].number), "--body", body]);
+              gh(["issue", "close", String(matches[0].number), "--reason", "completed",
+                "--comment", "Closing automatically after a clean RxNorm & RxClass Taxonomy DEV probe."]);
+            }
+            process.exit(0);
+          }
+          const list = (rows) => rows.length ? rows.slice(0, 20).map((row) =>
+            `- ${row.drugGenericName} (cohort class ${row.cohortDrugClass}): ${row.reviewReasons.join(", ")}`) : ["- none"];
+          const body = [marker,
+            "The RxNorm & RxClass Taxonomy DEV probe requires human review or did not complete.",
+            "This issue is maintained in place and closes after a clean probe. Only public cohort drug names and status counts are included.", "",
+            "| metric | value |", "| --- | --- |",
+            `| probe outcome | \`${outcome}\` |`, `| drugs checked | ${records.length} |`,
+            `| RxNorm release | ${manifest?.rxnormReleaseVersion ?? "unavailable"} |`,
+            `| class aligned | ${aligned.length} |`, `| review flags | ${flagged.length} |`, "",
+            "## Review queue", ...list(flagged), "", `Run: ${runUrl}`].join("\n");
+          if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
+          else gh(["issue", "create", "--title", title, "--body", body]);
+          NODE
