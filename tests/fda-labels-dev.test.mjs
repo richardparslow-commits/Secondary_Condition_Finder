@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
+  buildOpenFdaLabelQueries,
   collect,
+  collectDrugLabelStatus,
   daysBetweenIso,
   evaluateCohortLabelCoverage,
   fetchJson,
@@ -107,6 +109,113 @@ test("reconciles DailyMed currency, openFDA label selection, and Boxed Warning c
   assert.equal(coverage.boxedWarningCohortMatch, true);
 });
 
+test("prefers HUMAN PRESCRIPTION DRUG labels over newer OTC Drug Facts SPLs and falls back cleanly", async () => {
+  const queries = buildOpenFdaLabelQueries({
+    drugGenericName: "IBUPROFEN",
+    baseIngredientName: "IBUPROFEN",
+    dailymedSetId: "dm-set-1",
+  });
+  assert.equal(
+    queries[0],
+    'openfda.product_type:"HUMAN PRESCRIPTION DRUG" AND (openfda.generic_name:"IBUPROFEN" OR openfda.substance_name:"IBUPROFEN")',
+  );
+  assert.equal(
+    queries[1],
+    'openfda.generic_name:"IBUPROFEN" OR openfda.substance_name:"IBUPROFEN"',
+  );
+  assert.equal(queries[2], 'set_id:"dm-set-1"');
+
+  const mixed = selectBestOpenFdaLabel(
+    {
+      meta: { last_updated: "2026-12-08", results: { total: 2 } },
+      results: [
+        {
+          set_id: "otc-newer-setid",
+          effective_time: "20261205",
+          version: "9",
+          openfda: {
+            product_type: ["HUMAN OTC DRUG"],
+            generic_name: ["OMEPRAZOLE"],
+            substance_name: ["OMEPRAZOLE"],
+          },
+          warnings: ["Ask a doctor before use if you have heartburn over 3 months."],
+        },
+        {
+          set_id: "rx-older-setid",
+          effective_time: "20261115",
+          version: "4",
+          openfda: {
+            product_type: ["HUMAN PRESCRIPTION DRUG"],
+            generic_name: ["OMEPRAZOLE"],
+            substance_name: ["OMEPRAZOLE"],
+          },
+          warnings_and_cautions: ["Acute Tubulointerstitial Nephritis and osteoporosis-related bone fractures may occur."],
+          adverse_reactions: ["Headache, abdominal pain, nausea."],
+        },
+      ],
+    },
+    { drugGenericName: "OMEPRAZOLE", baseIngredientName: "OMEPRAZOLE" },
+  );
+  assert.equal(mixed.openfdaSetId, "rx-older-setid");
+
+  const ppiCoverage = evaluateCohortLabelCoverage(
+    [
+      { secondaryConditionSlug: "chronic-kidney-disease", meddraPt: "CHRONIC KIDNEY DISEASE" },
+      { secondaryConditionSlug: "osteoporosis", meddraPt: "OSTEOPOROSIS" },
+    ],
+    mixed,
+  );
+  assert.deepEqual(ppiCoverage.labeledCohortPairs, ["chronic-kidney-disease", "osteoporosis"]);
+  assert.deepEqual(ppiCoverage.unlabeledCohortPairs, []);
+
+  // Verify fallback when Rx-filtered query returns 404
+  const seenOpenFdaSearches = [];
+  const status = await collectDrugLabelStatus(
+    {
+      drugGenericName: "NAPROXEN",
+      baseIngredientName: "NAPROXEN",
+      cohortDrugClass: "NSAID",
+      targets: [{ secondaryConditionSlug: "peptic-ulcer-disease", meddraPt: "PEPTIC ULCER" }],
+    },
+    {
+      fetchImpl: async (reqUrl) => {
+        const url = new URL(reqUrl);
+        if (url.pathname.endsWith("/spls.json")) {
+          return new Response(JSON.stringify({ metadata: { total_elements: 1 }, data: [] }), { status: 200 });
+        }
+        if (url.hostname === "api.fda.gov") {
+          const search = url.searchParams.get("search") ?? "";
+          seenOpenFdaSearches.push(search);
+          if (search.includes('openfda.product_type:"HUMAN PRESCRIPTION DRUG"')) {
+            return new Response(JSON.stringify({ error: { code: "NOT_FOUND" } }), { status: 404 });
+          }
+          return new Response(
+            JSON.stringify({
+              meta: { last_updated: "2026-12-08", results: { total: 1 } },
+              results: [
+                {
+                  set_id: "otc-fallback-setid",
+                  effective_time: "20261201",
+                  version: "1",
+                  openfda: { product_type: ["HUMAN OTC DRUG"], generic_name: ["NAPROXEN"] },
+                  warnings: ["Stomach bleeding warning."],
+                },
+              ],
+            }),
+            { status: 200 },
+          );
+        }
+        throw new Error(`Unexpected URL: ${reqUrl}`);
+      },
+      wait: async () => {},
+    },
+  );
+  assert.equal(seenOpenFdaSearches.length, 2);
+  assert.match(seenOpenFdaSearches[0], /HUMAN PRESCRIPTION DRUG/);
+  assert.doesNotMatch(seenOpenFdaSearches[1], /HUMAN PRESCRIPTION DRUG/);
+  assert.equal(status.openfdaSetId, "otc-fallback-setid");
+});
+
 test("collects full manifest, validates digests, applies append-only, and verifies parity", async () => {
   const manifest = await collect({
     checkedAt: "2026-12-08T16:30:00.000Z",
@@ -138,7 +247,7 @@ test("collects full manifest, validates digests, applies append-only, and verifi
                 set_id: "set-123",
                 effective_time: "20261025",
                 version: "3",
-                openfda: { generic_name: ["PREDNISONE"] },
+                openfda: { product_type: ["HUMAN PRESCRIPTION DRUG"], generic_name: ["PREDNISONE"] },
                 warnings_and_cautions: ["Prolonged corticosteroid use may produce osteoporosis and cataracts."],
                 adverse_reactions: ["Hyperglycemia and diabetes mellitus may develop."],
               },
