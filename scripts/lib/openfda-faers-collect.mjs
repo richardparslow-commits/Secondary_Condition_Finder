@@ -280,9 +280,9 @@ export async function buildManifest({ cohort, inventory, fetchImpl = fetch, apiK
       globalTotalReports: baseline.total, drugTotalReports: drug.total,
       drugSeriousReports: drug.serious, reactionTotalReports: reaction.total,
       pairReportCount: lifetime.total, pairSeriousReports: lifetime.serious,
-      recent90dReports: recent.total, ...metrics, expectedSignal: pair.expectedSignal,
-      isKbReferenced: kbReferenceCount > 0, kbReferenceCount,
-      needsReview: false, reviewReason: null };
+      recent90dReports: recent.total, needsReview: false, reviewReason: null, ...metrics,
+      expectedSignal: pair.expectedSignal,
+      isKbReferenced: kbReferenceCount > 0, kbReferenceCount };
     Object.assign(record, assessReview(record));
     record.metadataSha256 = hashObject(record);
     records.push(record);

@@ -207,3 +207,57 @@ test("workflow scopes PR validation and human-review issues without report-level
   assert.match(yaml, /Aggregate public counts only/);
   assert.match(yaml, /npm run openfda-faers:collect:dev/);
 });
+
+test("preserves inconsistent-2x2-margins review flag through buildManifest", async () => {
+  const mkResp = (serious, nonSerious) => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      meta: { last_updated: "2026-10-28" },
+      results: [
+        { term: 1, count: serious },
+        { term: 2, count: nonSerious },
+      ],
+    }),
+  });
+  const fetchImpl = async (url) => {
+    if (!url.includes("search=")) return mkResp(60, 40);
+    if (url.includes("receivedate")) return mkResp(1, 1);
+    if (url.includes("IBUPROFEN") && url.includes("PEPTIC")) return mkResp(5, 5);
+    if (url.includes("IBUPROFEN")) return mkResp(40, 30);
+    if (url.includes("PEPTIC")) return mkResp(30, 30);
+    throw new Error(`Unexpected openFDA URL in regression test: ${url}`);
+  };
+  const manifest = await buildManifest({
+    cohort: {
+      schemaVersion: 1,
+      purpose: "Regression fixture for negative d cell in 2x2 contingency table.",
+      termVerification: "VERIFIED",
+      termVerificationDate: "2026-12-07",
+      pairs: [
+        {
+          drugGenericName: "IBUPROFEN",
+          drugClass: "NSAID",
+          meddraPt: "PEPTIC ULCER",
+          secondaryConditionSlug: "peptic-ulcer-disease",
+          expectedSignal: false,
+        },
+      ],
+    },
+    inventory: {
+      slugs: new Set(["peptic-ulcer-disease"]),
+      knowledgeBaseFileCount: 1,
+      inventorySha256: "a".repeat(64),
+      citationText: [],
+    },
+    fetchImpl,
+    wait: async () => {},
+  });
+  validateManifest(manifest);
+  assert.equal(manifest.records.length, 1);
+  const [record] = manifest.records;
+  assert.equal(record.signalDetected, false);
+  assert.equal(record.prr, null);
+  assert.equal(record.needsReview, true);
+  assert.equal(record.reviewReason, "inconsistent-2x2-margins");
+});
