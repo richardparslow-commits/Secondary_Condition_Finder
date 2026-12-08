@@ -132,7 +132,16 @@ test("manifest validation, apply, and verify preserve exact hashes and handle SQ
         return new Response(JSON.stringify({ version: "07-Dec-2026" }), { status: 200 });
       }
       if (url.pathname.endsWith("/rxcui.json")) {
+        if (url.searchParams.get("name") === "OMEPRAZOLE") {
+          return new Response(JSON.stringify({ idGroup: { rxnormId: ["283742", "7646"] } }), { status: 200 });
+        }
         return new Response(JSON.stringify({ idGroup: { rxnormId: ["5640"] } }), { status: 200 });
+      }
+      if (url.pathname.endsWith("/rxcui/283742/properties.json")) {
+        return new Response(JSON.stringify({ properties: { rxcui: "283742", name: "esomeprazole", tty: "IN" } }), { status: 200 });
+      }
+      if (url.pathname.endsWith("/rxcui/7646/properties.json")) {
+        return new Response(JSON.stringify({ properties: { rxcui: "7646", name: "omeprazole", tty: "IN" } }), { status: 200 });
       }
       if (url.pathname.endsWith("/properties.json")) {
         return new Response(JSON.stringify({ properties: { rxcui: "5640", name: "ibuprofen", tty: "IN" } }), { status: 200 });
@@ -146,6 +155,9 @@ test("manifest validation, apply, and verify preserve exact hashes and handle SQ
   });
 
   validateManifest(manifest);
+  const omeprazole = manifest.records.find((r) => r.drugGenericName === "OMEPRAZOLE");
+  assert.equal(omeprazole.resolvedRxcui, "7646");
+  assert.equal(omeprazole.ingredientName, "omeprazole");
   assert.equal(recordRows(manifest).length, 13);
 
   const warnings = [];

@@ -178,11 +178,14 @@ export async function fetchJson(url, { fetchImpl = fetch, wait = delay } = {}) {
   throw new Error("RxNav request exhausted retries");
 }
 
-export function extractFirstRxCui(payload) {
+export function extractRxCuis(payload) {
   const ids = payload?.idGroup?.rxnormId;
-  if (!Array.isArray(ids) || ids.length === 0) return null;
-  const valid = ids.map((id) => String(id ?? "").trim()).filter((id) => /^\d+$/.test(id));
-  return valid[0] ?? null;
+  if (!Array.isArray(ids) || ids.length === 0) return [];
+  return [...new Set(ids.map((id) => String(id ?? "").trim()).filter((id) => /^\d+$/.test(id)))];
+}
+
+export function extractFirstRxCui(payload) {
+  return extractRxCuis(payload)[0] ?? null;
 }
 
 export function extractIngredientConcept(relatedPayload, fallbackConcept) {
@@ -261,20 +264,32 @@ export function countKbIngredientMentions(ingredientName, baseNameCandidate, kbD
 }
 
 export async function resolveDrugTaxonomy(drugEntry, { kbDocsUpper = [], fetchImpl = fetch, pace = async () => {}, wait = delay } = {}) {
-  await pace();
-  const exactUrl = `${RXNAV_API}/rxcui.json?name=${encodeURIComponent(drugEntry.drugGenericName)}&search=1`;
-  const exactPayload = await fetchJson(exactUrl, { fetchImpl, wait });
-  let resolvedRxcui = extractFirstRxCui(exactPayload);
-  let resolutionMethod = resolvedRxcui ? "exact-name" : "unresolved";
-
-  if (!resolvedRxcui && drugEntry.baseNameCandidate !== drugEntry.drugGenericName) {
-    await pace();
-    const fallbackUrl = `${RXNAV_API}/rxcui.json?name=${encodeURIComponent(drugEntry.baseNameCandidate)}&search=2`;
-    const fallbackPayload = await fetchJson(fallbackUrl, { fetchImpl, wait });
-    resolvedRxcui = extractFirstRxCui(fallbackPayload);
-    if (resolvedRxcui) resolutionMethod = "base-ingredient-normalized";
+  const lookups = [
+    { name: drugEntry.drugGenericName, search: 0, method: "exact-name" },
+    { name: drugEntry.drugGenericName, search: 1, method: "normalized-name" },
+  ];
+  if (drugEntry.baseNameCandidate !== drugEntry.drugGenericName) {
+    lookups.push(
+      { name: drugEntry.baseNameCandidate, search: 0, method: "base-ingredient-exact" },
+      { name: drugEntry.baseNameCandidate, search: 1, method: "base-ingredient-normalized" },
+    );
   }
 
+  let candidateIds = [];
+  let resolutionMethod = "unresolved";
+  for (const step of lookups) {
+    await pace();
+    const url = `${RXNAV_API}/rxcui.json?name=${encodeURIComponent(step.name)}&search=${step.search}`;
+    const payload = await fetchJson(url, { fetchImpl, wait });
+    const ids = extractRxCuis(payload);
+    if (ids.length > 0) {
+      candidateIds = ids;
+      resolutionMethod = step.method;
+      break;
+    }
+  }
+
+  let resolvedRxcui = null;
   let resolvedName = null;
   let resolvedTty = null;
   let ingredientRxcui = null;
@@ -283,12 +298,27 @@ export async function resolveDrugTaxonomy(drugEntry, { kbDocsUpper = [], fetchIm
   let atcCodes = [];
   let vaClasses = [];
 
-  if (resolvedRxcui) {
-    await pace();
-    const propsPayload = await fetchJson(`${RXNAV_API}/rxcui/${resolvedRxcui}/properties.json`, { fetchImpl, wait });
-    const props = propsPayload?.properties ?? {};
-    resolvedName = props.name ? String(props.name).trim().toLowerCase() : null;
-    resolvedTty = props.tty ? String(props.tty).trim().toUpperCase() : null;
+  if (candidateIds.length > 0) {
+    const preferredNames = new Set([
+      drugEntry.drugGenericName.toLowerCase(),
+      drugEntry.baseNameCandidate.toLowerCase(),
+    ]);
+    let chosen = null;
+    for (const id of candidateIds) {
+      await pace();
+      const propsPayload = await fetchJson(`${RXNAV_API}/rxcui/${id}/properties.json`, { fetchImpl, wait });
+      const props = propsPayload?.properties ?? {};
+      const name = props.name ? String(props.name).trim().toLowerCase() : null;
+      const tty = props.tty ? String(props.tty).trim().toUpperCase() : null;
+      if (!chosen) chosen = { rxcui: id, name, tty };
+      if (name && preferredNames.has(name)) {
+        chosen = { rxcui: id, name, tty };
+        break;
+      }
+    }
+    resolvedRxcui = chosen.rxcui;
+    resolvedName = chosen.name;
+    resolvedTty = chosen.tty;
 
     await pace();
     const relatedPayload = await fetchJson(`${RXNAV_API}/rxcui/${resolvedRxcui}/related.json?tty=IN`, { fetchImpl, wait });
@@ -315,6 +345,9 @@ export async function resolveDrugTaxonomy(drugEntry, { kbDocsUpper = [], fetchIm
   const reasons = [];
   if (!resolvedRxcui) reasons.push("unresolved-rxcui");
   if (resolvedRxcui && !ingredientRxcui) reasons.push("missing-base-ingredient");
+  if (ingredientName && !ingredientName.includes(drugEntry.baseNameCandidate.toLowerCase())) {
+    reasons.push("ingredient-name-mismatch");
+  }
   if (resolvedRxcui && epcClasses.length === 0 && atcCodes.length === 0 && vaClasses.length === 0) {
     reasons.push("missing-rxclass-mapping");
   }
