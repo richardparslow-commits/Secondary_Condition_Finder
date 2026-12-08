@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { Client } from "pg";
 import { getLabConnection, executeLabSql } from "./lib/tiger-lab-client.mjs";
 import { parseDevConnection } from "./automation/tiger-evidence-dev.mjs";
-import { canonical, normalizeCohort } from "./lib/openfda-faers-collect.mjs";
+import { canonical } from "./lib/openfda-faers-collect.mjs";
 
 const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";

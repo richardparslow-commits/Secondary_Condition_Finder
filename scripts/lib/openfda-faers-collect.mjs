@@ -120,7 +120,7 @@ export async function fetchAggregate(search, { fetchImpl = fetch, apiKey = "", w
       // Basic auth avoids placing an API key in URLs, logs, proxies, or error strings.
       if (apiKey) headers.authorization = `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`;
       response = await fetchImpl(url, { headers, signal: controller.signal });
-    } catch (error) {
+    } catch {
       clearTimeout(timer);
       if (attempt === attempts) throw new Error("openFDA aggregate request timed out or failed; request details withheld");
       await wait(500 * 2 ** (attempt - 1));

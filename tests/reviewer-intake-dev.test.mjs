@@ -7,7 +7,6 @@ import {sha,canonical,validateReview,parseReviewerConnection,submitHumanReview,
   "../scripts/automation/reviewer-intake-dev.mjs";
 
 const SQL=fs.readFileSync("scripts/automation/reviewer-intake-setup-dev.sql","utf8");
-const clone=x=>JSON.parse(JSON.stringify(x));
 const rehash=d=>({...d,submissionSha256:sha(Object.fromEntries(
  Object.entries(d).filter(([k])=>k!=="submissionSha256")))});
 function valid(){
