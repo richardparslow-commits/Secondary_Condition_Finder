@@ -143,6 +143,13 @@ describe("directive 3 — the rule detects every leaking shape", () => {
     ["an object literal", "console.log({ ssn, dateOfBirth });"],
     ["a spread", "console.error(...arguments_);"],
     ["an array", "console.info([a, b]);"],
+    // PASS5-007: interpolation and concatenation serialize exactly like an
+    // extra argument, so an unbounded expression inside them is a dump too.
+    ["an object literal interpolated into a template", "console.log(`obj: ${{}}`);"],
+    ["a request-derived member interpolated into a template", "console.log(`user: ${req.user}`);"],
+    ["a bare identifier interpolated into a template", "console.error(`catalog ${file} failed`);"],
+    ["a concatenation with an identifier right operand", 'console.warn("[preload] failed: " + elapsed);'],
+    ["a concatenation with an error-derived left operand", 'console.log(error + " failed");'],
   ] as const;
 
   for (const [label, code] of leaking) {
@@ -153,10 +160,12 @@ describe("directive 3 — the rule detects every leaking shape", () => {
 
   const safe = [
     ["a string literal", 'console.error("catalog load failed");'],
-    ["a template literal", "console.error(`catalog ${file} failed`);"],
     ["an explicit serialization", "console.log(JSON.stringify(record));"],
     ["a string coercion", "console.error(String(error));"],
-    ["a concatenation", 'console.warn("[preload] failed: " + elapsed);'],
+    ["a template literal interpolating only primitive literals", "console.log(`warmup ${42}ms ok ${true}`);"],
+    ["a template literal interpolating explicit coercions", "console.log(`catalog ${String(name)} failed ${JSON.stringify(code)}`);"],
+    ["a concatenation of primitive literals", 'console.warn("[preload] failed: " + "timeout");'],
+    ["a concatenation of a literal and an explicit coercion", 'console.warn("[preload] failed: " + String(code));'],
   ] as const;
 
   for (const [label, code] of safe) {
@@ -164,6 +173,23 @@ describe("directive 3 — the rule detects every leaking shape", () => {
       expect(lintFile("probe.ts", code)).toEqual([]);
     });
   }
+
+  it("regression PASS5-007: an object interpolated into a template reports objectDump", () => {
+    expect(lintFile("probe.ts", "console.log(`obj: ${{}}`);").map((m) => m.messageId)).toEqual([
+      "objectDump",
+    ]);
+  });
+
+  it("regression PASS5-007: a request-derived member interpolated into a template reports objectDump", () => {
+    expect(lintFile("probe.ts", "console.log(`user: ${req.user}`);").map((m) => m.messageId)).toEqual([
+      "objectDump",
+    ]);
+  });
+
+  it("regression PASS5-007: bounded primitive interpolation still passes", () => {
+    expect(lintFile("probe.ts", "console.log(`warmup ${42}ms ok ${true} done ${\"yes\"}`);")).toEqual([]);
+    expect(lintFile("probe.ts", "console.log(`warmup ${42}ms` + \" complete\");")).toEqual([]);
+  });
 });
 
 describe("directive 3 — the pre-commit scanner cannot disagree", () => {

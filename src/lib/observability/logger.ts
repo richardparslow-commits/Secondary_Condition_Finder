@@ -74,6 +74,11 @@ const SAFE_NUMERIC_FIELDS = new Set([
   "attempt", "status", "durationMs", "count", "failures", "delayMs", "bytes",
   "cooldownMs", "epoch", "sharedEpoch", "cleared",
   "primaryCount", "recommendationCount", "unmappedCount",
+  // Circuit-breaker fencing versions and bounded response caps: numeric
+  // operational facts the VA client logs for diagnostics (e.g. "response too
+  // large" carries maxBytes; stale-outcome guards carry admitted/current
+  // versions). These are code-controlled counters, never request-derived.
+  "admittedVersion", "currentVersion", "maxBytes",
 ]);
 const SAFE_TEXT_FIELDS: Readonly<Record<string, RegExp>> = {
   // API pathnames only: no scheme, host, query string, or fragment.
@@ -93,13 +98,14 @@ const SAFE_MESSAGES = new Set([
   "CSRF origin mismatch", "CSRF origin not in dev allowlist", "CSRF referer mismatch", "CSRF: no Origin or Referer header on request",
   "circuit half-open; admitting a single probe", "circuit closed after success", "circuit re-opened from half-open", "circuit opened", "circuit opened by upstream rate limit",
   "ignored stale circuit success; state changed after admission", "ignored stale circuit failure; state changed after admission",
-  "va request blocked by circuit breaker", "va request http error", "va request retrying after transient error", "va request invalid payload", "va request success", "va request retrying after network/timeout",
-  "va shared cache read http error", "va shared cache read error", "va shared cache read failed", "va shared cache write skipped — unserializable value", "va shared cache write skipped — value too large", "va shared cache write skipped — key not allowlisted", "va shared cache write skipped — epoch unavailable", "va shared cache write skipped — epoch changed", "va shared cache write skipped — key budget exceeded", "va shared cache write skipped — key budget unavailable", "va shared cache write http error", "va shared cache write error", "va shared cache write failed",
+  "va request blocked by circuit breaker", "va request http error", "va request retrying after transient error", "va request invalid payload", "va request success", "va request retrying after network/timeout", "va request response too large",
+  "va shared cache read http error", "va shared cache read error", "va shared cache read failed", "va shared cache write skipped — unserializable value", "va shared cache write skipped — value too large", "va shared cache write skipped — key not allowlisted", "va shared cache write skipped — epoch unavailable", "va shared cache write skipped — epoch changed", "va shared cache write skipped — reply would exceed the read budget", "va shared cache write skipped — key budget exceeded", "va shared cache write skipped — key budget unavailable", "va shared cache write http error", "va shared cache write error", "va shared cache write failed",
   "va shared cache invalidation epoch advanced", "va shared cache invalidation epoch unavailable",
-  "va shared fetch lease granted", "va shared fetch lease contended", "va shared fetch lease released", "va shared fetch lease unavailable",
+  "va reference cache entry rejected by loader DTO", "va reference cache write skipped — fresh view rejected by loader DTO",
+  "va shared fetch lease granted", "va shared fetch lease contended", "va shared fetch lease released", "va shared fetch lease unavailable", "va shared fetch lease release failed",
   "va shared kv command failed",
   "va shared consumer budget paced by upstream guidance", "va shared consumer budget unavailable", "va shared consumer budget exhausted",
-  "shared circuit probe lease granted", "shared circuit probe lease released", "shared circuit cooldown published", "shared circuit cooldown publish incomplete",
+  "shared circuit probe lease granted", "shared circuit probe lease released", "shared circuit probe lease release failed", "shared circuit cooldown published", "shared circuit cooldown publish incomplete", "shared circuit cooldown publish failed", "shared circuit cooldown publish returned unexpected result", "shared circuit cooldown cleared by admitted probe", "shared circuit recovery publish failed", "shared circuit recovery refused; newer cooldown in force",
 ]);
 /** Code-controlled message families (never attacker input). */
 const SAFE_MESSAGE_PATTERNS: readonly RegExp[] = [

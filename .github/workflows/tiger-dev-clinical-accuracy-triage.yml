@@ -1,6 +1,10 @@
 name: Tiger DEV Clinical Accuracy Triage
 
 # Weekly public bibliography and MONDO review screening; no medical decisions.
+# Bibliography arithmetic: the 21 published high-priority pathways cite 20 distinct cited
+# PubMed records (two pathways share one record), so the completeness gate below asserts
+# bibliographicMetadataChecked/efetchRecordsChecked == 20 records — full coverage of all
+# 21 pathways, not a shortfall.
 on:
   schedule:
     - cron: "41 4 * * 1"

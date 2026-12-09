@@ -295,7 +295,7 @@ function warnStoredEvidence(code: string): void {
   try {
     // Fixed code only — never an exception message, a stored value, or a byte
     // count of document text.
-    console.warn(`[evidence-storage] ${code}`);
+    console.warn(`[evidence-storage] ${String(code)}`);
   } catch {
     // observability is best-effort
   }

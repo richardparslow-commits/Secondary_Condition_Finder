@@ -15,19 +15,26 @@
  *
  *   `console.<method>` receives **exactly one argument**, and that argument is
  *   provably a bounded string — a string/number/boolean literal, a template
- *   literal, a `+` concatenation of those, or an explicit serialization call
- *   (`JSON.stringify(...)`, `String(...)`, `.toString()`, …).
+ *   literal whose every interpolated expression is itself provably bounded, a
+ *   `+` concatenation whose operands are themselves provably bounded, or an
+ *   explicit serialization call (`JSON.stringify(...)`, `String(...)`, `.toString()`, …).
  *
  * A single-argument rule is decidable, cannot be argued around in review, and
- * removes the two shapes that actually leak: `console.error(msg, obj)` (the
- * object is dumped) and `console.error(obj)` (the object is dumped). Note what
- * it deliberately does NOT do: it permits interpolation inside a template
- * literal, because the loaders legitimately log authored-data diagnostics that
- * way, and a rule that banned interpolation would be switched off within a
- * week. Interpolated *request-derived* text is handled elsewhere and by
- * different means — the edge guard refuses private parameters before any loader
- * runs, and the logger's value-shape allowlist governs anything that goes
- * through the sanctioned sink.
+ * removes the shapes that actually leak: `console.error(msg, obj)` and
+ * `console.error(obj)` dump an object wholesale — and so do
+ * ``console.log(`ctx: ${payload}`)`` and ``console.log("ctx: " + payload)``,
+ * because the runtime stringifies an interpolated expression or a `+` operand
+ * exactly as it stringifies a second argument. The bounded check is therefore
+ * recursive through template expressions and concatenation operands: an
+ * identifier, member expression, or object literal may appear inside a
+ * template or a concatenation only behind an explicit serialization call such
+ * as `String(...)`. Loaders that log authored-data diagnostics by name do so
+ * through that explicit coercion or through the sanctioned sink. What the rule
+ * still does not decide is whether an explicitly serialized value happened to
+ * hold request-derived *text* — that is handled elsewhere and by different
+ * means: the edge guard refuses private parameters before any loader runs, and
+ * the logger's value-shape allowlist governs anything that goes through the
+ * sanctioned sink.
  *
  * The sanctioned sinks are configured off in `eslint.config.mjs`, not
  * special-cased here: `logger.ts` emits one pre-serialized JSON line and
@@ -96,11 +103,18 @@ function isBoundedPrimitive(node) {
         node.value === null
       );
     case "TemplateLiteral":
-      return true;
+      // Interpolation is a serialization path: the runtime stringifies each
+      // interpolated expression just as it stringifies an argument, so every
+      // expression must itself be provably bounded (PASS5-007).
+      return node.expressions.every((expression) => isBoundedPrimitive(expression));
     case "BinaryExpression":
-      // Concatenation stays a primitive; comparisons produce booleans.
+      if (node.operator === "+") {
+        // A concatenation stays a primitive only when both operands are —
+        // `"ctx: " + payload` dumps whatever `payload` holds (PASS5-007).
+        return isBoundedPrimitive(node.left) && isBoundedPrimitive(node.right);
+      }
+      // Comparisons produce booleans whatever the operands hold.
       return (
-        node.operator === "+" ||
         node.operator === "==" ||
         node.operator === "===" ||
         node.operator === "!=" ||

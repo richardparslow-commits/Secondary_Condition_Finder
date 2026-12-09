@@ -49,7 +49,7 @@ async function doWarmup(): Promise<void> {
     ]);
 
     const elapsed = Date.now() - started;
-    console.log(`[data-preload] warmup complete in ${elapsed}ms`);
+    console.log(`[data-preload] warmup complete in ${String(elapsed)}ms`);
   } catch {
     // Warmup errors can include filesystem paths or validation payloads; emit
     // only a fixed event name to the platform log sink.

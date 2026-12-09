@@ -41,6 +41,20 @@ test("builds ClinicalTrials.gov v2 search URLs, normalizes partial dates, and cl
   assert.equal(classifySponsorAgency("VA Office of Research and Development", "FED"), "VA");
   assert.equal(classifySponsorAgency("U.S. Army Medical Research and Development Command", "FED"), "DOD");
   assert.equal(classifySponsorAgency("National Institute of Mental Health (NIMH)", "NIH"), "NIH");
+
+  // Regression: sponsor classifier must recognize VHA (Veterans Health
+  // Administration) as VA and USUHS (Uniformed Services University of the
+  // Health Sciences) as DOD. These were previously unmatched and fell
+  // through to the leadSponsorClass fallback ("FED" -> OTHER_FED).
+  assert.equal(classifySponsorAgency("VHA Office of Research", "FED"), "VA");
+  assert.equal(classifySponsorAgency("Veterans Health Administration", "OTHER"), "VA");
+  assert.equal(classifySponsorAgency("Uniformed Services University of the Health Sciences (USUHS)", "FED"), "DOD");
+  assert.equal(classifySponsorAgency("USUHS", "OTHER"), "DOD");
+
+  // Brooke Army Medical Center is already matched by the existing
+  // `brooks?\s+army` pattern; pin the behavior to guard against regression.
+  assert.equal(classifySponsorAgency("Brooke Army Medical Center", "FED"), "DOD");
+  assert.equal(classifySponsorAgency("Brooks Army Medical Center", "FED"), "DOD");
 });
 
 test("deduplicates studies across topics, retries 429/5xx, and detects pre-PubMed and untracked-PMID results", async () => {
