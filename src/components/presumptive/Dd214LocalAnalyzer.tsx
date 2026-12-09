@@ -5,6 +5,15 @@ import { useEffect, useRef, useState } from "react";
 
 import { parseDd214Text } from "@/lib/evidence/dd214-extract";
 import { EVIDENCE_DEPTH_LIMITS } from "@/lib/evidence/limits";
+
+function getSessionStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
 import {
   assemblePageOrderedText,
   computeOcrRenderMetrics,
@@ -700,8 +709,13 @@ export function Dd214LocalAnalyzer({ locations }: Props) {
               // values to the server and sealed them into a cookie; this path
               // makes no request, and the same authored-catalog membership
               // allowlist still runs before the write.
+              const storage = getSessionStorage();
+              if (!storage) {
+                setMessage("Browser storage unavailable. Cannot save service history.");
+                return;
+              }
               const result = persistServiceHistory(
-                window.sessionStorage,
+                storage,
                 normalizeServiceHistoryDraft({
                   serviceBranchCodes: editedBranches,
                   locations: catalogLocations,

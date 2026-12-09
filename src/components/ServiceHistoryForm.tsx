@@ -11,6 +11,15 @@ import {
 } from "@/lib/presumptive/browser-history";
 import { useBrowserServiceHistory } from "@/lib/presumptive/use-browser-history";
 
+function getSessionStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
 interface ServiceBranchOption {
   code: string;
   description: string;
@@ -103,8 +112,13 @@ export function ServiceHistoryForm({
     // Dates are intentionally uncontrolled so the quick-start templates can
     // write them directly; read the submitted values rather than stale state.
     const formData = new FormData(event.currentTarget);
+    const storage = getSessionStorage();
+    if (!storage) {
+      setError("storage-unavailable");
+      return;
+    }
     const result = persistServiceHistory(
-      window.sessionStorage,
+      storage,
       normalizeServiceHistoryDraft({
         serviceBranchCodes: selectedBranches,
         locations: selected,

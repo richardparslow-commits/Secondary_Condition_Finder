@@ -255,7 +255,9 @@ function collectDraftRefs({ since, files }) {
       const sourceRefs = Array.isArray(suggestion.sourceReferences) ? suggestion.sourceReferences : [];
       for (const ref of sourceRefs) {
         if (ref.verified === true) continue;
-        if (since && !(typeof ref.sourceCheckedOn === "string" && ref.sourceCheckedOn >= since)) continue;
+        // Fail-closed: if --since is set, only skip refs that HAVE a sourceCheckedOn older than the cutoff.
+        // Refs missing sourceCheckedOn (newly authored) are always included.
+        if (since && typeof ref.sourceCheckedOn === "string" && ref.sourceCheckedOn < since) continue;
         refs.push({
           ref,
           where: `${mapping.id} -> ${suggestion.conditionId} (${path.join(dir, name)})`,

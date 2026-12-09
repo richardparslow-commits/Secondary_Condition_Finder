@@ -349,7 +349,8 @@ function liveKey(mappingId, conditionId, citation, sourceUrl) {
 
 const causalLanguage = /\b(caus(?:e|es|ed|ing)|causal|cause-and-effect|aggravat(?:e|es|ed|ing)|worsen(?:s|ed|ing)?|leads? to|result(?:s|ed|ing) in|due to|secondary (?:to|from)|proximately due)\b/i;
 const medicationLanguage = /\b(medication|medications|drug|drugs|NSAID|SSRI|antidepressant|treatment side effect|side effect|pharmacologic)\b/i;
-const legalCitation = /^(38 CFR|38 C\.F\.R\.|M21-1|VAOPGCPREC|Allen v\.|Walsh v\.)/i;
+// Match 38 CFR (with or without section suffix like 3.310(a)-(b)), 38 C.F.R., 38 U.S.C., M21-1, VAOPGCPREC, Allen v., Walsh v.
+const legalCitation = /^(38\s+(?:CFR|C\.F\.R\.|U\.S\.C\.)|M21-1|VAOPGCPREC|Allen\s+v\.|Walsh\s+v\.)/i;
 
 for (const file of files) {
   const mapping = JSON.parse(fs.readFileSync(path.join(kbDir, file), "utf8"));
@@ -380,7 +381,8 @@ for (const file of files) {
       if (reference.verified === true) {
         for (const field of ["sourceUrl", "sourceCheckedOn", "sourceLocator", "verificationScope"]) if (!reference[field]) addHard(`${prefix}: verified reference is missing ${field}`);
       }
-      if (reference.citation === "38 CFR 3.310" && /cause|caused|aggravat|medication/i.test(reference.note || "")) addHard(`${prefix}: 38 CFR 3.310 is legal authority and must not be used as clinical evidence for the medical proposition in its note`);
+      // Use the widened legalCitation regex to catch suffixed forms like "38 CFR 3.310(a)-(b)"
+      if (legalCitation.test(reference.citation || "") && /cause|caused|aggravat|medication/i.test(reference.note || "")) addHard(`${prefix}: ${reference.citation} is legal authority and must not be used as clinical evidence for the medical proposition in its note`);
       if (mapping.draft === false && reference.verified !== true) addReview(`${prefix}: published mapping still contains an unverified source`);
     }
   }

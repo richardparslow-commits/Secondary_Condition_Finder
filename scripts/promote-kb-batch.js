@@ -2,14 +2,28 @@
 const fs = require("fs");
 const path = require("path");
 
-const kbDir = path.join(process.cwd(), "data/knowledge-base");
-const targetId = process.argv[2];
+function parseArgs(argv) {
+  let root = process.cwd();
+  let targetId = "";
 
-if (!targetId) {
-  console.error("Usage: node scripts/promote-kb-batch.js <condition-id>");
-  process.exit(1);
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--root") {
+      const value = argv[i + 1];
+      if (!value) throw new Error("--root requires a directory path.");
+      root = path.resolve(value);
+      i += 1;
+    } else if (!arg.startsWith("--") && !targetId) {
+      targetId = arg;
+    }
+  }
+
+  if (!targetId) throw new Error("Usage: node scripts/promote-kb-batch.js <condition-id> [--root <repo-root>]");
+  return { root, targetId };
 }
 
+const { root, targetId } = parseArgs(process.argv.slice(2));
+const kbDir = path.join(root, "data/knowledge-base");
 const filePath = path.join(kbDir, `${targetId}.json`);
 if (!fs.existsSync(filePath)) {
   console.error(`Error: Knowledge base file for '${targetId}' not found at ${filePath}`);
@@ -41,9 +55,9 @@ if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
     if (!Array.isArray(suggestion.sourceReferences)) return;
 
     suggestion.sourceReferences.forEach((ref, refIdx) => {
-      if (ref.verified !== false) {
+      if (ref.verified !== true) {
         errors.push(
-          `Suggestion [${suggestionIdx}] source reference [${refIdx}] must have 'verified: false'.`,
+          `Suggestion [${suggestionIdx}] source reference [${refIdx}] must have 'verified: true'.`,
         );
       }
     });
@@ -58,5 +72,5 @@ if (errors.length > 0) {
 
 data.draft = false;
 data.todo = [];
-fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n");
+fs.writeFileSync(filePath, JSON.stringify(data, null, 3) + "\n");
 console.log(`✅ Successfully promoted '${targetId}' from draft to published (draft: false)!`);

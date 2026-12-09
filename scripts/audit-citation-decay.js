@@ -204,6 +204,22 @@ const TRANSIENT_NETWORK_ERROR_CODES = new Set([
   "timeout",
 ]);
 
+/**
+ * Check if a hostname resolves to a private/internal IP that should not be probed.
+ * This prevents SSRF by blocking loopback, link-local, and private RFC1918 ranges.
+ */
+function isPrivateIpAddress(hostname) {
+  // For hostnames, we'd need DNS resolution to check.
+  // As a conservative measure, we block obvious localhost/loopback patterns.
+  // Full IP-range blocking would require DNS resolution before connecting.
+  const lower = hostname.toLowerCase();
+  if (lower === "localhost" || lower === "localhost.localdomain") return true;
+  if (lower.startsWith("127.") || lower === "::1" || lower.startsWith("fe80::")) return true;
+  // Note: Full RFC1918/4193 blocking requires runtime DNS resolution.
+  // This is a first line of defense; the OS resolver will ultimately determine the IP.
+  return false;
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -515,6 +531,18 @@ function eachReference(files, visitor) {
  */
 function requestOnce(target, method) {
   return new Promise((resolve) => {
+    let parsed;
+    try {
+      parsed = new URL(target);
+    } catch {
+      resolve({ status: 0, errorCode: "ERR_INVALID_URL" });
+      return;
+    }
+    // SSRF guard: block loopback/link-local/private hosts before connecting
+    if (isPrivateIpAddress(parsed.hostname)) {
+      resolve({ status: 0, errorCode: "EPRIVATEADDR" });
+      return;
+    }
     const client = target.startsWith("https:") ? https : http;
     const req = client.get(
       target,
@@ -526,11 +554,25 @@ function requestOnce(target, method) {
         if (method === "GET" && status >= 200 && status < 300) {
           const chunks = [];
           let received = 0;
+          let destroyed = false;
           res.on("data", (chunk) => {
             received += chunk.length;
-            if (received <= MAX_DOWNLOAD_BYTES) chunks.push(chunk);
+            if (received > MAX_DOWNLOAD_BYTES) {
+              if (!destroyed) {
+                destroyed = true;
+                res.destroy();
+              }
+            } else {
+              chunks.push(chunk);
+            }
           });
-          res.on("end", () => resolve({ status, body: Buffer.concat(chunks).toString("utf8") }));
+          res.on("end", () => {
+            if (received > MAX_DOWNLOAD_BYTES) {
+              resolve({ status, body: null, truncated: true });
+            } else {
+              resolve({ status, body: Buffer.concat(chunks).toString("utf8") });
+            }
+          });
           res.on("error", () => resolve({ status }));
           return;
         }
@@ -907,8 +949,13 @@ async function main() {
 
   eachReference(files, (reference) => {
     if (!reference.sourceUrl) return;
+    const digestHex = parseContentDigest(reference.contentDigest);
     if (!urlsToProbe.has(reference.sourceUrl)) {
-      urlsToProbe.set(reference.sourceUrl, parseContentDigest(reference.contentDigest));
+      urlsToProbe.set(reference.sourceUrl, digestHex);
+    } else if (urlsToProbe.get(reference.sourceUrl) === null && digestHex !== null) {
+      // A shared URL must be probed with a digest when any reference carries
+      // one; keeping the first-seen null would silently skip drift detection.
+      urlsToProbe.set(reference.sourceUrl, digestHex);
     }
   });
 

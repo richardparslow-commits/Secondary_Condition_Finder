@@ -15,6 +15,7 @@ import {
   formatPathwayRecordChecklist,
   pathwayChecklistItemKey,
 } from "@/lib/secondary-workflow/pathway-record-checklist";
+import { CONSENSUS_LABEL } from "@/lib/recommendation-prevalence";
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
 
 interface Props {
@@ -37,7 +38,7 @@ function downloadText(content: string, filename: string) {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(objectUrl);
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }
 
 const CHANGE_EVENT = "secondary-condition-finder:pathway-record-checklist-change";
@@ -189,7 +190,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                 {group.bodySystem}
               </span>
               <span className="ml-2 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-normal text-amber-900">
-                {group.etiologicalConsensus}
+                {CONSENSUS_LABEL[group.etiologicalConsensus] ?? group.etiologicalConsensus}
               </span>
             </legend>
             <div className="mt-3 space-y-4">
@@ -217,7 +218,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                     ))}
                     {pathway.etiologicalConsensus && (
                       <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-900">
-                        {pathway.etiologicalConsensus}
+                        {CONSENSUS_LABEL[pathway.etiologicalConsensus] ?? pathway.etiologicalConsensus}
                       </span>
                     )}
                   </div>

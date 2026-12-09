@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 // Keep client boundary clean — no @/lib/kb/schema import (server-only per composition audit).
 // Shape mirrors SourceReference fields actually rendered here.
@@ -20,6 +20,8 @@ type SourceReferenceView = {
   sourceCheckedOn?: string;
   sourceLocator?: string;
 };
+
+import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 
 interface CitationDeepDiveExplorerProps {
   sourceReferences: SourceReferenceView[];
@@ -65,6 +67,7 @@ function trustCopy(reference: SourceReferenceView): { label: string; tone: strin
 }
 
 export function CitationDeepDiveExplorer({ sourceReferences, conditionName }: CitationDeepDiveExplorerProps) {
+  const baseId = useId();
   const [expanded, setExpanded] = useState<number | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -109,7 +112,7 @@ export function CitationDeepDiveExplorer({ sourceReferences, conditionName }: Ci
                   type="button"
                   onClick={() => setExpanded(isExpanded ? null : index)}
                   aria-expanded={isExpanded}
-                  aria-controls={`citation-deep-dive-${index}`}
+                  aria-controls={`${baseId}-citation-deep-dive-${index}`}
                   className="text-left"
                 >
                   <span className="font-mono text-xs font-semibold text-slate-900">{reference.citation}</span>
@@ -154,7 +157,7 @@ export function CitationDeepDiveExplorer({ sourceReferences, conditionName }: Ci
 
               {isExpanded && (
                 <div
-                  id={`citation-deep-dive-${index}`}
+                  id={`${baseId}-citation-deep-dive-${index}`}
                   className="mt-3 space-y-3 border-t border-slate-100 pt-3"
                 >
                   <dl className="grid gap-3 text-xs sm:grid-cols-2">
@@ -189,7 +192,7 @@ export function CitationDeepDiveExplorer({ sourceReferences, conditionName }: Ci
                     <div className="rounded-lg bg-slate-50 p-2.5">
                       <dt className="font-semibold text-slate-900">Source URL</dt>
                       <dd className="mt-1 break-all">
-                        {reference.sourceUrl ? (
+                        {reference.sourceUrl && isTrustedHttpsUrl(reference.sourceUrl) ? (
                           <a
                             href={reference.sourceUrl}
                             target="_blank"
