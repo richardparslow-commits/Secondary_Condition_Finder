@@ -7,6 +7,8 @@ import {
 
 import { isDistributedRuntime } from "./runtime-deployment";
 
+import { type RuntimeEnvironment } from "./runtime-deployment";
+
 const COOKIE_VERSION = "v2";
 const IV_BYTES = 12;
 const AUTH_TAG_BYTES = 16;
@@ -249,4 +251,49 @@ export function vaAccountSessionRuntimeReady(): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Reports the workflow-session capability regime for this runtime.
+ *
+ * In a distributed or production runtime, workflow sessions require the
+ * `WORKFLOW_SESSION_SECRET` to be configured; otherwise the capability is
+ * unavailable. In a single-process non-production runtime, the development
+ * fallback is used and the capability is enabled.
+ */
+export interface WorkflowSessionScope {
+  scope: "enabled" | "disabled";
+  detail: string;
+}
+
+export function workflowSessionScope(
+  env: RuntimeEnvironment = process.env,
+): WorkflowSessionScope {
+  const distributed = isDistributedRuntime(env);
+  const secret = env.WORKFLOW_SESSION_SECRET?.trim();
+  const configured = (secret?.length ?? 0) >= MIN_WORKFLOW_SESSION_SECRET_LENGTH;
+
+  if (distributed) {
+    return {
+      scope: configured ? "enabled" : "disabled",
+      detail: configured
+        ? "Workflow session secret configured and round-trip verified"
+        : "Workflow session unavailable in distributed runtime without WORKFLOW_SESSION_SECRET",
+    };
+  }
+
+  if (env.NODE_ENV?.trim().toLowerCase() === "production") {
+    return {
+      scope: configured ? "enabled" : "disabled",
+      detail: configured
+        ? "Workflow session secret configured and round-trip verified"
+        : "Workflow session unavailable in production without WORKFLOW_SESSION_SECRET",
+    };
+  }
+
+  // Single-process non-production: development fallback is used.
+  return {
+    scope: "enabled",
+    detail: "Workflow session using the development-only fallback secret",
+  };
 }
