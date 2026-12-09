@@ -222,8 +222,14 @@ export function classifySponsorAgency(leadSponsorName, leadSponsorClass, collabo
   const lead = String(leadSponsorName ?? "");
   const leadClass = String(leadSponsorClass ?? "").toUpperCase();
   const collabNames = (Array.isArray(collaborators) ? collaborators : []).map((c) => String(c?.name ?? "")).join(" ");
-  const vaRe = /\b(?:veterans?\s+affairs|va\s+office\s+of\s+research|va\s+medical\s+center|va\s+health\s+care|department\s+of\s+veterans)\b/i;
-  const dodRe = /\b(?:department\s+of\s+defense|u\.?s\.?\s+army|u\.?s\.?\s+navy|u\.?s\.?\s+air\s+force|walter\s+reed|defense\s+health\s+agency|uniformed\s+services|naval\s+health|cdmrp|brooks?\s+army|madigan\s+army)\b/i;
+  // `VHA` is the Veterans Health Administration (VA's care-delivery arm).
+  // `USUHS` is the Uniformed Services University of the Health Sciences (DoD).
+  // `Veterans Health Administration` is the full name of VHA; match it and the
+  // shorter "Veterans Health" variant so full-named sponsors map to VA.
+  // `brooke|brooks` explicitly enumerated because `brooks?` = "brooke" + optional 's'
+  // = "brooke"|"brookes" (NOT "brooke"|"brooks").
+  const vaRe = /\b(?:veterans?\s+affairs|veterans?\s+health\s+administration|veterans?\s+health|vha|va\s+office\s+of\s+research|va\s+medical\s+center|va\s+health\s+care|department\s+of\s+veterans)\b/i;
+  const dodRe = /\b(?:department\s+of\s+defense|u\.?s\.?\s+army|u\.?s\.?\s+navy|u\.?s\.?\s+air\s+force|walter\s+reed|defense\s+health\s+agency|uniformed\s+services|usuhs|naval\s+health|cdmrp|(?:brooke|brooks)\s+army|madigan\s+army)\b/i;
   const nihRe = /\b(?:national\s+institute|national\s+cancer\s+institute|national\s+heart|national\s+center\s+for|nih\s+clinical\s+center|ninds|nimh|niaid|niddk|niehs)\b/i;
 
   if (vaRe.test(lead)) return "VA";

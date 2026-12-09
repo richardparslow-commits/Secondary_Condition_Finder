@@ -5,6 +5,8 @@ import {
   randomBytes,
 } from "node:crypto";
 
+import { isDistributedRuntime } from "./runtime-deployment";
+
 const COOKIE_VERSION = "v2";
 const IV_BYTES = 12;
 const AUTH_TAG_BYTES = 16;
@@ -12,9 +14,11 @@ export const MIN_WORKFLOW_SESSION_SECRET_LENGTH = 32;
 export const WORKFLOW_SESSION_MAX_AGE_SECONDS = 30 * 60;
 // F-06: development-only fallback — 47 chars, so it passes the 32-char minimum
 // in non-production, but `workflowSessionSecret()` throws before returning it
-// when `NODE_ENV===production` (fail-closed). The constant is intentionally
-// kept in source so `tests/secret-fallback-contract` can assert the prod
-// guard; it never reaches a cookie or log in production. No rotation needed.
+// in production or any distributed runtime (fail-closed): a shared/multi-instance
+// deployment must not seal sessions with a hardcoded key, even for a moment.
+// The constant is intentionally kept in source so `tests/secret-fallback-contract`
+// can assert the prod guard; it never reaches a cookie or log in a production
+// or distributed runtime. No rotation needed.
 const DEVELOPMENT_ONLY_SECRET =
   "development-only-workflow-session-secret-not-for-production";
 
@@ -48,9 +52,13 @@ export function workflowSessionSecret(): string {
     return configured;
   }
 
-  if (process.env.NODE_ENV === "production") {
+  // `isDistributedRuntime()` already covers NODE_ENV=production
+  // (case-insensitively) and every known serverless/multi-instance marker
+  // (Vercel, AWS Lambda, Azure Functions, Cloud Run). The explicit NODE_ENV
+  // check is retained for clarity; both directions fail closed.
+  if (isDistributedRuntime() || process.env.NODE_ENV === "production") {
     throw new Error(
-      `WORKFLOW_SESSION_SECRET must be configured with at least ${MIN_WORKFLOW_SESSION_SECRET_LENGTH} characters in production.`,
+      `WORKFLOW_SESSION_SECRET must be configured with at least ${MIN_WORKFLOW_SESSION_SECRET_LENGTH} characters in production or a distributed runtime.`,
     );
   }
 
