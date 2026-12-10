@@ -529,7 +529,8 @@ function eachReference(files, visitor) {
  * { status, location?, body?, blocked? }. `blocked` marks bot-wall statuses
  * (403/405/406) where the host refuses automated probes entirely.
  */
-function requestOnce(target, method) {
+function requestOnce(target, method, options = {}) {
+  const allowPrivateIps = options.allowPrivateIps === true;
   return new Promise((resolve) => {
     let parsed;
     try {
@@ -539,7 +540,8 @@ function requestOnce(target, method) {
       return;
     }
     // SSRF guard: block loopback/link-local/private hosts before connecting
-    if (isPrivateIpAddress(parsed.hostname)) {
+    // unless explicitly allowed (e.g., for local test fixtures).
+    if (!allowPrivateIps && isPrivateIpAddress(parsed.hostname)) {
       resolve({ status: 0, errorCode: "EPRIVATEADDR" });
       return;
     }
@@ -619,11 +621,11 @@ function isTransientProbeResult(result) {
  * the body is compared against the recorded digest; a mismatch with HTTP 200
  * is reported as drifted (not decayed — the URL is alive, its content moved).
  */
-async function probeUrlWithContent(url, expectedDigestHex) {
+async function probeUrlWithContent(url, expectedDigestHex, options = {}) {
   let normalized = url;
   let redirects = 0;
   for (;;) {
-    const head = await requestOnce(normalized, "HEAD");
+    const head = await requestOnce(normalized, "HEAD", options);
     if ([301, 302, 303, 307, 308].includes(head.status) && head.location && redirects < MAX_REDIRECTS) {
       redirects += 1;
       let next = head.location;
@@ -632,7 +634,7 @@ async function probeUrlWithContent(url, expectedDigestHex) {
       continue;
     }
     if (head.status >= 200 && head.status < 300 && !head.blocked) {
-      const get = await requestOnce(normalized, "GET");
+      const get = await requestOnce(normalized, "GET", options);
       if (get.status >= 200 && get.status < 300) {
         if (!expectedDigestHex) return { ok: true, status: get.status, body: get.body };
         const actual = hashContent(get.body ?? "");
@@ -643,7 +645,7 @@ async function probeUrlWithContent(url, expectedDigestHex) {
       return probeFailure(get.status, get);
     }
     if (head.blocked) {
-      const get = await requestOnce(normalized, "GET");
+      const get = await requestOnce(normalized, "GET", options);
       if (get.status >= 200 && get.status < 300) {
         if (!expectedDigestHex) return { ok: true, status: get.status, body: get.body };
         const actual = hashContent(get.body ?? "");
@@ -680,13 +682,13 @@ async function probeUrlWithContent(url, expectedDigestHex) {
  */
 async function probeUrlWithContentResilient(url, expectedDigestHex, options = {}) {
   const maxRetries = Number.isInteger(options.maxRetries) ? options.maxRetries : TRANSIENT_MAX_RETRIES;
-  let result = await probeUrlWithContent(url, expectedDigestHex);
+  let result = await probeUrlWithContent(url, expectedDigestHex, options);
   for (let attempt = 1; isTransientProbeResult(result) && attempt <= maxRetries; attempt += 1) {
     const retryAfterMs = typeof result.retryAfterMs === "number" ? result.retryAfterMs : 0;
     if (retryAfterMs > MAX_RETRY_AFTER_WAIT_MS) return { ...result, throttled: true };
     const backoffMs = TRANSIENT_RETRY_BASE_DELAY_MS * 2 ** (attempt - 1);
     await sleep(Math.min(Math.max(backoffMs, retryAfterMs), MAX_RETRY_DELAY_MS));
-    result = await probeUrlWithContent(url, expectedDigestHex);
+    result = await probeUrlWithContent(url, expectedDigestHex, options);
   }
   return isThrottleVerdict(result) ? { ...result, throttled: true } : result;
 }
@@ -960,6 +962,8 @@ async function main() {
   });
 
   const urls = [...urlsToProbe.entries()];
+  // In CI/production we block private IPs; tests can opt-in via env var.
+  const allowPrivateIps = process.env.CITATION_DECAY_ALLOW_PRIVATE_IPS === "true";
   /**
    * Per-host pacing state. `spacingMs` adapts to what the host will accept,
    * `cooldownUntil` honours a Retry-After the host sent, `nextSlotAt` is the
@@ -1009,7 +1013,7 @@ async function main() {
         state.nextSlotAt = Math.max(now, now + waitMs) + state.spacingMs + PROBE_INTER_REQUEST_DELAY_MS;
         if (waitMs > 0) await sleep(waitMs);
       }
-      const result = await probeUrlWithContentResilient(url, digestHex);
+      const result = await probeUrlWithContentResilient(url, digestHex, { allowPrivateIps });
       probeResults.set(url, result);
       if (!host) return;
       const state = hostStateFor(host);
