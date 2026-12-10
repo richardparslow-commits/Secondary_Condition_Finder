@@ -226,6 +226,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                     {pathway.items.map((item) => {
                       const key = pathwayChecklistItemKey(group, pathway, item);
                       const isChecked = Boolean(located[key]);
+                      const pathwayLabel = `${pathway.primaryName} → ${group.conditionName}`;
                       return (
                         <label key={key} className="flex gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm hover:bg-slate-50">
                           <input
@@ -233,7 +234,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                             className="mt-1 h-4 w-4 shrink-0"
                             checked={isChecked}
                             onChange={() => toggle(key)}
-                            aria-label={`Obtain: ${item.record}`}
+                            aria-label={`Obtain: ${item.record} — ${pathwayLabel}`}
                           />
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-2">
