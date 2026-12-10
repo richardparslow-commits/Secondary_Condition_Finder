@@ -780,7 +780,8 @@ export function LocalEvidenceAnalyzer({
     }
 
     // Reject before loading a worker or allocating the document buffer.
-    if (row.file.size > limits.fileBytes || pending.reduce((total, item) => total + item.file.size, 0) > limits.batchBytes) {
+    const queuedForOcrBytes = pending.filter((item) => !item.analyzed).reduce((total, item) => total + item.file.size, 0);
+    if (row.file.size > limits.fileBytes || queuedForOcrBytes > limits.batchBytes) {
       setMessage("This document or selection exceeds the active local-analysis size limit. Remove oversized files before OCR.");
       return;
     }

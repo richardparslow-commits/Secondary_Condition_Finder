@@ -233,7 +233,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                             className="mt-1 h-4 w-4 shrink-0"
                             checked={isChecked}
                             onChange={() => toggle(key)}
-                            aria-label={`${pathway.primaryName} to ${group.conditionName}: ${item.record}`}
+                            aria-label={`Obtain: ${item.record}`}
                           />
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-2">

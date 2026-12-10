@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { indexById } from "@/lib/catalog/lookup";
 import { useClientCorpus } from "@/lib/client-corpus";
@@ -131,16 +131,17 @@ export function RatingsStep() {
   const { corpus, loading, error: corpusError } = useClientCorpus();
   const { context, ready, persist } = useBrowserWorkflowContext();
   const [localError, setLocalError] = useState<SecondaryValidationCode | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   // Selections made on this visit, so the Current Summary reflects them before
   // the step is submitted (Heal defect 38). The draft clears on remount, but
   // each choice is persisted immediately, so the saved context restores it.
   const [draftRatings, setDraftRatings] = useState<Record<string, string>>({});
 
   useLayoutEffect(() => {
-    const form = document.querySelector<HTMLFormElement>("main form");
+    const form = formRef.current;
     if (!form) return;
     form.noValidate = true;
-  }, [ready, loading]);
+  }, [ready, loading, formRef]);
 
   const validationMessage = localError
     ? SECONDARY_VALIDATION_MESSAGES[localError]
@@ -230,7 +231,7 @@ export function RatingsStep() {
         </div>
       )}
 
-      <form onSubmit={onSubmit} aria-describedby={validationId}>
+      <form ref={formRef} onSubmit={onSubmit} aria-describedby={validationId}>
         <div className="ui-grid">
           <aside className="ui-stack" aria-label="Why ratings matter">
             <section className="ui-card"><div className="ui-heading-row"><span className="ui-icon" aria-hidden="true">%</span><h2 className="text-xl font-bold">Why Ratings Matter</h2></div><p className="text-sm">Ratings provide current context for the service-connected disabilities in this research session. The app does not calculate or predict a VA rating decision.</p></section>

@@ -669,22 +669,40 @@ export function Dd214LocalAnalyzer({ locations }: Props) {
             <label htmlFor="dd214-location-add" className="mt-3 block text-sm font-medium text-slate-700">
               Add a location (free text)
             </label>
-            <input
-              id="dd214-location-add"
-              type="text"
-              placeholder="e.g. Fort Liberty, NC"
-              className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  const v = (e.target as HTMLInputElement).value.trim();
-                  if (v) {
-                    setEditedLocations((prev) => [...new Set([...prev, v])]);
-                    (e.target as HTMLInputElement).value = "";
+            <div className="mt-1 flex gap-2">
+              <input
+                id="dd214-location-add"
+                type="text"
+                placeholder="e.g. Fort Liberty, NC"
+                className="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    const v = (e.target as HTMLInputElement).value.trim();
+                    if (v) {
+                      setEditedLocations((prev) => [...new Set([...prev, v])]);
+                      (e.target as HTMLInputElement).value = "";
+                    }
                   }
-                }
-              }}
-            />
+                }}
+              />
+              <button
+                type="button"
+                className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50"
+                onClick={() => {
+                  const input = document.getElementById("dd214-location-add") as HTMLInputElement | null;
+                  if (input) {
+                    const v = input.value.trim();
+                    if (v) {
+                      setEditedLocations((prev) => [...new Set([...prev, v])]);
+                      input.value = "";
+                    }
+                  }
+                }}
+              >
+                Add
+              </button>
+            </div>
             {catalogLocations.length > 0 && (
               <p className="mt-2 text-xs text-slate-600">
                 Selected catalog locations: {catalogLocations.join(", ")}

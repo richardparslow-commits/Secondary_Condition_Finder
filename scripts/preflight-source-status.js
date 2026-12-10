@@ -72,10 +72,10 @@ function normalizeToken(value) {
 
 function extractPmid(ref) {
   const url = ref && typeof ref.sourceUrl === "string" ? ref.sourceUrl : "";
-  const fromUrl = url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{4,9})/);
+  const fromUrl = url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{1,9})/);
   if (fromUrl) return fromUrl[1];
   const citation = ref && typeof ref.citation === "string" ? ref.citation : "";
-  const fromCitation = citation.match(/PMID[:\s]+(\d{4,9})/i);
+  const fromCitation = citation.match(/PMID[:\s]+(\d{1,9})/i);
   return fromCitation ? fromCitation[1] : null;
 }
 
