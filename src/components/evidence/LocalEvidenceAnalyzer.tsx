@@ -276,6 +276,10 @@ export function LocalEvidenceAnalyzer({
   // `busyRef.current || busy` and sets both synchronously before any await.
   // Pinned by `tests/evidence-storage-parse-warning: busyRef guard at every entry point`.
   const busyRef = useRef(false);
+  // Separate guard for pasted text analysis, which is a quick synchronous
+  // operation that should not be blocked by OCR or file analysis runs.
+  const pastedBusyRef = useRef(false);
+  const [pastedBusy, setPastedBusy] = useState(false);
   // A07: extraction generation fence. Finish/restart navigates away
   // (unmount), so a detached async loop must stop before its next write —
   // otherwise a chunk-boundary checkpoint or excerpt commit resurrects data
@@ -1095,22 +1099,22 @@ export function LocalEvidenceAnalyzer({
   }
 
   function analyzePastedText() {
-    if (busyRef.current || busy) return;
-    busyRef.current = true;
-    setBusy(true);
+    if (pastedBusyRef.current) return;
+    pastedBusyRef.current = true;
+    setPastedBusy(true);
     setMessage(null);
     setWarnings([]);
     const text = pastedText.trim();
     if (!text) {
       setMessage("Paste source text before running local evidence analysis.");
-      busyRef.current = false;
-      setBusy(false);
+      pastedBusyRef.current = false;
+      setPastedBusy(false);
       return;
     }
     if (text.length > limits.textChars) {
       setMessage(`Pasted text is limited to ${formatLimitChars(limits.textChars)} characters per source.`);
-      busyRef.current = false;
-      setBusy(false);
+      pastedBusyRef.current = false;
+      setPastedBusy(false);
       return;
     }
     const segments = withUserLocatorPrefix([{ text, locatorPrefix: "pasted text" }], locatorPrefix);
@@ -1133,8 +1137,8 @@ export function LocalEvidenceAnalyzer({
       setWarnings((prev) => [...prev, notice]);
     }
     setMessage("Pasted text was analyzed locally in this browser tab.");
-    busyRef.current = false;
-    setBusy(false);
+    pastedBusyRef.current = false;
+    setPastedBusy(false);
   }
 
   function clearEvidence() {
@@ -1334,7 +1338,7 @@ export function LocalEvidenceAnalyzer({
         {hasUnanalyzedPastedText && (
           <p className="mt-2 text-sm text-amber-800">This pasted text has not been analyzed yet. It will be discarded if you leave this step before analyzing it.</p>
         )}
-        <button type="button" className="ui-button mt-3" onClick={analyzePastedText} disabled={busy}>Analyze pasted text locally</button>
+        <button type="button" className="ui-button mt-3" onClick={analyzePastedText} disabled={pastedBusy}>Analyze pasted text locally</button>
       </div>
 
       {message && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">{message}</p>}
