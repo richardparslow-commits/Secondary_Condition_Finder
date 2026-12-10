@@ -40,7 +40,7 @@ import path from "node:path";
 
 import { SANCTIONED_SINKS, scanSource } from "./lib/phi-logging-scan.mjs";
 
-const repositoryRoot = process.cwd();
+const repositoryRoot = path.resolve(import.meta.dirname, "..");
 const SOURCE_EXTENSIONS = [".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs"];
 
 const argv = process.argv.slice(2);

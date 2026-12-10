@@ -5,6 +5,7 @@ import type {
   NexusClassificationView,
 } from "@/lib/engine/pathway-view";
 import { COMPOSITE_NEXUS_SUMMARY, NEXUS_CLAIM_LABEL } from "@/lib/evidence/pathway-mapper";
+import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 import {
   CAP_NOTICE,
   CHAIN_BREAK_NOTICE,
@@ -248,7 +249,7 @@ function GraphPathwayMatchCard({ match }: { match: GraphPathwayMatchView }) {
                         key={`${hop.sourceConditionId}-${hop.targetConditionId}-anchor-${anchorIndex}`}
                         className="flex flex-wrap items-center gap-2 text-xs"
                       >
-                        {anchor.sourceUrl ? (
+                        {anchor.sourceUrl && isTrustedHttpsUrl(anchor.sourceUrl) ? (
                           <a
                             className="font-mono text-xs text-slate-900 underline hover:text-slate-700"
                             href={anchor.sourceUrl}

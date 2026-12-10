@@ -119,7 +119,7 @@ export function PathwayEvidenceMapper({ results, recommendations }: Props) {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(objectUrl);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   }
 
   function downloadCombinedExport() {
@@ -135,7 +135,7 @@ export function PathwayEvidenceMapper({ results, recommendations }: Props) {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(objectUrl);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   }
 
   return (

@@ -13,7 +13,15 @@ const kbDir = path.join(root, "data", "knowledge-base");
 const conditionDir = path.join(root, "data", "conditions");
 
 const regulatoryFiles = fs.existsSync(regulatoryDir) ? fs.readdirSync(regulatoryDir).filter(file => file.endsWith(".json") && !file.startsWith("_")).sort() : [];
-const actions = regulatoryFiles.map(file => ({ file, data: JSON.parse(fs.readFileSync(path.join(regulatoryDir, file), "utf8")) }));
+const actions = [];
+for (const file of regulatoryFiles) {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(regulatoryDir, file), "utf8"));
+    actions.push({ file, data });
+  } catch (error) {
+    findings.push({ file, rin: null, severity: "error", code: "INVALID_JSON", path: "$", message: `Regulatory action file ${file} is not valid JSON: ${error instanceof Error ? error.message : String(error)}` });
+  }
+}
 const actionByRin = new Map(actions.map(({ data }) => [data.rin, data]));
 const findings = [];
 const lifecycleCounts = {};
@@ -28,8 +36,12 @@ for (const { file, data } of actions) {
 const catalogIds = new Set();
 if (fs.existsSync(conditionDir)) {
   for (const file of fs.readdirSync(conditionDir).filter(file => file.endsWith(".json"))) {
-    const data = JSON.parse(fs.readFileSync(path.join(conditionDir, file), "utf8"));
-    for (const condition of data.conditions || []) if (condition.id) catalogIds.add(condition.id);
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(conditionDir, file), "utf8"));
+      for (const condition of data.conditions || []) if (condition.id) catalogIds.add(condition.id);
+    } catch (error) {
+      findings.push({ file, rin: null, severity: "error", code: "INVALID_JSON", path: "$", message: `Catalog file ${file} is not valid JSON: ${error instanceof Error ? error.message : String(error)}` });
+    }
   }
 }
 
@@ -42,7 +54,13 @@ for (const { file, data } of actions) {
 let kbReferenceCount = 0;
 if (fs.existsSync(kbDir)) {
   for (const file of fs.readdirSync(kbDir).filter(file => file.endsWith(".json"))) {
-    const mapping = JSON.parse(fs.readFileSync(path.join(kbDir, file), "utf8"));
+    let mapping;
+    try {
+      mapping = JSON.parse(fs.readFileSync(path.join(kbDir, file), "utf8"));
+    } catch (error) {
+      findings.push({ file, rin: null, severity: "error", code: "INVALID_JSON", path: "$", message: `KB mapping file ${file} is not valid JSON: ${error instanceof Error ? error.message : String(error)}` });
+      continue;
+    }
     for (const suggestion of mapping.suggestions || []) {
       for (const ref of suggestion.regulatoryActionRefs || []) {
         kbReferenceCount += 1;

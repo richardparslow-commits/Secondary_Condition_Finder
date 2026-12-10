@@ -279,6 +279,7 @@ const primaryAnchored = edges.filter((edge) => edge.primaryEvidenceCount > 0);
 const report = {
   version: 1,
   generatedBy: "npm run audit:dc-anchors -- --write",
+  generatedOn: new Date().toISOString().slice(0, 10),
   description:
     "For every DIRECT_CAUSATION edge, the class of study anchoring it, in three tiers. " +
     "FLAGGED (associationOrPrevalenceOnly): no causal-capable anchor anywhere on the edge and at " +

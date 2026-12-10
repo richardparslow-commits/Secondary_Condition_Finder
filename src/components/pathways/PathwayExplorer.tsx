@@ -8,6 +8,7 @@ import {
   COMPOSITE_NEXUS_SUMMARY,
   NEXUS_CLAIM_LABEL,
 } from "@/lib/evidence/pathway-mapper";
+import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 
 /**
  * PathwayExplorer — the adjacency graph's first user-facing surface.
@@ -301,7 +302,7 @@ function PathwayCard({ pathway }: { pathway: GraphPathwayView }) {
                         key={`${hop.sourceConditionId}-${hop.targetConditionId}-anchor-${anchorIndex}`}
                         className="flex flex-wrap items-center gap-2 text-xs"
                       >
-                        {anchor.sourceUrl ? (
+                        {anchor.sourceUrl && isTrustedHttpsUrl(anchor.sourceUrl) ? (
                           <a
                             className="font-mono text-xs text-slate-900 underline hover:text-slate-700"
                             href={anchor.sourceUrl}
