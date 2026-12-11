@@ -7,8 +7,10 @@ on:
     paths:
       - ".github/workflows/federal-register-dev.yml"
       - "scripts/lib/federal-register-collect.mjs"
+      - "scripts/lib/federal-register-kb-crossref.mjs"
       - "scripts/tiger-federal-register-dev.mjs"
       - "tests/federal-register-dev.test.mjs"
+      - "tests/federal-register-kb-crossref.test.ts"
   schedule:
     - cron: "13 7 * * 3"
   workflow_dispatch:
@@ -34,6 +36,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run Federal Register contract tests
         run: npm run federal-register:test:dev
+      - name: Run the read-only registry & KB cross-reference contract tests
+        run: npx vitest run tests/federal-register-kb-crossref.test.ts
 
   collect-and-verify:
     needs: contract-tests
@@ -60,12 +64,19 @@ jobs:
         run: |
           node scripts/tiger-federal-register-dev.mjs apply --dev-write
           node scripts/tiger-federal-register-dev.mjs verify
-      - name: Upload public Federal Register metadata manifest
+      - name: Cross-reference flags against the registry & published KB (read-only)
+        env:
+          FEDERAL_REGISTER_MANIFEST: ${{ runner.temp }}/federal-register-manifest.json
+          FEDERAL_REGISTER_KB_CROSSREF: ${{ runner.temp }}/federal-register-kb-crossref.json
+        run: node scripts/lib/federal-register-kb-crossref.mjs
+      - name: Upload public Federal Register metadata manifest & cross-reference
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: federal-register-${{ github.run_id }}
-          path: ${{ runner.temp }}/federal-register-manifest.json
+          path: |
+            ${{ runner.temp }}/federal-register-manifest.json
+            ${{ runner.temp }}/federal-register-kb-crossref.json
           if-no-files-found: ignore
           retention-days: 30
 
@@ -79,7 +90,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - name: Download Federal Register manifest artifact
+      - name: Download Federal Register manifest & cross-reference artifact
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -90,23 +101,34 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROBE_RESULT: ${{ needs.collect-and-verify.result }}
           MANIFEST_PATH: ${{ runner.temp }}/federal-register-artifact/federal-register-manifest.json
+          KB_CROSSREF_PATH: ${{ runner.temp }}/federal-register-artifact/federal-register-kb-crossref.json
         run: |
           node --input-type=module - <<'NODE'
           import { execFileSync } from "node:child_process";
           import { readFileSync } from "node:fs";
 
+          import { crossReferenceFederalRegisterWithRegistryAndKb } from "./scripts/lib/federal-register-kb-crossref.mjs";
+          import { reviewQueueLines } from "./scripts/tiger-federal-register-dev.mjs";
+
           const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
+          const readJson = (path) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch { return null; } }
           const title = "Federal Register VA Title 38 — human review required";
           const marker = "<!-- federal-register-dev -->";
           const outcome = process.env.PROBE_RESULT || "unknown";
           const runUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
-          let manifest = null;
-          try { manifest = JSON.parse(readFileSync(process.env.MANIFEST_PATH, "utf8")); } catch { manifest = null; }
+          const manifest = readJson(process.env.MANIFEST_PATH);
           const records = Array.isArray(manifest?.records) ? manifest.records : [];
           const flagged = records.filter((row) => row.needsReview);
           const openComments = records.filter((row) => row.openCommentPeriod);
           const upcomingEffective = records.filter((row) => row.upcomingEffectiveDate);
           const failed = outcome !== "success" || !manifest;
+          // Prefer the read-only cross-reference the probe run wrote next to its own
+          // manifest; recompute from the public manifest only when the run stopped
+          // before that step, so the review queue is never published without coverage.
+          const attached = readJson(process.env.KB_CROSSREF_PATH);
+          const kbCrossRef = attached?.summary?.documentRecords === records.length
+            ? attached
+            : crossReferenceFederalRegisterWithRegistryAndKb(records);
           const matches = JSON.parse(gh([
             "issue", "list", "--state", "open", "--search", `${title} in:title`,
             "--json", "number,title",
@@ -122,17 +144,19 @@ jobs:
             }
             process.exit(0);
           }
-          const list = (rows) => rows.length ? rows.slice(0, 20).map((row) =>
-            `- ${row.documentNumber} (${row.docType}, ${row.publicationDate}): ${row.reviewReasons.join(", ")}`) : ["- none"];
           const body = [marker,
             "The Federal Register VA Title 38 DEV probe requires human review or did not complete.",
-            "This issue is maintained in place and closes after a clean probe. Only public document numbers and status counts are included.", "",
+            "This issue is maintained in place and closes after a clean probe. Only public document numbers and status counts are included.",
+            "Each queue line also carries the read-only cross-reference: whether the regulatory action registry already tracks the document, how many published knowledge-base citations it matches, and how many published KB edges it names.", "",
             "| metric | value |", "| --- | --- |",
             `| probe outcome | \`${outcome}\` |`, `| documents checked | ${records.length} |`,
             `| window since | ${manifest?.sinceDate ?? "unavailable"} |`,
             `| review flags | ${flagged.length} |`, `| open comment periods | ${openComments.length} |`,
-            `| upcoming effective dates | ${upcomingEffective.length} |`, "",
-            "## Review queue (up to 20 document numbers)", ...list(flagged), "", `Run: ${runUrl}`].join("\n");
+            `| upcoming effective dates | ${upcomingEffective.length} |`,
+            `| registry tracked | ${kbCrossRef.summary.registryTrackedRecords} |`,
+            `| registry gaps | ${kbCrossRef.summary.registryGapRecords} |`,
+            `| published KB edges named | ${kbCrossRef.summary.distinctAffectedEdges} |`, "",
+            "## Review queue (up to 20 document numbers)", ...reviewQueueLines(flagged, kbCrossRef), "", `Run: ${runUrl}`].join("\n");
           if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
           else gh(["issue", "create", "--title", title, "--body", body]);
           NODE
