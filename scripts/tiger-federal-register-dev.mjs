@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 import { dateWithinForwardWindow } from "./lib/federal-register-collect.mjs";
+import { crossReferenceFederalRegisterWithRegistryAndKb } from "./lib/federal-register-kb-crossref.mjs";
 
 const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
@@ -210,6 +211,44 @@ export function validateManifest(doc) {
     assert.equal(row.needsReview, row.reviewReasons.length > 0);
   }
   return doc;
+}
+
+/**
+ * Read-only cross-reference of the collected manifest against the regulatory action
+ * registry (data/regulatory-actions) and the published knowledge base
+ * (data/knowledge-base). It reads the manifest it was given and touches no database,
+ * so it is safe to attach to the verify probe output.
+ */
+export function kbCrossReferenceForManifest(doc, options = {}) {
+  assert.ok(Array.isArray(doc?.records) && doc.records.length > 0, "manifest records are required for the KB cross-reference");
+  return {
+    runId: doc.runId,
+    checkedAt: doc.checkedAt,
+    sinceDate: doc.sinceDate,
+    ...crossReferenceFederalRegisterWithRegistryAndKb(doc.records, options),
+  };
+}
+
+/**
+ * Markdown review-queue lines for the maintained human-review issue.
+ *
+ * Each flagged document keeps the established shape and gains the compact
+ * cross-reference status: `| registry: tracked|gap | CFR: N | KB edges: M`.
+ * Every queue line describes a flagged document, so an untracked document is
+ * exactly a registry gap; `untracked` only appears if a caller passes an
+ * unflagged record.
+ */
+export function reviewQueueLines(records, kbCrossReference, { limit = 20 } = {}) {
+  const rows = Array.isArray(records) ? records : [];
+  if (rows.length === 0) return ["- none"];
+  const byDocument = new Map((kbCrossReference?.documents ?? []).map((entry) => [entry.documentNumber, entry]));
+  return rows.slice(0, limit).map((row) => {
+    const entry = byDocument.get(row.documentNumber);
+    const coverage = entry
+      ? ` | registry: ${entry.registryTracked ? "tracked" : entry.registryGap ? "gap" : "untracked"} | CFR: ${entry.matchedCfrCitations.length} | KB edges: ${entry.kbEdgeCount}`
+      : "";
+    return `- ${row.documentNumber} (${row.docType}, ${row.publicationDate}): ${(row.reviewReasons ?? []).join(", ")}${coverage}`;
+  });
 }
 
 export function recordRows(doc) {
@@ -467,7 +506,10 @@ async function main(argv) {
       console.log(JSON.stringify({ status: "APPLIED_APPEND_ONLY", runId: doc.runId, rows: doc.records.length }));
       return;
     }
-    console.log(JSON.stringify(await verifyManifest(db, doc), null, 2));
+    const probe = await verifyManifest(db, doc);
+    // The cross-reference is pure read-only analysis over the verified manifest and
+    // the repository corpora; it never opens a database connection.
+    console.log(JSON.stringify({ ...probe, kbCrossReference: kbCrossReferenceForManifest(doc) }, null, 2));
   } finally {
     await db.end();
   }
