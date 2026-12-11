@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
 import { dateWithinWindow } from "./lib/clinical-trials-collect.mjs";
+import { crossReferenceClinicalTrialsWithKb } from "./lib/clinical-trials-kb-crossref.mjs";
 
 const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
@@ -199,6 +200,39 @@ export function validateManifest(doc) {
     assert.equal(row.needsReview, row.reviewReasons.length > 0);
   }
   return doc;
+}
+
+/**
+ * Read-only cross-reference of one collected ClinicalTrials.gov probe manifest
+ * against the published knowledge base and the condition catalog.
+ */
+export function kbCrossReferenceForManifest(doc, options = {}) {
+  assert.ok(Array.isArray(doc?.records) && doc.records.length > 0, "manifest records are required for the KB cross-reference");
+  return {
+    runId: doc.runId,
+    checkedAt: doc.checkedAt,
+    sinceDate: doc.sinceDate,
+    ...crossReferenceClinicalTrialsWithKb(doc.records, options),
+  };
+}
+
+/**
+ * Markdown review-queue lines for the maintained human-review issue.
+ *
+ * Each flagged study keeps the established shape and gains the compact
+ * cross-reference status: `| catalog: N | KB edges: M (upgradeable: K)`.
+ */
+export function reviewQueueLines(studies, kbCrossReference, { limit = 20 } = {}) {
+  const rows = Array.isArray(studies) ? studies : [];
+  if (rows.length === 0) return ["- none"];
+  const byNct = new Map((kbCrossReference?.studies ?? []).map((entry) => [entry.nctId, entry]));
+  return rows.slice(0, limit).map((row) => {
+    const entry = byNct.get(row.nctId);
+    const coverage = entry
+      ? ` | catalog: ${entry.matchedConditionIds.length} | KB edges: ${entry.kbEdgeCount} (upgradeable: ${entry.upgradeableEdgeCount})`
+      : "";
+    return `- ${row.nctId} (${row.sponsorAgency}, results ${row.resultsFirstPostDate ?? "n/a"}): ${(row.reviewReasons ?? []).join(", ")}${coverage}`;
+  });
 }
 
 export function recordRows(doc) {
@@ -468,7 +502,8 @@ async function main(argv) {
       console.log(JSON.stringify({ status: "APPLIED_APPEND_ONLY", runId: doc.runId, rows: doc.records.length }));
       return;
     }
-    console.log(JSON.stringify(await verifyManifest(db, doc), null, 2));
+    const probe = await verifyManifest(db, doc);
+    console.log(JSON.stringify({ ...probe, kbCrossReference: kbCrossReferenceForManifest(doc) }, null, 2));
   } finally {
     await db.end();
   }

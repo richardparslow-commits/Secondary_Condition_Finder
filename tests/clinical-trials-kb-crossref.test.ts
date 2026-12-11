@@ -1,0 +1,459 @@
+import fs from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import {
+  crossReferenceClinicalTrialsWithKb,
+  loadPublishedKbMappings,
+} from "../scripts/lib/clinical-trials-kb-crossref.mjs";
+import { kbCrossReferenceForManifest, reviewQueueLines } from "../scripts/tiger-clinical-trials-dev.mjs";
+
+const KB_DIR = path.join(process.cwd(), "data", "knowledge-base");
+
+interface StudyEntry {
+  nctId: string;
+  sponsorAgency: string;
+  topicDomains: string[];
+  conditions: string[];
+  matchedKbConditions: string[];
+  resultPmids: string[];
+  untrackedResultPmids: string[];
+  reviewReasons: string[];
+  flagged: boolean;
+  matchedConditionIds: string[];
+  kbEdgeCount: number;
+  affectedEdges: { file: string; primaryId: string; secondaryId: string; etiologicalConsensus: string; verified: boolean }[];
+  upgradeableEdgeCount: number;
+  upgradeCandidate: boolean;
+  needsReview: boolean;
+  resultsFirstPostDate: string | null;
+}
+
+function readRepoFile(relativePath: string): string {
+  return fs.readFileSync(path.join(process.cwd(), relativePath), "utf8");
+}
+
+function collectStrings(value: unknown, found: string[] = []): string[] {
+  if (typeof value === "string") found.push(value);
+  else if (Array.isArray(value)) value.forEach((entry) => collectStrings(entry, found));
+  else if (value && typeof value === "object") Object.entries(value).forEach(([, entry]) => collectStrings(entry, found));
+  return found;
+}
+
+function studyRecord(overrides: Record<string, unknown>) {
+  return {
+    nctId: "NCT00000000",
+    sponsorAgency: "VA",
+    topicDomains: ["ptsd-comorbidities"],
+    conditions: [],
+    matchedKbConditions: [],
+    resultPmids: [],
+    untrackedResultPmids: [],
+    reviewReasons: [],
+    needsReview: false,
+    ...overrides,
+  };
+}
+
+const NEUROPATHY_MAPPING = {
+  file: "data/knowledge-base/peripheral-neuropathy.json",
+  id: "peripheral-neuropathy",
+  draft: false,
+  suggestions: [
+    {
+      conditionId: "tinnitus",
+      rank: 1,
+      rationale: "Require documented peripheral neuropathy exposure before separately established tinnitus with compatible chronology.",
+      evidenceGaps: ["Independent diagnoses", "Documented neuropathy type, severity, and timing"],
+      pathwayIntelligence: {
+        pathways: ["disease-progression"],
+        causalChain: "Peripheral neuropathy -> central sensitization -> tinnitus",
+        issuesToResolve: ["Identify the exact neuropathy subtype and timing"],
+      },
+      causalMechanism: {
+        mechanismCategory: "NEUROLOGICAL_DEGENERATION",
+        primaryVector: "Peripheral nerve damage -> auditory pathway dysfunction",
+        hypothesizedOnly: true,
+      },
+      evidentiaryProfile: {
+        etiologicalConsensus: "NOT_ESTABLISHED",
+        conservativeRationale: "This relationship is supported as an association only.",
+        evidenceGaps: "Documented neuropathy and compatible chronology",
+        alternativeEtiologiesToRuleOut: ["Noise-induced hearing loss", "Ototoxic medication"],
+        alternativeEtiologyTags: ["noise-exposure", "ototoxicity"],
+        requiresSpecificDbqEvidence: true,
+      },
+      sourceReferences: [
+        { citation: "PMID 38888881", note: "Neuropathy-tinnitus cohort", verified: true },
+        { citation: "PMID 38888882", note: "Peripheral nerve review", verified: true },
+      ],
+    },
+  ],
+};
+
+const VA_CATALOG = [
+  { id: "peripheral-neuropathy", name: "Peripheral Neuropathy", aliases: ["peripheral neuropathy", "polyneuropathy"] },
+  { id: "tinnitus", name: "Tinnitus", aliases: ["tinnitus", "ringing in ears"] },
+  { id: "ptsd", name: "PTSD", aliases: ["post-traumatic stress disorder", "PTSD"] },
+  { id: "sleep-apnea", name: "Sleep Apnea", aliases: ["obstructive sleep apnea", "sleep apnea"] },
+  { id: "hypertension", name: "Hypertension", aliases: ["high blood pressure", "hypertension"] },
+];
+
+interface CrossRef {
+  schemaVersion: number;
+  publicOnly: boolean;
+  disposition: string;
+  kb: { source: string; mappingFileCount: number; publishedSuggestionCount: number; trackedPmidsInCorpus: number };
+  catalog: { conditionCount: number };
+  summary: {
+    studyRecords: number;
+    flaggedRecords: number;
+    kbEdgeMatchedRecords: number;
+    upgradeCandidateRecords: number;
+    untrackedResultPmidRecords: number;
+    distinctAffectedEdges: number;
+  };
+  studies: StudyEntry[];
+  crossrefSha256: string;
+}
+
+function asCrossRef(value: unknown): CrossRef { return value as CrossRef; }
+
+describe("ClinicalTrials.gov KB cross-reference", () => {
+  it("joins a flagged VA study with untracked PMIDs to catalog conditions and upgradeable KB edges", () => {
+    const record = studyRecord({
+      nctId: "NCT05550001",
+      sponsorAgency: "VA",
+      topicDomains: ["ptsd-comorbidities", "tinnitus-hearing-mental-health"],
+      conditions: ["Peripheral Neuropathy", "Tinnitus"],
+      matchedKbConditions: ["peripheral-neuropathy"],
+      resultPmids: ["39999991", "39999992"],
+      untrackedResultPmids: ["39999991", "39999992"],
+      reviewReasons: ["recent-results-posted", "untracked-result-pmids"],
+      needsReview: true,
+    });
+
+    const result = crossReferenceClinicalTrialsWithKb([record], {
+      kbMappings: [NEUROPATHY_MAPPING],
+      catalogConditions: VA_CATALOG,
+    });
+    const entry = result.studies[0];
+
+    expect(result.kb.source).toBe("injected KB mappings");
+    expect(entry.kbEdgeCount).toBe(1);
+    expect(entry.affectedEdges).toEqual([
+      {
+        file: "data/knowledge-base/peripheral-neuropathy.json",
+        primaryId: "peripheral-neuropathy",
+        secondaryId: "tinnitus",
+        etiologicalConsensus: "NOT_ESTABLISHED",
+        verified: true,
+      },
+    ]);
+    expect(entry.upgradeableEdgeCount).toBe(1);
+    expect(entry.untrackedResultPmids).toEqual(["39999991", "39999992"]);
+    expect(entry.matchedConditionIds).toContain("peripheral-neuropathy");
+    expect(entry.matchedConditionIds).toContain("tinnitus");
+    expect(entry.upgradeCandidate).toBe(true);
+    expect(result.summary).toMatchObject({
+      studyRecords: 1,
+      flaggedRecords: 1,
+      kbEdgeMatchedRecords: 1,
+      upgradeCandidateRecords: 1,
+      untrackedResultPmidRecords: 1,
+      distinctAffectedEdges: 1,
+    });
+  });
+
+  it("reports untracked PMIDs only when not already cited in the published corpus", () => {
+    const mappingWithPmid = {
+      ...NEUROPATHY_MAPPING,
+      suggestions: [
+        {
+          ...NEUROPATHY_MAPPING.suggestions[0],
+          sourceReferences: [
+            { citation: "PMID 39999991", note: "Already cited", verified: true },
+            { citation: "PMID 99999999", note: "Other", verified: true },
+          ],
+        },
+      ],
+    };
+
+    const record = studyRecord({
+      nctId: "NCT05550002",
+      resultPmids: ["39999991", "39999992"],
+      untrackedResultPmids: ["39999991", "39999992"],
+      reviewReasons: ["untracked-result-pmids"],
+      needsReview: true,
+    });
+
+    const result = crossReferenceClinicalTrialsWithKb([record], {
+      kbMappings: [mappingWithPmid],
+      catalogConditions: VA_CATALOG,
+    });
+    const entry = result.studies[0];
+    expect(entry.untrackedResultPmids).toEqual(["39999992"]);
+  });
+
+  it("never counts draft or quarantine mappings as affected edges", () => {
+    const draftMapping = { ...NEUROPATHY_MAPPING, file: "data/knowledge-base/draft-neuro.json", id: "draft-neuro", draft: true };
+    const quarantineMapping = {
+      file: "data/knowledge-base/retired-neuro.json",
+      id: "retired-neuro",
+      draft: false,
+      quarantine: { reason: "identity-retired", record: "data/knowledge-base-quarantine/retired-neuro.json" },
+      suggestions: [],
+    };
+    const record = studyRecord({
+      nctId: "NCT05550003",
+      conditions: ["Peripheral Neuropathy"],
+      matchedKbConditions: ["peripheral-neuropathy"],
+      reviewReasons: ["recent-results-posted"],
+      needsReview: true,
+    });
+
+    const withoutPublished = crossReferenceClinicalTrialsWithKb([record], {
+      kbMappings: [draftMapping, quarantineMapping],
+      catalogConditions: VA_CATALOG,
+    });
+    expect(withoutPublished.kb.mappingFileCount).toBe(0);
+    expect(withoutPublished.studies[0].kbEdgeCount).toBe(0);
+    expect(withoutPublished.studies[0].upgradeCandidate).toBe(false);
+
+    const withPublished = crossReferenceClinicalTrialsWithKb([record], {
+      kbMappings: [draftMapping, quarantineMapping, NEUROPATHY_MAPPING],
+      catalogConditions: VA_CATALOG,
+    });
+    expect(withPublished.kb.mappingFileCount).toBe(1);
+    expect(withPublished.studies[0].kbEdgeCount).toBe(1);
+    expect(withPublished.studies[0].upgradeCandidate).toBe(true);
+  });
+
+
+  it("sorts every list and returns byte-identical output regardless of input order", () => {
+    const mappings = [
+      NEUROPATHY_MAPPING,
+      {
+        file: "data/knowledge-base/tinnitus.json",
+        id: "tinnitus",
+        draft: false,
+        suggestions: [
+          {
+            conditionId: "sleep-apnea",
+            rank: 1,
+            rationale: "Tinnitus is associated with incident sleep apnea in veterans.",
+            evidenceGaps: ["Sleep study documentation"],
+            evidentiaryProfile: {
+              etiologicalConsensus: "ASSOCIATION_ONLY",
+              conservativeRationale: "Association only.",
+              evidenceGaps: "Sleep study documentation",
+              alternativeEtiologiesToRuleOut: ["Obesity"],
+            },
+            sourceReferences: [{ citation: "PMID 44444441", note: "Tinnitus sleep cohort", verified: false }],
+          },
+        ],
+      },
+    ];
+
+    const records = [
+      studyRecord({
+        nctId: "NCT05550001",
+        sponsorAgency: "VA",
+        topicDomains: ["ptsd-comorbidities", "tinnitus-hearing-mental-health"],
+        conditions: ["Peripheral Neuropathy"],
+        matchedKbConditions: ["peripheral-neuropathy"],
+        resultPmids: ["39999991"],
+        untrackedResultPmids: ["39999991"],
+        reviewReasons: ["recent-results-posted", "untracked-result-pmids"],
+        needsReview: true,
+      }),
+      studyRecord({
+        nctId: "NCT05550002",
+        conditions: ["Tinnitus"],
+        matchedKbConditions: ["tinnitus"],
+        reviewReasons: ["pre-pubmed-results"],
+        needsReview: true,
+      }),
+      studyRecord({
+        nctId: "NCT05550003",
+        conditions: ["PTSD"],
+        matchedKbConditions: ["ptsd"],
+      }),
+    ];
+
+    const first = asCrossRef(crossReferenceClinicalTrialsWithKb(records, { kbMappings: mappings, catalogConditions: VA_CATALOG }));
+    const second = asCrossRef(crossReferenceClinicalTrialsWithKb([...records].reverse(), { kbMappings: [...mappings].reverse(), catalogConditions: VA_CATALOG }));
+    expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+
+    expect(first.studies.map((entry: StudyEntry) => entry.nctId)).toEqual(["NCT05550001", "NCT05550002", "NCT05550003"]);
+
+    const study1 = first.studies.find((entry: StudyEntry) => entry.nctId === "NCT05550001");
+    expect(study1?.kbEdgeCount).toBe(2);
+    expect(study1?.affectedEdges.map((e: { secondaryId: string }) => e.secondaryId).sort()).toEqual(["sleep-apnea", "tinnitus"]);
+    expect(study1?.upgradeableEdgeCount).toBe(2);
+    expect(study1?.untrackedResultPmids).toEqual(["39999991"]);
+    expect(study1?.upgradeCandidate).toBe(true);
+
+    const study3 = first.studies.find((entry: StudyEntry) => entry.nctId === "NCT05550003");
+    expect(study3?.flagged).toBe(false);
+    expect(study3?.kbEdgeCount).toBe(0);
+    expect(study3?.upgradeCandidate).toBe(false);
+
+    expect(first.summary).toMatchObject({
+      studyRecords: 3,
+      flaggedRecords: 2,
+      kbEdgeMatchedRecords: 2,
+      upgradeCandidateRecords: 2,
+      untrackedResultPmidRecords: 1,
+    });
+  });
+
+  it("emits only public bounded tokens and never authored narrative", () => {
+    const record = studyRecord({
+      nctId: "NCT05550001",
+      conditions: ["Peripheral Neuropathy"],
+      matchedKbConditions: ["peripheral-neuropathy"],
+      resultPmids: ["39999991"],
+      untrackedResultPmids: ["39999991"],
+      reviewReasons: ["recent-results-posted", "untracked-result-pmids"],
+      needsReview: true,
+    });
+    const result = crossReferenceClinicalTrialsWithKb([record], {
+      kbMappings: [NEUROPATHY_MAPPING],
+      catalogConditions: VA_CATALOG,
+    });
+    expect(result.publicOnly).toBe(true);
+
+    const emitted = result.studies.flatMap((entry) => [
+      entry.nctId,
+      entry.sponsorAgency,
+      ...entry.topicDomains,
+      ...entry.conditions,
+      ...entry.matchedKbConditions,
+      ...entry.resultPmids,
+      ...entry.untrackedResultPmids,
+      ...entry.reviewReasons,
+      ...entry.matchedConditionIds,
+      ...entry.affectedEdges.flatMap((edge) => [edge.file, edge.primaryId, edge.secondaryId, edge.etiologicalConsensus]),
+    ]);
+    for (const value of emitted) {
+      expect(value.length).toBeGreaterThan(0);
+      expect(value.length).toBeLessThanOrEqual(160);
+      expect(value).toMatch(/^[A-Za-z0-9][A-Za-z0-9 ._()/&+-]*$/);
+    }
+
+    expect(JSON.stringify(result)).not.toContain("Require documented peripheral neuropathy");
+    expect(JSON.stringify(result)).not.toContain("Neuropathy-tinnitus cohort");
+    for (const value of collectStrings(result)) {
+      expect(value.length).toBeLessThanOrEqual(160);
+      expect(value).not.toContain("\n");
+    }
+  });
+
+  it("validates input and rejects malformed study records", () => {
+    expect(() => crossReferenceClinicalTrialsWithKb("not-an-array")).toThrow(/must be an array/);
+    expect(() => crossReferenceClinicalTrialsWithKb([{ sponsorAgency: "VA" }])).toThrow(/nctId/);
+    expect(() => crossReferenceClinicalTrialsWithKb([{ nctId: "NCT05550001", sponsorAgency: "" }])).toThrow(/sponsorAgency/);
+    expect(() => kbCrossReferenceForManifest({ runId: "run", checkedAt: "2026-12-10T00:00:00.000Z", records: [] })).toThrow(/manifest records are required/);
+  });
+
+  it("reads only published mappings from data/knowledge-base and joins the real corpus", async () => {
+    type PublishedKbMapping = {
+      file: string;
+      primaryId: string;
+      published: boolean;
+      suggestions: { secondaryId: string; etiologicalConsensus: string; verified: boolean; citedPmids: string[] }[];
+    };
+
+    const asPublishedMappings = (value: unknown): PublishedKbMapping[] => value as PublishedKbMapping[];
+    const mappings = asPublishedMappings(loadPublishedKbMappings());
+    const onDisk = fs.readdirSync(KB_DIR).filter((name) => name.endsWith(".json")).length;
+    expect(mappings.length).toBeGreaterThanOrEqual(100);
+    expect(mappings.length).toBeLessThan(onDisk);
+    for (const mapping of mappings) {
+      expect(mapping.file).toMatch(/^data\/knowledge-base\/[^/]+\.json$/);
+      expect(mapping.published).toBe(true);
+      expect(mapping.suggestions.length).toBeGreaterThan(0);
+    }
+
+    const cohort = JSON.parse(readRepoFile("scripts/lib/openfda-faers-cohort.json")) as { pairs: { drugGenericName: string; drugClass: string; secondaryConditionSlug: string }[] };
+    const slugsByDrug = new Map<string, string[]>();
+    for (const pair of cohort.pairs) {
+      slugsByDrug.set(pair.drugGenericName, [...(slugsByDrug.get(pair.drugGenericName) ?? []), pair.secondaryConditionSlug]);
+    }
+    const records = [...slugsByDrug.entries()].map(([nctId, slugs]) => studyRecord({
+      nctId: nctId.replace(/ /g, "-").substring(0, 8).toUpperCase(),
+      conditions: slugs.map((s) => s.replace(/-/g, " ")),
+      matchedKbConditions: slugs,
+      reviewReasons: ["recent-results-posted"],
+      needsReview: true,
+    })).slice(0, 5);
+
+    const result = crossReferenceClinicalTrialsWithKb(records);
+    expect(result.kb.source).toBe("data/knowledge-base (published mappings only)");
+    expect(result.summary.studyRecords).toBe(records.length);
+    expect(crossReferenceClinicalTrialsWithKb([...records].reverse()).crossrefSha256).toBe(result.crossrefSha256);
+    for (const entry of result.studies) {
+      expect(entry.matchedKbConditions.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("wires the cross-reference into the Tiger DEV probe artifact and the zero-PHI review queue", () => {
+    const tiger = readRepoFile("scripts/tiger-clinical-trials-dev.mjs");
+    expect(tiger).toContain('from "./lib/clinical-trials-kb-crossref.mjs"');
+    expect(tiger).toContain("export function kbCrossReferenceForManifest");
+    expect(tiger).toContain("export function reviewQueueLines");
+    expect(tiger).toContain("kbCrossReference: kbCrossReferenceForManifest(doc)");
+        expect(tiger).toContain("catalog: ");
+    expect(tiger.match(/--dev-write/g) ?? []).toHaveLength(4);
+    expect(tiger).not.toMatch(/crossRef\w*[^)]*--dev-write/);
+
+    const workflow = readRepoFile(".github/workflows/clinical-trials-dev.yml");
+    expect(workflow).toContain('"scripts/lib/clinical-trials-kb-crossref.mjs"');
+    expect(workflow).toContain('"tests/clinical-trials-kb-crossref.test.ts"');
+    expect(workflow).toContain("node scripts/lib/clinical-trials-kb-crossref.mjs");
+    expect(workflow).toContain("reviewQueueLines(flagged, kbCrossRef)");
+    expect(workflow).toContain("## Newly resulted review queue");
+    expect(workflow).toContain('cron: "29 7 * * 6"');
+    expect(workflow).toContain("environment: tiger-dev-research");
+    expect(workflow).toContain("issues: write");
+    expect(workflow).not.toMatch(/--dev-write\s+clinical-trials-kb-crossref/);
+
+    const vaStudy = studyRecord({
+      nctId: "NCT05550001",
+      sponsorAgency: "VA",
+      conditions: ["Peripheral Neuropathy"],
+      matchedKbConditions: ["peripheral-neuropathy"],
+      resultPmids: ["39999991"],
+      untrackedResultPmids: ["39999991"],
+      reviewReasons: ["recent-results-posted", "untracked-result-pmids"],
+      needsReview: true,
+      resultsFirstPostDate: "2026-11-15",
+    });
+    const dodStudy = studyRecord({
+      nctId: "NCT06660002",
+      sponsorAgency: "DOD",
+      conditions: ["PTSD"],
+      matchedKbConditions: ["ptsd"],
+      reviewReasons: ["pre-pubmed-results", "recent-results-posted"],
+      needsReview: true,
+      resultsFirstPostDate: "2026-11-20",
+    });
+    const doc = {
+      runId: "0f0e2d1c-1111-5222-8333-444444444444",
+      checkedAt: "2026-12-10T00:00:00.000Z",
+      sinceDate: "2026-06-10",
+      records: [vaStudy, dodStudy],
+    };
+    const crossRef = kbCrossReferenceForManifest(doc, { kbMappings: [NEUROPATHY_MAPPING], catalogConditions: VA_CATALOG });
+
+    expect(crossRef.runId).toBe(doc.runId);
+    expect(crossRef.summary.upgradeCandidateRecords).toBe(1);
+    expect(reviewQueueLines([vaStudy, dodStudy], crossRef)).toEqual([
+      "- NCT05550001 (VA, results 2026-11-15): recent-results-posted, untracked-result-pmids | catalog: 2 | KB edges: 1 (upgradeable: 1)",
+      "- NCT06660002 (DOD, results 2026-11-20): pre-pubmed-results, recent-results-posted | catalog: 1 | KB edges: 0 (upgradeable: 0)",
+    ]);
+    expect(reviewQueueLines([], crossRef)).toEqual(["- none"]);
+  });
+});
