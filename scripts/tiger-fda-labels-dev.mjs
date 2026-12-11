@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getLabConnection } from "./lib/tiger-lab-client.mjs";
+import { crossReferenceFdaLabelsWithKb } from "./lib/fda-labels-kb-crossref.mjs";
 
 const SERVICE = "lntiisvfhb";
 const HOST = "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
@@ -228,6 +229,47 @@ export function recordRows(doc) {
     review_reasons: row.reviewReasons,
     metadata_sha256: row.metadataSha256,
   }));
+}
+
+/**
+ * Read-only cross-reference of one collected probe manifest against the published
+ * knowledge base and the Priority 2 medication-intake surface.
+ *
+ * `scripts/lib/fda-labels-kb-crossref.mjs` never writes anything and never reads a
+ * per-person value: this only joins public cohort drug names, drug classes, and the
+ * published authored mapping corpus, so the summary can be attached to the DEV probe
+ * JSON artifact and to the zero-PHI human-review issue. It changes no mapping,
+ * citation, ranking, or database state — a gap is a qualified-human authoring signal.
+ */
+export function kbCrossReferenceForManifest(doc, options = {}) {
+  assert.ok(Array.isArray(doc?.records) && doc.records.length > 0, "manifest records are required for the KB cross-reference");
+  return {
+    runId: doc.runId,
+    checkedAt: doc.checkedAt,
+    ...crossReferenceFdaLabelsWithKb(doc.records, options),
+  };
+}
+
+/**
+ * Markdown review-queue lines for the maintained human-review issue.
+ *
+ * Each flagged drug keeps the established `- NAME (CLASS): review reasons` shape and
+ * gains the compact cross-reference status, `| KB edges: N | intake: covered|gap`, so
+ * a reviewer can see at a glance whether the published knowledge base already carries
+ * an edge for the flagged drug and whether the Priority 2 medication-intake step could
+ * recognize it. Public cohort names and counts only — no authored text and no PHI.
+ */
+export function reviewQueueLines(records, kbCrossReference, { limit = 20 } = {}) {
+  const rows = Array.isArray(records) ? records : [];
+  if (rows.length === 0) return ["- none"];
+  const byDrug = new Map((kbCrossReference?.drugs ?? []).map((entry) => [entry.drugGenericName, entry]));
+  return rows.slice(0, limit).map((row) => {
+    const entry = byDrug.get(row.drugGenericName);
+    const coverage = entry
+      ? ` | KB edges: ${entry.kbEdgeCount} | intake: ${entry.intakeRecognized ? "covered" : "gap"}`
+      : "";
+    return `- ${row.drugGenericName} (${row.cohortDrugClass}): ${(row.reviewReasons ?? []).join(", ")}${coverage}`;
+  });
 }
 
 async function open(mode) {
@@ -456,7 +498,11 @@ async function main(argv) {
       console.log(JSON.stringify({ status: "APPLIED_APPEND_ONLY", runId: doc.runId, rows: doc.records.length }));
       return;
     }
-    console.log(JSON.stringify(await verifyManifest(db, doc), null, 2));
+    const probe = await verifyManifest(db, doc);
+    // Attach the read-only KB & Priority 2 intake cross-reference to the DEV probe
+    // JSON artifact so the same run that proves manifest parity also reports whether
+    // each flagged drug is already carried by the published knowledge base.
+    console.log(JSON.stringify({ ...probe, kbCrossReference: kbCrossReferenceForManifest(doc) }, null, 2));
   } finally {
     await db.end();
   }
