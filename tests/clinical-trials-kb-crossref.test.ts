@@ -456,4 +456,54 @@ describe("ClinicalTrials.gov KB cross-reference", () => {
     ]);
     expect(reviewQueueLines([], crossRef)).toEqual(["- none"]);
   });
+
+  it("executes as a plain-Node CLI and produces valid JSON output", async () => {
+    const { execFile } = await import("node:child_process");
+    const { writeFile, mkdtemp } = await import("node:fs/promises");
+    const { join } = await import("node:path");
+    const { promisify } = await import("node:util");
+
+    const execFileAsync = promisify(execFile);
+    const tempDir = await mkdtemp(join(process.cwd(), "tmp-crossref-test-"));
+    const manifestPath = join(tempDir, "manifest.json");
+    const outPath = join(tempDir, "crossref.json");
+
+    const fixtureManifest = {
+      schemaVersion: 1,
+      runId: "cli-test-run",
+      checkedAt: "2026-12-10T00:00:00.000Z",
+      sinceDate: "2026-06-10",
+      records: [
+        {
+          nctId: "NCT05550001",
+          sponsorAgency: "VA",
+          topicDomains: ["ptsd-comorbidities"],
+          conditions: ["PTSD"],
+          matchedKbConditions: ["ptsd"],
+          resultPmids: ["39999991"],
+          untrackedResultPmids: ["39999991"],
+          reviewReasons: ["recent-results-posted", "untracked-result-pmids"],
+          needsReview: true,
+        },
+      ],
+    };
+
+    await writeFile(manifestPath, JSON.stringify(fixtureManifest), "utf8");
+
+    const scriptPath = join(process.cwd(), "scripts/lib/clinical-trials-kb-crossref.mjs");
+    const { stdout, stderr } = await execFileAsync(process.execPath, [scriptPath, "--manifest", manifestPath, "--out", outPath], { timeout: 30000 });
+
+    expect(stderr).toBe("");
+    const output = JSON.parse(stdout.trim());
+    expect(output.kb).toBeDefined();
+    expect(output.kb.mappingFileCount).toBeGreaterThan(0);
+    expect(output.summary.studyRecords).toBe(1);
+    expect(output.crossrefSha256).toMatch(/^[a-f0-9]{64}$/);
+
+    // Also verify the written output file
+    const written = JSON.parse(await import("node:fs/promises").then((m) => m.readFile(outPath, "utf8")));
+    expect(written.kb).toBeDefined();
+    expect(written.summary).toBeDefined();
+    expect(written.crossrefSha256).toBe(output.crossrefSha256);
+  });
 });

@@ -333,15 +333,14 @@ async function main() {
   const manifest = JSON.parse(await readFile(resolve(args.manifest), "utf8"));
   assert.ok(Array.isArray(manifest.records) && manifest.records.length > 0, "manifest must contain records");
 
-  const { loadConditionCatalogAsync } = await import("@/lib/catalog/load");
-  const catalog = await loadConditionCatalogAsync();
-
+  // The cross-reference works without the condition catalog; catalogConditions
+  // is optional and can be injected via options if needed.
   const probe = {
     schemaVersion: 1,
     runId: manifest.runId ?? null,
     checkedAt: manifest.checkedAt ?? null,
     sinceDate: manifest.sinceDate ?? null,
-    ...crossReferenceClinicalTrialsWithKb(manifest.records, { catalogConditions: catalog }),
+    ...crossReferenceClinicalTrialsWithKb(manifest.records, {}),
   };
 
   if (args.out) {
