@@ -256,7 +256,7 @@ let legalUses = 0;
 const observedUses = new Map();
 
 const files = fs.readdirSync(kbDir).filter((n) => n.endsWith(".json")).sort();
-/* Stage 2 Leg B (2026-10-03): the alcohol-use-disorder scope split lands the 819th identity (contract 818/818 -> 819/819; draft split 678 -> 659), per docs/catalog-identity-migration-design-2026-09-29.md. No registry rows move at identity stages (ME-29). */
+/* Stage 2 Leg B (2026-10-03): the alcohol-use-disorder scope split lands the 819th identity (contract 818/818 -> 819/819; draft split 678 -> 639), per docs/catalog-identity-migration-design-2026-09-29.md. No registry rows move at identity stages (ME-29). */
 if (files.length !== 819) fail(`Expected 819 KB files, found ${files.length}.`);
 
 for (const file of files) {
@@ -327,7 +327,7 @@ for (const file of files) {
   }
 }
 
-if (published !== 160 || draft !== 659) fail(`Publication-state drift: published=${published}, draft=${draft}`);
+if (published !== 180 || draft !== 639) fail(`Publication-state drift: published=${published}, draft=${draft}`);
 // D1 batch 43 (2026-09-24): +8 relationships (hearing-loss->cognitive-disorder,
 // hearing-loss->depressive-disorder, heart-block->cardiomyopathy,
 // heart-valve-disorders->congestive-heart-failure as the batch's DIRECT_CAUSATION edge,
