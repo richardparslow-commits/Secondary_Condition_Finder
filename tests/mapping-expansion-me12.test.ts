@@ -65,7 +65,7 @@ describe("Mapping Expansion ME-12 local implementation",()=>{
     const maps=fs.readdirSync(path.join(ROOT,"data","knowledge-base")).filter((f)=>f.endsWith(".json")).map((f)=>load<Mapping>(path.join(ROOT,"data","knowledge-base",f)));
     const refs=maps.flatMap((m)=>m.suggestions.flatMap((s)=>s.sourceReferences||[])); const clinical=refs.filter((r)=>r.verificationScope==="clinical-evidence");
     expect(maps.reduce((n,m)=>n+m.suggestions.length,0)).toBe(875);
-    expect(maps.filter((m)=>m.draft===false&&m.suggestions.length===1)).toHaveLength(66); expect(maps.filter((m)=>m.draft===false&&m.suggestions.length>=2)).toHaveLength(74); expect(maps.filter((m)=>m.draft === true && m.suggestions.length === 1)).toHaveLength(308);
+    expect(maps.filter((m)=>m.draft===false&&m.suggestions.length===1)).toHaveLength(86); expect(maps.filter((m)=>m.draft===false&&m.suggestions.length>=2)).toHaveLength(74); expect(maps.filter((m)=>m.draft === true && m.suggestions.length === 1)).toHaveLength(288);
     expect(refs).toHaveLength(1704); expect(refs.filter((r)=>r.verified===true)).toHaveLength(398); expect(refs.filter((r)=>r.verified===false)).toHaveLength(1306); expect(clinical).toHaveLength(1699);
   });
 });

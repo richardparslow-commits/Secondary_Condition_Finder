@@ -113,8 +113,8 @@ describe("Mapping Expansion ME-23 local implementation", () => {
     const references = mappings.flatMap((mapping) => mapping.suggestions.flatMap((suggestion) => suggestion.sourceReferences));
     expect(files).toHaveLength(819);
     expect(mappings.reduce((total, mapping) => total + mapping.suggestions.length, 0)).toBe(875);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(140);
-    expect(mappings.filter((mapping) => mapping.draft === true && mapping.suggestions.length === 1)).toHaveLength(308);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(160);
+    expect(mappings.filter((mapping) => mapping.draft === true && mapping.suggestions.length === 1)).toHaveLength(288);
 expect(references).toHaveLength(1704);
     expect(references.filter((reference) => reference.verified === true)).toHaveLength(398);
 expect(references.filter((r) => r.verified === false)).toHaveLength(1306);

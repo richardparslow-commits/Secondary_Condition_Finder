@@ -94,7 +94,7 @@ describe("Mapping Expansion ME-18 local implementation", () => {
     expect(maps.reduce((n: number, m: Mapping) => n + m.suggestions.length, 0)).toBe(875);
     expect(maps.filter((m: Mapping) => m.draft === false && m.suggestions.length === 1)).toHaveLength(66);
     expect(maps.filter((m: Mapping) => m.draft === false && m.suggestions.length >= 2)).toHaveLength(74);
-    expect(maps.filter((m: Mapping) => m.draft === true && m.suggestions.length === 1)).toHaveLength(308);
+    expect(maps.filter((m: Mapping) => m.draft === true && m.suggestions.length === 1)).toHaveLength(288);
     expect(refs).toHaveLength(1704);
     expect(refs.filter((r: SourceReference) => r.verified === true)).toHaveLength(398);
     expect(refs.filter((r: SourceReference) => r.verified === false)).toHaveLength(1306);
