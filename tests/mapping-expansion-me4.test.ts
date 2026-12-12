@@ -149,7 +149,7 @@ describe("Mapping Expansion Batch ME-4", () => {
     expect(mappings.reduce((sum, mapping) => sum + (mapping.suggestions ?? []).length, 0)).toBe(875);
     expect(
       mappings.filter((mapping) => mapping.draft === false && (mapping.suggestions ?? []).length === 1),
-    ).toHaveLength(66);
+    ).toHaveLength(86);
     expect(
       mappings.filter((mapping) => mapping.draft === false && (mapping.suggestions ?? []).length >= 2),
     ).toHaveLength(74);

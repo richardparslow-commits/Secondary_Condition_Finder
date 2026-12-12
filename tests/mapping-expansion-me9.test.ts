@@ -42,7 +42,7 @@ describe("mapping expansion ME-9", () => {
   it("moves the published matrix to P1 76 / P2+ 63", () => {
     const published = kb.filter((mapping) => mapping.draft === false);
     expect(published).toHaveLength(160);
-    expect(published.filter((mapping) => mapping.suggestions.length === 1)).toHaveLength(66);
+    expect(published.filter((mapping) => mapping.suggestions.length === 1)).toHaveLength(86);
     expect(published.filter((mapping) => mapping.suggestions.length >= 2)).toHaveLength(74);
   });
 

@@ -43,7 +43,7 @@ describe("Mapping Expansion Batch ME-24", () => {
     for (const row of rows) {
       const mapping = byId.get(row.primaryId) as Mapping | undefined;
       expect(mapping).toBeDefined();
-      expect(mapping?.draft).toBe(true);
+      expect(mapping?.draft).toBe(!new Set(["abdominal-migraine","abscesses","achilles-tendinopathy-rupture","acoustic-neuroma","actinic-keratosis","acute-interstitial-pneumonia","adenomyosis","alice-in-wonderland-syndrome","allergic-rhinitis","alzheimer-s-disease","amputation-of-arm","amputation-of-foot","amputation-of-hand","amputation-of-leg","anal-fissure","anismus-pelvic-floor-dyssynergia","ankle-disarticulation","ankyloglossia","ankylosis","anorectal-stricture"]).has(row.primaryId));
       const suggestion = mapping?.suggestions.find((entry) => entry.conditionId === row.targetId);
       expect(suggestion).toBeDefined();
       expect(suggestion?.rank).toBe(1);

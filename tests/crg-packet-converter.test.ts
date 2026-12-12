@@ -101,7 +101,7 @@ describe("CRG packet staging converter", () => {
   });
 
   it("reports live publication, draft-selection, governance and registered-source conflicts", () => {
-    expect(result.manifest.holdCounts).toMatchObject({ QUALIFIED_REVIEW_REQUIRED: 65, PUBLISHED_HOST_UNVERIFIED_REFERENCES: 45, TARGET_NOT_DRAFT: 7, HOST_GOVERNANCE_REVIEW: 4, TARGET_GOVERNANCE_REVIEW: 22, QUARANTINED_IDENTITY: 1, REGISTRY_IDENTIFIER_MATCH: 3 });
+    expect(result.manifest.holdCounts).toMatchObject({ QUALIFIED_REVIEW_REQUIRED: 65, PUBLISHED_HOST_UNVERIFIED_REFERENCES: 45, TARGET_NOT_DRAFT: 8, HOST_GOVERNANCE_REVIEW: 4, TARGET_GOVERNANCE_REVIEW: 22, QUARANTINED_IDENTITY: 1, REGISTRY_IDENTIFIER_MATCH: 3 });
     const sourceHolds = result.manifest.proposals.flatMap((proposal) => proposal.holds).filter((hold) => hold.code === "REGISTRY_IDENTIFIER_MATCH");
     expect(sourceHolds.map((hold) => hold.detail).join(" ")).toContain("19233461 (superseded-unverified)");
     expect(sourceHolds.map((hold) => hold.detail).join(" ")).toContain("21509040 (pending-verification)");

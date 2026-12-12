@@ -1,6 +1,7 @@
 {
   "version": 1,
   "generatedBy": "npm run coverage:ledger -- --write",
+  "generatedOn": "2026-12-12",
   "description": "How much of the condition catalog carries authored secondary-condition mappings. 'Mapped' means the knowledge-base file holds at least one authored suggestion, whether published or still draft; a file without suggestions is researched work not yet done.",
   "ratchet": {
     "note": "Floors. The test fails if coverage drops below these, so a change that removes authored work has to argue for itself in the diff instead of passing quietly.",
@@ -10,8 +11,8 @@
   "metrics": {
     "catalogIdentities": 819,
     "withAuthoredSuggestions": 574,
-    "publishedWithSuggestions": 140,
-    "draftWithSuggestions": 434,
+    "publishedWithSuggestions": 160,
+    "draftWithSuggestions": 414,
     "withoutSuggestions": 245,
     "suggestionEdges": 875,
     "catalogIdentitiesWithoutKnowledgeBaseFile": 0
@@ -21,8 +22,8 @@
       "bodySystem": "Auditory & Special Senses",
       "catalogIdentities": 62,
       "withAuthoredSuggestions": 46,
-      "published": 5,
-      "draft": 41,
+      "published": 6,
+      "draft": 40,
       "withoutSuggestions": 16
     },
     {
@@ -37,16 +38,16 @@
       "bodySystem": "Dental & Oral Conditions",
       "catalogIdentities": 41,
       "withAuthoredSuggestions": 28,
-      "published": 1,
-      "draft": 27,
+      "published": 2,
+      "draft": 26,
       "withoutSuggestions": 13
     },
     {
       "bodySystem": "Digestive System",
       "catalogIdentities": 59,
       "withAuthoredSuggestions": 55,
-      "published": 16,
-      "draft": 39,
+      "published": 20,
+      "draft": 35,
       "withoutSuggestions": 4
     },
     {
@@ -61,8 +62,8 @@
       "bodySystem": "Genitourinary & Gynecological Systems",
       "catalogIdentities": 55,
       "withAuthoredSuggestions": 36,
-      "published": 10,
-      "draft": 26,
+      "published": 11,
+      "draft": 25,
       "withoutSuggestions": 19
     },
     {
@@ -93,16 +94,16 @@
       "bodySystem": "Musculoskeletal System",
       "catalogIdentities": 127,
       "withAuthoredSuggestions": 66,
-      "published": 14,
-      "draft": 52,
+      "published": 21,
+      "draft": 45,
       "withoutSuggestions": 61
     },
     {
       "bodySystem": "Neurological",
       "catalogIdentities": 91,
       "withAuthoredSuggestions": 60,
-      "published": 13,
-      "draft": 47,
+      "published": 15,
+      "draft": 45,
       "withoutSuggestions": 31
     },
     {
@@ -117,16 +118,16 @@
       "bodySystem": "Respiratory System",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 51,
-      "published": 13,
-      "draft": 38,
+      "published": 15,
+      "draft": 36,
       "withoutSuggestions": 19
     },
     {
       "bodySystem": "Skin Conditions",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 45,
-      "published": 4,
-      "draft": 41,
+      "published": 6,
+      "draft": 39,
       "withoutSuggestions": 25
     }
   ],

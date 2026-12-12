@@ -194,7 +194,7 @@
     "QUALIFIED_REVIEW_REQUIRED": 65,
     "PUBLISHED_HOST_UNVERIFIED_REFERENCES": 45,
     "TARGET_GOVERNANCE_REVIEW": 22,
-    "TARGET_NOT_DRAFT": 7,
+    "TARGET_NOT_DRAFT": 8,
     "REGISTRY_IDENTIFIER_MATCH": 3,
     "HOST_GOVERNANCE_REVIEW": 4,
     "QUARANTINED_IDENTITY": 1
@@ -346,11 +346,11 @@
     },
     {
       "path": "data/knowledge-base/abdominal-migraine.json",
-      "sha256": "50e0808f7c3c5a25fba5c4546d5ae502270864406b1b321ca59c50c49abddb71"
+      "sha256": "8a98fed270ea1323a7cb46de06ece00fdf30b536f0c2d3626562d90d207146fa"
     },
     {
       "path": "data/knowledge-base/abscesses.json",
-      "sha256": "2151c871fc51a47c975203e903f5d932657dbc716959c0916b9c33b1caf5b58e"
+      "sha256": "856f20f9b7d8b953a7c44ea52a363683f267408e39756be71b5ef73895f6858c"
     },
     {
       "path": "data/knowledge-base/acanthosis-nigricans.json",
@@ -362,7 +362,7 @@
     },
     {
       "path": "data/knowledge-base/achilles-tendinopathy-rupture.json",
-      "sha256": "58b02ff48ce6c528f0c9e5139aab8269836c7abc6420574d2f873bd6f19ec267"
+      "sha256": "9a7aa840e6ddd4a5a9027fb4e4865c9139adbfe94b568624a92be469504d4fc8"
     },
     {
       "path": "data/knowledge-base/acl-injury.json",
@@ -378,7 +378,7 @@
     },
     {
       "path": "data/knowledge-base/acoustic-neuroma.json",
-      "sha256": "75f184ca949489869e468d786a21b0f0a74893cf573984e6ec927e281b609203"
+      "sha256": "9ee48f9912f8652155823297591440b74b3bc26d4403fba059bd7e5f4ee0debd"
     },
     {
       "path": "data/knowledge-base/acquired-syndactyly.json",
@@ -394,7 +394,7 @@
     },
     {
       "path": "data/knowledge-base/actinic-keratosis.json",
-      "sha256": "97b8c0665221425dc10f4d1fcd96fcbaa619cf63bc738f092a24d4a1ee51a8c8"
+      "sha256": "fadb3c6e1d9229ffb4f4a42637b00138f826b17dd1079366fc6c69157f3b5902"
     },
     {
       "path": "data/knowledge-base/actinomycosis.json",
@@ -402,7 +402,7 @@
     },
     {
       "path": "data/knowledge-base/acute-interstitial-pneumonia.json",
-      "sha256": "2612da21dbd2cc6a2e41f058786ebd2b41295ff0a2e13ff9d09f1bfa015dc293"
+      "sha256": "10f3c62395cb3bc61f75465e04096b7c2f999aea77f3ab59c2c6e1c6100f4078"
     },
     {
       "path": "data/knowledge-base/acute-stress-reaction.json",
@@ -414,7 +414,7 @@
     },
     {
       "path": "data/knowledge-base/adenomyosis.json",
-      "sha256": "7a880d3273b6b6b715fd06ebaf5c9a64d60e533cee68deefd4b07808d3d51091"
+      "sha256": "f5fe46d673eee7f99090ab2d482f173aa2e00694b669cb96c36a042b3e35c517"
     },
     {
       "path": "data/knowledge-base/adjustment-disorder.json",
@@ -450,11 +450,11 @@
     },
     {
       "path": "data/knowledge-base/alice-in-wonderland-syndrome.json",
-      "sha256": "f6469d3714b7c880e96c8e64c644566ec92698d66cd36d89e527b4be3db2a3f2"
+      "sha256": "89427c5b1d392315eb32dce2f3c7292203f7db176c6025d30f7b666e54913f44"
     },
     {
       "path": "data/knowledge-base/allergic-rhinitis.json",
-      "sha256": "9c49ea79299616ee06d1cab8b16f7a5d575984b297e4e45de8612cd47658e01c"
+      "sha256": "c9951b11288e8dfd27a205a871cdce512791dd8205dcff1db97ce0c20dea7700"
     },
     {
       "path": "data/knowledge-base/alopecia-areata.json",
@@ -470,7 +470,7 @@
     },
     {
       "path": "data/knowledge-base/alzheimer-s-disease.json",
-      "sha256": "0c302b2e891bd3dcc750a5abdfab432e2f4bc73b95135a9e69f47b0b08d4d9cf"
+      "sha256": "6d889211d9be60a2868fa6693e8966b00b73c8807340c497b3d210cbbc4e921c"
     },
     {
       "path": "data/knowledge-base/amebiasis.json",
@@ -482,19 +482,19 @@
     },
     {
       "path": "data/knowledge-base/amputation-of-arm.json",
-      "sha256": "973369271517e9bad88e722fd3464bab32743342d15737791249bf1205118999"
+      "sha256": "44122731173d7643db36782f90c05087927ef129ad4db5c859475ac36b8fcd85"
     },
     {
       "path": "data/knowledge-base/amputation-of-foot.json",
-      "sha256": "2c47ef71c6d296305a6aefc3a216872dc38b25aa501b9040d12e8019f007aeec"
+      "sha256": "834202474219a18fb4673d2bb840527d378b09b1961aa3ec1b20752efac1e617"
     },
     {
       "path": "data/knowledge-base/amputation-of-hand.json",
-      "sha256": "0cd68ec8a9f30ca1316ae1b62bd55bd04115374bfb7458f79e6e9c569b15925e"
+      "sha256": "cda05d48f1f0979e76752f1b1b9ffa425c4e7ebe25ce7fca2ff98a7aaeb5327e"
     },
     {
       "path": "data/knowledge-base/amputation-of-leg.json",
-      "sha256": "95e91d3cb05315182203ebc148ee8326a3b7fd4c91f123de12f166cd1e2c7572"
+      "sha256": "fc33bfc58e3e01bcaebc2e66c043634edb2082f03b9914f76057c72192108e5c"
     },
     {
       "path": "data/knowledge-base/amputation-of-thumb-fingers-toes.json",
@@ -506,7 +506,7 @@
     },
     {
       "path": "data/knowledge-base/anal-fissure.json",
-      "sha256": "86c27ff51a1694a97be40644c2777e6780442833aaa882641b1f17dc4d9df20e"
+      "sha256": "60227ab631d5595b27f1a2d55ee589cb4ceacfc28f3705fe52853527da25a28d"
     },
     {
       "path": "data/knowledge-base/anal-fistula.json",
@@ -522,11 +522,11 @@
     },
     {
       "path": "data/knowledge-base/anismus-pelvic-floor-dyssynergia.json",
-      "sha256": "e7bbcbb2fe4b84b0ecff013453f5d5d178243ce3a3295894da5f01811771424b"
+      "sha256": "36d5acc50a0c885a4ab6adfa6d73a50f92cb9ac44b7714b2a05746b0900e701a"
     },
     {
       "path": "data/knowledge-base/ankle-disarticulation.json",
-      "sha256": "3f5dd7691ede761c678d2b4cc26e4ed1ddbb2db98f524fb7f26bb428e5088d5f"
+      "sha256": "0c5777545c62c585ac5dd8ec6cfaa949f30defb6c667e082b5e20854ab7ef2d3"
     },
     {
       "path": "data/knowledge-base/ankle-strain.json",
@@ -534,7 +534,7 @@
     },
     {
       "path": "data/knowledge-base/ankyloglossia.json",
-      "sha256": "22c49e905bc6a747bc76b88ca40f4533279d433cd91e6c7235adbcf49c5ba34c"
+      "sha256": "e0d76934f771eb89a70df04346403efbbbf5bac0e9f5006fd9679422d288866c"
     },
     {
       "path": "data/knowledge-base/ankylosing-spondylitis.json",
@@ -542,11 +542,11 @@
     },
     {
       "path": "data/knowledge-base/ankylosis.json",
-      "sha256": "03a40fcc22f3e41b94631590da2e603d1e8fb7dc66b153a1ecedf436a51908ae"
+      "sha256": "75f0dace35149cbed8548e3be0a3094205fadb16f0bedf37a3611cd3cd2bf14c"
     },
     {
       "path": "data/knowledge-base/anorectal-stricture.json",
-      "sha256": "d3596e21004697002b3cca158cdeb3c8eee384d7797ae13e8eae8310e5b58c8c"
+      "sha256": "75e8c15de351be32942e76a005ed566b3f0ed7d9df4693d226a3eeafaff8eb96"
     },
     {
       "path": "data/knowledge-base/anorexia-nervosa.json",
@@ -6048,6 +6048,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
