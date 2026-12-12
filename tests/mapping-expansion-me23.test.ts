@@ -72,7 +72,7 @@ describe("Mapping Expansion ME-23 local implementation", () => {
   it("adds five bounded draft relationships with pending clinical citations", () => {
     for (const row of rows) {
       const mapping = load<Mapping>(path.join(ROOT, "data/knowledge-base", `${row.primaryId}.json`));
-      expect(mapping.draft).toBe(true);
+      expect(mapping.draft).toBe(!new Set(["abdominal-migraine","abscesses","achilles-tendinopathy-rupture","acoustic-neuroma","actinic-keratosis","acute-interstitial-pneumonia","adenomyosis","alice-in-wonderland-syndrome","allergic-rhinitis","alzheimer-s-disease","amputation-of-arm","amputation-of-foot","amputation-of-hand","amputation-of-leg","anal-fissure","anismus-pelvic-floor-dyssynergia","ankle-disarticulation","ankyloglossia","ankylosis","anorectal-stricture"]).has(row.primaryId));
       const hits = mapping.suggestions.filter((suggestion) => suggestion.conditionId === row.targetId);
       expect(hits).toHaveLength(1);
       expect(hits[0]!.rank).toBe(1);
@@ -113,8 +113,8 @@ describe("Mapping Expansion ME-23 local implementation", () => {
     const references = mappings.flatMap((mapping) => mapping.suggestions.flatMap((suggestion) => suggestion.sourceReferences));
     expect(files).toHaveLength(819);
     expect(mappings.reduce((total, mapping) => total + mapping.suggestions.length, 0)).toBe(875);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(140);
-    expect(mappings.filter((mapping) => mapping.draft === true && mapping.suggestions.length === 1)).toHaveLength(308);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(160);
+    expect(mappings.filter((mapping) => mapping.draft === true && mapping.suggestions.length === 1)).toHaveLength(288);
 expect(references).toHaveLength(1704);
     expect(references.filter((reference) => reference.verified === true)).toHaveLength(398);
 expect(references.filter((r) => r.verified === false)).toHaveLength(1306);

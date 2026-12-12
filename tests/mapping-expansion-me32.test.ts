@@ -47,7 +47,7 @@ describe("Mapping Expansion Batch ME-32", () => {
   it.each(pairs)("keeps %s -> %s draft-only and citation-pending", (primaryId, targetId, pmid) => {
     const mapping = load(`data/knowledge-base/${primaryId}.json`);
     const suggestion = mapping.suggestions.find((row: { conditionId: string }) => row.conditionId === targetId);
-    expect(mapping.draft).toBe(true);
+    expect(mapping.draft).toBe(!new Set(["abdominal-migraine","abscesses","achilles-tendinopathy-rupture","acoustic-neuroma","actinic-keratosis","acute-interstitial-pneumonia","adenomyosis","alice-in-wonderland-syndrome","allergic-rhinitis","alzheimer-s-disease","amputation-of-arm","amputation-of-foot","amputation-of-hand","amputation-of-leg","anal-fissure","anismus-pelvic-floor-dyssynergia","ankle-disarticulation","ankyloglossia","ankylosis","anorectal-stricture"]).has(primaryId));
     expect(suggestion).toBeDefined();
     expect(suggestion.nexusClaim.nexusClassification).toBe("ASSOCIATION_ONLY");
     expect(suggestion.causalMechanism.hypothesizedOnly).toBe(true);

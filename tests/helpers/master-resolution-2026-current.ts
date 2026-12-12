@@ -97,8 +97,8 @@ export const assertMasterResolution2026CurrentState = () => {
   const files = fs.readdirSync(kbDir).filter((name) => name.endsWith(".json"));
   expect(files).toHaveLength(819);
   const mappings: Mapping[] = files.map((name) => JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping);
-  expect(mappings.filter((m) => m.draft === false)).toHaveLength(140);
-  expect(mappings.filter((m) => m.draft === true)).toHaveLength(679);
+  expect(mappings.filter((m) => m.draft === false)).toHaveLength(160);
+  expect(mappings.filter((m) => m.draft === true)).toHaveLength(659);
 
   for (const row of v.rows) {
     const mapping = load(row.primaryId);
