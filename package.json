@@ -25,7 +25,7 @@
     "start": "next start",
     "postinstall": "node scripts/copy-pdf-worker.mjs && NODE_OPTIONS=--disable-warning=MODULE_TYPELESS_PACKAGE_JSON node scripts/build-client-corpus.mjs && node scripts/build-embedded-data.mjs && node scripts/patch-opennext-turbopack.mjs",
     "lint": "eslint",
-    "test": "vitest run",
+    "test": "vitest run --maxWorkers=4 --exclude \"**/node_modules/**\" --exclude \"**/.next/**\" --exclude \"tests/fleet-simulation-gate.test.ts\" --exclude \"tests/va-fleet-simulation.test.ts\" --exclude \"tests/sites-publish-gate.test.ts\" && vitest run --maxWorkers=1 --no-file-parallelism tests/sites-publish-gate.test.ts tests/va-fleet-simulation.test.ts tests/fleet-simulation-gate.test.ts",
     "test:watch": "vitest",
     "land": "node scripts/land.mjs",
     "test:composition": "node scripts/audit-test-composition.js",
