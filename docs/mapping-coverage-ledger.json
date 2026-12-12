@@ -11,8 +11,8 @@
   "metrics": {
     "catalogIdentities": 819,
     "withAuthoredSuggestions": 574,
-    "publishedWithSuggestions": 160,
-    "draftWithSuggestions": 414,
+    "publishedWithSuggestions": 180,
+    "draftWithSuggestions": 394,
     "withoutSuggestions": 245,
     "suggestionEdges": 875,
     "catalogIdentitiesWithoutKnowledgeBaseFile": 0
@@ -22,48 +22,48 @@
       "bodySystem": "Auditory & Special Senses",
       "catalogIdentities": 62,
       "withAuthoredSuggestions": 46,
-      "published": 6,
-      "draft": 40,
+      "published": 7,
+      "draft": 39,
       "withoutSuggestions": 16
     },
     {
       "bodySystem": "Cardiovascular System",
       "catalogIdentities": 65,
       "withAuthoredSuggestions": 51,
-      "published": 14,
-      "draft": 37,
+      "published": 15,
+      "draft": 36,
       "withoutSuggestions": 14
     },
     {
       "bodySystem": "Dental & Oral Conditions",
       "catalogIdentities": 41,
       "withAuthoredSuggestions": 28,
-      "published": 2,
-      "draft": 26,
+      "published": 4,
+      "draft": 24,
       "withoutSuggestions": 13
     },
     {
       "bodySystem": "Digestive System",
       "catalogIdentities": 59,
       "withAuthoredSuggestions": 55,
-      "published": 20,
-      "draft": 35,
+      "published": 25,
+      "draft": 30,
       "withoutSuggestions": 4
     },
     {
       "bodySystem": "Endocrine",
       "catalogIdentities": 50,
       "withAuthoredSuggestions": 39,
-      "published": 13,
-      "draft": 26,
+      "published": 16,
+      "draft": 23,
       "withoutSuggestions": 11
     },
     {
       "bodySystem": "Genitourinary & Gynecological Systems",
       "catalogIdentities": 55,
       "withAuthoredSuggestions": 36,
-      "published": 11,
-      "draft": 25,
+      "published": 13,
+      "draft": 23,
       "withoutSuggestions": 19
     },
     {
@@ -94,16 +94,16 @@
       "bodySystem": "Musculoskeletal System",
       "catalogIdentities": 127,
       "withAuthoredSuggestions": 66,
-      "published": 21,
-      "draft": 45,
+      "published": 23,
+      "draft": 43,
       "withoutSuggestions": 61
     },
     {
       "bodySystem": "Neurological",
       "catalogIdentities": 91,
       "withAuthoredSuggestions": 60,
-      "published": 15,
-      "draft": 45,
+      "published": 18,
+      "draft": 42,
       "withoutSuggestions": 31
     },
     {
@@ -126,8 +126,8 @@
       "bodySystem": "Skin Conditions",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 45,
-      "published": 6,
-      "draft": 39,
+      "published": 7,
+      "draft": 38,
       "withoutSuggestions": 25
     }
   ],
