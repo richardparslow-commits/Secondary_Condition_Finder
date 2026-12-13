@@ -38,9 +38,9 @@ describe("Tiger Cloud exact catalog parity", () => {
     expect(data.conditions).toHaveLength(819);
     expect(data.terms).toHaveLength(2165);
     expect(data.edges).toHaveLength(875);
-    expect(data.conditions.filter((row) => row[2])).toHaveLength(180);
+    expect(data.conditions.filter((row) => row[2])).toHaveLength(200);
     expect(data.snapshot).toBe(
-      "ede128f2e1ea618882a6fcb80190e9d464c25612237afe849e0fcd3d73e18661",
+      "1eb299868ef233b6372448ac3635f4d2e3efe06e279c8b1ffe9919580e53054f",
     );
   });
 
