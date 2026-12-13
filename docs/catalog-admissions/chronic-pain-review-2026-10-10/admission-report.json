@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "9a0cb37e18c6387dc7d2e957d9788200245ba2b3f7a2fe06c03bf0229d24abea",
+    "baselineSha256": "b6be4791bc9310b9b7c56ce7ee9715ab65e93ee20e66326992e50f1324795e64",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -377,7 +377,7 @@
     },
     {
       "path": "data/knowledge-base/anorgasmia.json",
-      "sha256": "2665a305bb43ed7951b10bdaedbbc7db12816a8e71081739cad8ea9730d1a219"
+      "sha256": "0d90d8f14ad2bd8227e97291b2a0d66ecf351023f36ac0ab390651aea53d5913"
     },
     {
       "path": "data/knowledge-base/anosmia.json",
@@ -385,11 +385,11 @@
     },
     {
       "path": "data/knowledge-base/anterior-cord-syndrome.json",
-      "sha256": "85fcd04480396d5ee86c1bb2d3568c9009315732f5d9aa694d706f5162db6af3"
+      "sha256": "94e2a2bdf629b1dc29fd3462924a978bd0022b94f961428f69eb986e0c3e8e18"
     },
     {
       "path": "data/knowledge-base/anterior-interosseous-nerve-syndrome.json",
-      "sha256": "85fe118f7d9dc8d0e36d4177e565cfb8b098fbe40c8c3483a735520e4da9103f"
+      "sha256": "a4a43d4364c5832206bea1c1ea0a77eb39cdde533c76f1563d6800a516cf1d74"
     },
     {
       "path": "data/knowledge-base/anxiety-disorder.json",
@@ -421,7 +421,7 @@
     },
     {
       "path": "data/knowledge-base/apraxia.json",
-      "sha256": "0bb606173e08e67f1002059b17259e3fba7ab3f7e2e7dda34bb1d93a8881fe55"
+      "sha256": "1452a636b9491b7809e470d1d9d6c0d96e0c3b9c54128afa426419efa8da44e9"
     },
     {
       "path": "data/knowledge-base/arnold-chiari-malformation.json",
@@ -473,11 +473,11 @@
     },
     {
       "path": "data/knowledge-base/autoimmune-metaplastic-atrophic-gastritis.json",
-      "sha256": "18512cf7ea9262559d433da3f376c962b510681e2850e0ed599c68cbf2aa5137"
+      "sha256": "b14d71785378d8391df4c1e95ee3528604167459ef1c2cabaf94f98ef6bb0523"
     },
     {
       "path": "data/knowledge-base/avascular-necrosis.json",
-      "sha256": "d2cf82cfcfdabdfb286ae3ac6109c1b37410fdb2c9abf4b6b85ed36f283d86ac"
+      "sha256": "1749252179b303c0641a0339a5e7619498b410b136e116370f27e706eae26425"
     },
     {
       "path": "data/knowledge-base/bacterial-rhinitis.json",
@@ -569,7 +569,7 @@
     },
     {
       "path": "data/knowledge-base/blind-loop-syndrome.json",
-      "sha256": "85a4c09b0674e89dd5093e84a33e250dbc6bd56cb60eeae4fc21822d1ec1686d"
+      "sha256": "ec064f1b95e94984f3ed9b157e421935391b26dc47eed387896047df7aefe2b0"
     },
     {
       "path": "data/knowledge-base/blindness.json",
@@ -785,11 +785,11 @@
     },
     {
       "path": "data/knowledge-base/cholelithiasis.json",
-      "sha256": "c9544f411144a5be7a71096978bc6c05cd3c90d30839a5af646e77ae02b76e03"
+      "sha256": "b4a4b3df838fa593186d4bf9b115a6372861a8451dd4e0a156d04c0ef4e944bb"
     },
     {
       "path": "data/knowledge-base/cholesteatoma.json",
-      "sha256": "2094a2ea0422b771251957494f3bc6f1c3e1ca7c6417cd3c775e0c183784fdb7"
+      "sha256": "297925fd47ce5d5f6b79c3b6aa197b02a872ac3d92576715a6b2b192b0622329"
     },
     {
       "path": "data/knowledge-base/chondromalacia-patellae.json",
@@ -1081,11 +1081,11 @@
     },
     {
       "path": "data/knowledge-base/diabetic-gastroparesis.json",
-      "sha256": "a9f59b66f6c969b30ba99e89b9cbe4d07819195fada4c52460afe449cf1ed903"
+      "sha256": "81801f5034bbf6dd720ab2e0a597c9cadd603c2581775bd05be9e0978625ed45"
     },
     {
       "path": "data/knowledge-base/diabetic-nephropathy.json",
-      "sha256": "a5eedf8e736691bad22c479f3b36bdeba675a7cb968d42182e033d6d6e7ce3c6"
+      "sha256": "d109c00efce776cf702a68dc3fe28a2c83f17a2ed9cd6ebc252faa4b7e3827d8"
     },
     {
       "path": "data/knowledge-base/diabetic-retinopathy.json",
@@ -1153,7 +1153,7 @@
     },
     {
       "path": "data/knowledge-base/dysphagia.json",
-      "sha256": "31f7f52a58102176e3f4a0e22de88daf76aaec27c36d44c9ba853f3efb5cd894"
+      "sha256": "609382570929811923b26b5e9dec816c02c40bc9376e9a766330cae3a0434642"
     },
     {
       "path": "data/knowledge-base/dysplastic-nevus-syndrome.json",
@@ -1205,7 +1205,7 @@
     },
     {
       "path": "data/knowledge-base/eosinophilic-esophagitis.json",
-      "sha256": "ab304f1bc9fde752a9efbed4867c8b120ca73fb68b5f6968dcacf8ad8da9017e"
+      "sha256": "e84359fb22093d5d730da3f73aa1ef4d0cb965325e3903daff199bff248f9ccd"
     },
     {
       "path": "data/knowledge-base/eosinophilic-gastroenteritis.json",
@@ -1265,7 +1265,7 @@
     },
     {
       "path": "data/knowledge-base/erythroplakia.json",
-      "sha256": "77aec90fca8238bbcd7b16b1435c9bbcfe25465fc6cdab0721f7cca1fca0cd1f"
+      "sha256": "5b6e3182ad6efd8c85d1c05261aee4e89cbe8faec1ec54d36073c5170ecd88f4"
     },
     {
       "path": "data/knowledge-base/erythroplasia-of-queyrat.json",
@@ -1709,7 +1709,7 @@
     },
     {
       "path": "data/knowledge-base/hypertrophic-obstructive-cardiomyopathy.json",
-      "sha256": "5ea7bd1547cbf4efa40b070f2bd6f5c3865a5669313727214c382801e36c3a03"
+      "sha256": "f9a59b09c3eace1271487d73a8f3f520946cb5bce8182290955c24c10d12db1e"
     },
     {
       "path": "data/knowledge-base/hypoglycemia.json",
@@ -1773,7 +1773,7 @@
     },
     {
       "path": "data/knowledge-base/insulin-resistance-syndrome.json",
-      "sha256": "3101655a650575c56e4cf4acea2ed187d100bb32ffa78adf8d5923570f5b93d7"
+      "sha256": "dccd72ceff3d68639b422ed513a79f824c587f541f11978141db28f222942ca6"
     },
     {
       "path": "data/knowledge-base/insulinoma.json",
@@ -1893,7 +1893,7 @@
     },
     {
       "path": "data/knowledge-base/leukoplakia.json",
-      "sha256": "d4705d09449fdfc586e40d9f8be3bd4b97ae9f0dcd71920e9ec15c1226d29800"
+      "sha256": "11df9009c05466f5f4deccf85ab1328474ceff88358cf4e5ba661cc10d39637a"
     },
     {
       "path": "data/knowledge-base/levator-ani-syndrome.json",
@@ -1913,7 +1913,7 @@
     },
     {
       "path": "data/knowledge-base/lichen-sclerosus.json",
-      "sha256": "df8541683299fbd587461266c68678a7e5d5198da0363521a02450a8630e0c3e"
+      "sha256": "4250166386ff3de45d21192033a61cd31244a37be168a41ccd1774edfd67720d"
     },
     {
       "path": "data/knowledge-base/lichen-simplex-chronicus.json",
@@ -2101,11 +2101,11 @@
     },
     {
       "path": "data/knowledge-base/meningitis.json",
-      "sha256": "ee4047b4933e8fb770d69d1cceb93231d358e3be2d37f46a522e9f75269f2c83"
+      "sha256": "3cf8759097a57deb1ae9e3f7f71939bc066be5c62e22b79339a7524a920add59"
     },
     {
       "path": "data/knowledge-base/menstrual-disorders.json",
-      "sha256": "9a203a5a5652c57d3855286fafe68fb880dbb6d4ebb35716a4ae5e796f14b531"
+      "sha256": "2c79522c6bd7081997dcbc418b3ed74e35c3bcd5e6183e22bd67170c0cd02527"
     },
     {
       "path": "data/knowledge-base/meralgia-paresthetica.json",

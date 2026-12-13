@@ -35,7 +35,7 @@ async function main() {
     ]);
     assert.equal(conditions.rows.length, 819);
     assert.equal(pathways.rows.length, 875);
-    assert.equal(conditions.rows.filter((c)=>c.publication_state==="PUBLISHED").length,160);
+    assert.equal(conditions.rows.filter((c)=>c.publication_state==="PUBLISHED").length,180);
     assert.equal(pathways.rows.filter((c)=>c.publication_state==="PUBLISHED").length,248);
     const high = pathways.rows.filter((p)=>p.findings.some((f)=>f.severity==="HIGH"));
     assert.equal(high.length,30);
@@ -50,7 +50,7 @@ async function main() {
 
     const summary = {
       runId:ledger.runId,source:"Tiger Cloud PostgreSQL DEV",
-      ontology:ledger.ontologySnapshot, conditions:819,publishedConditions:160,
+      ontology:ledger.ontologySnapshot, conditions:819,publishedConditions:180,
       pathways:875,publishedPathways:248,referenceLinks:1704,
       ontologyReview:statuses,highReviewPathways:30,publishedHighReviewPathways:21,
       independentlyClinicallyApproved:0,clinicalConclusions:"NOT_ASSESSED",

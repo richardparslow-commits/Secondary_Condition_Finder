@@ -146,10 +146,10 @@ describe("Mapping Expansion Batch ME-5", () => {
       JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping,
     );
     expect(files).toHaveLength(819);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(160);
-    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(659);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(180);
+    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(639);
     expect(mappings.reduce((sum, mapping) => sum + mapping.suggestions.length, 0)).toBe(875);
-    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length === 1)).toHaveLength(86);
+    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length === 1)).toHaveLength(106);
     expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length >= 2)).toHaveLength(74);
 
     const refs = mappings.flatMap((mapping) =>

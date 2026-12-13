@@ -52,7 +52,7 @@ describe("all-94 citation verification current state", () => {
     expect(references.filter((reference) => reference.verified === true)).toHaveLength(398);
     expect(references.filter((reference) => reference.verified !== true)).toHaveLength(1306);
     expect(mappings).toHaveLength(819);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(160);
-    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(659);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(180);
+    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(639);
   });
 });
