@@ -1,9 +1,10 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hashContent, mapWithConcurrency, probeUrlWithContent } from "../scripts/audit-citation-decay";
+import { hashContent, mapWithConcurrency, probeUrlWithContent as probe } from "../scripts/audit-citation-decay";
 
 const article = "<html><body>Authoritative source fixture</body></html>";
+const probeUrlWithContent = (url: string, digest: string | null) => probe(url, digest, { allowPrivateIps: true });
 let redirectCycleGetRequests = 0;
 const server = createServer((req, res) => {
   if (req.url?.startsWith("/bad-head-")) {
@@ -37,6 +38,9 @@ beforeAll(async () => {
 afterAll(async () => { await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve())); });
 
 describe("citation-decay HTTP interface", () => {
+  it("blocks localhost without the test-only opt-in", async () => {
+    expect(await probe(`${base}/article`, null)).toMatchObject({ ok: false, status: 0, errorCode: "EPRIVATEADDR" });
+  });
   it("compares an actual GET body with the recorded digest", async () => {
     expect(await probeUrlWithContent(`${base}/article`, hashContent(article))).toMatchObject({ ok: true, drift: false, digestCompared: true });
   });
