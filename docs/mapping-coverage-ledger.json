@@ -11,8 +11,8 @@
   "metrics": {
     "catalogIdentities": 819,
     "withAuthoredSuggestions": 574,
-    "publishedWithSuggestions": 231,
-    "draftWithSuggestions": 343,
+    "publishedWithSuggestions": 250,
+    "draftWithSuggestions": 324,
     "withoutSuggestions": 245,
     "suggestionEdges": 875,
     "catalogIdentitiesWithoutKnowledgeBaseFile": 0
@@ -22,40 +22,40 @@
       "bodySystem": "Auditory & Special Senses",
       "catalogIdentities": 62,
       "withAuthoredSuggestions": 46,
-      "published": 11,
-      "draft": 35,
+      "published": 12,
+      "draft": 34,
       "withoutSuggestions": 16
     },
     {
       "bodySystem": "Cardiovascular System",
       "catalogIdentities": 65,
       "withAuthoredSuggestions": 51,
-      "published": 20,
-      "draft": 31,
+      "published": 22,
+      "draft": 29,
       "withoutSuggestions": 14
     },
     {
       "bodySystem": "Dental & Oral Conditions",
       "catalogIdentities": 41,
       "withAuthoredSuggestions": 28,
-      "published": 6,
-      "draft": 22,
+      "published": 7,
+      "draft": 21,
       "withoutSuggestions": 13
     },
     {
       "bodySystem": "Digestive System",
       "catalogIdentities": 59,
       "withAuthoredSuggestions": 55,
-      "published": 27,
-      "draft": 28,
+      "published": 28,
+      "draft": 27,
       "withoutSuggestions": 4
     },
     {
       "bodySystem": "Endocrine",
       "catalogIdentities": 50,
       "withAuthoredSuggestions": 39,
-      "published": 18,
-      "draft": 21,
+      "published": 19,
+      "draft": 20,
       "withoutSuggestions": 11
     },
     {
@@ -86,32 +86,32 @@
       "bodySystem": "Mental Disorders",
       "catalogIdentities": 47,
       "withAuthoredSuggestions": 37,
-      "published": 12,
-      "draft": 25,
+      "published": 18,
+      "draft": 19,
       "withoutSuggestions": 10
     },
     {
       "bodySystem": "Musculoskeletal System",
       "catalogIdentities": 127,
       "withAuthoredSuggestions": 66,
-      "published": 25,
-      "draft": 41,
+      "published": 26,
+      "draft": 40,
       "withoutSuggestions": 61
     },
     {
       "bodySystem": "Neurological",
       "catalogIdentities": 91,
       "withAuthoredSuggestions": 60,
-      "published": 26,
-      "draft": 34,
+      "published": 28,
+      "draft": 32,
       "withoutSuggestions": 31
     },
     {
       "bodySystem": "Oncological Conditions",
       "catalogIdentities": 31,
       "withAuthoredSuggestions": 23,
-      "published": 13,
-      "draft": 10,
+      "published": 15,
+      "draft": 8,
       "withoutSuggestions": 8
     },
     {
@@ -126,8 +126,8 @@
       "bodySystem": "Skin Conditions",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 45,
-      "published": 13,
-      "draft": 32,
+      "published": 15,
+      "draft": 30,
       "withoutSuggestions": 25
     }
   ],
