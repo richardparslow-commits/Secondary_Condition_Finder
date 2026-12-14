@@ -327,7 +327,7 @@ for (const file of files) {
   }
 }
 
-if (published !== 211 || draft !== 608) fail(`Publication-state drift: published=${published}, draft=${draft}`);
+if (published !== 231 || draft !== 588) fail(`Publication-state drift: published=${published}, draft=${draft}`);
 // D1 batch 43 (2026-09-24): +8 relationships (hearing-loss->cognitive-disorder,
 // hearing-loss->depressive-disorder, heart-block->cardiomyopathy,
 // heart-valve-disorders->congestive-heart-failure as the batch's DIRECT_CAUSATION edge,

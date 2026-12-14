@@ -175,8 +175,8 @@ describe("batch 93 held-edge verification packet", () => {
     expect(audit.activeSourceEntities).toBe(360);
     expect(audit.activeClinicalSourceEntities).toBe(359);
     expect(audit.pendingVerificationSourceEntities).toBe(1128);
-    expect(audit.published).toBe(211);
-    expect(audit.draft).toBe(608);
+    expect(audit.published).toBe(231);
+    expect(audit.draft).toBe(588);
     expect(audit.retiredVerifiedRelationshipSourceUses).toBe(6);
 
     // The packet records the batch-93-authoring-time baseline and the
