@@ -11,8 +11,8 @@
   "metrics": {
     "catalogIdentities": 819,
     "withAuthoredSuggestions": 574,
-    "publishedWithSuggestions": 200,
-    "draftWithSuggestions": 374,
+    "publishedWithSuggestions": 211,
+    "draftWithSuggestions": 363,
     "withoutSuggestions": 245,
     "suggestionEdges": 875,
     "catalogIdentitiesWithoutKnowledgeBaseFile": 0
@@ -30,8 +30,8 @@
       "bodySystem": "Cardiovascular System",
       "catalogIdentities": 65,
       "withAuthoredSuggestions": 51,
-      "published": 18,
-      "draft": 33,
+      "published": 20,
+      "draft": 31,
       "withoutSuggestions": 14
     },
     {
@@ -70,16 +70,16 @@
       "bodySystem": "Hemic, Lymphatic & Immune Systems",
       "catalogIdentities": 25,
       "withAuthoredSuggestions": 19,
-      "published": 10,
-      "draft": 9,
+      "published": 11,
+      "draft": 8,
       "withoutSuggestions": 6
     },
     {
       "bodySystem": "Infectious & Tropical Diseases",
       "catalogIdentities": 26,
       "withAuthoredSuggestions": 18,
-      "published": 12,
-      "draft": 6,
+      "published": 13,
+      "draft": 5,
       "withoutSuggestions": 8
     },
     {
@@ -102,8 +102,8 @@
       "bodySystem": "Neurological",
       "catalogIdentities": 91,
       "withAuthoredSuggestions": 60,
-      "published": 21,
-      "draft": 39,
+      "published": 25,
+      "draft": 35,
       "withoutSuggestions": 31
     },
     {
@@ -118,16 +118,16 @@
       "bodySystem": "Respiratory System",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 51,
-      "published": 16,
-      "draft": 35,
+      "published": 17,
+      "draft": 34,
       "withoutSuggestions": 19
     },
     {
       "bodySystem": "Skin Conditions",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 45,
-      "published": 9,
-      "draft": 36,
+      "published": 11,
+      "draft": 34,
       "withoutSuggestions": 25
     }
   ],

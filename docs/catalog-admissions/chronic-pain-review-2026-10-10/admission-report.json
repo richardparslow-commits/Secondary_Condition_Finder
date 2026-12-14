@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "2c0a7238e960a34fe7205fcb73bdfc4426fccbb4efb8e336117dd7f0a37df409",
+    "baselineSha256": "6b5f3caa78a7ea6a7750de71df559180feb6cabe57923e5f1b75ee2a25475e6d",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -513,7 +513,7 @@
     },
     {
       "path": "data/knowledge-base/bell-s-palsy.json",
-      "sha256": "a856898ba049fa5698a8506e00f98b3af7e09437f26cd894ec999a3b52af0649"
+      "sha256": "35d5312c0dc4ed77265d0b1c60edec701835cc4a4c6cf3c5c2c9af2a04a1f8d1"
     },
     {
       "path": "data/knowledge-base/benign-migratory-glossitis.json",
@@ -529,7 +529,7 @@
     },
     {
       "path": "data/knowledge-base/beriberi.json",
-      "sha256": "6210cf78799de1501e927ece6bd1aef943634b450f6676ac175334ce74668458"
+      "sha256": "67200ddc71d2c2adf1a147a7cf404987aabe5dc280f98aa607f08afa90f75a26"
     },
     {
       "path": "data/knowledge-base/bicipital-tendinitis.json",
@@ -553,7 +553,7 @@
     },
     {
       "path": "data/knowledge-base/bird-fancier-s-lung.json",
-      "sha256": "c26e053d07ce949b2679f159788e3089b15d35829b3e687b013f748768450b45"
+      "sha256": "dbbb3c03072e85c49a8cf9473e9ef7b4d78463f2f3541238ca3b0692fe4fde0a"
     },
     {
       "path": "data/knowledge-base/bladder-cancer.json",
@@ -593,11 +593,11 @@
     },
     {
       "path": "data/knowledge-base/bowen-s-disease.json",
-      "sha256": "73ffbc280f19e1ea8cd79fd0c39b749a3eccfdf3a5a7def0c996122ce3c56c07"
+      "sha256": "6d9b4308175802c0fc4c9a2d27f7f2dc823fbf3902f23c4559e5658c232995bc"
     },
     {
       "path": "data/knowledge-base/brain-abscess.json",
-      "sha256": "b25db45c3497866d6e909a057d7fd653d68d4534ea142cb1c18a499ade444be5"
+      "sha256": "f95d9932477472322d9acc7e3320be95150c0ac8f2a517f449b45c842e2b63a2"
     },
     {
       "path": "data/knowledge-base/brain-cancer.json",
@@ -605,7 +605,7 @@
     },
     {
       "path": "data/knowledge-base/brain-tumors.json",
-      "sha256": "254fcc9afdfe978f6b9928f6a99712c3793dd94667b6b181dca66c7d3be4a859"
+      "sha256": "e9dd6ad976a97ad318df98457996cb33ef731eaa0babd894db5cb89b0280a160"
     },
     {
       "path": "data/knowledge-base/breast-cancer.json",
@@ -633,7 +633,7 @@
     },
     {
       "path": "data/knowledge-base/brown-s-quard-syndrome.json",
-      "sha256": "1bdfd93bca46b2525cb4f110503cee84235b69c96d6ea76f42817812020f98a1"
+      "sha256": "9e720127a3efc3d85f1f9d64af8253f47e6c2c5640ab0043d72139ed5cd71b40"
     },
     {
       "path": "data/knowledge-base/brucellosis.json",
@@ -641,7 +641,7 @@
     },
     {
       "path": "data/knowledge-base/brugada-syndrome.json",
-      "sha256": "41a3c0964e52c6f28ba3b2bd22bd80d324cec240ba9ef83d8dbae1052f0f1023"
+      "sha256": "97793a749178f8ee901af19872a1bdedb3060b9106c6e7c3c79cbf43fa7648d1"
     },
     {
       "path": "data/knowledge-base/bruxism-awake-sleep.json",
@@ -669,7 +669,7 @@
     },
     {
       "path": "data/knowledge-base/burns.json",
-      "sha256": "825118565e606e085c306f1e2aab1d44d545d2f59fdb21358f6fca1931608fb0"
+      "sha256": "b13fae997af365fe2b740aac7c2b729a97fbae4d7c59c9a57081032dd197aea5"
     },
     {
       "path": "data/knowledge-base/bursitis.json",
@@ -801,7 +801,7 @@
     },
     {
       "path": "data/knowledge-base/chronic-b-cell-leukemias.json",
-      "sha256": "8786f46139c068f3e3184019d02ffed905db16b5b6ee3965c280a56ec823f5c1"
+      "sha256": "ae176dca9869b7cbe77b251e5732fd3435500c86d4ca7e32b8f02bd8f0a97f17"
     },
     {
       "path": "data/knowledge-base/chronic-bronchitis.json",
@@ -873,7 +873,7 @@
     },
     {
       "path": "data/knowledge-base/coarctation-of-the-aorta.json",
-      "sha256": "5cd3c852804d3c60c8264b06acbf47bc563601c4fabe08cdd7cf56f1d1721dd5"
+      "sha256": "ed42aa593e5dd1851e486d0ead32ef919e0b43acb94b90e3a0727ce359465813"
     },
     {
       "path": "data/knowledge-base/coccydynia.json",
