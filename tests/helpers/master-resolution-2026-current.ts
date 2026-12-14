@@ -97,8 +97,8 @@ export const assertMasterResolution2026CurrentState = () => {
   const files = fs.readdirSync(kbDir).filter((name) => name.endsWith(".json"));
   expect(files).toHaveLength(819);
   const mappings: Mapping[] = files.map((name) => JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping);
-  expect(mappings.filter((m) => m.draft === false)).toHaveLength(231);
-  expect(mappings.filter((m) => m.draft === true)).toHaveLength(588);
+  expect(mappings.filter((m) => m.draft === false)).toHaveLength(250);
+  expect(mappings.filter((m) => m.draft === true)).toHaveLength(569);
 
   for (const row of v.rows) {
     const mapping = load(row.primaryId);
@@ -126,7 +126,7 @@ export const assertMasterResolution2026CurrentState = () => {
     row.masterResolution.startsWith("RESOLVE-BY") ||
     row.masterResolution.startsWith("RESOLVED-PRIOR"),
   );
-  const postResolutionPromotedIds = new Set<string>(["acne-scarring","addisons-disease","ageusia","agoraphobia","agranulocytosis","al-amyloidosis","alopecia-areata","als","amebic-liver-abscess","ankle-strain","binge-eating-disorder","bladder-cancer","body-dysmorphic-disorder","cataracts","chronic-bronchitis","chronic-fatigue-syndrome","cyclothymic-disorder","endometrial-cancer","fecal-incontinence","fibromyalgia"]);
+  const postResolutionPromotedIds = new Set<string>(["acne-scarring","addisons-disease","ageusia","agoraphobia","agranulocytosis","al-amyloidosis","alopecia-areata","als","amebic-liver-abscess","ankle-strain","binge-eating-disorder","bladder-cancer","body-dysmorphic-disorder","cataracts","chronic-bronchitis","chronic-fatigue-syndrome","cyclothymic-disorder","endometrial-cancer","fecal-incontinence","fibromyalgia","hidradenitis-suppurativa","hoarding-disorder","hodgkins-lymphoma","illness-anxiety-disorder","maxillofacial-fracture","multiple-sclerosis","non-hodgkins-lymphoma","nontoxic-thyroid-enlargement","otitis-media","panic-disorder","peptic-ulcer-disease","persistent-depressive-disorder","pulmonary-embolism","reactive-arthritis","somatic-symptom-disorder","specific-phobia","subdural-hematoma","varicose-veins","vitiligo"]);
   const trackedDraftLockIds = new Set([
     ...finalClosed.map((row) => row.id),
     ...d.newIdentities.filter((row) => row.role === "target-only-draft").map((row) => row.id),

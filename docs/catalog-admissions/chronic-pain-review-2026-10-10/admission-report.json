@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "dfa0c03e122b6e0b178adc93eda178f5d1b6546ebd042814e5a047dba07a38a1",
+    "baselineSha256": "54867337490bafc1a341bb2e57801cd860ab30d1aeee738db87aae61deb329f6",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -1621,7 +1621,7 @@
     },
     {
       "path": "data/knowledge-base/hidradenitis-suppurativa.json",
-      "sha256": "b916f9647a78ce9530a68c5fca884300f887e8dae351a4f6d1e92bef6b1a31e5"
+      "sha256": "3ab9bee8634d04e205093e5d3b533af4bc78128113c8cbe9452998531f917291"
     },
     {
       "path": "data/knowledge-base/hill-sachs-lesion.json",
@@ -1649,11 +1649,11 @@
     },
     {
       "path": "data/knowledge-base/hoarding-disorder.json",
-      "sha256": "1cbf8b1844fb90ce2b27b030c82f5d5fe8a95be0b862da523f4bd53fda3f5f3b"
+      "sha256": "3f84c38a5c28a188ae4ecf720a3cf85169867cbfcaf883fa83696ff396620924"
     },
     {
       "path": "data/knowledge-base/hodgkins-lymphoma.json",
-      "sha256": "a0c11db8c38e47ac168e35789eb80b0ddc01a3cc9bade0cfa0ab1421626b6909"
+      "sha256": "507510f86b36ab66a000eca573b35e4f43a5b99a7953cb94c6d5b676478f8ccd"
     },
     {
       "path": "data/knowledge-base/hydrocephalus.json",
@@ -1749,7 +1749,7 @@
     },
     {
       "path": "data/knowledge-base/illness-anxiety-disorder.json",
-      "sha256": "54a9d573732b1c89c1b688b724c5d31f5235f87389640d5ce16a0e51737eaf68"
+      "sha256": "4966e92a862dafe562230a0656d637d864b51db517ea3548d543a9d0b88eda27"
     },
     {
       "path": "data/knowledge-base/impetigo.json",
@@ -2073,7 +2073,7 @@
     },
     {
       "path": "data/knowledge-base/maxillofacial-fracture.json",
-      "sha256": "d47af49991aa76e6a9c7b78fecfe8abfe413d07f89fb5b3a554b11f9c1442e5b"
+      "sha256": "140c24b4db593221432db3b63ccd86fac862f4c7849993e7ac9db0fced3197c8"
     },
     {
       "path": "data/knowledge-base/meatal-stenosis.json",
@@ -2169,7 +2169,7 @@
     },
     {
       "path": "data/knowledge-base/multiple-sclerosis.json",
-      "sha256": "8568d7ae736acfecfa71981c40589103462eabd3067c558d0e715ada7b97ea75"
+      "sha256": "c12d29015293927df4af9536f17e51a1abb6cb5eddbc54f8e54242e2afe2b8e3"
     },
     {
       "path": "data/knowledge-base/muscle-atrophy.json",
@@ -2277,7 +2277,7 @@
     },
     {
       "path": "data/knowledge-base/non-hodgkins-lymphoma.json",
-      "sha256": "3ad7bf9233f7f39c74f525a3f49204079552b45368ad38c6f0a5a84915611d11"
+      "sha256": "7db198c5a3d57c2b17a203e82fc11ca66d40ad9c61f4389246cd56a0aec39007"
     },
     {
       "path": "data/knowledge-base/nonspecific-interstitial-pneumonia.json",
@@ -2285,7 +2285,7 @@
     },
     {
       "path": "data/knowledge-base/nontoxic-thyroid-enlargement.json",
-      "sha256": "4d725c393aa9d05df574b7797a4eaeb0ae321b97abcdc4d1733881fea26409af"
+      "sha256": "91e13a3c74fc9ab2c45e29083d931eeaa1fb96b2f64403147799f9cdf41d97df"
     },
     {
       "path": "data/knowledge-base/nontuberculous-mycobacterial-infections.json",
@@ -2377,7 +2377,7 @@
     },
     {
       "path": "data/knowledge-base/otitis-media.json",
-      "sha256": "a10352c4457865ad5e3f8449f4330a859d9ccd43de95476edbc58e52d26c83a1"
+      "sha256": "1299009c3af343eb0e9f82cb985159bd848612a96887bf5f53864f60dc2df821"
     },
     {
       "path": "data/knowledge-base/otosclerosis.json",
@@ -2409,7 +2409,7 @@
     },
     {
       "path": "data/knowledge-base/panic-disorder.json",
-      "sha256": "87e7858588bb522058a3fe92ad4a5b817cec5971fc3338189f74bd0df36b27b9"
+      "sha256": "d528f033eebccaa3347134d8498dccecb2a5fcc3688ff6570f99712ade9db94f"
     },
     {
       "path": "data/knowledge-base/panner-s-disease.json",
@@ -2465,7 +2465,7 @@
     },
     {
       "path": "data/knowledge-base/peptic-ulcer-disease.json",
-      "sha256": "710773693fefe8a642879dcd0bce2dd1c6c8813a9aa756c71d1e346df29013a7"
+      "sha256": "9b3a3b25ce3486440e65c0bbb755f63904c450b32349bca5c623f7ed7e35aa40"
     },
     {
       "path": "data/knowledge-base/perforated-eardrum.json",
@@ -2505,7 +2505,7 @@
     },
     {
       "path": "data/knowledge-base/persistent-depressive-disorder.json",
-      "sha256": "be9ef8261e508fdd92d9e7bac2f4cf81aff60cb3cdf2cdf50a7e82919284c847"
+      "sha256": "ea2406b6273a25c9fbc6e9d8754b5e28e341b808ba3d1fde7c54801fa2e25157"
     },
     {
       "path": "data/knowledge-base/persistent-postural-perceptual-dizziness.json",
@@ -2697,7 +2697,7 @@
     },
     {
       "path": "data/knowledge-base/pulmonary-embolism.json",
-      "sha256": "c460959c2b79664439650957076cd2b8345d250217f25300b4522fa149be0a21"
+      "sha256": "21ab79281a5aa14c5888eb00292c3c32174d2cb3a3e2c180e4df592b778cf95c"
     },
     {
       "path": "data/knowledge-base/pulmonary-fibrosis.json",
@@ -2765,7 +2765,7 @@
     },
     {
       "path": "data/knowledge-base/reactive-arthritis.json",
-      "sha256": "321acf0b208aa88e21da61f261e0e9849ffc7d87ee9d423030b1bf6b91b21233"
+      "sha256": "eff7c9d74458d9793d75c9f90a726f2b463885fa343fd23aa9627ff3d2f32b9d"
     },
     {
       "path": "data/knowledge-base/rectal-prolapse.json",
@@ -3025,7 +3025,7 @@
     },
     {
       "path": "data/knowledge-base/somatic-symptom-disorder.json",
-      "sha256": "06dfd62c06cb59f11f9313ddb59118d8f99c76c2d898c536d091618ec7da4a03"
+      "sha256": "c87dbf92f62a3b022c0aee6fd9ae3947b4bfc4b3b0a7e162adee92cbc7e4ddea"
     },
     {
       "path": "data/knowledge-base/somatostatinoma.json",
@@ -3037,7 +3037,7 @@
     },
     {
       "path": "data/knowledge-base/specific-phobia.json",
-      "sha256": "2ef566f6f8b0cbdae880339a9ccbb9bdb6311e987b71f009404a4d9891ca2530"
+      "sha256": "891fdcf296d050c21d83459926836a0dbf59c1501fe91287c4bb94c3bd92f12c"
     },
     {
       "path": "data/knowledge-base/spermatocele.json",
@@ -3093,7 +3093,7 @@
     },
     {
       "path": "data/knowledge-base/subdural-hematoma.json",
-      "sha256": "02a419791237cb56cbc679377fd21e4954d15ad496f151c3889638f9d217621b"
+      "sha256": "e498bee02a2e35146f8e079d62941ca3d67b7110076cbe0f6d8cf1e53bde20f6"
     },
     {
       "path": "data/knowledge-base/substance-use-disorder.json",
@@ -3373,7 +3373,7 @@
     },
     {
       "path": "data/knowledge-base/varicose-veins.json",
-      "sha256": "225e9a377f542c50c5c2d9ab51beb37aedbf5265ed23fb2edfb5c03e37b72f3d"
+      "sha256": "c6a51b736faa0bfc2fd69f900f08b6851500bb3e11d536375f9433c843f71f9a"
     },
     {
       "path": "data/knowledge-base/vasovagal-syncope.json",
@@ -3405,7 +3405,7 @@
     },
     {
       "path": "data/knowledge-base/vitiligo.json",
-      "sha256": "fa0f3e4f7ae4dfd6fea78f0c3971a17b9ab4560f23bc200861f4957cd5517b8c"
+      "sha256": "fab394e3a5dedc7ee02726e1b08f3ab153c9b53c194123bf621e9fd53a78c6ea"
     },
     {
       "path": "data/knowledge-base/vocal-cord-dysfunction.json",
