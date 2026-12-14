@@ -347,14 +347,15 @@ describe("the gate the scope reports is the gate the reservation consults", () =
     // and the summary counts five, not four.
     expect(distributed.capabilities.vaConsumerBudget.full).toBe(false);
     expect(distributed.summary.scopes.vaConsumerBudget).toBe("unenforced");
-    expect([...distributed.summary.reduced].sort()).toEqual([
-      "circuitBreaker",
-      "rateLimit",
-      "vaConsumerBudget",
-      "vaLiveIntegration",
-      "vaReferenceCache",
-    ]);
-    expect(distributed.summary.detail).toMatch(/5 of 5/);
+   expect([...distributed.summary.reduced].sort()).toEqual([
+     "circuitBreaker",
+     "rateLimit",
+     "vaConsumerBudget",
+     "vaLiveIntegration",
+     "vaReferenceCache",
+      "workflowSession",
+   ]);
+    expect(distributed.summary.detail).toMatch(/6 of 6/);
 
     // With it, the shared window *is* the fleet-wide form of the budget, so it is
     // at full strength while every process-local control around it is not.
@@ -366,13 +367,14 @@ describe("the gate the scope reports is the gate the reservation consults", () =
 
     expect(enforced.capabilities.vaConsumerBudget.full).toBe(true);
     expect(enforced.summary.scopes.vaConsumerBudget).toBe("fleet-shared");
-    expect([...enforced.summary.reduced].sort()).toEqual([
-      "circuitBreaker",
-      "rateLimit",
-      "vaLiveIntegration",
-      "vaReferenceCache",
-    ]);
-    expect(enforced.summary.detail).toMatch(/4 of 5/);
+   expect([...enforced.summary.reduced].sort()).toEqual([
+     "circuitBreaker",
+     "rateLimit",
+     "vaLiveIntegration",
+     "vaReferenceCache",
+      "workflowSession",
+   ]);
+    expect(enforced.summary.detail).toMatch(/5 of 6/);
     // The four process-local controls keep the invariant the module asserts.
     for (const id of ["vaLiveIntegration", "vaReferenceCache", "rateLimit", "circuitBreaker"] as const) {
       expect(enforced.capabilities[id].full, id).toBe(false);

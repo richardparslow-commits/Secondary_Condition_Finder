@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import nextConfig, {
   STATIC_ASSET_CACHE_CONTROL,
   STATIC_ASSET_CACHE_SOURCES,
+  CLIENT_CORPUS_CACHE_CONTROL,
+  CLIENT_CORPUS_SOURCE,
 } from "../next.config";
 import { OCR_MODEL_CACHE_CONTROL, OCR_MODEL_PATH } from "../src/lib/evidence/ocr-model";
 
@@ -157,5 +159,27 @@ describe("static worker-asset cache policy", () => {
 
     expect(readdirSync(join(process.cwd(), "public"))).toContain("pdf.worker.min.mjs");
     expect(STATIC_ASSET_CACHE_SOURCES).toContain("/pdf.worker.min.mjs");
+  });
+
+  it("pins a short-revalidation policy on the client corpus so a rebuilt mapping set cannot be served stale", async () => {
+    expect(CLIENT_CORPUS_SOURCE).toBe("/kb/client-corpus.json");
+    expect(CLIENT_CORPUS_CACHE_CONTROL).not.toContain("immutable");
+    expect(CLIENT_CORPUS_CACHE_CONTROL).toContain("must-revalidate");
+
+    const maxAge = Number(/max-age=(\d+)/.exec(CLIENT_CORPUS_CACHE_CONTROL)?.[1]);
+    // The corpus is regenerated on every authoring deploy (prebuild), so a short
+    // window bounds the stale-artifact risk on both hosts. A TTL beyond an hour
+    // would recreate the stale-worker problem `immutable` has.
+    expect(Number.isFinite(maxAge)).toBe(true);
+    expect(maxAge).toBeGreaterThan(0);
+    expect(maxAge).toBeLessThanOrEqual(3_600);
+
+    const rules = await headerRules();
+    const rule = rules.find((candidate) => candidate.source === CLIENT_CORPUS_SOURCE);
+    const cacheControl = rule?.headers.find((header) => header.key === "Cache-Control");
+    expect(cacheControl?.value, CLIENT_CORPUS_SOURCE).toBe(CLIENT_CORPUS_CACHE_CONTROL);
+
+    const fileRules = headersFileRules();
+    expect(fileRules.get(CLIENT_CORPUS_SOURCE)?.get("Cache-Control"), CLIENT_CORPUS_SOURCE).toBe(CLIENT_CORPUS_CACHE_CONTROL);
   });
 });

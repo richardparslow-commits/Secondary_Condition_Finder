@@ -117,4 +117,44 @@ describe("workflow session secret fallback contract", () => {
     expect(secret).toBe(DEV_SECRET);
     expect(warn).not.toHaveBeenCalled();
   });
+
+  it("fails closed in a distributed runtime even without NODE_ENV=production", () => {
+    // A hosted multi-instance deployment (Vercel marker set) must not fall
+    // back to the hardcoded dev secret just because NODE_ENV is unset or not
+    // exactly "production": a stale CI image or a Cloudflare/OpenNext runtime
+    // could otherwise seal forgeable sessions. The distributed-runtime fact
+    // from `runtime-deployment.ts` is the guard, not NODE_ENV alone.
+    vi.stubEnv("NODE_ENV", "");
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("WORKFLOW_SESSION_SECRET", "");
+    vi.stubEnv("SECONDARY_WORKFLOW_SESSION_SECRET", "");
+
+    let result: string | null = null;
+    try {
+      result = workflowSessionSecret();
+    } catch {
+      // expected: fail-fast wins
+    }
+    expect(result).not.toBe(DEV_SECRET);
+    expect(workflowSessionRuntimeReady()).toBe(false);
+  });
+
+  it("still returns the dev secret in a single-process non-production runtime", () => {
+    // Guards the tightening above against over-firing: no distributed marker
+    // and no NODE_ENV=production means local development, where the fallback
+    // remains usable (and loud).
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("FUNCTIONS_WORKER_RUNTIME", "");
+    vi.stubEnv("K_SERVICE", "");
+    vi.stubEnv("WORKFLOW_SESSION_SECRET", "");
+    vi.stubEnv("SECONDARY_WORKFLOW_SESSION_SECRET", "");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    expect(workflowSessionSecret()).toBe(DEV_SECRET);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("development-only session secret"),
+    );
+  });
 });

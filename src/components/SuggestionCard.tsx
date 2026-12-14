@@ -5,6 +5,8 @@ import {
   CONSENSUS_LABEL,
   consensusTone,
 } from "@/lib/recommendation-prevalence";
+import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
+import type { SourceReference } from "@/lib/kb/schema";
 
 export function SuggestionCard({
   recommendation,
@@ -75,7 +77,7 @@ export function SuggestionCard({
           Starting points for verification
         </h4>
         <ul className="mt-2 space-y-1.5">
-          {recommendation.sourceReferences.map((reference) => (
+          {recommendation.sourceReferences.map((reference: SourceReference) => (
             <li key={reference.citation} className="text-sm text-slate-700">
               <span className="font-mono text-xs text-slate-900">
                 {reference.citation}
@@ -84,6 +86,16 @@ export function SuggestionCard({
                 <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-900">
                   unverified
                 </span>
+              )}
+              {reference.sourceUrl && isTrustedHttpsUrl(reference.sourceUrl) && (
+                <a
+                  href={reference.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-2 text-xs text-blue-700 underline hover:text-blue-900"
+                >
+                  Source
+                </a>
               )}
               <span className="mt-0.5 block text-xs text-muted">
                 {reference.note}

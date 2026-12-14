@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 
 import { SandboxConnectForm } from "@/components/va-account/SandboxConnectForm";
+import { DisclaimerBanner, DisclaimerFooter } from "@/components/Disclaimer";
 
 import { accountCookieName, loadVaAccountConfig, VA_ACCOUNT_SERVICES } from "@/lib/va/account/config";
 import { loadAccountData, type AccountDataResult } from "@/lib/va/account/data";
@@ -29,7 +30,7 @@ function AccountData({ result }: { result: AccountDataResult }) {
     <p><strong>Legal effective date:</strong> {result.data.legal_effective_date ?? "Not reported"}</p>
     <ul className="list-disc pl-5">{result.data.individual_ratings?.map((rating, index) => <li key={index}>{rating.decision ?? "Decision not reported"}; rating {rating.rating_percentage == null ? "not reported" : `${rating.rating_percentage}%`}; effective {rating.effective_date ?? "not reported"}.</li>)}</ul>
   </div>;
-  return <div className="mt-4"><p>{result.data.length} claim status record(s) returned by the sandbox.</p><ul className="mt-2 list-disc pl-5">{result.data.map((claim, index) => <li key={index}>{claim.claim_type}; filed {claim.date_filed}; {claim.status}; {claim.open ? "open" : "closed"}.</li>)}</ul><p className="mt-2 text-sm">These are existing claim statuses, not confirmation of a submission made by this application.</p></div>;
+  return <div className="mt-4"><p>{result.data.length} claim status record(s) returned by the sandbox.</p><ul className="mt-2 list-disc pl-5">{result.data.map((claim, index) => <li key={index}>{claim.claim_type}; filed {claim.date_filed ?? "not reported"}; {claim.status}; {claim.open ? "open" : "closed"}.</li>)}</ul><p className="mt-2 text-sm">These are existing claim statuses, not confirmation of a submission made by this application.</p></div>;
 }
 
 export default async function VaAccountPage({ searchParams }: { searchParams?: Promise<{ notice?: string | string[] }> }) {
@@ -43,6 +44,7 @@ export default async function VaAccountPage({ searchParams }: { searchParams?: P
     <p className="mt-2">This page reads a signed-in test veteran&apos;s rating summary or existing claim statuses after separate authorization. It does not submit claims, upload documents, act for representatives, or alter the research engine. Passwords and MFA are entered only on the VA-authorized sign-in page.</p>
     <p className="mt-2">OAuth tokens stay encrypted on the application server, never in browser storage or workflow cookies. The browser holds only an opaque HttpOnly connection handle. Sessions expire after 30 minutes; each service has a separate connection.</p>
     <p className="mt-2"><Link href="/privacy" className="underline">Read the privacy and retention policy</Link></p>
+    <div className="mt-4"><DisclaimerBanner /></div>
     {message && <p role="status" className="mt-4 rounded border p-3">{message}</p>}
     <div className="mt-6 space-y-6">{await Promise.all(VA_ACCOUNT_SERVICES.map(async (service) => {
       const config = loadVaAccountConfig(service);
@@ -58,5 +60,6 @@ export default async function VaAccountPage({ searchParams }: { searchParams?: P
         </>}
       </section>;
     }))}</div>
+    <DisclaimerFooter />
   </main>;
 }

@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "githubRun": "42622687488",
+      "artifact": "tiger-dev-directional-evidence-42622687488",
+      "runId": "7d14679879f634fdee5f576ec959f3bfebb5c79b93876d7e8d22ebb86b7c9175",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "42626841564",
+      "artifact": "tiger-dev-expanded-evidence-42626841564",
+      "runId": "764d1e7eea45e8ed82b9dbc849c5e08b5530b2a78d6015df17f8c7c1b19c801f",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "42628706272",
+      "artifact": "tiger-dev-expanded-evidence-42628706272",
+      "runId": "f98f929207017162226ec82a82c85c25d984aa2e8ba7088d10ef4b8e26da503d",
+      "pathways": 100,
+      "articles": 361
+    },
+    {
+      "githubRun": "42629032042",
+      "artifact": "tiger-dev-expanded-evidence-42629032042",
+      "runId": "b88cb4ef115b74c6bfafdfcf2ca6629357ad89f3bc24c5e0e694f783989eb547",
+      "pathways": 100,
+      "articles": 434
+    },
+    {
+      "githubRun": "42629386118",
+      "artifact": "tiger-dev-expanded-evidence-42629386118",
+      "runId": "657855b768c1a4400e5816ffe17d5f27369c650272476735abf7631fbd6ec25b",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "42629679217",
+      "artifact": "tiger-dev-expanded-evidence-42629679217",
+      "runId": "e116bdf3c1a8cde5ab61d17acd6e794946cea6a34158de77d36446989f4d723e",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "42629975755",
+      "artifact": "tiger-dev-expanded-evidence-42629975755",
+      "runId": "aa0aab79d7479933b19fdd3447524b8f7ce577a6cdad5046b7744ea33ffa1dc8",
+      "pathways": 100,
+      "articles": 486
+    },
+    {
+      "githubRun": "42630354514",
+      "artifact": "tiger-dev-expanded-evidence-42630354514",
+      "runId": "ae8ec3ac1529be03c5e1223635c62fbd811277d78ceccf6acd3005b01dc8fd3d",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "42630673967",
+      "artifact": "tiger-dev-expanded-evidence-42630673967",
+      "runId": "629469fcf48fdbe425c0ed87b335c14dcc59450a313a467854934552b7fed446",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "42631016448",
+      "artifact": "tiger-dev-expanded-evidence-42631016448",
+      "runId": "1fb121ff3e88bca9b4ca30e2a4bac2c9429e79ec04832024b161de0338b167b8",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "42631989935",
+      "artifact": "tiger-dev-expanded-evidence-42631989935",
+      "runId": "65da3a8ec767ee509e7152d9c4d8adefcd7ba5b25d5e67b31207c3a93b9d112e",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "42678008100",
+      "artifact": "tiger-dev-directional-evidence-42678008100",
+      "runId": "5f15fc8161eff17c1ff8486b741fd583ee1d63a21800e86e78f94827e61c11d4",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "42723131618",
+      "artifact": "tiger-dev-expanded-evidence-42723131618",
+      "runId": "3bf4a0ce62a9e7d925071020f8ec978991d182db750cc7d9999d8e1ae10b952c",
+      "pathways": 100,
+      "articles": 359
+    },
+    {
+      "githubRun": "42744983455",
+      "artifact": "tiger-dev-directional-evidence-42744983455",
+      "runId": "ee54ee2a267a57736e367e2d9620c013fe7fa125baeae81a823307ac19c257c9",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "42804758290",
+      "artifact": "tiger-dev-expanded-evidence-42804758290",
+      "runId": "5a6a5c6c5612660be8dd0bda97b8feef6a2d6442188174ac0db02f7f23f71d41",
+      "pathways": 100,
+      "articles": 433
+    },
+    {
+      "githubRun": "42854760865",
+      "artifact": "tiger-dev-directional-evidence-42854760865",
+      "runId": "d9f7a0c16fc123d8e9e034c78042e802689b0c880f1a23e49bd6b9c8f6b71d08",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "42903456485",
+      "artifact": "tiger-dev-expanded-evidence-42903456485",
+      "runId": "3f2f4395ab1631b2bdcc2bd201d2a0606fdda2c2813b1515529d7d54ad2f7959",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "42933442326",
+      "artifact": "tiger-dev-directional-evidence-42933442326",
+      "runId": "739ece2e89bb104c4e86ffd829b095660376e5e021d76b25a76ea519c77db0af",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "42995962875",
+      "artifact": "tiger-dev-directional-evidence-42995962875",
+      "runId": "f539318ef757f6c5201066846c0208fc9f7fbf5ed177fc49d76122fb71ba0744",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43007235470",
+      "artifact": "tiger-dev-expanded-evidence-43007235470",
+      "runId": "5c695e095b153979db47232c3c0bd61f81ad7854c0040e68d0d04f9bfe55ce37",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "43103207962",
+      "artifact": "tiger-dev-directional-evidence-43103207962",
+      "runId": "6aab62bdb14bebd70d883f3e1e5a9d133001c79e5b96258e49a4107df930cfc5",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43107228370",
+      "artifact": "tiger-dev-expanded-evidence-43107228370",
+      "runId": "48b7449aea680c2e9cfffa032f9c45a4b0e4137651451775bf076aedd4144d63",
+      "pathways": 100,
+      "articles": 485
+    },
+    {
+      "githubRun": "43195727536",
+      "artifact": "tiger-dev-directional-evidence-43195727536",
+      "runId": "c515a7d45c4aec8efdca6fee93ecf16f14d2bcc92fe35dae9068137504e52381",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43205291511",
+      "artifact": "tiger-dev-expanded-evidence-43205291511",
+      "runId": "f4bb16a3f9e80a04432672fd96ebc8f330e8d95d8cf787d254e7c5caa4ccbc13",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "43310813482",
+      "artifact": "tiger-dev-directional-evidence-43310813482",
+      "runId": "54a909669b9d6b618070e02803bc720885498fb3458e08d33f9a5f5c294a9a07",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43314170155",
+      "artifact": "tiger-dev-expanded-evidence-43314170155",
+      "runId": "40cc7f39658cc436afee98d8fe50a34f9334ba2affab0ac6382eb0a2dc666165",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "43403172754",
+      "artifact": "tiger-dev-directional-evidence-43403172754",
+      "runId": "e95c65a741bbf6e14427ef74636f4e32b5a11bb3333273cf52e20f29cbfc6d5b",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43412901983",
+      "artifact": "tiger-dev-expanded-evidence-43412901983",
+      "runId": "42ccb54b9ec91872e04b9931c182ef50bf4399eaa154e7e0487cf6860b30b56e",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "43505959750",
+      "artifact": "tiger-dev-directional-evidence-43505959750",
+      "runId": "fd3c4a74872e7623d0ed79b0e3043dc828ddf3adcba56da8a6e5bf8309f06d62",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43510519619",
+      "artifact": "tiger-dev-expanded-evidence-43510519619",
+      "runId": "5f80ac4de10182fef0b290cd298770d155533982cf599ffcad05595bebced2b1",
+      "pathways": 100,
+      "articles": 219
+    },
+    {
+      "githubRun": "43578701042",
+      "artifact": "tiger-dev-directional-evidence-43578701042",
+      "runId": "31e8cc4c8e5bc28d58dbbe65c5d89c6a8f9f7e9062c13b8dbd2af8661507a24d",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43584797791",
+      "artifact": "tiger-dev-expanded-evidence-43584797791",
+      "runId": "6d1db9c4506b347e733db13a832d10413363e8e5be0e8918fcc36e8def15d332",
+      "pathways": 100,
+      "articles": 352
+    },
+    {
+      "githubRun": "43630928268",
+      "artifact": "tiger-dev-directional-evidence-43630928268",
+      "runId": "2b00b3f337a6fbd3063f9f3ecd4e6ff96e8d0923c9adeb883ff0786561b19975",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43634702383",
+      "artifact": "tiger-dev-expanded-evidence-43634702383",
+      "runId": "0efbea06826e3f83827811a4666f685af5ca2f5874ae62f133f67e2b33f802ec",
+      "pathways": 100,
+      "articles": 434
+    },
+    {
+      "githubRun": "43655809099",
+      "artifact": "tiger-dev-directional-evidence-43655809099",
+      "runId": "d835ccd6498b90c1d9218be1628915a868f6f297d8dba1ac4af6427d61017785",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43660964345",
+      "artifact": "tiger-dev-expanded-evidence-43660964345",
+      "runId": "5f00f5be6a4a561620d11c1c2f96e86ea9ea2297a8a38735d1536047106270ce",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "43699851222",
+      "artifact": "tiger-dev-directional-evidence-43699851222",
+      "runId": "1bdf4a0bd5df9b0cb4c606d69a1f77fe39f7bb508c66065e05c34b5d94347e0d",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43705789328",
+      "artifact": "tiger-dev-expanded-evidence-43705789328",
+      "runId": "019be49977050b8839c5900620771dd3840d1d36efcc54cfc94e101fe1445877",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "43754580420",
+      "artifact": "tiger-dev-directional-evidence-43754580420",
+      "runId": "0b5341299bd3d8b4623729d71006e9487a61672109e634ee17baa12a45af80b3",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43757836508",
+      "artifact": "tiger-dev-expanded-evidence-43757836508",
+      "runId": "671f429d4922a0b79d2eb5273c5d467d58c62f9651f6cd5c0408d47ff635b49d",
+      "pathways": 100,
+      "articles": 484
+    },
+    {
+      "githubRun": "43777731956",
+      "artifact": "tiger-dev-directional-evidence-43777731956",
+      "runId": "aab41593f72e79f875f1c92a8c4f842bdaf86bd0ac9b8c041141da2b8f458e26",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43783611211",
+      "artifact": "tiger-dev-expanded-evidence-43783611211",
+      "runId": "66e037c2bf656fb19a65ccbc2760cb7767ba496bb56172663df991c01a3093cb",
+      "pathways": 100,
+      "articles": 474
+    },
+    {
+      "githubRun": "43843648428",
+      "artifact": "tiger-dev-directional-evidence-43843648428",
+      "runId": "1a13b0d53acab7f33080759603bae5e88da2a3354845d323061bab61498c91ea",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "43855364208",
+      "artifact": "tiger-dev-expanded-evidence-43855364208",
+      "runId": "c7c33b40c00c5483443ad432f31a1c5fd8a689f25a27066809619cc259c01393",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "43979181667",
+      "artifact": "tiger-dev-directional-evidence-43979181667",
+      "runId": "eeca937d74d6b69d29cb814049f1ac5c48531cc48931e82ecedfc95fb786ca93",
+      "pathways": 48,
+      "articles": 187
+    },
+    {
+      "githubRun": "43981795621",
+      "artifact": "tiger-dev-expanded-evidence-43981795621",
+      "runId": "3722731c33e1bad2e06c4b22b8a7479fb5027d6545fce12758b7998279b556e9",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "44068230988",
+      "artifact": "tiger-dev-directional-evidence-44068230988",
+      "runId": "d6397f1e6a1fccb5441f3b6230ca6a97a42e108ae3dae8273a61240d19a765d4",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44077027772",
+      "artifact": "tiger-dev-expanded-evidence-44077027772",
+      "runId": "3ff32aeb5ac59271f782f5a9c3d402afdd669dde1670a3ccb5f24be8fab8383f",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "44190287589",
+      "artifact": "tiger-dev-directional-evidence-44190287589",
+      "runId": "2cad08e642339079cb1b50a48156cfd7346b00e77180344590409bff22f636b0",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44194109233",
+      "artifact": "tiger-dev-expanded-evidence-44194109233",
+      "runId": "41c247265a91185737fbdeef90e7c6a07d7d919dca137212ab8c63bd9ca59722",
+      "pathways": 100,
+      "articles": 361
+    },
+    {
+      "githubRun": "44284025397",
+      "artifact": "tiger-dev-directional-evidence-44284025397",
+      "runId": "29b85b291c341bc50c00b67c18178a0497c9c00b43e93659d6ee110c5cbfddd5",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44296159067",
+      "artifact": "tiger-dev-expanded-evidence-44296159067",
+      "runId": "7eeb686ac2e1e48e06122ee0a7939a63bfe1a0ac3862ba70502b957ecc780c4f",
+      "pathways": 100,
+      "articles": 434
+    },
+    {
+      "githubRun": "44407866659",
+      "artifact": "tiger-dev-directional-evidence-44407866659",
+      "runId": "ecdbbd64f030f30d0d1fc6e78396c7550056362130f1b9f7f49c41a0bdeb7466",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44412997850",
+      "artifact": "tiger-dev-expanded-evidence-44412997850",
+      "runId": "46287334f87a73e19457ae9a46f5efb585343dd6249a2ea51f7d911b65c3c59e",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "44505901330",
+      "artifact": "tiger-dev-directional-evidence-44505901330",
+      "runId": "e017f81f42405c61e19bd55078f134b6d8a3dfe0af90aec3ce1b29ae27514f06",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44515985336",
+      "artifact": "tiger-dev-expanded-evidence-44515985336",
+      "runId": "9bbc1435910da96699e95b87f2ec0e707d47b1421df03cf8b8a78c4a72131445",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "44626664849",
+      "artifact": "tiger-dev-directional-evidence-44626664849",
+      "runId": "90c1a49cb976e369646592380cfbfa015c3a5508d3a595586cfa640bb0037688",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44630641267",
+      "artifact": "tiger-dev-expanded-evidence-44630641267",
+      "runId": "d797dcf2ea2a72a3863e0bc38a8f8307a2100956233d8d9aed77684b8a8e7283",
+      "pathways": 100,
+      "articles": 484
+    },
+    {
+      "githubRun": "44716596005",
+      "artifact": "tiger-dev-directional-evidence-44716596005",
+      "runId": "798973b6da285fe7eb89e94b2648117af946512109c0f5c5b863b4e49913057f",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44728324955",
+      "artifact": "tiger-dev-expanded-evidence-44728324955",
+      "runId": "19ba02326d5f3b77064e3d05e39930b6e1d35e4fb82adbc5aa1128839b57dfb7",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "44824018447",
+      "artifact": "tiger-dev-directional-evidence-44824018447",
+      "runId": "90f6e77cfa0e1f1733649f4a8fce5fa8078176c439e965bc81dca84444fac2fe",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44827293685",
+      "artifact": "tiger-dev-expanded-evidence-44827293685",
+      "runId": "c10e8490dbf4fd52505c300d6d6f4de62e44b3cb7386228ff84bd992b7fddf60",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "44891863146",
+      "artifact": "tiger-dev-directional-evidence-44891863146",
+      "runId": "e91b5411791cd50627231cc3cf2dd9bce89cd4d8790344af431b5f89780aff20",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44896712734",
+      "artifact": "tiger-dev-expanded-evidence-44896712734",
+      "runId": "4f9c9eb44deef00ca33b359fe48690ce0f37f9f87f9979eb23b530be591c01b7",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "44946990909",
+      "artifact": "tiger-dev-directional-evidence-44946990909",
+      "runId": "2ef46c9b5b0c5c7694cea7ed67e493081dada35661c1e61414c04696be1ef9a3",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "44948659290",
+      "artifact": "tiger-dev-expanded-evidence-44948659290",
+      "runId": "42187e2f96b59b0ecf756340b9ddb0713dcd5895bc621b3d05a6ecf4354af623",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "44970599977",
+      "artifact": "tiger-dev-expanded-evidence-44970599977",
+      "runId": "52c702b3677a33b573f8aba65ae33707f21ac78836f8d764908ddbcf93b53f16",
+      "pathways": 100,
+      "articles": 359
+    },
+    {
+      "githubRun": "45009702467",
+      "artifact": "tiger-dev-directional-evidence-45009702467",
+      "runId": "f6dbef79e7562fabffcf0bb8289e30ae763812d36b003fcecc11474742d2f073",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45016494048",
+      "artifact": "tiger-dev-expanded-evidence-45016494048",
+      "runId": "758f7cafb2a5d2219a6eb94d6dcdfbe13c7e75494f4308f9e49937b0f72c506e",
+      "pathways": 100,
+      "articles": 435
+    },
+    {
+      "githubRun": "45068183203",
+      "artifact": "tiger-dev-directional-evidence-45068183203",
+      "runId": "2aa940b0c5ab1916348df448e2930a31830de14339ed6a2ab67d0434d0eb06b0",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45069750935",
+      "artifact": "tiger-dev-expanded-evidence-45069750935",
+      "runId": "e82815cd1166d039422203816aad27e1b7ec2fb57b7c271d40518e614466d974",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "45095847358",
+      "artifact": "tiger-dev-expanded-evidence-45095847358",
+      "runId": "7d801dbdd1ba012d49860d5321e4e1c4ad082b359e7fd1f84721c5071486472d",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "45160048111",
+      "artifact": "tiger-dev-directional-evidence-45160048111",
+      "runId": "8d80b40c4fbb8667d5d04b0d38aa85dc6bbccc13b0da3d906347c550dbd18438",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45174760749",
+      "artifact": "tiger-dev-expanded-evidence-45174760749",
+      "runId": "6b3172b99c8f99f7e268d5864f2296154fd83332ca6fd787396b9f331efa73f6",
+      "pathways": 100,
+      "articles": 485
+    },
+    {
+      "githubRun": "45307148738",
+      "artifact": "tiger-dev-directional-evidence-45307148738",
+      "runId": "7024eced13b20275109f89a8150d416507f2a152b510bc39cc5fbc6516935501",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45310442084",
+      "artifact": "tiger-dev-expanded-evidence-45310442084",
+      "runId": "975f854144126e0fece84c6de11b94318135e3ac5d502676be5e22d810d82b14",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "45395048940",
+      "artifact": "tiger-dev-directional-evidence-45395048940",
+      "runId": "8e20d354b15f1deee9fb461320bcdfccc3927a0625b10d6bee86f561919d4bb7",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45405529122",
+      "artifact": "tiger-dev-expanded-evidence-45405529122",
+      "runId": "fcc6d54332b0b25157818682595122dc972a1c17feb7d36481ed7d4494925ca7",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "45510460495",
+      "artifact": "tiger-dev-directional-evidence-45510460495",
+      "runId": "dc71c39cdefa793a35aad62927b1bf12135e6b6bb864021d7a21498cad7a020e",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45513603209",
+      "artifact": "tiger-dev-expanded-evidence-45513603209",
+      "runId": "4704d3ca5dedc6a7de712103e84c51d986b0cab901d52c637691591af6ba44d0",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "45604326907",
+      "artifact": "tiger-dev-directional-evidence-45604326907",
+      "runId": "38ea85a5c7e61f4568d3d7ce00591e4ee0eee040bd9d09d88e2342152700a827",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45617109636",
+      "artifact": "tiger-dev-expanded-evidence-45617109636",
+      "runId": "e5b2cc826b4d8ea70a56f54099dff3ad002f4efb7403fa4c071396167ed87dfc",
+      "pathways": 100,
+      "articles": 219
+    },
+    {
+      "githubRun": "45719003813",
+      "artifact": "tiger-dev-directional-evidence-45719003813",
+      "runId": "dac34c6025251907ee9bb8f91b41bc6eaefd34aaec12827cf44aba835d8e77ac",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45722698639",
+      "artifact": "tiger-dev-expanded-evidence-45722698639",
+      "runId": "abe904df20b67b777abd38e4faed51ad21e50a8d5bfaad9a3f3947b457a56583",
+      "pathways": 100,
+      "articles": 361
+    },
+    {
+      "githubRun": "45806474676",
+      "artifact": "tiger-dev-directional-evidence-45806474676",
+      "runId": "ba9fb5f48a91a7150ccc0d138886e9642052ca90bb94fdd3fa6a01f22511ffdd",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45819505815",
+      "artifact": "tiger-dev-expanded-evidence-45819505815",
+      "runId": "b5e9a5d6fe18db0d796515720a868c91775f09e00e4c67ab58446fdd6ca7dfdc",
+      "pathways": 100,
+      "articles": 435
+    },
+    {
+      "githubRun": "45908592849",
+      "artifact": "tiger-dev-directional-evidence-45908592849",
+      "runId": "fa3161cb57f86c297db73977a60ec6cdabc4f5be6e3eecbaead79a26c531dedf",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45913118098",
+      "artifact": "tiger-dev-expanded-evidence-45913118098",
+      "runId": "986a0c06e0d153114eaf81d8a0d0e9a81cf468d23d8556d1e2a9b89d8032905a",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "45928608053",
+      "artifact": "tiger-dev-directional-evidence-45928608053",
+      "runId": "b76fd34a4133ed47a328928380aecc933e6289275e603771fe8efa876f99c294",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45933491875",
+      "artifact": "tiger-dev-expanded-evidence-45933491875",
+      "runId": "0460517a63cdc913fbefc32412ee8e5b9bfe699e816c7c482fff90a3e8a3821b",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "45965955541",
+      "artifact": "tiger-dev-directional-evidence-45965955541",
+      "runId": "08ff661d1c1198b52b1d17c8e5485e6485fa7a337e3a6d62f1fd73c2dd226adc",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "45972600400",
+      "artifact": "tiger-dev-expanded-evidence-45972600400",
+      "runId": "4dc27b9b217845c33d998e6f9160a0cfa394382a2be9fdca065a8ddcb33ea0f8",
+      "pathways": 100,
+      "articles": 486
+    },
+    {
+      "githubRun": "46015785641",
+      "artifact": "tiger-dev-directional-evidence-46015785641",
+      "runId": "79f023be331d84681b634da0f3cf142fcb0fe6f7bc0d560b6a5c02166b2ffb4d",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46023515118",
+      "artifact": "tiger-dev-expanded-evidence-46023515118",
+      "runId": "2ff30e06af6c2c51762fa14a960c53eb7aa392e34b02eb987baa03b8ed647ee2",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "46063472401",
+      "artifact": "tiger-dev-directional-evidence-46063472401",
+      "runId": "4305ad9a053aece7e7c684e1308988ec0a3916b5676395754789c41781f02f3b",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46069148010",
+      "artifact": "tiger-dev-expanded-evidence-46069148010",
+      "runId": "ac543eaa70e1f655e3f313fa318bd4ebfe4ddc8a1c4adac3dc820a41c82e9a13",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "46098182494",
+      "artifact": "tiger-dev-directional-evidence-46098182494",
+      "runId": "b7df6227fa4ec0fe57623b70f6c4d6109247f2e677dd5a772653f4f5ea8b5735",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46102244600",
+      "artifact": "tiger-dev-expanded-evidence-46102244600",
+      "runId": "411a9e087526ef2afcf182e886ad3578592368571fc34bbae3af4345325929e6",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "46125870745",
+      "artifact": "tiger-dev-directional-evidence-46125870745",
+      "runId": "d14a8e82009a661fc55e5dc2b1311a453d2d582051909081c893084117544eee",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46129739790",
+      "artifact": "tiger-dev-expanded-evidence-46129739790",
+      "runId": "59325a01753c7d2c11fb28048e546625d26eaf4332fe4c8bb21a7604682d85bd",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "46154501437",
+      "artifact": "tiger-dev-directional-evidence-46154501437",
+      "runId": "30cedea301d06d7d473c60f037e010e9665bdbc5916e60f799b9be9ddc501232",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46158860623",
+      "artifact": "tiger-dev-expanded-evidence-46158860623",
+      "runId": "2e2fcc2a171604053bff75d428f84be587eb59fd0f8a9b02ccbfb4c48ec3e0a9",
+      "pathways": 100,
+      "articles": 359
+    },
+    {
+      "githubRun": "46186213972",
+      "artifact": "tiger-dev-directional-evidence-46186213972",
+      "runId": "09a6b00d9eb1aa289d829efd00a90f0a36edff6a303229e5c755b928f3d7a28f",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46190601669",
+      "artifact": "tiger-dev-expanded-evidence-46190601669",
+      "runId": "bb33fe9fef2bc1821e0847787e522cfb3dca2998a96e6a61333626f312f716a4",
+      "pathways": 100,
+      "articles": 435
+    },
+    {
+      "githubRun": "46216011435",
+      "artifact": "tiger-dev-directional-evidence-46216011435",
+      "runId": "24d528ffb3abaf73302c80e33665482625751a01db18c3e9e5fca9014df48bb6",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46242681061",
+      "artifact": "tiger-dev-directional-evidence-46242681061",
+      "runId": "5b65b2e9ae07748394324c0ddb8d45d9128a46256d1a7b804a4c53d5f10d4eb1",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46246634383",
+      "artifact": "tiger-dev-expanded-evidence-46246634383",
+      "runId": "51e2654fbe48b5feede0c486204796c6b73addb1ec09a7bf194e6c9b8ae6fb61",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "46272694839",
+      "artifact": "tiger-dev-directional-evidence-46272694839",
+      "runId": "04f2644d36fdc758f31f37081b2319f392287781d7ed9096c952ca0a0f59b347",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46277322685",
+      "artifact": "tiger-dev-expanded-evidence-46277322685",
+      "runId": "080eb58d4a619195aaac9deeb03da4195174db5a1f54081ad8dd3ec3a594eba1",
+      "pathways": 100,
+      "articles": 486
+    },
+    {
+      "githubRun": "46306358400",
+      "artifact": "tiger-dev-directional-evidence-46306358400",
+      "runId": "93e5b8d9e9a6dc553a02c2098c9720208f7656344355a498da97856e555ee93e",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46311055665",
+      "artifact": "tiger-dev-expanded-evidence-46311055665",
+      "runId": "ba3dc416e4ea8850d32f39d5d51c8ff9f1e0d9e99f12f8b6252452c988c9872a",
+      "pathways": 100,
+      "articles": 475
+    },
+    {
+      "githubRun": "46341279101",
+      "artifact": "tiger-dev-directional-evidence-46341279101",
+      "runId": "df57d07592dd51fd2c626260c35aa5105484ac1760bc81436fa28543374204d1",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46346609072",
+      "artifact": "tiger-dev-expanded-evidence-46346609072",
+      "runId": "bd1be9bc4bd6b3c4766e4df4cb3acbd1816f21f3d5eeae6e00da8f3c415d174b",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "46382392350",
+      "artifact": "tiger-dev-directional-evidence-46382392350",
+      "runId": "664f7417b0ca0edf2d96bb345d6eb1d0f6f138f3d22fd851aac07f6cde73d470",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46389994686",
+      "artifact": "tiger-dev-expanded-evidence-46389994686",
+      "runId": "7ca523cc0d9b9ea687511c910e91330ae148c5f66ac05aee4b55617fc61bed8b",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "46439235940",
+      "artifact": "tiger-dev-directional-evidence-46439235940",
+      "runId": "18756bdeb7bdb76607c04cb0dc2476b51cb4fbfc98c115e5b413df9fbffcc868",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46448658810",
+      "artifact": "tiger-dev-expanded-evidence-46448658810",
+      "runId": "c8e00b2ee7745feb3228c6c08f68be607490b7768712a70a554b153cb758bf9f",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "46505933712",
+      "artifact": "tiger-dev-directional-evidence-46505933712",
+      "runId": "cd96e0083873739fc023e0cd5eeadc2b4c81b80af8b5b51af36a89e33f64ee91",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46514984521",
+      "artifact": "tiger-dev-expanded-evidence-46514984521",
+      "runId": "122514399a3ed05f689b61dcf1968b177309c780f99bf417192d2fbb0f806de6",
+      "pathways": 100,
+      "articles": 361
+    },
+    {
+      "githubRun": "46562443251",
+      "artifact": "tiger-dev-directional-evidence-46562443251",
+      "runId": "abf11e1c25ac4f3eefc7fd8ec083cabf33cc402d2b640dffb440bf8ba1532bb4",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46568673722",
+      "artifact": "tiger-dev-expanded-evidence-46568673722",
+      "runId": "4d6df70b2f6ccbbbba760634b3d25a49b1a69cf6a78538375cb4870d94a0557d",
+      "pathways": 100,
+      "articles": 435
+    },
+    {
+      "githubRun": "46608648194",
+      "artifact": "tiger-dev-directional-evidence-46608648194",
+      "runId": "a8921b3077ad63d45ce47043140b44bb71afc144006a5a6d79966d77fb9433d3",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46616333569",
+      "artifact": "tiger-dev-expanded-evidence-46616333569",
+      "runId": "8c01fd0d5f91dbc8c8dcbcc009d7b738b8809d90e4d080bd41680e2147a1fbc3",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "46668222670",
+      "artifact": "tiger-dev-directional-evidence-46668222670",
+      "runId": "9706be4686669a097d27b25f1ee5cafcbe1ead8ab0b8d73c9f7671700a9014c7",
+      "pathways": 48,
+      "articles": 185
+    },
+    {
+      "githubRun": "46678170198",
+      "artifact": "tiger-dev-expanded-evidence-46678170198",
+      "runId": "123383456f7fb7642d8637c53735814fdfd3a5095f932a0f06f31b67b9565357",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "46738823352",
+      "artifact": "tiger-dev-directional-evidence-46738823352",
+      "runId": "e67bdff7e2f775b2c7571baf16336905f14d6335039c4a28184f1038f203c3ed",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46747897319",
+      "artifact": "tiger-dev-expanded-evidence-46747897319",
+      "runId": "5d8dfc361f994ddcf46a1d8d243cd3e55b6b17d376fd30683f8dd693d20ef149",
+      "pathways": 100,
+      "articles": 486
+    },
+    {
+      "githubRun": "46796514875",
+      "artifact": "tiger-dev-directional-evidence-46796514875",
+      "runId": "21d57c9b0e3377b6aee4c6159f0c9a7f21b7314ed208be5208176c705e6d39ed",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46802505519",
+      "artifact": "tiger-dev-expanded-evidence-46802505519",
+      "runId": "bc40be7a7ee2b0e5d2cad59293813e80116c81adfa2067379c5983c18805d8eb",
+      "pathways": 100,
+      "articles": 476
+    },
+    {
+      "githubRun": "46842923470",
+      "artifact": "tiger-dev-directional-evidence-46842923470",
+      "runId": "94b904f1cdad73a448b74d11160b1acc3f11031d68f831c10bcde6cb0379d5fd",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46850676496",
+      "artifact": "tiger-dev-expanded-evidence-46850676496",
+      "runId": "fe2c2f6b985aea9955f26ab6e045c86cd9ac549fb9fb92dfec7a6218644f87e5",
+      "pathways": 100,
+      "articles": 394
+    },
+    {
+      "githubRun": "46903933735",
+      "artifact": "tiger-dev-directional-evidence-46903933735",
+      "runId": "aa31c3f715dbf11710dccaac3f70d9e5311d7bd1cab98d9861171fe8c5803c5d",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46913521756",
+      "artifact": "tiger-dev-expanded-evidence-46913521756",
+      "runId": "28ea0dd51d2910a3854efb9bfce28559b0837a9c17fcfa5bc8879b2e170baea9",
+      "pathways": 27,
+      "articles": 110
+    },
+    {
+      "githubRun": "46964333138",
+      "artifact": "tiger-dev-directional-evidence-46964333138",
+      "runId": "1ca21bf15559e6bd6cf086b3a207b606199c68c57b8b3d1edf0b1b72e339beee",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "46973501398",
+      "artifact": "tiger-dev-expanded-evidence-46973501398",
+      "runId": "316316671fe4abe61e03be61a7ffedfad4e41d6a6c28de4fed4be090b7973c3a",
+      "pathways": 100,
+      "articles": 218
+    },
+    {
+      "githubRun": "47021450648",
+      "artifact": "tiger-dev-directional-evidence-47021450648",
+      "runId": "7e91acbfc9b12b73f549ea8c6d0790628a439964b79ce05c0e9e99b47d60246f",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47027676745",
+      "artifact": "tiger-dev-expanded-evidence-47027676745",
+      "runId": "9e1e3c89e5b85791ec27b30b14270ec9b94c09da95d9af091fbbf1f11481c807",
+      "pathways": 100,
+      "articles": 360
+    },
+    {
+      "githubRun": "47068222445",
+      "artifact": "tiger-dev-directional-evidence-47068222445",
+      "runId": "77a8292f3a63b3847cee0925f4cc5fa38d8df913d354bc5ef453fb49f542fff9",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47075794145",
+      "artifact": "tiger-dev-expanded-evidence-47075794145",
+      "runId": "5af3307495e55f6b89ef67b241ca5e8c2c6326bbbb8005239b86c110a0aed035",
+      "pathways": 100,
+      "articles": 434
+    },
+    {
+      "githubRun": "47127987509",
+      "artifact": "tiger-dev-directional-evidence-47127987509",
+      "runId": "3e22b3d91ef01fc5d817e9c864b397dc774d1112145b2f8ade167ac50dfb84e1",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47137857820",
+      "artifact": "tiger-dev-expanded-evidence-47137857820",
+      "runId": "af5cd39f12f8d402b6f970a98f72c185c57dee59577c918eb18513535aafcf5e",
+      "pathways": 100,
+      "articles": 378
+    },
+    {
+      "githubRun": "47196841144",
+      "artifact": "tiger-dev-directional-evidence-47196841144",
+      "runId": "183a55b16260ac9588aa582578c7581882a52eea46e82665058c90f28df69b4c",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47205351894",
+      "artifact": "tiger-dev-expanded-evidence-47205351894",
+      "runId": "1de7d477da17f5b6aa106569156eb47eba2b6cef76e1e2c559a834ad157f19c8",
+      "pathways": 100,
+      "articles": 458
+    },
+    {
+      "githubRun": "47252129205",
+      "artifact": "tiger-dev-directional-evidence-47252129205",
+      "runId": "1c4de05ab63b0416384ccf3e5e7e9edd42c7a1c8880e1c8960d585e83aea61a5",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47258387098",
+      "artifact": "tiger-dev-expanded-evidence-47258387098",
+      "runId": "f841c081c0cecba148eb1f3945474e0b1856d252fb2226289637e83c8b010a35",
+      "pathways": 100,
+      "articles": 486
+    },
+    {
+      "githubRun": "47297776604",
+      "artifact": "tiger-dev-directional-evidence-47297776604",
+      "runId": "51adc908e889d846edabe600e98909b4e03d76708ef23a3e63efbd4f81c44b81",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47305386118",
+      "artifact": "tiger-dev-expanded-evidence-47305386118",
+      "runId": "a0cf8967f7bb4aed6ca77130288179a95ae3d016d9c8d190c5f2fb26887c56a6",
+      "pathways": 100,
+      "articles": 474
+    },
+    {
+      "githubRun": "47354051959",
+      "artifact": "tiger-dev-directional-evidence-47354051959",
+      "runId": "367637bb7159eaa50c8fc72e207246bee3ad87743c3bec388b315327fde593b7",
+      "pathways": 48,
+      "articles": 186
+    },
+    {
+      "githubRun": "47363156304",
+      "artifact": "tiger-dev-expanded-evidence-47363156304",
+      "runId": "43fc2d53900f8dda6ced189784c2bee6c838825b8c420441f4b35cc6e2fbee40",
+      "pathways": 100,
+      "articles": 394
+    }
+  ]
+}

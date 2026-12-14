@@ -208,7 +208,7 @@ export function NonServiceConnectedConditionResult({ result, vaReference }: Prop
                     <ol className="mt-2 space-y-2 text-sm text-slate-700">
                       {pathway.edges.map((edge, index) => (
                         <li key={`${edge.conditionId}-${edge.targetConditionId}`}>
-                          <span className="font-medium">Edge {index + 1}:</span> {edge.conditionName} → {edge.targetConditionName} ({edge.nexusClassification}; {edge.etiologicalConsensus})
+                          <span className="font-medium">Edge {index + 1}:</span> {edge.conditionName} → {edge.targetConditionName} ({edge.nexusClassification}; {CONSENSUS_LABEL[edge.etiologicalConsensus] ?? edge.etiologicalConsensus})
                           <p className="mt-1 text-xs text-slate-600">{edge.rationale}</p>
                           <p className="mt-1 text-xs text-muted">Provenance: {edge.sourceReferences.map((reference) => reference.citation).join(", ")}</p>
                         </li>

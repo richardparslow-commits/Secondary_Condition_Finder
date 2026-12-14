@@ -13,6 +13,7 @@ import {
   vaSharedConsumerBudgetScope,
 } from "./va/reference-shared-cache";
 import { vaLiveIntegrationScope } from "./va/runtime-state";
+import { workflowSessionScope } from "./workflow-session-crypto";
 
 /**
  * What does this deployment give up?
@@ -43,7 +44,8 @@ export type RuntimeCapabilityId =
   | "vaReferenceCache"
   | "vaConsumerBudget"
   | "rateLimit"
-  | "circuitBreaker";
+  | "circuitBreaker"
+  | "workflowSession"
 
 /**
  * How a control responds when process-local state is not allowed here.
@@ -157,6 +159,7 @@ export function runtimeCapabilities(
   const budget = vaSharedConsumerBudgetScope(env);
   const limiter = rateLimitScope(env);
   const breaker = circuitBreakerScope(env);
+  const workflow = workflowSessionScope(env);
   // Read at report time, so the numbers in the body are the ones this instance
   // has accumulated by the time it answers — no caching layer between the counter
   // and the field that shows it.
@@ -246,6 +249,15 @@ export function runtimeCapabilities(
       scope: breaker.scope,
       detail: breaker.detail,
       sources: ["src/lib/va/circuit-breaker.ts"],
+    },
+    workflowSession: {
+      id: "workflowSession",
+      label: "Workflow session crypto",
+      behavior: "refuses",
+      full: !distributed,
+      scope: workflow.scope,
+      detail: workflow.detail,
+      sources: ["src/lib/workflow-session-crypto.ts"],
     },
   };
 

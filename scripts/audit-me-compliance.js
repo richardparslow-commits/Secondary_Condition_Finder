@@ -475,7 +475,7 @@ function auditSuggestion(fileName, mapping, suggestion, index) {
     }
     if (reference.verificationScope === "clinical-evidence") {
       const text = `${reference.citation ?? ""} ${reference.note ?? ""}`;
-      if (/38\s*C\.?F\.?R\.?|38\s+CFR/.test(text)) {
+      if (/38\s*[.,]?\s*C\.?F\.?R/.test(text)) {
         violation(refLabel, "CITATION", "clinical-evidence reference must not cite 38 CFR (legal authority is not clinical evidence)");
       }
     }

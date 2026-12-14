@@ -193,6 +193,12 @@ function retainedDocumentsData(context: BrowserWorkflowContext | null) {
     ...(context?.treatments?.length ? { treatments: context.treatments } : {}),
     ...(context?.history?.length ? { history: context.history } : {}),
     ...(context?.symptomIds?.length ? { symptomIds: context.symptomIds } : {}),
+    ...(context?.recordDiscoveredConditionIds?.length
+      ? { recordDiscoveredConditionIds: context.recordDiscoveredConditionIds } : {}),
+    ...(context?.recordClaimStatusByConditionId
+      ? { recordClaimStatusByConditionId: context.recordClaimStatusByConditionId } : {}),
+    ...(context?.recordSourceIdsByConditionId
+      ? { recordSourceIdsByConditionId: context.recordSourceIdsByConditionId } : {}),
   };
 }
 
@@ -485,7 +491,7 @@ export function applyDocumentsStep(
 
   try {
     const parsed = parseDocumentsSelection(
-      appendFormData(workflowSessionToQueryParams(toBrowserWorkflowContextInput(context)), formData, (key) => {
+      appendFormData({ ...workflowSessionToQueryParams(toBrowserWorkflowContextInput(context)), symptomIds: [] }, formData, (key) => {
         if (DOCUMENTS_CONTEXT_KEYS.has(key)) return true;
         const timelineMatch = /^(?:onsetYear|diagnosisYear)-(.+)$/.exec(key);
         return timelineMatch !== null && diagnosedIdSet.has(timelineMatch[1]);

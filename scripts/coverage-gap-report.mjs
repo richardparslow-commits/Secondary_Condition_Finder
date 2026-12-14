@@ -175,6 +175,7 @@ const trackedDocs = execFileSync("git", ["ls-files", "docs"], { cwd: ROOT, encod
 const requestedAsSecondary = new Map();
 const requestFilesBy = new Map();
 const unresolvedNames = [];
+const unparseableRequestFiles = [];
 let requestRows = 0;
 
 for (const file of trackedDocs) {
@@ -182,6 +183,7 @@ for (const file of trackedDocs) {
   try {
     parsed = JSON.parse(readFileSync(join(ROOT, file), "utf8"));
   } catch {
+    unparseableRequestFiles.push(file);
     continue;
   }
   const rows = Array.isArray(parsed)
@@ -292,6 +294,7 @@ const summary = {
   requestRowsScanned: requestRows,
   requestFilesScanned: trackedDocs.length,
   unresolvedRequestNames: unresolvedNames.length,
+  unparseableRequestFiles: unparseableRequestFiles.length,
   distinctRequestedSecondaries: requestedAsSecondary.size,
   publishedIdentitiesWithMappings: coverage.published,
   draftIdentitiesWithMappings: coverage.draft,
@@ -314,7 +317,8 @@ const report = {
   summary,
   bodySystems,
   rows,
-  unresolvedRequestNames: unresolvedNames,};
+  unresolvedRequestNames: unresolvedNames,
+  unparseableRequestFiles: unparseableRequestFiles,};
 
 writeFileSync(join(ROOT, JSON_PATH), `${JSON.stringify(report, null, 2)}\n`);
 

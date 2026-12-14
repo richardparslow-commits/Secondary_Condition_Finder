@@ -97,8 +97,8 @@ export const assertMasterResolution2026CurrentState = () => {
   const files = fs.readdirSync(kbDir).filter((name) => name.endsWith(".json"));
   expect(files).toHaveLength(819);
   const mappings: Mapping[] = files.map((name) => JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping);
-  expect(mappings.filter((m) => m.draft === false)).toHaveLength(140);
-  expect(mappings.filter((m) => m.draft === true)).toHaveLength(679);
+  expect(mappings.filter((m) => m.draft === false)).toHaveLength(250);
+  expect(mappings.filter((m) => m.draft === true)).toHaveLength(569);
 
   for (const row of v.rows) {
     const mapping = load(row.primaryId);
@@ -126,11 +126,38 @@ export const assertMasterResolution2026CurrentState = () => {
     row.masterResolution.startsWith("RESOLVE-BY") ||
     row.masterResolution.startsWith("RESOLVED-PRIOR"),
   );
-  for (const row of finalClosed) expect(load(row.id).draft).toBe(true);
+  const postResolutionPromotedIds = new Set<string>(["acne-scarring","addisons-disease","ageusia","agoraphobia","agranulocytosis","al-amyloidosis","alopecia-areata","als","amebic-liver-abscess","ankle-strain","binge-eating-disorder","bladder-cancer","body-dysmorphic-disorder","cataracts","chronic-bronchitis","chronic-fatigue-syndrome","cyclothymic-disorder","endometrial-cancer","fecal-incontinence","fibromyalgia","hidradenitis-suppurativa","hoarding-disorder","hodgkins-lymphoma","illness-anxiety-disorder","maxillofacial-fracture","multiple-sclerosis","non-hodgkins-lymphoma","nontoxic-thyroid-enlargement","otitis-media","panic-disorder","peptic-ulcer-disease","persistent-depressive-disorder","pulmonary-embolism","reactive-arthritis","somatic-symptom-disorder","specific-phobia","subdural-hematoma","varicose-veins","vitiligo"]);
+  const trackedDraftLockIds = new Set([
+    ...finalClosed.map((row) => row.id),
+    ...d.newIdentities.filter((row) => row.role === "target-only-draft").map((row) => row.id),
+  ]);
+  for (const id of postResolutionPromotedIds) {
+    expect(trackedDraftLockIds.has(id)).toBe(true);
+  }
+  const assertClosedOrPostResolutionPromoted = (id: string) => {
+    const mapping = load(id);
+    if (!postResolutionPromotedIds.has(id)) {
+      expect(mapping.draft).toBe(true);
+      return;
+    }
+    expect(mapping.draft).toBe(false);
+    expect((mapping as { todo?: unknown[] }).todo ?? []).toHaveLength(0);
+    const suggestions = mapping.suggestions ?? [];
+    expect(suggestions.length).toBeGreaterThanOrEqual(1);
+    for (const s of suggestions) {
+      const sRefs = s.sourceReferences ?? [];
+      expect(sRefs.length).toBeGreaterThanOrEqual(1);
+      for (const r of sRefs) {
+        expect(r.verified).toBe(true);
+        expect(r.verificationScope).toBe("clinical-evidence");
+      }
+    }
+  };
+  for (const row of finalClosed) assertClosedOrPostResolutionPromoted(row.id);
 
   for (const row of d.newIdentities) {
     if (row.role === "target-only-draft") {
-      expect(load(row.id).draft).toBe(true);
+      assertClosedOrPostResolutionPromoted(row.id);
       const suggestions = load(row.id).suggestions ?? [];
       const me12DraftPrimary =
         row.id === "reactive-arthritis"

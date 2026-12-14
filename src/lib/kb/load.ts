@@ -45,7 +45,7 @@ function appendMappingFile(file: string, raw: string, mappings: ConditionMapping
 
   const expectedId = path.basename(file, ".json");
   if (parsed.data.id !== expectedId) {
-    console.error(`[knowledge-base] Mapping id mismatch in ${file}: id is "${parsed.data.id}", expected "${expectedId}".`);
+    console.error(`[knowledge-base] Mapping id mismatch in ${String(file)}: id is "${String(parsed.data.id)}", expected "${String(expectedId)}".`);
     throw new Error(
       `Mapping id mismatch in ${file}: id is "${parsed.data.id}", expected "${expectedId}".`,
     );

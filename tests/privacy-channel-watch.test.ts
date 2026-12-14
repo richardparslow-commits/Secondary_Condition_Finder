@@ -191,7 +191,7 @@ describe("the scheduled workflow can reach a human and cannot re-baseline", () =
   it("pins its actions and downloads no artifact", () => {
     expect(WORKFLOW).toContain("actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09");
     expect(WORKFLOW).toContain("actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444");
-    expect(WORKFLOW).toContain("actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4");
+    expect(WORKFLOW).toContain("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9");
     expect(WORKFLOW).not.toContain("download-artifact");
     expect(WORKFLOW).not.toMatch(/uses:\s*actions\/[a-z0-9-]+@v\d+/);
   });

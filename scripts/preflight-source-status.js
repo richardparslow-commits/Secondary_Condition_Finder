@@ -16,8 +16,8 @@
 //                            withdrawn publication
 //   EXPRESSION_OF_CONCERN  — publication type "Expression of Concern", or a
 //                            linked expression-of-concern notice
-//   UNRESOLVED             — the reference's PMID does not resolve in PubMed,
-//                            so no status check is possible
+//   UNRESOLVED             — the reference's PMID has no PubMed summary or no
+//                            full status record, so a complete check is impossible
 //
 // Non-blocking notes: linked errata ("Published Erratum", ErratumIn) are
 // reported for reviewer awareness but do not fail the preflight.
@@ -72,10 +72,10 @@ function normalizeToken(value) {
 
 function extractPmid(ref) {
   const url = ref && typeof ref.sourceUrl === "string" ? ref.sourceUrl : "";
-  const fromUrl = url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{4,9})/);
+  const fromUrl = url.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{1,9})/);
   if (fromUrl) return fromUrl[1];
   const citation = ref && typeof ref.citation === "string" ? ref.citation : "";
-  const fromCitation = citation.match(/PMID[:\s]+(\d{4,9})/i);
+  const fromCitation = citation.match(/PMID[:\s]+(\d{1,9})/i);
   return fromCitation ? fromCitation[1] : null;
 }
 
@@ -195,11 +195,11 @@ function evaluateRefs(refs, esummaryResult, efetchXml) {
     }
     const esum = esummary.get(pmid);
     const efetchDoc = efetch.get(pmid);
-    if (!esum && !efetchDoc) {
+    if (!esum || !efetchDoc) {
       flags.push({
         pmid,
         flag: FLAG_CLASSES.UNRESOLVED,
-        evidence: "PMID does not resolve in PubMed; status cannot be verified",
+        evidence: "PubMed summary or full status record missing; complete status cannot be verified",
         where: entry.where,
       });
       continue;
@@ -255,7 +255,9 @@ function collectDraftRefs({ since, files }) {
       const sourceRefs = Array.isArray(suggestion.sourceReferences) ? suggestion.sourceReferences : [];
       for (const ref of sourceRefs) {
         if (ref.verified === true) continue;
-        if (since && !(typeof ref.sourceCheckedOn === "string" && ref.sourceCheckedOn >= since)) continue;
+        // Fail-closed: if --since is set, only skip refs that HAVE a sourceCheckedOn older than the cutoff.
+        // Refs missing sourceCheckedOn (newly authored) are always included.
+        if (since && typeof ref.sourceCheckedOn === "string" && ref.sourceCheckedOn < since) continue;
         refs.push({
           ref,
           where: `${mapping.id} -> ${suggestion.conditionId} (${path.join(dir, name)})`,

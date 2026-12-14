@@ -4,6 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useRef } from "react";
 
 import { extractLocalEvidenceDocument } from "@/lib/evidence/document-extract";
+import type { ConditionCatalog } from "@/lib/catalog/schema";
+import {
+  buildRecordConditionMatcher,
+  discoverRecordConditionCandidates,
+  type RecordConditionCandidate,
+} from "@/lib/evidence/record-condition-discovery";
 import {
   analyzeEvidenceSegments,
   type ClinicianCredential,
@@ -55,6 +61,11 @@ import {
 
 interface Props {
   conditionTerms: string[];
+  /** Optional public catalog powers *review-only*, local, unselected-condition discovery. */
+  recordDiscoveryCatalog?: ConditionCatalog;
+  onRecordCandidatesChange?: (candidates: RecordConditionCandidate[]) => void;
+  onRecordSourceRemoved?: (sourceId: string) => void;
+  onRecordEvidenceCleared?: () => void;
   /** Lets the containing step guard navigation while pasted text is unanalyzed. */
   onUnsavedPastedTextChange?: (hasUnsavedText: boolean) => void;
 }
@@ -139,6 +150,8 @@ const STORAGE_PARTIAL_WARNING =
 // notice closes (Heal s10-refused-save-shown-retained-1).
 const STORAGE_SAVE_REFUSED_WARNING =
   "Analyzed evidence could not be kept in this browser tab: browser storage rejected the save. It remains visible in this review but may be missing from the Step 6 checklist. Free browser storage or reduce retained evidence, then analyze the source again.";
+const STORAGE_REMOVAL_REFUSED_WARNING =
+  "The document was removed from this view, but browser storage rejected the removal. Its excerpts may still appear on Step 6 or after reloading. Clear local evidence and confirm storage cleanup before continuing.";
 const STORAGE_RECORD_REFUSED_WARNING =
   "The analyzed source could not be kept because its source name or locator is too long for browser storage. Shorten it and analyze again.";
 // The storage reader caps a locator at 256 characters. This leaves 56 chars
@@ -181,7 +194,10 @@ function withUserLocatorPrefix(segments: EvidenceTextSegment[], prefix: string):
   }));
 }
 
-export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChange }: Props) {
+export function LocalEvidenceAnalyzer({
+  conditionTerms, recordDiscoveryCatalog, onRecordCandidatesChange,
+  onRecordSourceRemoved, onRecordEvidenceCleared, onUnsavedPastedTextChange,
+}: Props) {
   const [credential, setCredential] = useState<ClinicianCredential>("unknown");
   const [locatorPrefix, setLocatorPrefix] = useState("");
   const [pastedSourceName, setPastedSourceName] = useState("Pasted medical record text");
@@ -214,6 +230,40 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
   // inside it then runs once per invocation — measured directly by
   // tests/local-evidence-extraction-fence.test.tsx.
   const analysesRef = useRef<EvidenceAnalysis[]>([]);
+  // Browser-memory only: private excerpts and source names never enter the
+  // workflow context or leave the tab through a research API.
+  const recordSourcesRef = useRef(new Map<string, RecordConditionCandidate[]>());
+  const lastPersistedRecordSourceRef = useRef<string | null>(null);
+  const recordMatcher = useMemo(
+    () => recordDiscoveryCatalog ? buildRecordConditionMatcher(recordDiscoveryCatalog) : [],
+    [recordDiscoveryCatalog],
+  );
+
+  function emitRecordCandidates() {
+    const retained = new Set(analysesRef.current.map(evidenceAnalysisIdentity));
+    for (const id of recordSourcesRef.current.keys()) {
+      if (!retained.has(id)) recordSourcesRef.current.delete(id);
+    }
+    onRecordCandidatesChange?.([...recordSourcesRef.current.values()].flat().slice(0, 80));
+  }
+
+  function discoverFromSegments(
+    analysis: EvidenceAnalysis,
+    segments: EvidenceTextSegment[],
+    author: ClinicianCredential,
+  ) {
+    if (!recordMatcher.length) return;
+    const identity = evidenceAnalysisIdentity(analysis);
+    // If browser storage rejected the evidence write, do not let an otherwise
+    // invisible source authorize a downstream record-derived research topic.
+    if (lastPersistedRecordSourceRef.current !== identity) return;
+    const entries = discoverRecordConditionCandidates(segments, {
+      sourceId: analysis.sourceId ?? identity, sourceName: analysis.sourceName,
+      credential: author,
+    }, recordMatcher);
+    recordSourcesRef.current.set(identity, entries);
+    emitRecordCandidates();
+  }
 
   /** Commits a new snapshot to state and to the ref the persistence path reads. */
   function applyAnalyses(next: EvidenceAnalysis[]) {
@@ -226,6 +276,10 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
   // `busyRef.current || busy` and sets both synchronously before any await.
   // Pinned by `tests/evidence-storage-parse-warning: busyRef guard at every entry point`.
   const busyRef = useRef(false);
+  // Separate guard for pasted text analysis, which is a quick synchronous
+  // operation that should not be blocked by OCR or file analysis runs.
+  const pastedBusyRef = useRef(false);
+  const [pastedBusy, setPastedBusy] = useState(false);
   // A07: extraction generation fence. Finish/restart navigates away
   // (unmount), so a detached async loop must stop before its next write —
   // otherwise a chunk-boundary checkpoint or excerpt commit resurrects data
@@ -404,6 +458,7 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
       (item) => evidenceAnalysisIdentity(item) === incomingIdentity,
     );
     const saved = saveStored(retained, activeLimits);
+    lastPersistedRecordSourceRef.current = saved && retainedIncoming ? incomingIdentity : null;
     applyAnalyses(retained);
     if (!retainedIncoming) {
       const refusedWarning = `${analysis.sourceName}: ${STORAGE_RECORD_REFUSED_WARNING}`;
@@ -434,6 +489,16 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
     const removed = analysesRef.current.length - retained.length;
     const saved = saveStored(retained, STANDARD_LIMITS);
     applyAnalyses(retained);
+    if (saved) {
+      const retainedKeys = new Set(retained.map(evidenceAnalysisIdentity));
+      for (const oldKey of recordSourcesRef.current.keys()) {
+        if (!retainedKeys.has(oldKey)) {
+          recordSourcesRef.current.delete(oldKey);
+          if (oldKey.startsWith("id:")) onRecordSourceRemoved?.(oldKey.slice(3));
+        }
+      }
+      emitRecordCandidates();
+    }
     if (removed > 0 || !saved) {
       setWarnings((prev) => {
         const next = [...prev];
@@ -452,8 +517,20 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
 
   function dropAnalysis(sourceId: string) {
     const next = removeEvidenceAnalysis(analysesRef.current, sourceId);
-    saveStored(next, limits);
+    const saved = saveStored(next, limits);
     applyAnalyses(next);
+    if (saved) {
+      recordSourcesRef.current.delete("id:" + sourceId);
+      emitRecordCandidates();
+      onRecordSourceRemoved?.(sourceId);
+    }
+    if (!saved) {
+      setWarnings((previous) =>
+        previous.includes(STORAGE_REMOVAL_REFUSED_WARNING)
+          ? previous
+          : [STORAGE_REMOVAL_REFUSED_WARNING, ...previous],
+      );
+    }
   }
 
   function setRowOutcome(id: number, hint?: EvidenceDocumentKindHint) {
@@ -597,12 +674,14 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
           `${row.sourceName}: This reads like a VA decision letter or adjudication text. You selected a clinician author, so the app may label adjudication language as clinician-authored. Set this document's author to “Non-clinician” if it is not a medical opinion.`,
         );
       }
+      const segments = withUserLocatorPrefix(extracted.segments, locatorPrefix);
       const analysis = analyzeEvidenceSegments(
-        withUserLocatorPrefix(extracted.segments, locatorPrefix),
+        segments,
         { sourceId: row.sourceId, sourceName: extracted.sourceName, credential: row.credential },
         conditionTerms,
       );
       const notice = commitAnalysis(analysis);
+      discoverFromSegments(analysis, segments, row.credential);
       if (notice) nextWarnings.push(notice);
       return { processed: 1, warnings: nextWarnings, skipped: false, hint };
     } catch (error) {
@@ -701,7 +780,8 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
     }
 
     // Reject before loading a worker or allocating the document buffer.
-    if (row.file.size > limits.fileBytes || pending.reduce((total, item) => total + item.file.size, 0) > limits.batchBytes) {
+    const queuedForOcrBytes = pending.filter((item) => !item.analyzed).reduce((total, item) => total + item.file.size, 0);
+    if (row.file.size > limits.fileBytes || queuedForOcrBytes > limits.batchBytes) {
       setMessage("This document or selection exceeds the active local-analysis size limit. Remove oversized files before OCR.");
       return;
     }
@@ -964,12 +1044,14 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
               );
             }
           } else {
+            const analyzedSegments = withUserLocatorPrefix(segments, locatorPrefix);
             const analysis = analyzeEvidenceSegments(
-              withUserLocatorPrefix(segments, locatorPrefix),
+              analyzedSegments,
               { sourceId: row.sourceId, sourceName: row.sourceName, credential: row.credential },
               conditionTerms,
             );
             const notice = commitAnalysis(analysis);
+            discoverFromSegments(analysis, analyzedSegments, row.credential);
             if (notice) nextWarnings.push(notice);
             setRowOutcome(row.id);
             setMessage(
@@ -1018,15 +1100,22 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
   }
 
   function analyzePastedText() {
+    if (pastedBusyRef.current) return;
+    pastedBusyRef.current = true;
+    setPastedBusy(true);
     setMessage(null);
     setWarnings([]);
     const text = pastedText.trim();
     if (!text) {
       setMessage("Paste source text before running local evidence analysis.");
+      pastedBusyRef.current = false;
+      setPastedBusy(false);
       return;
     }
     if (text.length > limits.textChars) {
       setMessage(`Pasted text is limited to ${formatLimitChars(limits.textChars)} characters per source.`);
+      pastedBusyRef.current = false;
+      setPastedBusy(false);
       return;
     }
     const segments = withUserLocatorPrefix([{ text, locatorPrefix: "pasted text" }], locatorPrefix);
@@ -1042,9 +1131,15 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
       conditionTerms,
     );
     const notice = commitAnalysis(analysis);
+    discoverFromSegments(analysis, segments, credential);
     setPastedText("");
-    setWarnings(notice ? [notice] : []);
+    // Queue notices instead of overwriting to avoid silent loss of in-flight run warnings
+    if (notice) {
+      setWarnings((prev) => [...prev, notice]);
+    }
     setMessage("Pasted text was analyzed locally in this browser tab.");
+    pastedBusyRef.current = false;
+    setPastedBusy(false);
   }
 
   function clearEvidence() {
@@ -1053,6 +1148,9 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
     const excerptsCleared = clearStoredEvidence(storage);
     const checkpointCleared = clearOcrCheckpoint(storage);
     applyAnalyses([]);
+    recordSourcesRef.current.clear();
+    onRecordCandidatesChange?.([]);
+    if (excerptsCleared && checkpointCleared) onRecordEvidenceCleared?.();
     setPending([]);
     setPastedText("");
     setPastedSourceName("Pasted medical record text");
@@ -1241,7 +1339,7 @@ export function LocalEvidenceAnalyzer({ conditionTerms, onUnsavedPastedTextChang
         {hasUnanalyzedPastedText && (
           <p className="mt-2 text-sm text-amber-800">This pasted text has not been analyzed yet. It will be discarded if you leave this step before analyzing it.</p>
         )}
-        <button type="button" className="ui-button mt-3" onClick={analyzePastedText}>Analyze pasted text locally</button>
+        <button type="button" className="ui-button mt-3" onClick={analyzePastedText} disabled={pastedBusy}>Analyze pasted text locally</button>
       </div>
 
       {message && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">{message}</p>}

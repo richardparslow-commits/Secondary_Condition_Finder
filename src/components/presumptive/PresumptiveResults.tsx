@@ -9,6 +9,15 @@ import { PrivacyDeletionCue } from "@/components/privacy/PrivacyDeletionCue";
 import { AccreditedRepresentativeFinder } from "@/components/va/AccreditedRepresentativeFinder";
 import { SECONDARY_CAUSED_BY_TITLE } from "@/lib/legal/secondary-title";
 import { clearPresumptiveLocalState } from "@/lib/presumptive/browser-history";
+
+function getSessionStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
 import {
   buildPresumptiveCrossLinks,
   type PresumptiveCrossLinkIndex,
@@ -159,7 +168,10 @@ function PresumptiveResultsBody({
         : "";
 
   function clearHistory() {
-    clearPresumptiveLocalState(window.sessionStorage);
+    const storage = getSessionStorage();
+    if (storage) {
+      clearPresumptiveLocalState(storage);
+    }
     router.push("/presumptive");
   }
 

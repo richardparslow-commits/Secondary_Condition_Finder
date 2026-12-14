@@ -9,6 +9,7 @@ import { runtimeCapabilities } from "@/lib/runtime-capabilities";
 import {
   openSessionPayload,
   sealSessionPayload,
+  vaAccountSessionRuntimeReady,
   workflowSessionRuntimeReady,
 } from "@/lib/workflow-session-crypto";
 import { loadVaApiConfig } from "@/lib/va/sandbox";
@@ -224,6 +225,7 @@ export async function GET() {
   try {
     const [catalog, sessionCrypto] = await Promise.all([checkCatalog(), checkSessionCrypto()]);
     const workflowSession = checkWorkflowSession();
+    const vaAccountSessionReady = vaAccountSessionRuntimeReady();
     const kbGraph = checkKbGraph();
     const vaConfig = checkVaConfig();
     const circuit = getCircuitSnapshot();
@@ -240,6 +242,18 @@ export async function GET() {
       catalog,
       sessionCrypto,
       workflowSession,
+      // A report, never a health gate: the sandbox account feature is optional and
+      // disabled by default, so an unconfigured account secret must not take the
+      // deployment out of service. The boolean is surfaced so an operator can see
+      // whether a credentialed sandbox account read could seal and open its store.
+      vaAccountSession: {
+        status: "ok" as const,
+        latencyMs: 0,
+        ready: vaAccountSessionReady,
+        detail: vaAccountSessionReady
+          ? "Sandbox account session secret configured and round-trip verified"
+          : "Sandbox account session secret not configured or unusable; sandbox account reads stay unavailable",
+      },
       kbGraph,
       vaConfig,
       circuitBreaker: {

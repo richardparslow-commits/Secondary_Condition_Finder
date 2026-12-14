@@ -228,6 +228,10 @@ function buildReport(results) {
       result.verdict === VERDICT_AUTH_REDIRECT,
   );
 
+  // If all probes were unreachable (network/DNS failure), the run is INCONCLUSIVE —
+  // we cannot distinguish a real outage from a probe infrastructure failure.
+  const allUnreachable = unreachable.length === results.length && results.length > 0;
+
   return {
     probedAt: new Date().toISOString(),
     totalUrls: results.length,
@@ -235,7 +239,8 @@ function buildReport(results) {
     deadCount: dead.length,
     serverErrorCount: serverErrors.length,
     unreachableCount: unreachable.length,
-    status: dead.length > 0 ? "FAIL" : "PASS",
+    status: dead.length > 0 ? "FAIL" : allUnreachable ? "INCONCLUSIVE" : "PASS",
+    allUnreachable,
     results,
     dead,
     serverErrors,
@@ -273,7 +278,9 @@ async function main() {
 
   out.report(report);
 
-  process.exitCode = report.status === "FAIL" ? 1 : 0;
+  // INCONCLUSIVE means the probe couldn't run (all unreachable) — exit non-zero
+  // so CI doesn't treat a failed probe run as a clean pass.
+  process.exitCode = report.status === "FAIL" || report.status === "INCONCLUSIVE" ? 1 : 0;
 }
 
 module.exports = {

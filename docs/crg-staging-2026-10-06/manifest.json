@@ -192,9 +192,9 @@
   ],
   "holdCounts": {
     "QUALIFIED_REVIEW_REQUIRED": 65,
-    "PUBLISHED_HOST_UNVERIFIED_REFERENCES": 45,
+    "PUBLISHED_HOST_UNVERIFIED_REFERENCES": 56,
+    "TARGET_NOT_DRAFT": 17,
     "TARGET_GOVERNANCE_REVIEW": 22,
-    "TARGET_NOT_DRAFT": 7,
     "REGISTRY_IDENTIFIER_MATCH": 3,
     "HOST_GOVERNANCE_REVIEW": 4,
     "QUARANTINED_IDENTITY": 1
@@ -346,15 +346,15 @@
     },
     {
       "path": "data/knowledge-base/abdominal-migraine.json",
-      "sha256": "50e0808f7c3c5a25fba5c4546d5ae502270864406b1b321ca59c50c49abddb71"
+      "sha256": "8a98fed270ea1323a7cb46de06ece00fdf30b536f0c2d3626562d90d207146fa"
     },
     {
       "path": "data/knowledge-base/abscesses.json",
-      "sha256": "2151c871fc51a47c975203e903f5d932657dbc716959c0916b9c33b1caf5b58e"
+      "sha256": "856f20f9b7d8b953a7c44ea52a363683f267408e39756be71b5ef73895f6858c"
     },
     {
       "path": "data/knowledge-base/acanthosis-nigricans.json",
-      "sha256": "d39101a1853ad7c750cc20219692225e0ac822279d3ba5548647fdf25c307d3c"
+      "sha256": "375e86e3aeadb33aa8421dff0cabf95119fd019713c4f3cca3efe35428442977"
     },
     {
       "path": "data/knowledge-base/achalasia.json",
@@ -362,7 +362,7 @@
     },
     {
       "path": "data/knowledge-base/achilles-tendinopathy-rupture.json",
-      "sha256": "58b02ff48ce6c528f0c9e5139aab8269836c7abc6420574d2f873bd6f19ec267"
+      "sha256": "9a7aa840e6ddd4a5a9027fb4e4865c9139adbfe94b568624a92be469504d4fc8"
     },
     {
       "path": "data/knowledge-base/acl-injury.json",
@@ -370,7 +370,7 @@
     },
     {
       "path": "data/knowledge-base/acne-scarring.json",
-      "sha256": "ab38709b89b5b040f3309316f6bb030e7b6bfcb757df6538344fee4364c97071"
+      "sha256": "f5429a478b25b53511faf6aa1983505b68076e2b6c2a883cd120c55a6d25e24f"
     },
     {
       "path": "data/knowledge-base/acne.json",
@@ -378,7 +378,7 @@
     },
     {
       "path": "data/knowledge-base/acoustic-neuroma.json",
-      "sha256": "75f184ca949489869e468d786a21b0f0a74893cf573984e6ec927e281b609203"
+      "sha256": "9ee48f9912f8652155823297591440b74b3bc26d4403fba059bd7e5f4ee0debd"
     },
     {
       "path": "data/knowledge-base/acquired-syndactyly.json",
@@ -394,7 +394,7 @@
     },
     {
       "path": "data/knowledge-base/actinic-keratosis.json",
-      "sha256": "97b8c0665221425dc10f4d1fcd96fcbaa619cf63bc738f092a24d4a1ee51a8c8"
+      "sha256": "fadb3c6e1d9229ffb4f4a42637b00138f826b17dd1079366fc6c69157f3b5902"
     },
     {
       "path": "data/knowledge-base/actinomycosis.json",
@@ -402,19 +402,19 @@
     },
     {
       "path": "data/knowledge-base/acute-interstitial-pneumonia.json",
-      "sha256": "2612da21dbd2cc6a2e41f058786ebd2b41295ff0a2e13ff9d09f1bfa015dc293"
+      "sha256": "10f3c62395cb3bc61f75465e04096b7c2f999aea77f3ab59c2c6e1c6100f4078"
     },
     {
       "path": "data/knowledge-base/acute-stress-reaction.json",
-      "sha256": "5eca6b62f9d74e6610be9d986432302830a5712c43e980bb57c590ba063bb5a0"
+      "sha256": "c15a4f5366e856c92e6a6d352c2b7b03804a5536383212709ef3d898f15400d0"
     },
     {
       "path": "data/knowledge-base/addisons-disease.json",
-      "sha256": "04bbc19b034af6f1d0d2a463702ddad69e59ec3114cb24e8ec3ea1790a846631"
+      "sha256": "792a0ef66d25504b0db32596c9a0a8f54f212963bf471300287f99b8b675c2ff"
     },
     {
       "path": "data/knowledge-base/adenomyosis.json",
-      "sha256": "7a880d3273b6b6b715fd06ebaf5c9a64d60e533cee68deefd4b07808d3d51091"
+      "sha256": "f5fe46d673eee7f99090ab2d482f173aa2e00694b669cb96c36a042b3e35c517"
     },
     {
       "path": "data/knowledge-base/adjustment-disorder.json",
@@ -430,19 +430,19 @@
     },
     {
       "path": "data/knowledge-base/ageusia.json",
-      "sha256": "92e86205ec577605fc3d0b127ebc9050535fdfe793b95a7c044b06734fa28b90"
+      "sha256": "38d71bd3613a9f75c2044fbd8bc0acd190af2ca7da2e241d03cc0ffc7702f424"
     },
     {
       "path": "data/knowledge-base/agoraphobia.json",
-      "sha256": "c8e7b8646d145d33bb17570f791e5eab6d36275777552ca7c9722aba73603161"
+      "sha256": "a4a3b34230973cd89444fc2bde2cd75592bfb24a1633cb105da72896fa99a39a"
     },
     {
       "path": "data/knowledge-base/agranulocytosis.json",
-      "sha256": "f42da4f647fe2e3697ab758a8f5f2401a22f78122fc74191c317bec72d157604"
+      "sha256": "a07414f8e7b5c2f7ac5ac2037e21b457f5f7229805d5a3db81187265fb7e5f0a"
     },
     {
       "path": "data/knowledge-base/al-amyloidosis.json",
-      "sha256": "24be88d023e464d2d4e6b487a489e67e53e0b998c9e8a9cc409179248d5ab5f2"
+      "sha256": "fd788099a34e367857624431d0ba207e599b5d51bf8fc7e8f5afa892c1e950fb"
     },
     {
       "path": "data/knowledge-base/alcohol-use-disorder.json",
@@ -450,15 +450,15 @@
     },
     {
       "path": "data/knowledge-base/alice-in-wonderland-syndrome.json",
-      "sha256": "f6469d3714b7c880e96c8e64c644566ec92698d66cd36d89e527b4be3db2a3f2"
+      "sha256": "89427c5b1d392315eb32dce2f3c7292203f7db176c6025d30f7b666e54913f44"
     },
     {
       "path": "data/knowledge-base/allergic-rhinitis.json",
-      "sha256": "9c49ea79299616ee06d1cab8b16f7a5d575984b297e4e45de8612cd47658e01c"
+      "sha256": "c9951b11288e8dfd27a205a871cdce512791dd8205dcff1db97ce0c20dea7700"
     },
     {
       "path": "data/knowledge-base/alopecia-areata.json",
-      "sha256": "9e807eec3877ef7846944f9b67897c62b51b5a0554f0ed621bd6b1bc6cc19bec"
+      "sha256": "0d1837cda95cb0813c7d72f876825c94c885497a110366c82219a62f33d332b7"
     },
     {
       "path": "data/knowledge-base/alopecia.json",
@@ -466,11 +466,11 @@
     },
     {
       "path": "data/knowledge-base/als.json",
-      "sha256": "825b1480db3c9d14d3ff93f4eff98461b5b97b97dd006f7a052e73275024227c"
+      "sha256": "8d498c9a43c59544ea5aa0bff519fa94906e990de31edc6d5e8ec112ef320296"
     },
     {
       "path": "data/knowledge-base/alzheimer-s-disease.json",
-      "sha256": "0c302b2e891bd3dcc750a5abdfab432e2f4bc73b95135a9e69f47b0b08d4d9cf"
+      "sha256": "6d889211d9be60a2868fa6693e8966b00b73c8807340c497b3d210cbbc4e921c"
     },
     {
       "path": "data/knowledge-base/amebiasis.json",
@@ -478,23 +478,23 @@
     },
     {
       "path": "data/knowledge-base/amebic-liver-abscess.json",
-      "sha256": "bf8ed4bedf6d39354bdd17cadcd0fc6bb6fd34e94ca7c7adacc10207304e1e18"
+      "sha256": "6f0c99544b29df6497483d248199d2e69ec5cbf02e26d53c4ffbca34f3c9fae2"
     },
     {
       "path": "data/knowledge-base/amputation-of-arm.json",
-      "sha256": "973369271517e9bad88e722fd3464bab32743342d15737791249bf1205118999"
+      "sha256": "44122731173d7643db36782f90c05087927ef129ad4db5c859475ac36b8fcd85"
     },
     {
       "path": "data/knowledge-base/amputation-of-foot.json",
-      "sha256": "2c47ef71c6d296305a6aefc3a216872dc38b25aa501b9040d12e8019f007aeec"
+      "sha256": "834202474219a18fb4673d2bb840527d378b09b1961aa3ec1b20752efac1e617"
     },
     {
       "path": "data/knowledge-base/amputation-of-hand.json",
-      "sha256": "0cd68ec8a9f30ca1316ae1b62bd55bd04115374bfb7458f79e6e9c569b15925e"
+      "sha256": "cda05d48f1f0979e76752f1b1b9ffa425c4e7ebe25ce7fca2ff98a7aaeb5327e"
     },
     {
       "path": "data/knowledge-base/amputation-of-leg.json",
-      "sha256": "95e91d3cb05315182203ebc148ee8326a3b7fd4c91f123de12f166cd1e2c7572"
+      "sha256": "fc33bfc58e3e01bcaebc2e66c043634edb2082f03b9914f76057c72192108e5c"
     },
     {
       "path": "data/knowledge-base/amputation-of-thumb-fingers-toes.json",
@@ -506,7 +506,7 @@
     },
     {
       "path": "data/knowledge-base/anal-fissure.json",
-      "sha256": "86c27ff51a1694a97be40644c2777e6780442833aaa882641b1f17dc4d9df20e"
+      "sha256": "60227ab631d5595b27f1a2d55ee589cb4ceacfc28f3705fe52853527da25a28d"
     },
     {
       "path": "data/knowledge-base/anal-fistula.json",
@@ -522,19 +522,19 @@
     },
     {
       "path": "data/knowledge-base/anismus-pelvic-floor-dyssynergia.json",
-      "sha256": "e7bbcbb2fe4b84b0ecff013453f5d5d178243ce3a3295894da5f01811771424b"
+      "sha256": "36d5acc50a0c885a4ab6adfa6d73a50f92cb9ac44b7714b2a05746b0900e701a"
     },
     {
       "path": "data/knowledge-base/ankle-disarticulation.json",
-      "sha256": "3f5dd7691ede761c678d2b4cc26e4ed1ddbb2db98f524fb7f26bb428e5088d5f"
+      "sha256": "0c5777545c62c585ac5dd8ec6cfaa949f30defb6c667e082b5e20854ab7ef2d3"
     },
     {
       "path": "data/knowledge-base/ankle-strain.json",
-      "sha256": "2da3884b725ae0514807031271b56229cc5161ad3cdcc6f739151ba3f598858c"
+      "sha256": "1e29b02924f563d6a07858bf0cedf2c287c745aeec8cb7a33c18f5afda5c71a4"
     },
     {
       "path": "data/knowledge-base/ankyloglossia.json",
-      "sha256": "22c49e905bc6a747bc76b88ca40f4533279d433cd91e6c7235adbcf49c5ba34c"
+      "sha256": "e0d76934f771eb89a70df04346403efbbbf5bac0e9f5006fd9679422d288866c"
     },
     {
       "path": "data/knowledge-base/ankylosing-spondylitis.json",
@@ -542,11 +542,11 @@
     },
     {
       "path": "data/knowledge-base/ankylosis.json",
-      "sha256": "03a40fcc22f3e41b94631590da2e603d1e8fb7dc66b153a1ecedf436a51908ae"
+      "sha256": "75f0dace35149cbed8548e3be0a3094205fadb16f0bedf37a3611cd3cd2bf14c"
     },
     {
       "path": "data/knowledge-base/anorectal-stricture.json",
-      "sha256": "d3596e21004697002b3cca158cdeb3c8eee384d7797ae13e8eae8310e5b58c8c"
+      "sha256": "75e8c15de351be32942e76a005ed566b3f0ed7d9df4693d226a3eeafaff8eb96"
     },
     {
       "path": "data/knowledge-base/anorexia-nervosa.json",
@@ -554,7 +554,7 @@
     },
     {
       "path": "data/knowledge-base/anorgasmia.json",
-      "sha256": "2665a305bb43ed7951b10bdaedbbc7db12816a8e71081739cad8ea9730d1a219"
+      "sha256": "0d90d8f14ad2bd8227e97291b2a0d66ecf351023f36ac0ab390651aea53d5913"
     },
     {
       "path": "data/knowledge-base/anosmia.json",
@@ -562,11 +562,11 @@
     },
     {
       "path": "data/knowledge-base/anterior-cord-syndrome.json",
-      "sha256": "85fcd04480396d5ee86c1bb2d3568c9009315732f5d9aa694d706f5162db6af3"
+      "sha256": "94e2a2bdf629b1dc29fd3462924a978bd0022b94f961428f69eb986e0c3e8e18"
     },
     {
       "path": "data/knowledge-base/anterior-interosseous-nerve-syndrome.json",
-      "sha256": "85fe118f7d9dc8d0e36d4177e565cfb8b098fbe40c8c3483a735520e4da9103f"
+      "sha256": "a4a43d4364c5832206bea1c1ea0a77eb39cdde533c76f1563d6800a516cf1d74"
     },
     {
       "path": "data/knowledge-base/anxiety-disorder.json",
@@ -582,7 +582,7 @@
     },
     {
       "path": "data/knowledge-base/aphakia.json",
-      "sha256": "437fec6804693f23ccbbe370457b6918c32029cdeba5adb418af995a585ec121"
+      "sha256": "5c669dfb85c3d5b1fb4febd9647fb7532126dd2e6719ce7ff41d65166b0a3e1e"
     },
     {
       "path": "data/knowledge-base/aphasia-dysphasia.json",
@@ -594,19 +594,19 @@
     },
     {
       "path": "data/knowledge-base/appendicitis.json",
-      "sha256": "168ca3e27a69375f22da8d873398b29ba54683e1934665e501dc6915cc381bdb"
+      "sha256": "917cc10ee633189c42eca8d1d1a7146d31e683b1b7a8a16586dacc00a4a4a791"
     },
     {
       "path": "data/knowledge-base/apraxia.json",
-      "sha256": "0bb606173e08e67f1002059b17259e3fba7ab3f7e2e7dda34bb1d93a8881fe55"
+      "sha256": "1452a636b9491b7809e470d1d9d6c0d96e0c3b9c54128afa426419efa8da44e9"
     },
     {
       "path": "data/knowledge-base/arnold-chiari-malformation.json",
-      "sha256": "1a5db6577cd5e321b1734e4b017e8075088a26250273cd15773e2077b485118d"
+      "sha256": "9dd8ea29372186dd0a0dfeb2c5f01a5093e24b3f729b3e58f3fa51e8aa24c374"
     },
     {
       "path": "data/knowledge-base/arrhythmogenic-right-ventricular-dysplasia.json",
-      "sha256": "53c4786bb9823e803df62658336b1522dc2153081748dd2706c88bd33a784ec1"
+      "sha256": "78356c21428bca1ce36cde37255547f5548a004090e661e123d2bb30cd5d773b"
     },
     {
       "path": "data/knowledge-base/arteriosclerosis.json",
@@ -626,19 +626,19 @@
     },
     {
       "path": "data/knowledge-base/atopic-dermatitis-eczema.json",
-      "sha256": "b8086745f5cd45796306fa4df16c7ca98c2fdc14038212d667288fa4b237d8a3"
+      "sha256": "d41d2257ed5c44e3cfc3bb5614e8f5a2928bc38627690e70d8bf0d61bf4320d0"
     },
     {
       "path": "data/knowledge-base/atrial-flutter.json",
-      "sha256": "f650044282bee593fe2c6e9c4b03958b2a64343927a6116fed6d83af1906df53"
+      "sha256": "f0014e44dac0b8798d08ec59160cff7bc0d5a31ae89ac494161113a9baedd4e7"
     },
     {
       "path": "data/knowledge-base/atrial-septal-defect.json",
-      "sha256": "7cff3b326feacc145baa703ed6b15a04348a9d81badc47b8a522f31a1eb8e020"
+      "sha256": "afef073da9ddc387ab81af707f9cdbfbaed00761436b55b41043d7d13a055bb1"
     },
     {
       "path": "data/knowledge-base/atrophic-glossitis.json",
-      "sha256": "37d0dd0e542a9a46391a517e4c1288b53aa924657928e81d1d7a38f2c39c7d72"
+      "sha256": "ddd76f73de7c315af5cca8564adde7d0783025886a3e57269d8a8a3889867347"
     },
     {
       "path": "data/knowledge-base/atypical-odontalgia.json",
@@ -650,11 +650,11 @@
     },
     {
       "path": "data/knowledge-base/autoimmune-metaplastic-atrophic-gastritis.json",
-      "sha256": "18512cf7ea9262559d433da3f376c962b510681e2850e0ed599c68cbf2aa5137"
+      "sha256": "b14d71785378d8391df4c1e95ee3528604167459ef1c2cabaf94f98ef6bb0523"
     },
     {
       "path": "data/knowledge-base/avascular-necrosis.json",
-      "sha256": "d2cf82cfcfdabdfb286ae3ac6109c1b37410fdb2c9abf4b6b85ed36f283d86ac"
+      "sha256": "1749252179b303c0641a0339a5e7619498b410b136e116370f27e706eae26425"
     },
     {
       "path": "data/knowledge-base/bacterial-rhinitis.json",
@@ -690,7 +690,7 @@
     },
     {
       "path": "data/knowledge-base/bell-s-palsy.json",
-      "sha256": "a856898ba049fa5698a8506e00f98b3af7e09437f26cd894ec999a3b52af0649"
+      "sha256": "35d5312c0dc4ed77265d0b1c60edec701835cc4a4c6cf3c5c2c9af2a04a1f8d1"
     },
     {
       "path": "data/knowledge-base/benign-migratory-glossitis.json",
@@ -706,7 +706,7 @@
     },
     {
       "path": "data/knowledge-base/beriberi.json",
-      "sha256": "6210cf78799de1501e927ece6bd1aef943634b450f6676ac175334ce74668458"
+      "sha256": "67200ddc71d2c2adf1a147a7cf404987aabe5dc280f98aa607f08afa90f75a26"
     },
     {
       "path": "data/knowledge-base/bicipital-tendinitis.json",
@@ -722,7 +722,7 @@
     },
     {
       "path": "data/knowledge-base/binge-eating-disorder.json",
-      "sha256": "221a3aff80689f576adad081c67ae74f746bbcb1d027f51702bd7c2151d2cf25"
+      "sha256": "1a81705001d873bf5923d10b502c91b6de07fe6b5ed60a95249a900e0bfeaddd"
     },
     {
       "path": "data/knowledge-base/bipolar-disorder.json",
@@ -730,11 +730,11 @@
     },
     {
       "path": "data/knowledge-base/bird-fancier-s-lung.json",
-      "sha256": "c26e053d07ce949b2679f159788e3089b15d35829b3e687b013f748768450b45"
+      "sha256": "dbbb3c03072e85c49a8cf9473e9ef7b4d78463f2f3541238ca3b0692fe4fde0a"
     },
     {
       "path": "data/knowledge-base/bladder-cancer.json",
-      "sha256": "c2b926c08c7b87ce25b3600547523ad8d9face9020369b166024baefc7cbe0b4"
+      "sha256": "a2f2aef8300ce29ad77e7586a58d680ee6adf1ab752916b391eb0bbc3940d90a"
     },
     {
       "path": "data/knowledge-base/bladder-contracture.json",
@@ -746,7 +746,7 @@
     },
     {
       "path": "data/knowledge-base/blind-loop-syndrome.json",
-      "sha256": "85a4c09b0674e89dd5093e84a33e250dbc6bd56cb60eeae4fc21822d1ec1686d"
+      "sha256": "ec064f1b95e94984f3ed9b157e421935391b26dc47eed387896047df7aefe2b0"
     },
     {
       "path": "data/knowledge-base/blindness.json",
@@ -754,7 +754,7 @@
     },
     {
       "path": "data/knowledge-base/body-dysmorphic-disorder.json",
-      "sha256": "750c6c2112fafe3ef41cd3aad95bfac527c432d6928061adb42aa4df9926606b"
+      "sha256": "1ecf1485e2e9ffd17cb6703d4a5e40c9c54aacca088d4c5c6f1813156a80b20d"
     },
     {
       "path": "data/knowledge-base/bone-cysts.json",
@@ -770,11 +770,11 @@
     },
     {
       "path": "data/knowledge-base/bowen-s-disease.json",
-      "sha256": "73ffbc280f19e1ea8cd79fd0c39b749a3eccfdf3a5a7def0c996122ce3c56c07"
+      "sha256": "6d9b4308175802c0fc4c9a2d27f7f2dc823fbf3902f23c4559e5658c232995bc"
     },
     {
       "path": "data/knowledge-base/brain-abscess.json",
-      "sha256": "b25db45c3497866d6e909a057d7fd653d68d4534ea142cb1c18a499ade444be5"
+      "sha256": "f95d9932477472322d9acc7e3320be95150c0ac8f2a517f449b45c842e2b63a2"
     },
     {
       "path": "data/knowledge-base/brain-cancer.json",
@@ -782,7 +782,7 @@
     },
     {
       "path": "data/knowledge-base/brain-tumors.json",
-      "sha256": "254fcc9afdfe978f6b9928f6a99712c3793dd94667b6b181dca66c7d3be4a859"
+      "sha256": "e9dd6ad976a97ad318df98457996cb33ef731eaa0babd894db5cb89b0280a160"
     },
     {
       "path": "data/knowledge-base/breast-cancer.json",
@@ -810,7 +810,7 @@
     },
     {
       "path": "data/knowledge-base/brown-s-quard-syndrome.json",
-      "sha256": "1bdfd93bca46b2525cb4f110503cee84235b69c96d6ea76f42817812020f98a1"
+      "sha256": "9e720127a3efc3d85f1f9d64af8253f47e6c2c5640ab0043d72139ed5cd71b40"
     },
     {
       "path": "data/knowledge-base/brucellosis.json",
@@ -818,7 +818,7 @@
     },
     {
       "path": "data/knowledge-base/brugada-syndrome.json",
-      "sha256": "41a3c0964e52c6f28ba3b2bd22bd80d324cec240ba9ef83d8dbae1052f0f1023"
+      "sha256": "97793a749178f8ee901af19872a1bdedb3060b9106c6e7c3c79cbf43fa7648d1"
     },
     {
       "path": "data/knowledge-base/bruxism-awake-sleep.json",
@@ -846,7 +846,7 @@
     },
     {
       "path": "data/knowledge-base/burns.json",
-      "sha256": "825118565e606e085c306f1e2aab1d44d545d2f59fdb21358f6fca1931608fb0"
+      "sha256": "b13fae997af365fe2b740aac7c2b729a97fbae4d7c59c9a57081032dd197aea5"
     },
     {
       "path": "data/knowledge-base/bursitis.json",
@@ -898,7 +898,7 @@
     },
     {
       "path": "data/knowledge-base/cataracts.json",
-      "sha256": "4fc2ab63188f0dd5b6d7ad52f32d15e106f55e0970f9b8603853d6b27c451f16"
+      "sha256": "e812675b9fcc950ac55a14274f8ab3df7c09071d390e7ec9189b256fc093c063"
     },
     {
       "path": "data/knowledge-base/cauda-equina-syndrome.json",
@@ -962,11 +962,11 @@
     },
     {
       "path": "data/knowledge-base/cholelithiasis.json",
-      "sha256": "c9544f411144a5be7a71096978bc6c05cd3c90d30839a5af646e77ae02b76e03"
+      "sha256": "b4a4b3df838fa593186d4bf9b115a6372861a8451dd4e0a156d04c0ef4e944bb"
     },
     {
       "path": "data/knowledge-base/cholesteatoma.json",
-      "sha256": "2094a2ea0422b771251957494f3bc6f1c3e1ca7c6417cd3c775e0c183784fdb7"
+      "sha256": "297925fd47ce5d5f6b79c3b6aa197b02a872ac3d92576715a6b2b192b0622329"
     },
     {
       "path": "data/knowledge-base/chondromalacia-patellae.json",
@@ -978,15 +978,15 @@
     },
     {
       "path": "data/knowledge-base/chronic-b-cell-leukemias.json",
-      "sha256": "8786f46139c068f3e3184019d02ffed905db16b5b6ee3965c280a56ec823f5c1"
+      "sha256": "ae176dca9869b7cbe77b251e5732fd3435500c86d4ca7e32b8f02bd8f0a97f17"
     },
     {
       "path": "data/knowledge-base/chronic-bronchitis.json",
-      "sha256": "281f142917cd7f597ece0449db6a6b62608598a8fb6aea7fc52fd33164b7b1ca"
+      "sha256": "dbc128618a28b43867e11c09f2e28e841d24430d1f9171405a29577a40cc8fbc"
     },
     {
       "path": "data/knowledge-base/chronic-fatigue-syndrome.json",
-      "sha256": "510b9003a94756dcfd5d16064b407aa83b8ed170ffec5e3295591eff892e6972"
+      "sha256": "ad88bd5ce473ef018aafe3964d119cb0b41682ae48a7d831cb72b5ad690fa580"
     },
     {
       "path": "data/knowledge-base/chronic-intestinal-pseudo-obstruction.json",
@@ -1050,7 +1050,7 @@
     },
     {
       "path": "data/knowledge-base/coarctation-of-the-aorta.json",
-      "sha256": "5cd3c852804d3c60c8264b06acbf47bc563601c4fabe08cdd7cf56f1d1721dd5"
+      "sha256": "ed42aa593e5dd1851e486d0ead32ef919e0b43acb94b90e3a0727ce359465813"
     },
     {
       "path": "data/knowledge-base/coccydynia.json",
@@ -1150,7 +1150,7 @@
     },
     {
       "path": "data/knowledge-base/cyclothymic-disorder.json",
-      "sha256": "2e277e3f6155dbc3c7015cc525f0d44a48d1a782a9ace9927049e54cebefc5a7"
+      "sha256": "975629643506aa609c69d868cc9c5446ea625e33d488926574577f3007acd575"
     },
     {
       "path": "data/knowledge-base/cystitis-or-neurogenic-bladder.json",
@@ -1258,11 +1258,11 @@
     },
     {
       "path": "data/knowledge-base/diabetic-gastroparesis.json",
-      "sha256": "a9f59b66f6c969b30ba99e89b9cbe4d07819195fada4c52460afe449cf1ed903"
+      "sha256": "81801f5034bbf6dd720ab2e0a597c9cadd603c2581775bd05be9e0978625ed45"
     },
     {
       "path": "data/knowledge-base/diabetic-nephropathy.json",
-      "sha256": "a5eedf8e736691bad22c479f3b36bdeba675a7cb968d42182e033d6d6e7ce3c6"
+      "sha256": "d109c00efce776cf702a68dc3fe28a2c83f17a2ed9cd6ebc252faa4b7e3827d8"
     },
     {
       "path": "data/knowledge-base/diabetic-retinopathy.json",
@@ -1330,7 +1330,7 @@
     },
     {
       "path": "data/knowledge-base/dysphagia.json",
-      "sha256": "31f7f52a58102176e3f4a0e22de88daf76aaec27c36d44c9ba853f3efb5cd894"
+      "sha256": "609382570929811923b26b5e9dec816c02c40bc9376e9a766330cae3a0434642"
     },
     {
       "path": "data/knowledge-base/dysplastic-nevus-syndrome.json",
@@ -1366,7 +1366,7 @@
     },
     {
       "path": "data/knowledge-base/endometrial-cancer.json",
-      "sha256": "03b465d8d833965c01915743958f3724e844656a0fbb94c032edad53f1dc7996"
+      "sha256": "0397e9bf2335daa5c132b60b4bb4e2ac6de1a1c9c89e64e2029e20ffa788f75d"
     },
     {
       "path": "data/knowledge-base/endometriosis.json",
@@ -1382,7 +1382,7 @@
     },
     {
       "path": "data/knowledge-base/eosinophilic-esophagitis.json",
-      "sha256": "ab304f1bc9fde752a9efbed4867c8b120ca73fb68b5f6968dcacf8ad8da9017e"
+      "sha256": "e84359fb22093d5d730da3f73aa1ef4d0cb965325e3903daff199bff248f9ccd"
     },
     {
       "path": "data/knowledge-base/eosinophilic-gastroenteritis.json",
@@ -1442,7 +1442,7 @@
     },
     {
       "path": "data/knowledge-base/erythroplakia.json",
-      "sha256": "77aec90fca8238bbcd7b16b1435c9bbcfe25465fc6cdab0721f7cca1fca0cd1f"
+      "sha256": "5b6e3182ad6efd8c85d1c05261aee4e89cbe8faec1ec54d36073c5170ecd88f4"
     },
     {
       "path": "data/knowledge-base/erythroplasia-of-queyrat.json",
@@ -1506,7 +1506,7 @@
     },
     {
       "path": "data/knowledge-base/fecal-incontinence.json",
-      "sha256": "7a7c71cbf4b35025714967eed5850cf412e27d9fcbc415abb6a249878ae01a94"
+      "sha256": "ebe29f085cbfd9ad9e4b30b2b141674178f7066fa6c05e7bd9bc58c95cbd0bc3"
     },
     {
       "path": "data/knowledge-base/female-infertility.json",
@@ -1530,7 +1530,7 @@
     },
     {
       "path": "data/knowledge-base/fibromyalgia.json",
-      "sha256": "c01787de9b87109769078a750c9c69e54e23e039bc8179eac9ca430ce990bb34"
+      "sha256": "c9f16d12b35f36745f88b3ff17c51134c5606272a3e45c24bd48031b033b6e7a"
     },
     {
       "path": "data/knowledge-base/fissured-tongue.json",
@@ -1778,7 +1778,7 @@
     },
     {
       "path": "data/knowledge-base/hidradenitis-suppurativa.json",
-      "sha256": "b916f9647a78ce9530a68c5fca884300f887e8dae351a4f6d1e92bef6b1a31e5"
+      "sha256": "3ab9bee8634d04e205093e5d3b533af4bc78128113c8cbe9452998531f917291"
     },
     {
       "path": "data/knowledge-base/hill-sachs-lesion.json",
@@ -1806,11 +1806,11 @@
     },
     {
       "path": "data/knowledge-base/hoarding-disorder.json",
-      "sha256": "1cbf8b1844fb90ce2b27b030c82f5d5fe8a95be0b862da523f4bd53fda3f5f3b"
+      "sha256": "3f84c38a5c28a188ae4ecf720a3cf85169867cbfcaf883fa83696ff396620924"
     },
     {
       "path": "data/knowledge-base/hodgkins-lymphoma.json",
-      "sha256": "a0c11db8c38e47ac168e35789eb80b0ddc01a3cc9bade0cfa0ab1421626b6909"
+      "sha256": "507510f86b36ab66a000eca573b35e4f43a5b99a7953cb94c6d5b676478f8ccd"
     },
     {
       "path": "data/knowledge-base/hydrocephalus.json",
@@ -1866,7 +1866,7 @@
     },
     {
       "path": "data/knowledge-base/hypertrophic-obstructive-cardiomyopathy.json",
-      "sha256": "5ea7bd1547cbf4efa40b070f2bd6f5c3865a5669313727214c382801e36c3a03"
+      "sha256": "f9a59b09c3eace1271487d73a8f3f520946cb5bce8182290955c24c10d12db1e"
     },
     {
       "path": "data/knowledge-base/hypoglycemia.json",
@@ -1906,7 +1906,7 @@
     },
     {
       "path": "data/knowledge-base/illness-anxiety-disorder.json",
-      "sha256": "54a9d573732b1c89c1b688b724c5d31f5235f87389640d5ce16a0e51737eaf68"
+      "sha256": "4966e92a862dafe562230a0656d637d864b51db517ea3548d543a9d0b88eda27"
     },
     {
       "path": "data/knowledge-base/impetigo.json",
@@ -1930,7 +1930,7 @@
     },
     {
       "path": "data/knowledge-base/insulin-resistance-syndrome.json",
-      "sha256": "3101655a650575c56e4cf4acea2ed187d100bb32ffa78adf8d5923570f5b93d7"
+      "sha256": "dccd72ceff3d68639b422ed513a79f824c587f541f11978141db28f222942ca6"
     },
     {
       "path": "data/knowledge-base/insulinoma.json",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "data/knowledge-base/leukoplakia.json",
-      "sha256": "d4705d09449fdfc586e40d9f8be3bd4b97ae9f0dcd71920e9ec15c1226d29800"
+      "sha256": "11df9009c05466f5f4deccf85ab1328474ceff88358cf4e5ba661cc10d39637a"
     },
     {
       "path": "data/knowledge-base/levator-ani-syndrome.json",
@@ -2070,7 +2070,7 @@
     },
     {
       "path": "data/knowledge-base/lichen-sclerosus.json",
-      "sha256": "df8541683299fbd587461266c68678a7e5d5198da0363521a02450a8630e0c3e"
+      "sha256": "4250166386ff3de45d21192033a61cd31244a37be168a41ccd1774edfd67720d"
     },
     {
       "path": "data/knowledge-base/lichen-simplex-chronicus.json",
@@ -2230,7 +2230,7 @@
     },
     {
       "path": "data/knowledge-base/maxillofacial-fracture.json",
-      "sha256": "d47af49991aa76e6a9c7b78fecfe8abfe413d07f89fb5b3a554b11f9c1442e5b"
+      "sha256": "140c24b4db593221432db3b63ccd86fac862f4c7849993e7ac9db0fced3197c8"
     },
     {
       "path": "data/knowledge-base/meatal-stenosis.json",
@@ -2258,11 +2258,11 @@
     },
     {
       "path": "data/knowledge-base/meningitis.json",
-      "sha256": "ee4047b4933e8fb770d69d1cceb93231d358e3be2d37f46a522e9f75269f2c83"
+      "sha256": "3cf8759097a57deb1ae9e3f7f71939bc066be5c62e22b79339a7524a920add59"
     },
     {
       "path": "data/knowledge-base/menstrual-disorders.json",
-      "sha256": "9a203a5a5652c57d3855286fafe68fb880dbb6d4ebb35716a4ae5e796f14b531"
+      "sha256": "2c79522c6bd7081997dcbc418b3ed74e35c3bcd5e6183e22bd67170c0cd02527"
     },
     {
       "path": "data/knowledge-base/meralgia-paresthetica.json",
@@ -2302,7 +2302,7 @@
     },
     {
       "path": "data/knowledge-base/mixed-connective-tissue-disease.json",
-      "sha256": "fdeecfc6feec7662cdd2530fbec50182fc80727334aa6a642a20fcc79f190ec0"
+      "sha256": "6732ec7b1b8a28b95c6f4419a7b1f2c6736b93c7456041c66370ff3fb4229479"
     },
     {
       "path": "data/knowledge-base/mixed-urinary-incontinence.json",
@@ -2326,7 +2326,7 @@
     },
     {
       "path": "data/knowledge-base/multiple-sclerosis.json",
-      "sha256": "8568d7ae736acfecfa71981c40589103462eabd3067c558d0e715ada7b97ea75"
+      "sha256": "c12d29015293927df4af9536f17e51a1abb6cb5eddbc54f8e54242e2afe2b8e3"
     },
     {
       "path": "data/knowledge-base/muscle-atrophy.json",
@@ -2374,7 +2374,7 @@
     },
     {
       "path": "data/knowledge-base/nasal-polyps.json",
-      "sha256": "36cd571dc53b9a3554cdf4a3a8ef9efba3b349d0d7736eb8ac5aaf165ffb3985"
+      "sha256": "6737e5b682f5b52261485d2e82bdb306af356ddc31e44ab9beaa61f38e0ab3ed"
     },
     {
       "path": "data/knowledge-base/nasal-valve-collapse.json",
@@ -2434,7 +2434,7 @@
     },
     {
       "path": "data/knowledge-base/non-hodgkins-lymphoma.json",
-      "sha256": "3ad7bf9233f7f39c74f525a3f49204079552b45368ad38c6f0a5a84915611d11"
+      "sha256": "7db198c5a3d57c2b17a203e82fc11ca66d40ad9c61f4389246cd56a0aec39007"
     },
     {
       "path": "data/knowledge-base/nonspecific-interstitial-pneumonia.json",
@@ -2442,7 +2442,7 @@
     },
     {
       "path": "data/knowledge-base/nontoxic-thyroid-enlargement.json",
-      "sha256": "4d725c393aa9d05df574b7797a4eaeb0ae321b97abcdc4d1733881fea26409af"
+      "sha256": "91e13a3c74fc9ab2c45e29083d931eeaa1fb96b2f64403147799f9cdf41d97df"
     },
     {
       "path": "data/knowledge-base/nontuberculous-mycobacterial-infections.json",
@@ -2490,7 +2490,7 @@
     },
     {
       "path": "data/knowledge-base/oral-lichen-planus-lichenoid-lesions.json",
-      "sha256": "08c50eed8d22e17843e0d86f9234590da20f0cba581f9b039d2fb22157b573a5"
+      "sha256": "848f15215f9fb0ba92bd4519a77a098a86e1aa18cfe2fda57f8392181a5142be"
     },
     {
       "path": "data/knowledge-base/orthostatic-hypotension.json",
@@ -2534,7 +2534,7 @@
     },
     {
       "path": "data/knowledge-base/otitis-media.json",
-      "sha256": "a10352c4457865ad5e3f8449f4330a859d9ccd43de95476edbc58e52d26c83a1"
+      "sha256": "1299009c3af343eb0e9f82cb985159bd848612a96887bf5f53864f60dc2df821"
     },
     {
       "path": "data/knowledge-base/otosclerosis.json",
@@ -2566,7 +2566,7 @@
     },
     {
       "path": "data/knowledge-base/panic-disorder.json",
-      "sha256": "87e7858588bb522058a3fe92ad4a5b817cec5971fc3338189f74bd0df36b27b9"
+      "sha256": "d528f033eebccaa3347134d8498dccecb2a5fcc3688ff6570f99712ade9db94f"
     },
     {
       "path": "data/knowledge-base/panner-s-disease.json",
@@ -2622,7 +2622,7 @@
     },
     {
       "path": "data/knowledge-base/peptic-ulcer-disease.json",
-      "sha256": "710773693fefe8a642879dcd0bce2dd1c6c8813a9aa756c71d1e346df29013a7"
+      "sha256": "9b3a3b25ce3486440e65c0bbb755f63904c450b32349bca5c623f7ed7e35aa40"
     },
     {
       "path": "data/knowledge-base/perforated-eardrum.json",
@@ -2662,7 +2662,7 @@
     },
     {
       "path": "data/knowledge-base/persistent-depressive-disorder.json",
-      "sha256": "be9ef8261e508fdd92d9e7bac2f4cf81aff60cb3cdf2cdf50a7e82919284c847"
+      "sha256": "ea2406b6273a25c9fbc6e9d8754b5e28e341b808ba3d1fde7c54801fa2e25157"
     },
     {
       "path": "data/knowledge-base/persistent-postural-perceptual-dizziness.json",
@@ -2678,7 +2678,7 @@
     },
     {
       "path": "data/knowledge-base/pheochromocytoma.json",
-      "sha256": "925ad04ac7935919a786f71c8df0082d06a299b2f4a591b07311703e307c4b98"
+      "sha256": "9fdde2108f04ec97fed2fa846f89dc5948b72e55f425dfd221961fd062347dc7"
     },
     {
       "path": "data/knowledge-base/phimosis.json",
@@ -2854,7 +2854,7 @@
     },
     {
       "path": "data/knowledge-base/pulmonary-embolism.json",
-      "sha256": "c460959c2b79664439650957076cd2b8345d250217f25300b4522fa149be0a21"
+      "sha256": "21ab79281a5aa14c5888eb00292c3c32174d2cb3a3e2c180e4df592b778cf95c"
     },
     {
       "path": "data/knowledge-base/pulmonary-fibrosis.json",
@@ -2922,7 +2922,7 @@
     },
     {
       "path": "data/knowledge-base/reactive-arthritis.json",
-      "sha256": "321acf0b208aa88e21da61f261e0e9849ffc7d87ee9d423030b1bf6b91b21233"
+      "sha256": "eff7c9d74458d9793d75c9f90a726f2b463885fa343fd23aa9627ff3d2f32b9d"
     },
     {
       "path": "data/knowledge-base/rectal-prolapse.json",
@@ -3050,7 +3050,7 @@
     },
     {
       "path": "data/knowledge-base/scleroderma.json",
-      "sha256": "a29e755d51358b3aab368c3a18ade2238c2a83833cdf52bcdfc31f8d43c3d6a3"
+      "sha256": "0c5b2501e62f7c005496f076db0a9036f8e0fd3f79e375b97926f2ba946b0e6a"
     },
     {
       "path": "data/knowledge-base/scoliosis.json",
@@ -3130,7 +3130,7 @@
     },
     {
       "path": "data/knowledge-base/sjogren-s-syndrome.json",
-      "sha256": "093010b1c73ee12540532d782bc9d8dc476ddfc72559776b317ab1b1e55747af"
+      "sha256": "9fe1f5d245d7e294e511c48b13e35d4c45f371c386dbb1d9b1998a3b560d23b1"
     },
     {
       "path": "data/knowledge-base/skier-s-thumb.json",
@@ -3182,7 +3182,7 @@
     },
     {
       "path": "data/knowledge-base/somatic-symptom-disorder.json",
-      "sha256": "06dfd62c06cb59f11f9313ddb59118d8f99c76c2d898c536d091618ec7da4a03"
+      "sha256": "c87dbf92f62a3b022c0aee6fd9ae3947b4bfc4b3b0a7e162adee92cbc7e4ddea"
     },
     {
       "path": "data/knowledge-base/somatostatinoma.json",
@@ -3194,7 +3194,7 @@
     },
     {
       "path": "data/knowledge-base/specific-phobia.json",
-      "sha256": "2ef566f6f8b0cbdae880339a9ccbb9bdb6311e987b71f009404a4d9891ca2530"
+      "sha256": "891fdcf296d050c21d83459926836a0dbf59c1501fe91287c4bb94c3bd92f12c"
     },
     {
       "path": "data/knowledge-base/spermatocele.json",
@@ -3250,7 +3250,7 @@
     },
     {
       "path": "data/knowledge-base/subdural-hematoma.json",
-      "sha256": "02a419791237cb56cbc679377fd21e4954d15ad496f151c3889638f9d217621b"
+      "sha256": "e498bee02a2e35146f8e079d62941ca3d67b7110076cbe0f6d8cf1e53bde20f6"
     },
     {
       "path": "data/knowledge-base/substance-use-disorder.json",
@@ -3262,7 +3262,7 @@
     },
     {
       "path": "data/knowledge-base/superior-semicircular-canal-dehiscence.json",
-      "sha256": "25e159f543bbc477e5db6a749a40477fb01925f9cedda646cc6cdd9843643d4a"
+      "sha256": "700f6c0a44921a1f969b652a36ca8b2b687630e6e19f9f8a3dad28e752407723"
     },
     {
       "path": "data/knowledge-base/sural-nerve-neuralgia.json",
@@ -3334,7 +3334,7 @@
     },
     {
       "path": "data/knowledge-base/testicular-torsion.json",
-      "sha256": "1001e403de0c4bffe72f1b6ec0f44308ae88bfa838bb0410026bc4cc47fdfd88"
+      "sha256": "3e16bcad2e60d9d0a9571b3d94edcb5092c64ff4d1a7e6598378a901886daddb"
     },
     {
       "path": "data/knowledge-base/tetralogy-of-fallot.json",
@@ -3410,11 +3410,11 @@
     },
     {
       "path": "data/knowledge-base/transient-ischemic-attack-residuals.json",
-      "sha256": "384bc10b69dc0a2947af810f9cdb3e478d126fa65974954c61cdbb935ad3e23d"
+      "sha256": "192c2d82754a60829cedb001b3b6149d1ef145263013cba9d79340e0fa8a84e0"
     },
     {
       "path": "data/knowledge-base/traumatic-brain-injury-residuals.json",
-      "sha256": "10fd54f6da3b807ccd46eadfe392ccf0e14d05aaa972611670d33a76157a1d68"
+      "sha256": "8b078b9c666875e28567feb257e51f9c78166d4077fc0543c8f6969fa5355c9c"
     },
     {
       "path": "data/knowledge-base/traumatic-subarachnoid-hemorrhage.json",
@@ -3530,7 +3530,7 @@
     },
     {
       "path": "data/knowledge-base/varicose-veins.json",
-      "sha256": "225e9a377f542c50c5c2d9ab51beb37aedbf5265ed23fb2edfb5c03e37b72f3d"
+      "sha256": "c6a51b736faa0bfc2fd69f900f08b6851500bb3e11d536375f9433c843f71f9a"
     },
     {
       "path": "data/knowledge-base/vasovagal-syncope.json",
@@ -3562,7 +3562,7 @@
     },
     {
       "path": "data/knowledge-base/vitiligo.json",
-      "sha256": "fa0f3e4f7ae4dfd6fea78f0c3971a17b9ab4560f23bc200861f4957cd5517b8c"
+      "sha256": "fab394e3a5dedc7ee02726e1b08f3ab153c9b53c194123bf621e9fd53a78c6ea"
     },
     {
       "path": "data/knowledge-base/vocal-cord-dysfunction.json",
@@ -3796,6 +3796,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true
@@ -3936,6 +3940,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -4002,6 +4010,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true
@@ -4069,6 +4081,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         },
         {
           "code": "TARGET_GOVERNANCE_REVIEW",
@@ -4286,6 +4302,10 @@
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
         },
         {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
           "code": "REGISTRY_IDENTIFIER_MATCH",
           "detail": "Identifier-level registry matches require evidence/redundancy and source-status review: 19233461 (superseded-unverified)."
         }
@@ -4355,6 +4375,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         },
         {
           "code": "TARGET_GOVERNANCE_REVIEW",
@@ -4429,6 +4453,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -4789,6 +4817,10 @@
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
         },
         {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
           "code": "TARGET_NOT_DRAFT",
           "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
@@ -4861,6 +4893,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -4931,6 +4967,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -5075,6 +5115,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -5363,6 +5407,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -6048,6 +6096,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -6424,6 +6476,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -6642,6 +6698,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         },
         {
           "code": "TARGET_GOVERNANCE_REVIEW",
@@ -7492,6 +7552,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -7566,6 +7630,10 @@
         {
           "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
           "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
+        },
+        {
+          "code": "TARGET_NOT_DRAFT",
+          "detail": "The original draft-target selection requirement was not met for this live identity; preserve that discrepancy for review."
         }
       ],
       "graphIncluded": true
@@ -7637,6 +7705,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true
@@ -7936,6 +8008,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true
@@ -8078,6 +8154,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true
@@ -8449,6 +8529,10 @@
         {
           "code": "QUALIFIED_REVIEW_REQUIRED",
           "detail": "Qualified clinical/legal and claim-versus-source review, citation verification, source-status preflight and synchronized registry/graph authoring remain required; no automated verification or publication is performed."
+        },
+        {
+          "code": "PUBLISHED_HOST_UNVERIFIED_REFERENCES",
+          "detail": "The live host is published; these verified:false additions cannot pass its citation-purity gate. Do not flip its draft state or replace the live file."
         }
       ],
       "graphIncluded": true

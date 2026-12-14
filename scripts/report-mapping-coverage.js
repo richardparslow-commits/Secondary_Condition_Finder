@@ -22,9 +22,31 @@ const BASELINE_UNMAPPED = 555;
 const coverage = computeMappingCoverage(process.cwd());
 const write = process.argv.includes("--write");
 
+// Read existing ledger for ratchet floors (withoutSuggestionsMax is a ceiling that only rises;
+// withAuthoredSuggestionsMin is a floor that should only rise — if coverage drops below it,
+// the old floor is kept and the ratchet test will fail, blocking the regression).
+let oldFloor = 0;
+if (fs.existsSync(LEDGER_PATH)) {
+  try {
+    const existing = JSON.parse(fs.readFileSync(LEDGER_PATH, "utf8"));
+    if (existing.ratchet?.withAuthoredSuggestionsMin !== undefined) {
+      oldFloor = existing.ratchet.withAuthoredSuggestionsMin;
+    }
+  } catch {
+    // Unreadable ledger — fall through to defaults
+  }
+}
+const authorFloor = Math.max(oldFloor, coverage.withAuthoredSuggestions);
+if (authorFloor > oldFloor) {
+  console.log(`ratchet: ${coverage.withAuthoredSuggestions} authored mappings, raised floor from ${oldFloor} to ${authorFloor}`);
+} else if (coverage.withAuthoredSuggestions < oldFloor) {
+  console.log(`ratchet: ${coverage.withAuthoredSuggestions} authored mappings is below previous floor ${oldFloor}; floor held at ${oldFloor} — ratchet will block until mappings are restored`);
+}
+
 const ledger = {
   version: 1,
   generatedBy: "npm run coverage:ledger -- --write",
+  generatedOn: new Date().toISOString().slice(0, 10),
   description:
     "How much of the condition catalog carries authored secondary-condition mappings. " +
     "'Mapped' means the knowledge-base file holds at least one authored suggestion, whether " +
@@ -34,7 +56,7 @@ const ledger = {
       "Floors. The test fails if coverage drops below these, so a change that removes " +
       "authored work has to argue for itself in the diff instead of passing quietly.",
     withoutSuggestionsMax: BASELINE_UNMAPPED,
-    withAuthoredSuggestionsMin: coverage.withAuthoredSuggestions,
+    withAuthoredSuggestionsMin: authorFloor,
   },
   metrics: {
     catalogIdentities: coverage.catalogIdentities,

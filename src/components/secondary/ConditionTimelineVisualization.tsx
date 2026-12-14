@@ -115,6 +115,7 @@ export function ConditionTimelineVisualization({
   const svgRef = useRef<SVGSVGElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const svgTitleId = `${titleId}-svg`;
   const [activeId, setActiveId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
   const [hoverConn, setHoverConn] = useState<string | null>(null);
@@ -411,7 +412,7 @@ export function ConditionTimelineVisualization({
           viewBox={`0 0 ${contentW} ${contentH}`}
           className="block select-none"
         >
-          <title id={titleId}>Condition timeline from {range.min} to {range.max}</title>
+          <title id={svgTitleId}>Condition timeline from {range.min} to {range.max}</title>
           <desc>
             Interactive timeline showing {scConditions.length} already service-connected and{" "}
             {nscConditions.length} not-service-connected conditions with authored causal connectors
@@ -649,6 +650,7 @@ export function ConditionTimelineVisualization({
                     }
                   }}
                   aria-label={`${cond.name} ${yr ?? ""}`}
+                  aria-pressed={isActive}
                 >
                   {cond.name.length > 38 ? `${cond.name.slice(0, 38)}…` : cond.name}
                 </text>
@@ -692,6 +694,7 @@ export function ConditionTimelineVisualization({
                     tabIndex={0}
                     role="button"
                     aria-label={`Details for ${cond.name}`}
+                    aria-pressed={isActive}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();

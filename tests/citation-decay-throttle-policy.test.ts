@@ -193,7 +193,7 @@ interface ProbeOutcome {
 }
 
 const probe = (url: string) =>
-  probeUrlWithContentResilient(url) as Promise<ProbeOutcome>;
+  probeUrlWithContentResilient(url, undefined, { allowPrivateIps: true }) as Promise<ProbeOutcome>;
 
 describe("the probe's real HTTP path against a host that refuses", () => {
   it(

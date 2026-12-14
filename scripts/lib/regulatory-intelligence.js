@@ -74,9 +74,15 @@ function issue(severity, code, message, path) {
   return { severity, code, message, path };
 }
 
+const OFFICIAL_LEGAL_EDITION_PUBLISHERS = new Set(["govinfo"]);
+
 function auditAuthenticity(authenticity, path, expected) {
   const issues = [];
   if (!authenticity || typeof authenticity !== "object") return [issue("error", "AUTHENTICITY_REQUIRED", "Source authenticity metadata is required.", path)];
+  // Fail-closed: official-legal-edition is only valid for publishers in the allowlist.
+  if (authenticity.legalEditionStatus === "official-legal-edition" && !OFFICIAL_LEGAL_EDITION_PUBLISHERS.has(authenticity.publisher)) {
+    issues.push(issue("error", "OFFICIAL_EDITION_PUBLISHER_INVALID", `Publisher '${authenticity.publisher}' cannot claim official-legal-edition; allowed: ${[...OFFICIAL_LEGAL_EDITION_PUBLISHERS].join(", ")}.`, path));
+  }
   if (authenticity.publisher === "federalregister-gov" && authenticity.legalEditionStatus === "official-legal-edition") issues.push(issue("error", "FR_DOT_GOV_MARKED_OFFICIAL", "FederalRegister.gov is not the official legal edition.", path));
   if (authenticity.publisher === "ecfr" && authenticity.legalEditionStatus === "official-legal-edition") issues.push(issue("error", "ECFR_MARKED_OFFICIAL", "eCFR is authoritative and current but is not the official legal edition of the CFR.", path));
   if (authenticity.publisher === "reginfo-oira" && authenticity.legalEditionStatus !== "planning-review-metadata") issues.push(issue("error", "REGINFO_AUTHORITY_ESCALATION", "Reginfo/OIRA must remain planning/review metadata.", path));
@@ -85,7 +91,11 @@ function auditAuthenticity(authenticity, path, expected) {
   if (authenticity.publisher === "regulations-gov" && authenticity.legalEditionStatus !== "public-comment-docket") issues.push(issue("error", "REGULATIONS_GOV_STATUS_INVALID", "Regulations.gov must be labeled public-comment-docket.", path));
   if (authenticity.publisher === "govinfo" && authenticity.legalEditionStatus !== "official-legal-edition") issues.push(issue("error", "GOVINFO_STATUS_INVALID", "GovInfo legal-edition records must be labeled official-legal-edition.", path));
   if (expected === "planning-review-metadata" && authenticity.legalEditionStatus !== expected) issues.push(issue("error", "PLANNING_METADATA_AUTHORITY_ESCALATION", "Planning/review material cannot be treated as binding legal authority.", path));
-  if (authenticity.officialEditionSource === "govinfo" && authenticity.officialEditionUrl && !String(authenticity.officialEditionUrl).toLowerCase().includes("govinfo.gov")) issues.push(issue("error", "GOVINFO_VERIFICATION_URL_INVALID", "GovInfo verification must point to govinfo.gov.", path));
+  if (authenticity.officialEditionSource === "govinfo" && authenticity.officialEditionUrl) {
+    let officialHost = "";
+    try { officialHost = new URL(String(authenticity.officialEditionUrl)).hostname.toLowerCase(); } catch { officialHost = ""; }
+    if (officialHost !== "govinfo.gov" && !officialHost.endsWith(".govinfo.gov")) issues.push(issue("error", "GOVINFO_VERIFICATION_URL_INVALID", "GovInfo verification must point to a govinfo.gov host.", path));
+  }
   if (authenticity.officialEditionVerified && (!authenticity.officialEditionSource || !authenticity.officialEditionUrl || !authenticity.verifiedOn)) issues.push(issue("error", "OFFICIAL_VERIFICATION_INCOMPLETE", "Official-edition verification requires source, URL, and verification date.", path));
   return issues;
 }

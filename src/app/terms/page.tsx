@@ -96,7 +96,7 @@ export default async function TermsPage() {
 
         <h2 className="mt-6 text-xl font-semibold">8. Availability and Future Integrations</h2>
         <p>
-          Features, datasets, and integrations may change as the project is reviewed and expanded. A future VA sandbox or production API integration requires separate credential, privacy, security, and deployment review before the application may describe Veteran-specific data as being transmitted to VA. Successful local fallback behavior, automated tests, or mock responses do not prove live VA connectivity.
+          Features, datasets, and integrations may change as the project is reviewed and expanded. A future VA sandbox or production API integration requires separate credential, privacy, security, and deployment review before the application may describe Veteran-specific data as being transmitted to VA. Successful local fallback behavior, automated tests, or mock responses do not prove live VA connectivity. If ownership or control of this application changes, Veterans are notified before Veteran data is transferred and offered the deletion and opt-out choices described in the Privacy Policy.
         </p>
       </section>
 

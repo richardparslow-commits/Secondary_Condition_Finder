@@ -139,4 +139,10 @@ jobs:
           This satisfies the external proof defined in issue #189.
           EOF
           gh issue comment 189 --repo "$GITHUB_REPOSITORY" --body-file "$body_file"
-          gh issue close 189 --repo "$GITHUB_REPOSITORY" --reason completed
+          # Idempotent on re-run: gh refuses to close an already-closed issue, so close
+          # only when the issue is still open. The state lookup itself is deliberately
+          # unguarded — an auth or network failure must fail the step, not be hidden by
+          # `|| true`.
+          if [ "$(gh issue view 189 --repo "$GITHUB_REPOSITORY" --json state -q .state)" = "OPEN" ]; then
+            gh issue close 189 --repo "$GITHUB_REPOSITORY" --reason completed
+          fi

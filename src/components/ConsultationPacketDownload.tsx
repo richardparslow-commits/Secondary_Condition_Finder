@@ -134,7 +134,8 @@ export function ConsultationPacketDownload({
       `Generated in-browser: ${new Date().toISOString().slice(0, 10)}`,
       "",
       "Research aid only — not a medical or legal determination.",
-      "Discuss every item with a qualified provider or accredited representative.",
+      "A veteran-reviewed record term is NOT proof of a clinical diagnosis or VA service connection.",
+      "Confirm recorded conditions with a qualified clinician; discuss claim status with an accredited representative.",
       "",
       "Contents:",
       tableOfContents,
@@ -150,7 +151,7 @@ export function ConsultationPacketDownload({
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(objectUrl);
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
   }
 
   return (

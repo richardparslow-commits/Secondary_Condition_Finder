@@ -56,6 +56,7 @@ const EXPECTED_IDS: RuntimeCapabilityId[] = [
   "vaConsumerBudget",
   "vaLiveIntegration",
   "vaReferenceCache",
+  "workflowSession",
 ];
 
 /**
@@ -224,7 +225,7 @@ describe("what this deployment gives up", () => {
 
     expect(distributed).toBe(true);
     expect([...summary.reduced].sort()).toEqual(EXPECTED_IDS);
-    expect(summary.detail).toMatch(/5 of 5/);
+  expect(summary.detail).toMatch(/6 of 6/);
     for (const capability of Object.values(capabilities)) {
       expect(capability.full, capability.id).toBe(false);
     }
@@ -251,7 +252,7 @@ describe("what this deployment gives up", () => {
       .map((capability) => capability.id)
       .sort();
 
-    expect(refusing).toEqual(["vaConsumerBudget", "vaLiveIntegration", "vaReferenceCache"]);
+  expect(refusing).toEqual(["vaConsumerBudget", "vaLiveIntegration", "vaReferenceCache", "workflowSession"]);
   });
 
   it("exposes every scope through the summary map", () => {
@@ -263,6 +264,7 @@ describe("what this deployment gives up", () => {
       vaConsumerBudget: "unenforced",
       rateLimit: "per-instance",
       circuitBreaker: "per-instance",
+      workflowSession: "disabled",
     });
     for (const capability of Object.values(capabilities)) {
       expect(summary.scopes[capability.id]).toBe(capability.scope);
@@ -291,6 +293,7 @@ describe("GET /api/health surfaces the aggregate", () => {
       vaConsumerBudget: "unenforced",
       rateLimit: "per-instance",
       circuitBreaker: "per-instance",
+      workflowSession: "disabled",
     });
     expect(production.components.runtime.detail).toMatch(/below full strength/);
 

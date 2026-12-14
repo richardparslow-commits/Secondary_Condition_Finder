@@ -1,5 +1,7 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
+
 import { createLogger } from "@/lib/observability/logger";
 
 import {
@@ -144,11 +146,15 @@ const heldProbeLeases = new Map<
 >();
 
 function createLeaseToken(now: number): string {
-  return `${now}-${Math.random().toString(36).slice(2)}`;
+  // Cryptographically random token: these strings gate atomic
+  // compare-and-delete releases, so a predictable or colliding value could let
+  // one instance delete another's probe lease. `Math.random()` is not a CSPRNG;
+  // `randomUUID()` is (Node's CSPRNG-backed UUID v4).
+  return `${now}-${randomUUID().replaceAll("-", "")}`;
 }
 
 function createGeneration(now: number): string {
-  return `${now}-${Math.random().toString(36).slice(2)}`;
+  return `${now}-${randomUUID().replaceAll("-", "")}`;
 }
 
 function parseMarker(raw: unknown): SharedCircuitMarker | null {

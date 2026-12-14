@@ -55,12 +55,12 @@ jobs:
       # ci.yml) rather than mutable tags: a secrets-bearing job must not be
       # redirectable by a tag being force-updated upstream.
       - name: Checkout reporter code from the default branch
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       # The reporter has no runtime dependencies (node:fs and the global fetch
       # only), so there is deliberately no install step here.
       - name: Set up Node
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v4
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
 

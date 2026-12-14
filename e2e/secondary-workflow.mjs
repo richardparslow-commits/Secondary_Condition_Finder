@@ -34,7 +34,7 @@ const EVIDENCE_NOTE_TEXT = [
 ].join("\n");
 const PATHWAY_CHECKLIST_STORAGE_KEY = "secondary-condition-finder:pathway-record-checklist:v1";
 const PATHWAY_CHECKBOX_XPATH =
-  "//input[@type='checkbox'][starts-with(@aria-label, 'Post-Traumatic Stress Disorder (PTSD) to Sleep Apnea (Obstructive, Central, Mixed):')]";
+  "//input[@type='checkbox'][contains(@aria-label, 'Post-Traumatic Stress Disorder (PTSD)') and contains(@aria-label, 'Sleep Apnea (Obstructive, Central, Mixed)')]";
 const VA_GOV_WALKTHROUGH_STORAGE_KEY =
   "secondary-condition-finder:va-gov-record-walkthrough:v1";
 const VA_GOV_WALKTHROUGH_FIRST_CHECKBOX_XPATH =
