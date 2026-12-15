@@ -24,6 +24,73 @@
     "ontologySnapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
     "clinicalApproval": "NOT_GRANTED"
   },
+  "baselineContract": {
+    "establishedOn": "2026-12-15",
+    "establishedInPullRequest": 747,
+    "historicalBaseline": {
+      "commit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+      "catalogIdentityCount": 819,
+      "immutable": true,
+      "note": "The record of what the catalog was when Phase 1 Step 1 closed. It is never re-counted, restated or replaced, and it is never used as the denominator of a later release."
+    },
+    "regulatoryDiscoveryQueue": {
+      "expandable": true,
+      "capacityCeiling": null,
+      "primaryExpansionDriver": "Phase 1 Step 4C two-way 38 CFR Part 4 reconciliation",
+      "expansionDirections": [
+        "Part 4 to catalog: a 38 CFR Part 4 diagnostic section with no SCF identity carrying it becomes a queue entry.",
+        "catalog to Part 4: a catalog ratingSchedule citation that resolves to no Part 4 section, or to a section that does not cover the named condition, becomes a queue entry."
+      ],
+      "note": "Queue growth is unbounded and expected, in as many passes as the reconciliation runs. Recording a candidate never changes the historical baseline, because a queue entry is a discovery record and not a catalog row."
+    },
+    "approvedAdmissions": {
+      "exclusivePath": "scripts/catalog-identity-admission.ts",
+      "recordedIn": "a versioned release scope manifest",
+      "releaseScopeManifestsAtThisCommit": 0,
+      "approvedAtThisCommit": 0,
+      "note": "No identity is approved except through the admission CLI, and every approved identity is recorded in the current release scope manifest version. A manifest opens at version 1 with the first approval; each later approved scope change issues a new version and every earlier version stays published as it was. The baseline record is never where an admission is written."
+    },
+    "releaseInventoryAndRegulatoryDenominators": {
+      "computedDynamically": true,
+      "inputSet": "all approved release identities",
+      "derivation": "approved release identities = historical baseline identities + identities admitted through scripts/catalog-identity-admission.ts - identities the owner removed from the release scope",
+      "historicalBaselineNeverUsedAsReleaseDenominator": true,
+      "note": "Release inventories and every regulatory denominator are derived at report time and are never transcribed as constants."
+    },
+    "campaignScopeManifests": {
+      "membershipPinned": true,
+      "publishedVersionsAreImmutable": true,
+      "successorRule": "When approved Step 4C admissions genuinely change pathway membership, issue a controlled successor campaign manifest version (v2, then further versions) with the reason for the change recorded in it, and leave the published earlier version untouched.",
+      "neverJustifiesSuccessorVersion": [
+        "re-running a discovery pass",
+        "re-hashing manifest inputs",
+        "renaming labels or rewording notes"
+      ]
+    },
+    "tigerDevEditionRoles": [
+      {
+        "edition": "b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21",
+        "role": "PRESERVED_HISTORICAL_REFERENCE",
+        "conditions": 819,
+        "publishedMappings": 140,
+        "disposition": "Retained append-only alongside every later edition. No queue operation may delete it."
+      },
+      {
+        "edition": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+        "role": "APPROVED_ENGINEERING_BASELINE",
+        "conditions": 819,
+        "publishedMappings": 250,
+        "disposition": "The verified engineering baseline for the 08bb2dcc catalog. Queue activity never re-seeds it."
+      },
+      {
+        "edition": null,
+        "role": "FUTURE_RELEASE_EDITION",
+        "status": "NOT_YET_GENERATED",
+        "generatedAfter": "Phase 1 Step 9 reconciliation, from the final approved release scope",
+        "disposition": "Not reserved and not predicted. Inserted append-only alongside the two editions above when it is produced."
+      }
+    ]
+  },
   "entries": [],
   "counts": {
     "queued": 0,
@@ -42,6 +109,19 @@
       "outcome": "pending",
       "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted.",
       "note": "Predates this queue and remains governed by docs/catalog-identity-admission.md. Recorded here for completeness only; this queue does not admit it and does not change its state."
+    }
+  ],
+  "amendments": [
+    {
+      "amendedOn": "2026-12-15",
+      "pullRequest": 747,
+      "purpose": "Add the baselineContract block: immutable historical baseline, expandable regulatory discovery queue, admissions exclusively through the admission CLI into a versioned release scope manifest, release inventory and regulatory denominators computed dynamically, immutable campaign scope manifest versions with controlled successors, and the named Tiger DEV edition roles.",
+      "formatVersionRemains": 1,
+      "entriesAdded": 0,
+      "entriesRewritten": 0,
+      "countsUnchanged": true,
+      "historicalBaselineUnchanged": true,
+      "note": "Append-only amendment. No pre-existing queue record, state transition or pre-existing pending proposal was modified."
     }
   ]
 }

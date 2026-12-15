@@ -16,6 +16,19 @@ verified and "a versioned admission queue for new diagnoses" to be established.
 | Admission procedure | `docs/catalog-identity-admission.md` |
 | Regression tests | `tests/catalog-identity-admission.test.ts` |
 | Entries at baseline | 0 |
+| Queue capacity | expandable without limit — see "Baseline, queue growth and release scope" |
+| Historical baseline identities | 819, immutable |
+| Approved-admission destination | versioned release scope manifest, opened by the first approved admission |
+| Release inventory and regulatory denominators | computed dynamically from approved release identities |
+| Tiger DEV edition roles | `b24de5cf...` historical reference, `b28559f0...` approved engineering baseline, release edition post-Step 9 |
+
+Amended 2026-12-15 on pull request 747 to fix the baseline contract: the
+historical 819-identity baseline is immutable, the regulatory discovery queue is
+expandable, approved admissions go into versioned release scope manifests, release
+inventories and regulatory denominators are computed rather than transcribed,
+published campaign scope manifests are superseded by successor versions instead of
+edited, and the Tiger DEV edition roles are named. The queue format version stays
+1 and nothing recorded before this amendment was rewritten.
 
 ## Purpose and scope
 
@@ -40,7 +53,10 @@ freeze that makes the queue necessary.
 ## The Phase 1 identity freeze
 
 Phase 1 completes against a **frozen catalog of 819 identities**. The freeze is
-an assertion about scope, not a claim that the catalog is medically complete.
+an assertion about scope, not a claim that the catalog is medically complete, and
+its scope is `data/` writes during Phase 1 only. It is not a ceiling on the
+queue, and 819 is not a denominator for any later release: 819 is the
+**historical baseline**, and it is immutable.
 
 Frozen at the baseline commit `08bb2dcce2ed48d3d7448fa533d0608079123b58`:
 
@@ -64,9 +80,130 @@ Normative rules for the duration of Phase 1:
    not a clinical judgment and not a claim that the identity is distinct.
 4. The 819-to-819 one-to-one catalog/knowledge-base contract stays intact, and
    the pinned counts in `tests/` and in the coverage ledger stay at 819 and 875.
-5. The freeze lifts only when Phase 1 closes and the owner decides, per
-   `docs/catalog-identity-admission.md` stage 3. Lifting it is a separate
-   reviewed change that must also re-coordinate every 819 pin.
+5. The historical baseline remains **exactly 819 SCF identities** at
+   `08bb2dcce2ed48d3d7448fa533d0608079123b58`. It is never re-counted, restated
+   or amended: it records what the catalog was, and every later figure is derived
+   from it instead of replacing it.
+6. The **queue is expandable without limit**, principally through Phase 1 Step 4C
+   two-way 38 CFR Part 4 reconciliation. Any number of candidates may be queued,
+   in any number of passes, and queue growth never moves the historical baseline
+   because a queue entry is a discovery record rather than a catalog row.
+7. An identity is approved **exclusively** through
+   `scripts/catalog-identity-admission.ts`, and every approved identity is
+   recorded in a **versioned release scope manifest** — never by editing the
+   baseline record or the frozen ledger pins.
+8. The final release inventory and every regulatory denominator are **computed
+   dynamically** from all approved release identities at report time. They are
+   never transcribed as constants, and the historical 819 is never used as a
+   release denominator.
+9. A published campaign scope manifest is **immutable**. When approved Step 4C
+   admissions genuinely change pathway membership, the response is a controlled
+   successor manifest version (`v2`, then further versions) and the published
+   earlier version is left untouched.
+10. The freeze lifts only when Phase 1 closes and the owner decides, per
+    `docs/catalog-identity-admission.md` stage 3. Lifting it is a separate
+    reviewed change that must also re-coordinate every 819 pin.
+
+## Baseline, queue growth and release scope
+
+Three different numbers answer three different questions. Keeping them apart is
+what stops a discovery pass from silently rewriting a closed record.
+
+| Layer | Question it answers | Value at this commit | Mutability |
+|---|---|---|---|
+| Historical baseline | What was the catalog when Phase 1 Step 1 closed? | 819 identities at `08bb2dcce2ed48d3d7448fa533d0608079123b58` | Immutable — never re-counted, never amended |
+| Regulatory discovery queue | What has been found since, and not yet decided? | 0 entries, expandable without limit | Append-only, unbounded |
+| Approved release scope | What is actually in the release, after admission? | empty — no admission approved yet | Versioned manifests, one version per approved scope change |
+
+### The regulatory discovery queue is expandable
+
+The queue exists precisely because Phase 1 keeps finding things. Phase 1 Step 4C
+runs the 38 CFR Part 4 reconciliation **in both directions**:
+
+- **Part 4 to catalog.** Each 38 CFR Part 4 diagnostic section is checked for an
+  SCF identity that carries it. A section with no carrying identity becomes a
+  queue entry.
+- **Catalog to Part 4.** Each catalog `ratingSchedule` citation is checked against
+  the Part 4 sections that actually exist. A citation that resolves to nothing,
+  or to a section that does not cover the named condition, becomes a queue entry.
+
+Both directions may run repeatedly as Part 4 is amended, and each pass may add
+entries. Nothing here caps the number of entries, and no queue entry changes the
+historical baseline: queuing is the safe direction, because a candidate that is
+recorded cannot be lost and still cannot act.
+
+### Approved admissions land in a versioned release scope manifest
+
+An entry leaves the queue only through `scripts/catalog-identity-admission.ts`,
+which remains the single path to a catalog write. Every identity it approves is
+recorded in a **versioned release scope manifest**, not in the baseline record:
+
+| Record | Role |
+|---|---|
+| `docs/phase1-step1-baseline-manifest.json` | the historical baseline — 819 identities at the baseline commit, closed |
+| release scope manifest `v1`, then `v2`, `v3`, ... | the approved identities of a release, one version per approved scope change |
+
+No release scope manifest exists yet: nothing has been approved at this commit,
+and this document does not fabricate one. What it establishes is the rule. When
+the first approval lands, the manifest opens at version 1; each later approved
+scope change issues a new version; every earlier version stays published as it
+was. The baseline record is never the place an admission is written.
+
+### Release inventories and regulatory denominators are computed
+
+Any figure that describes a release rather than the historical baseline is derived
+at report time from the approved release identities:
+
+```text
+approved release identities
+  = historical baseline identities
+  + identities admitted through scripts/catalog-identity-admission.ts
+  - identities the owner removed from the release scope
+```
+
+Regulatory denominators — how much of a release a given 38 CFR Part 4 section or
+body system reaches, what share of admitted identities carry a rating citation,
+and every percentage built on those counts — come from the same derivation.
+Transcribing `819`, `875` or `250` as a release denominator where a current total
+is expected is a defect: the denominator is the approved release membership,
+whatever it turns out to be.
+
+### Campaign scope manifests take successor versions, never edits
+
+Phase 1 Step 2 scopes the Tiger DEV expanded pathway evidence campaign with a
+versioned, membership-pinned campaign manifest — version 1, published on branch
+`fix/phase1-step2-expanded-evidence-workflow` in pull request 749, not yet merged
+into this branch. Membership is what the campaign's coverage assertion is measured
+against.
+
+- While approved admissions leave pathway membership unchanged, the campaign keeps
+  running against the manifest version it was scoped to.
+- When approved Step 4C admissions **genuinely change membership** — an admitted
+  identity adds a pathway to the scoped set, or an owner decision removes one —
+  the campaign is re-scoped by issuing a **controlled successor version** (`v2`,
+  then further versions), generated and reviewed, with the reason for the change
+  recorded in the successor.
+- A published version is **never edited in place**. Campaign results already
+  reported stay reported against the version that produced them, so an admission
+  cannot move the goalposts of a campaign that already ran.
+
+Membership change means what an approved admission produces. Re-running a discovery
+pass, re-hashing inputs, or renaming labels never justifies a new campaign version.
+
+## Tiger DEV edition roles
+
+| Edition | Role | Conditions | Published mappings |
+|---|---|---|---|
+| `b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21` | preserved historical reference | 819 | 140 |
+| `b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214` | approved engineering baseline | 819 | 250 |
+| release edition | generated after Phase 1 Step 9, not reserved and not predicted | derived at generation | derived at generation |
+
+Queue activity never seeds an edition, and no queue operation may write to Tiger
+DEV. The release edition is produced only once Phase 1 Step 9 reconciliation
+closes and the approved release scope is final, from whatever the catalog and
+knowledge base are at the commit that closes Phase 1, and it is inserted
+append-only alongside the two editions above — the same rule that kept
+`b24de5cf...` when `b28559f0...` was seeded.
 
 ## Queue record format, version 1
 
@@ -136,7 +273,7 @@ Field rules that matter for correctness:
 | `PENDING_OWNER_DECISION` | Awaiting the owner | Preflight bound to the current `data/` baseline hash | Owner approves or rejects |
 | `APPROVED_CANDIDATE_VALIDATED` | Owner approved and the candidate validated | `ownerDecisionPath` approved and result `VALIDATED_DRAFT_CANDIDATE_NOT_LANDED` | Reviewed landing PR |
 | `REJECTED` | Owner rejected, or withdrawn as a duplicate | Real owner, date, reference and rationale recorded | Terminal |
-| `LANDED` | Merged through a reviewed PR after Phase 1 | Landing PR merged and the 819 pins re-coordinated | Terminal |
+| `LANDED` | Merged through a reviewed PR after Phase 1, and recorded in the current release scope manifest version | Landing PR merged and the 819 pins re-coordinated | Terminal |
 
 No entry may reach `APPROVED_CANDIDATE_VALIDATED` or `LANDED` while the Phase 1
 identity freeze is in force. During Phase 1 the reachable states are `QUEUED`,
@@ -198,10 +335,14 @@ survives triage:
 4. Validate the approved candidate, expecting
    `VALIDATED_DRAFT_CANDIDATE_NOT_LANDED`. Never land a candidate that returned
    `VALIDATION_FAILED_NOT_LANDED`.
-5. Land through a reviewed PR that re-coordinates every 819 and 875 pin, the
-   coverage ledger, the current-state documents, and any saved-state or alias
-   compatibility implications. The CLI never rewrites historical contracts or
-   loosens pinned tests automatically.
+5. Land through a reviewed PR that records the identity in the current release
+   scope manifest version, re-coordinates every 819 and 875 pin against the
+   historical baseline, updates the coverage ledger and the current-state
+   documents, and states whether pathway membership changed enough to require a
+   successor campaign scope manifest version. Any saved-state or alias
+   compatibility implications are handled in the same PR. The CLI never rewrites
+   historical contracts, published campaign manifests, or loosens pinned tests
+   automatically.
 6. Publication stays a separate review. Draft restoration cannot establish an
    individual medical nexus, mark a citation verified, publish a mapping or
    activate a new graph route.
@@ -218,6 +359,15 @@ rather than deleted, so the same candidate is not re-litigated later.
   queue operation may delete a prior edition.
 - `clinicalApproval: NOT_GRANTED` and `automatedMedicalApprovals: 0`.
 - Rating references stay `verified: false` until a qualified human confirms them.
+- The historical baseline of exactly 819 identities at
+  `08bb2dcce2ed48d3d7448fa533d0608079123b58`. It is a closed record, not a working
+  count, and no admission or discovery pass may restate it.
+- Release inventories and regulatory denominators are computed from approved
+  release identities. No document transcribes them as constants.
+- Published campaign scope manifest versions are immutable. A membership change is
+  answered by a successor version, never by editing the published one.
+- No queue operation seeds Tiger DEV. New snapshot editions arrive only after
+  Phase 1 Step 9, append-only alongside `b24de5cf...` and `b28559f0...`.
 - Least-privilege database grants. `preview_catalog_reader` keeps `SELECT` only;
   `scf_evidence_ci_writer` keeps `INSERT, SELECT` and never gains `UPDATE` or
   `DELETE`.
@@ -258,3 +408,9 @@ stays governed by `docs/catalog-identity-admission.md`.
 - `tests/catalog-identity-admission.test.ts` — end-to-end regression coverage.
 - `docs/catalog-identity-migration-design-2026-09-29.md` — identity migration
   design context.
+- Phase 1 Step 4C — the two-way 38 CFR Part 4 reconciliation that expands this
+  queue, in both the Part 4-to-catalog and catalog-to-Part 4 directions.
+- Phase 1 Step 2 campaign scope manifest, version 1, published on branch
+  `fix/phase1-step2-expanded-evidence-workflow` (pull request 749) — the
+  membership-pinned campaign edition that a genuine Step 4C membership change
+  answers with a successor version rather than an edit.
