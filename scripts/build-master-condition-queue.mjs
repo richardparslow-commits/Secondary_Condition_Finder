@@ -5,12 +5,20 @@
  *   node scripts/build-master-condition-queue.mjs
  *
  * Emits one row per SCF catalog identity — 819 rows, no more, no fewer — with
- * the terminology-review axis and the relationship-review axis tracked as
- * separate, independent columns. That separation is the point: a condition can
- * have a published, fully verified relationship and still have no confirmed
- * terminology mapping, and conflating the two is how the two distinct
- * 324-condition cohorts (ontology `NO_EXACT_ONTOLOGY_MATCH` and coverage-ledger
- * `draftWithSuggestions`) get silently merged into one.
+ * three tracked axes kept as separate, independent columns: terminology review
+ * (Phase 1 Step 4), relationship review (Steps 6-8) and 38 CFR Part 4 regulatory
+ * review (Steps 4A/4B/4D). That separation is the point: a condition can have a
+ * published, fully verified relationship and still have no confirmed terminology
+ * mapping, and conflating the two is how the two distinct 324-condition cohorts
+ * (ontology `NO_EXACT_ONTOLOGY_MATCH` and coverage-ledger `draftWithSuggestions`)
+ * get silently merged into one. The regulatory axis is independent of both in the
+ * same measurable way: 771 of the 819 identities already carry a rating-schedule
+ * citation and 48 do not, and that split crosses all three relationship cohorts
+ * and all three ontology statuses, so citation presence is not a proxy for either
+ * of them. Nothing on the regulatory axis is claimed as reconciled — Step 4A has
+ * not produced the Part 4 inventory, Step 4B has not run the two-way
+ * reconciliation and no qualified regulatory reviewer has signed off, so every
+ * derived regulatory field is an explicit unstarted placeholder.
  *
  * Inputs, all committed and read-only:
  *   - data/conditions/*.json                      (33 files, 819 identities)
@@ -73,6 +81,24 @@ const EXPECTED = {
   },
   noSuggestionRemainingSystems: 128,
   quarantinedPointers: 3,
+  /* Independent regulatory axis (Adjustment 2). The citation figures are read out
+   * of data/conditions/*.json; the placeholder values are exactly what Steps
+   * 4A/4B/4D have not produced yet. Both kinds are asserted, so a future run
+   * cannot quietly report regulatory progress that has not happened.
+   */
+  regulatory: {
+    withRatingCitations: 771,
+    withoutRatingCitations: 48,
+    ratingReferences: 780,
+    ratingReferencesVerified: 0,
+    codeStatus: "pending_4b_reconciliation",
+    reviewRequiredRows: 819,
+    reviewer: "UNASSIGNED",
+    holdReason: "PENDING_STEP_4A_4D_38CFR_PART4_RECONCILIATION",
+    // Citation presence is not a proxy for the relationship axis: every cohort
+    // contains both cited and uncited conditions.
+    citedByCohort: { published: 231, draft: 316, no_suggestion: 224 },
+  },
 };
 
 const CATALOG_DIR = "data/conditions";
@@ -109,6 +135,18 @@ const COLUMNS = [
   "graph_anchor_role",
   "quarantine_pointer_for",
   "open_todos",
+  // Independent axis 3: 38 CFR Part 4 regulatory tracking (Steps 4A/4B/4D).
+  "existing_rating_schedule_citations",
+  "va_diagnostic_codes",
+  "regulatory_rule_ids",
+  "regulatory_code_status",
+  "regulatory_disposition",
+  "regulatory_source_version",
+  "regulatory_review_date",
+  "regulatory_review_required",
+  "regulatory_reviewer",
+  "regulatory_hold_reason",
+  "regulatory_hold_resolution",
 ];
 
 /* ─── Deterministic helpers ────────────────────────────────────────────────── */
@@ -346,6 +384,44 @@ function graphAnchorRole(id, anchorSources, anchorTargets) {
   return "NOT_ANCHORED";
 }
 
+/* ─── Regulatory axis (Adjustment 2) ─────────────────────────────────────────
+ * A third, independent tracking axis for 38 CFR Part 4 / VA diagnostic code
+ * reconciliation, owned by Phase 1 Steps 4A, 4B and 4D. Only what already exists
+ * in the catalog is harvested here: the rating-schedule citations that
+ * data/conditions/*.json already records. Everything that would require work that
+ * has not happened — the Part 4 inventory (4A), the two-way code reconciliation
+ * (4B), a regulatory source version, a review date or a qualified reviewer
+ * sign-off (4D) — is emitted as an explicit unstarted placeholder. Inventing a
+ * disposition, a rule id or a reviewer name here would claim regulatory progress
+ * that does not exist, which is the failure mode this whole queue exists to avoid.
+ */
+const REGULATORY_CODE_STATUS = "pending_4b_reconciliation";
+const REGULATORY_HOLD_REASON = "PENDING_STEP_4A_4D_38CFR_PART4_RECONCILIATION";
+const REGULATORY_HOLD_RESOLUTION = "Complete 38 CFR Part 4 inventory, two-way "
+  + "reconciliation, and regulatory reviewer sign-off";
+
+/**
+ * The rating-schedule citations a catalog identity already carries.
+ *
+ * Source order is preserved, exactly as `aliases` is: `ratingSchedule[].citation`
+ * runs in diagnostic-code order (for example `38 CFR 4.87` then `38 CFR 4.87a`),
+ * and re-sorting it would lose that. An identity with no populated
+ * `ratingSchedule` yields `[]`, never `null` and never a missing key, so the 48
+ * unpopulated conditions stay countable and CSV-round-trippable.
+ */
+function ratingScheduleCitations(condition) {
+  const schedule = condition.ratingSchedule ?? [];
+  assert.ok(Array.isArray(schedule), `${condition.id}: ratingSchedule must be an array`);
+  return schedule.map((entry) => {
+    const citation = entry?.citation;
+    // Fail loudly rather than drop a reference silently: skipping a blank citation
+    // would shrink the pinned 780 total without anything noticing.
+    assert.ok(typeof citation === "string" && citation.trim() !== "",
+      `${condition.id}: ratingSchedule entry carries no usable citation string`);
+    return citation;
+  });
+}
+
 /* ─── Row construction ─────────────────────────────────────────────────────── */
 
 function buildRows(inputs) {
@@ -379,6 +455,7 @@ function buildRows(inputs) {
     const candidateIds = [...(candidates.get(id) ?? [])].sort(byByte);
     const holdInfo = hold(mapping, cohort, evidence, condition.bodySystem,
       rank.get(id) ?? { of: 0, total: 0 });
+    const ratingCitations = ratingScheduleCitations(condition);
 
     return {
       scf_id: id,
@@ -412,9 +489,23 @@ function buildRows(inputs) {
       graph_anchor_role: graphAnchorRole(id, anchorSources, anchorTargets),
       quarantine_pointer_for: mapping?.quarantine?.canonicalId ?? "",
       open_todos: (mapping?.todo ?? []).length,
-      rating_schedule_refs: (condition.ratingSchedule ?? []).length,
+      rating_schedule_refs: ratingCitations.length,
       governance_notes: (mapping?.governanceNotes ?? []).length,
       in_ledger_without_suggestions: ledgerWithoutSuggestions.has(id),
+      // Independent axis 3: 38 CFR Part 4 regulatory tracking (Steps 4A/4B/4D).
+      // Only the catalog's existing citations are harvested; every field that
+      // would imply completed reconciliation is an explicit placeholder.
+      existing_rating_schedule_citations: [...ratingCitations],
+      va_diagnostic_codes: [],
+      regulatory_rule_ids: [],
+      regulatory_code_status: REGULATORY_CODE_STATUS,
+      regulatory_disposition: null,
+      regulatory_source_version: null,
+      regulatory_review_date: null,
+      regulatory_review_required: true,
+      regulatory_reviewer: "UNASSIGNED",
+      regulatory_hold_reason: REGULATORY_HOLD_REASON,
+      regulatory_hold_resolution: REGULATORY_HOLD_RESOLUTION,
     };
   });
 }
@@ -585,13 +676,85 @@ export function reconcile(rows, inputs) {
   check("G5", "no row is missing any required CSV column", [],
     COLUMNS.filter((c) => rows.some((r) => r[c] === undefined)));
 
+  /* -- H. Independent regulatory axis (38 CFR Part 4, Steps 4A/4B/4D) ---------
+   * The citation counts are harvested facts read back out of the catalog; the
+   * placeholder checks assert that nothing on this axis claims completed work.
+   */
+  const citedRows = rows.filter((r) => r.existing_rating_schedule_citations.length > 0);
+  const uncitedRows = rows.filter((r) => r.existing_rating_schedule_citations.length === 0);
+  const references = rows
+    .reduce((n, r) => n + r.existing_rating_schedule_citations.length, 0);
+  const catalogVerified = [...catalog.values()]
+    .reduce((n, c) => n + (c.ratingSchedule ?? []).filter((e) => e.verified === true).length, 0);
+  // Re-derive the citations straight from data/conditions so the queue cannot
+  // drift from its own source, including the recorded order.
+  const catalogCitations = new Map([...catalog.values()]
+    .map((c) => [c.id, ratingScheduleCitations(c)]));
+  check("H1", "conditions carrying an existing rating-schedule citation",
+    EXPECTED.regulatory.withRatingCitations, citedRows.length);
+  check("H2", "conditions carrying an explicit empty array, never null or a missing key",
+    EXPECTED.regulatory.withoutRatingCitations, uncitedRows.length);
+  check("H3", "the two regulatory groups partition every row",
+    EXPECTED.catalogIdentities, citedRows.length + uncitedRows.length);
+  check("H4", "total rating references, and how many are marked verified: true",
+    { references: EXPECTED.regulatory.ratingReferences,
+      verified: EXPECTED.regulatory.ratingReferencesVerified },
+    { references, verified: catalogVerified });
+  check("H5", "every emitted citation list equals the catalog's, in the recorded order", [],
+    rows.filter((r) => JSON.stringify(r.existing_rating_schedule_citations)
+      !== JSON.stringify(catalogCitations.get(r.scf_id) ?? [])).map((r) => r.scf_id));
+  check("H6", "regulatory_review_required is true on every row",
+    EXPECTED.regulatory.reviewRequiredRows,
+    rows.filter((r) => r.regulatory_review_required === true).length);
+  check("H7", "regulatory_code_status is pending_4b_reconciliation on every row",
+    EXPECTED.catalogIdentities,
+    rows.filter((r) => r.regulatory_code_status === EXPECTED.regulatory.codeStatus).length);
+  check("H8", "unreconciled regulatory fields stay explicit placeholders, never invented values", 0,
+    rows.filter((r) => r.regulatory_disposition !== null
+      || r.regulatory_source_version !== null || r.regulatory_review_date !== null
+      || r.regulatory_reviewer !== EXPECTED.regulatory.reviewer
+      || r.regulatory_hold_reason !== EXPECTED.regulatory.holdReason
+      || r.regulatory_hold_resolution !== REGULATORY_HOLD_RESOLUTION
+      || !Array.isArray(r.va_diagnostic_codes) || r.va_diagnostic_codes.length !== 0
+      || !Array.isArray(r.regulatory_rule_ids) || r.regulatory_rule_ids.length !== 0).length);
+  // A third axis is only worth having if it is not derivable from the other two.
+  const citedByCohort = {};
+  for (const name of ["published", "draft", "no_suggestion"]) {
+    citedByCohort[name] = rows.filter((r) => r.relationship_cohort === name
+      && r.existing_rating_schedule_citations.length > 0).length;
+  }
+  check("H9", "cited conditions appear inside all three relationship cohorts",
+    EXPECTED.regulatory.citedByCohort, citedByCohort);
+  const cohortsWithUncited = ["published", "draft", "no_suggestion"]
+    .filter((name) => rows.some((r) => r.relationship_cohort === name
+      && r.existing_rating_schedule_citations.length === 0)).length;
+  const ontologyWithCited = [...new Set(rows.map((r) => r.ontology_audit_status))]
+    .filter((status) => rows.some((r) => r.ontology_audit_status === status
+      && r.existing_rating_schedule_citations.length > 0)).length;
+  check("H10", "citation presence varies inside every cohort and every ontology status",
+    { cohorts: 3, ontologyStatuses: 3 },
+    { cohorts: cohortsWithUncited, ontologyStatuses: ontologyWithCited });
+
   return { checks, cohort, ontology, bySystem, noSuggestion, noExact, pointers,
-    remaining, combinations: [...combinations].sort(byByte) };
+    remaining, combinations: [...combinations].sort(byByte),
+    regulatory: {
+      cited: citedRows.length, uncited: uncitedRows.length, references,
+      verified: catalogVerified, citedByCohort,
+      uncitedIds: uncitedRows.map((r) => r.scf_id).sort(byByte),
+    } };
 }
 
 /* ─── Output writers ───────────────────────────────────────────────────────── */
 
-const LIST_COLUMNS = new Set(["aliases", "ontology_candidate_ids", "relationship_edge_targets"]);
+/** Columns serialized as `; `-joined lists in CSV, so they round-trip back. */
+const LIST_COLUMNS = new Set([
+  "aliases",
+  "ontology_candidate_ids",
+  "relationship_edge_targets",
+  "existing_rating_schedule_citations",
+  "va_diagnostic_codes",
+  "regulatory_rule_ids",
+]);
 
 function toCsv(rows) {
   const lines = [COLUMNS.map(csvField).join(",")];
@@ -637,6 +800,19 @@ function toJsonDocument(rows, report, inputs, digests) {
       holdReason: Object.fromEntries([...countBy(rows, "hold_reason")].sort(byByte)),
       graphAnchorRole: Object.fromEntries([...countBy(rows, "graph_anchor_role")].sort(byByte)),
       terminologyByRelationshipCombinations: report.combinations,
+      regulatoryAxis: {
+        withRatingCitations: report.regulatory.cited,
+        withoutRatingCitations: report.regulatory.uncited,
+        ratingReferences: report.regulatory.references,
+        ratingReferencesVerified: report.regulatory.verified,
+        codeStatus: Object.fromEntries(
+          [...countBy(rows, "regulatory_code_status")].sort(byByte)),
+        reviewRequired: Object.fromEntries(
+          [...countBy(rows, "regulatory_review_required")].sort(byByte)),
+        citedByCohort: report.regulatory.citedByCohort,
+        // Steps 4A/4B/4D have not run, so nothing on this axis is reconciled.
+        reconciled: false,
+      },
       totalSuggestionEdges: rows.reduce((n, r) => n + r.relationship_edges, 0),
       quarantinedPointers: report.pointers.map((r) => ({
         scf_id: r.scf_id, canonicalId: r.quarantine_pointer_for })),
@@ -653,7 +829,8 @@ function toJsonDocument(rows, report, inputs, digests) {
 const show = (value) => (typeof value === "object" ? JSON.stringify(value) : String(value));
 
 function toMarkdown(rows, report, inputs) {
-  const { checks, cohort, ontology, bySystem, noSuggestion, noExact, pointers } = report;
+  const { checks, cohort, ontology, bySystem, noSuggestion, noExact, pointers,
+    regulatory } = report;
   const publishedNoExact = noExact
     .filter((r) => r.relationship_cohort === "published").map((r) => r.scf_id);
   const crossTab = {};
@@ -791,6 +968,52 @@ function toMarkdown(rows, report, inputs) {
   w();
   w(`That leaves ${noSuggestion.length - pointers.length} genuine Step 7 research gaps.`);
   w();
+  w("## Regulatory axis (38 CFR Part 4): tracked, not reconciled");
+  w();
+  w("This is a third axis, independent of terminology review and relationship review. It records");
+  w("only what the catalog already cites, and states plainly that none of it has been reconciled.");
+  w();
+  w("| Item | Value |");
+  w("|---|---|");
+  w(`| Identities with an existing rating-schedule citation | ${regulatory.cited} |`);
+  w(`| Identities with no rating-schedule citation | ${regulatory.uncited} |`);
+  w(`| Total rating-schedule references | ${regulatory.references} |`);
+  w(`| References marked \`verified: true\` | ${regulatory.verified} |`);
+  w(`| Rows with \`regulatory_review_required\` true | ${rows.length} |`);
+  w(`| Rows at \`pending_4b_reconciliation\` | ${rows.length} |`);
+  w("| Clinical approval | NOT_GRANTED |");
+  w();
+  w("Citation presence is not a stand-in for either other axis. Both groups appear inside every");
+  w("relationship cohort, so a published condition can be uncited and a no-suggestion condition");
+  w("can be fully cited:");
+  w();
+  w("| relationship_cohort | with citations | without citations |");
+  w("|---|---|---|");
+  for (const name of ["published", "draft", "no_suggestion"]) {
+    const total = cohort.get(name) ?? 0;
+    const withCitations = regulatory.citedByCohort[name];
+    w(`| \`${name}\` | ${withCitations} | ${total - withCitations} |`);
+  }
+  w();
+  w("Nothing here is complete. `regulatory_rule_ids` and `va_diagnostic_codes` are empty on every");
+  w("row, and `regulatory_disposition`, `regulatory_source_version` and `regulatory_review_date`");
+  w("are `null` on every row, because Step 4A has produced no 38 CFR Part 4 inventory, Step 4B has");
+  w("run no two-way code reconciliation, and Step 4D has recorded no qualified regulatory reviewer");
+  w("sign-off. The hold clears only when all three exist.");
+  w();
+  w(`### The ${regulatory.uncited} identities with no rating-schedule citation`);
+  w();
+  w("These need a Part 4 citation authored from scratch rather than verified against one the");
+  w("catalog already records, so they are the longest path on this axis:");
+  w();
+  w("| # | scf_id | relationship_cohort | body_system |");
+  w("|---|---|---|---|");
+  const uncitedRows = rows.filter((r) => r.existing_rating_schedule_citations.length === 0);
+  uncitedRows.forEach((row, index) => {
+    w(`| ${index + 1} | \`${row.scf_id}\` | ${row.relationship_cohort} | ${row.body_system} |`);
+  });
+  w();
+
   w("## Column dictionary");
   w();
   w("| Column | Axis | Meaning |");
@@ -818,11 +1041,27 @@ function toMarkdown(rows, report, inputs) {
   w("| `graph_anchor_role` | graph | `ANCHOR_SOURCE` / `ANCHOR_TARGET` / `ANCHOR_SOURCE_AND_TARGET` / `NOT_ANCHORED` |");
   w("| `quarantine_pointer_for` | identity | Canonical identity when this row is a quarantined pointer |");
   w("| `open_todos` | relationship | Count of unresolved `todo` entries |");
+  // Independent axis 3: 38 CFR Part 4 regulatory tracking.
+  w("| `existing_rating_schedule_citations` | regulatory | Catalog `ratingSchedule[].citation`, in recorded order; `[]` for the 48 unpopulated identities |");
+  w("| `va_diagnostic_codes` | regulatory | `[]` — the diagnostic-code crosswalk is Step 4B output and does not exist yet |");
+  w("| `regulatory_rule_ids` | regulatory | `[]` — the 38 CFR Part 4 inventory is Step 4A output and does not exist yet |");
+  w("| `regulatory_code_status` | regulatory | `pending_4b_reconciliation` on every row |");
+  w("| `regulatory_disposition` | regulatory | `null` — nothing may be dispositioned before sign-off (empty CSV cell) |");
+  w("| `regulatory_source_version` | regulatory | `null` — no Part 4 source version is pinned yet (empty CSV cell) |");
+  w("| `regulatory_review_date` | regulatory | `null` — nothing has been reviewed yet (empty CSV cell) |");
+  w("| `regulatory_review_required` | regulatory | `true` on every row; no identity is exempt |");
+  w("| `regulatory_reviewer` | regulatory | `UNASSIGNED` — no qualified regulatory reviewer is enrolled |");
+  w("| `regulatory_hold_reason` | regulatory | `PENDING_STEP_4A_4D_38CFR_PART4_RECONCILIATION` |");
+  w("| `regulatory_hold_resolution` | regulatory | The concrete work that clears the hold |");
   w();
-  w("Reviewer and owner columns are emitted as `UNASSIGNED` rather than populated. Assigning a");
-  w("qualified clinical or terminology reviewer is an owner decision, and issue 683 (enrol the");
-  w("first qualified clinical-evidence reviewer) is still open, so any name written here today");
-  w("would be fabricated provenance.");
+  w("Reviewer and owner columns — `terminology_reviewer`, `clinical_reviewer`, `owner` and");
+  w("`regulatory_reviewer` — are emitted as `UNASSIGNED` rather than populated. Assigning a");
+  w("qualified clinical, terminology or regulatory reviewer is an owner decision, and issue 683");
+  w("(enrol the first qualified clinical-evidence reviewer) is still open, so any name written");
+  w("here today would be fabricated provenance. The same rule holds `regulatory_disposition`,");
+  w("`regulatory_source_version` and `regulatory_review_date` at `null` and both id lists empty:");
+  w("Steps 4A, 4B and 4D have produced no inventory, no reconciliation and no sign-off, so");
+  w("there is nothing truthful to put in those fields yet.");
   w();
   w("## Regenerating");
   w();

@@ -8,9 +8,9 @@ throws and writes nothing, so this document cannot describe a queue that does no
 |---|---|
 | Baseline commit | `08bb2dcce2ed48d3d7448fa533d0608079123b58` |
 | Queue rows | 819 |
-| Columns per row | 23 |
-| Checks run | 37 |
-| Checks passed | 37 |
+| Columns per row | 34 |
+| Checks run | 47 |
+| Checks passed | 47 |
 | Checks failed | 0 |
 | Clinical approval | NOT_GRANTED |
 
@@ -70,6 +70,16 @@ the exclusion is structural rather than a filter that could drift. Check A10 pin
 | G3 | terminology and relationship axes vary independently (> 3 combinations) | `true` | `true` | PASS |
 | G4 | every CRG graph anchor resolves to a real catalog identity | `true` | `true` | PASS |
 | G5 | no row is missing any required CSV column | `[]` | `[]` | PASS |
+| H1 | conditions carrying an existing rating-schedule citation | `771` | `771` | PASS |
+| H2 | conditions carrying an explicit empty array, never null or a missing key | `48` | `48` | PASS |
+| H3 | the two regulatory groups partition every row | `819` | `819` | PASS |
+| H4 | total rating references, and how many are marked verified: true | `{"references":780,"verified":0}` | `{"references":780,"verified":0}` | PASS |
+| H5 | every emitted citation list equals the catalog's, in the recorded order | `[]` | `[]` | PASS |
+| H6 | regulatory_review_required is true on every row | `819` | `819` | PASS |
+| H7 | regulatory_code_status is pending_4b_reconciliation on every row | `819` | `819` | PASS |
+| H8 | unreconciled regulatory fields stay explicit placeholders, never invented values | `0` | `0` | PASS |
+| H9 | cited conditions appear inside all three relationship cohorts | `{"published":231,"draft":316,"no_suggestion":224}` | `{"published":231,"draft":316,"no_suggestion":224}` | PASS |
+| H10 | citation presence varies inside every cohort and every ontology status | `{"cohorts":3,"ontologyStatuses":3}` | `{"cohorts":3,"ontologyStatuses":3}` | PASS |
 
 ## Cohort against ontology audit status
 
@@ -224,6 +234,93 @@ Of the 245, 3 are quarantined pointer identities rather than research debt:
 
 That leaves 242 genuine Step 7 research gaps.
 
+## Regulatory axis (38 CFR Part 4): tracked, not reconciled
+
+This is a third axis, independent of terminology review and relationship review. It records
+only what the catalog already cites, and states plainly that none of it has been reconciled.
+
+| Item | Value |
+|---|---|
+| Identities with an existing rating-schedule citation | 771 |
+| Identities with no rating-schedule citation | 48 |
+| Total rating-schedule references | 780 |
+| References marked `verified: true` | 0 |
+| Rows with `regulatory_review_required` true | 819 |
+| Rows at `pending_4b_reconciliation` | 819 |
+| Clinical approval | NOT_GRANTED |
+
+Citation presence is not a stand-in for either other axis. Both groups appear inside every
+relationship cohort, so a published condition can be uncited and a no-suggestion condition
+can be fully cited:
+
+| relationship_cohort | with citations | without citations |
+|---|---|---|
+| `published` | 231 | 19 |
+| `draft` | 316 | 8 |
+| `no_suggestion` | 224 | 21 |
+
+Nothing here is complete. `regulatory_rule_ids` and `va_diagnostic_codes` are empty on every
+row, and `regulatory_disposition`, `regulatory_source_version` and `regulatory_review_date`
+are `null` on every row, because Step 4A has produced no 38 CFR Part 4 inventory, Step 4B has
+run no two-way code reconciliation, and Step 4D has recorded no qualified regulatory reviewer
+sign-off. The hold clears only when all three exist.
+
+### The 48 identities with no rating-schedule citation
+
+These need a Part 4 citation authored from scratch rather than verified against one the
+catalog already records, so they are the longest path on this axis:
+
+| # | scf_id | relationship_cohort | body_system |
+|---|---|---|---|
+| 1 | `acne-scarring` | published | Skin Conditions |
+| 2 | `addisons-disease` | published | Endocrine |
+| 3 | `adrenal-histoplasmosis` | published | Infectious & Tropical Diseases |
+| 4 | `als` | published | Neurological |
+| 5 | `amebic-liver-abscess` | published | Infectious & Tropical Diseases |
+| 6 | `biliary-tract-cancer` | draft | Oncological Conditions |
+| 7 | `broncho-alveolar-carcinoma` | draft | Oncological Conditions |
+| 8 | `cerebral-contusion-diffuse-axonal-injury` | published | Neurological |
+| 9 | `cerebral-palsy` | published | Neurological |
+| 10 | `contralateral-knee-condition` | no_suggestion | Musculoskeletal System |
+| 11 | `diabetes-mellitus-type-2` | published | Endocrine |
+| 12 | `drug-induced-parkinsonism` | no_suggestion | Neurological |
+| 13 | `endometrial-cancer` | published | Oncological Conditions |
+| 14 | `epidural-hematoma` | no_suggestion | Neurological |
+| 15 | `epilepsy` | published | Neurological |
+| 16 | `gastrointestinal-cancers` | no_suggestion | Oncological Conditions |
+| 17 | `guillain-barre-syndrome` | draft | Neurological |
+| 18 | `head-and-neck-cancers` | no_suggestion | Oncological Conditions |
+| 19 | `hypogonadism` | published | Endocrine |
+| 20 | `intracranial-injury-without-skull-fracture` | draft | Neurological |
+| 21 | `lumbar-spinal-stenosis` | published | Musculoskeletal System |
+| 22 | `lymphedema` | no_suggestion | Cardiovascular System |
+| 23 | `micro-tbi` | no_suggestion | Neurological |
+| 24 | `migraine-headaches` | published | Neurological |
+| 25 | `mild-tbi` | published | Neurological |
+| 26 | `neuroleptic-malignant-syndrome` | no_suggestion | Neurological |
+| 27 | `penetrating-head-trauma` | published | Neurological |
+| 28 | `peripheral-neuropathy` | no_suggestion | Neurological |
+| 29 | `pleura-cancer` | draft | Oncological Conditions |
+| 30 | `post-concussion-syndrome` | no_suggestion | Neurological |
+| 31 | `post-traumatic-headache` | no_suggestion | Neurological |
+| 32 | `pulmonary-embolism` | published | Cardiovascular System |
+| 33 | `radiculopathy` | no_suggestion | Neurological |
+| 34 | `radiculopathy-femoral` | no_suggestion | Neurological |
+| 35 | `radiculopathy-sciatic` | no_suggestion | Neurological |
+| 36 | `radiculopathy-upper-extremity` | no_suggestion | Neurological |
+| 37 | `reactive-arthritis` | published | Musculoskeletal System |
+| 38 | `rem-sleep-disorder` | published | Neurological |
+| 39 | `reproductive-cancers` | no_suggestion | Oncological Conditions |
+| 40 | `salivary-gland-cancer` | draft | Oncological Conditions |
+| 41 | `sarcopenia` | no_suggestion | Musculoskeletal System |
+| 42 | `serotonin-syndrome` | no_suggestion | Neurological |
+| 43 | `small-intestine-cancer` | draft | Oncological Conditions |
+| 44 | `soft-tissue-sarcomas` | draft | Oncological Conditions |
+| 45 | `subdural-hematoma` | published | Neurological |
+| 46 | `tardive-dyskinesia` | no_suggestion | Neurological |
+| 47 | `traumatic-subarachnoid-hemorrhage` | no_suggestion | Neurological |
+| 48 | `urinary-tract-cancer` | no_suggestion | Oncological Conditions |
+
 ## Column dictionary
 
 | Column | Axis | Meaning |
@@ -251,11 +348,26 @@ That leaves 242 genuine Step 7 research gaps.
 | `graph_anchor_role` | graph | `ANCHOR_SOURCE` / `ANCHOR_TARGET` / `ANCHOR_SOURCE_AND_TARGET` / `NOT_ANCHORED` |
 | `quarantine_pointer_for` | identity | Canonical identity when this row is a quarantined pointer |
 | `open_todos` | relationship | Count of unresolved `todo` entries |
+| `existing_rating_schedule_citations` | regulatory | Catalog `ratingSchedule[].citation`, in recorded order; `[]` for the 48 unpopulated identities |
+| `va_diagnostic_codes` | regulatory | `[]` — the diagnostic-code crosswalk is Step 4B output and does not exist yet |
+| `regulatory_rule_ids` | regulatory | `[]` — the 38 CFR Part 4 inventory is Step 4A output and does not exist yet |
+| `regulatory_code_status` | regulatory | `pending_4b_reconciliation` on every row |
+| `regulatory_disposition` | regulatory | `null` — nothing may be dispositioned before sign-off (empty CSV cell) |
+| `regulatory_source_version` | regulatory | `null` — no Part 4 source version is pinned yet (empty CSV cell) |
+| `regulatory_review_date` | regulatory | `null` — nothing has been reviewed yet (empty CSV cell) |
+| `regulatory_review_required` | regulatory | `true` on every row; no identity is exempt |
+| `regulatory_reviewer` | regulatory | `UNASSIGNED` — no qualified regulatory reviewer is enrolled |
+| `regulatory_hold_reason` | regulatory | `PENDING_STEP_4A_4D_38CFR_PART4_RECONCILIATION` |
+| `regulatory_hold_resolution` | regulatory | The concrete work that clears the hold |
 
-Reviewer and owner columns are emitted as `UNASSIGNED` rather than populated. Assigning a
-qualified clinical or terminology reviewer is an owner decision, and issue 683 (enrol the
-first qualified clinical-evidence reviewer) is still open, so any name written here today
-would be fabricated provenance.
+Reviewer and owner columns — `terminology_reviewer`, `clinical_reviewer`, `owner` and
+`regulatory_reviewer` — are emitted as `UNASSIGNED` rather than populated. Assigning a
+qualified clinical, terminology or regulatory reviewer is an owner decision, and issue 683
+(enrol the first qualified clinical-evidence reviewer) is still open, so any name written
+here today would be fabricated provenance. The same rule holds `regulatory_disposition`,
+`regulatory_source_version` and `regulatory_review_date` at `null` and both id lists empty:
+Steps 4A, 4B and 4D have produced no inventory, no reconciliation and no sign-off, so
+there is nothing truthful to put in those fields yet.
 
 ## Regenerating
 

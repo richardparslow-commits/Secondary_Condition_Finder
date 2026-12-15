@@ -25,10 +25,59 @@ const check = (id) => {
   return found;
 };
 
+/** The 11 columns Adjustment 2 adds as a third, independent tracking axis. */
+const REGULATORY_COLUMNS = [
+  "existing_rating_schedule_citations",
+  "va_diagnostic_codes",
+  "regulatory_rule_ids",
+  "regulatory_code_status",
+  "regulatory_disposition",
+  "regulatory_source_version",
+  "regulatory_review_date",
+  "regulatory_review_required",
+  "regulatory_reviewer",
+  "regulatory_hold_reason",
+  "regulatory_hold_resolution",
+];
+/** Columns whose CSV cell is empty because the row value is `null`. */
+const NULLABLE_COLUMNS = new Set([
+  "regulatory_disposition", "regulatory_source_version", "regulatory_review_date",
+]);
+/** Columns serialized as `; `-joined lists rather than a bare String(). */
+const LIST_COLUMNS = new Set([
+  "aliases", "ontology_candidate_ids", "relationship_edge_targets",
+  "existing_rating_schedule_citations", "va_diagnostic_codes", "regulatory_rule_ids",
+]);
+
+/** RFC 4180 record decoder, written independently of the generator. */
+function decodeCsvLine(line) {
+  const cells = [];
+  let cell = "";
+  let quoted = false;
+  for (let index = 0; index < line.length; index += 1) {
+    const char = line[index];
+    if (quoted) {
+      if (char === '"') {
+        if (line[index + 1] === '"') { cell += '"'; index += 1; } else quoted = false;
+      } else cell += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ",") { cells.push(cell); cell = ""; }
+    else cell += char;
+  }
+  cells.push(cell);
+  return cells;
+}
+
+/** RFC 4180 encoder, quoting only where the value requires it. */
+function encodeCsvCell(value) {
+  const text = value === null || value === undefined ? "" : String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
 test("every reconciliation check passes and none is silently absent", () => {
   const failed = report.checks.filter((c) => !c.pass);
   assert.deepEqual(failed.map((c) => `${c.id}: ${c.claim}`), []);
-  assert.equal(report.checks.length, 37);
+  assert.equal(report.checks.length, 47);
   const ids = report.checks.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length, "duplicate check ids");
 });
@@ -178,13 +227,92 @@ test("every row carries an explicit hold and its way forward", () => {
   assert.ok(reasons.has("QUARANTINED_POINTER_IDENTITY"));
 });
 
-test("reviewer and owner are placeholders and never invented names", () => {
+test("reviewer and owner columns are placeholders and never invented names", () => {
   assert.equal(check("G2").actual, 0);
+  assert.equal(check("H8").actual, 0);
   for (const row of rows) {
     assert.equal(row.terminology_reviewer, "UNASSIGNED");
     assert.equal(row.clinical_reviewer, "UNASSIGNED");
     assert.equal(row.owner, "UNASSIGNED");
+    // The regulatory axis is held to the same rule: no reviewer, no disposition,
+    // no source version and no review date until Steps 4A/4B/4D actually run.
+    assert.equal(row.regulatory_reviewer, "UNASSIGNED");
+    assert.equal(row.regulatory_disposition, null);
+    assert.equal(row.regulatory_source_version, null);
+    assert.equal(row.regulatory_review_date, null);
   }
+});
+
+test("all 34 columns are present on every one of the 819 rows", () => {
+  const json = JSON.parse(built.json);
+  assert.equal(json.columns.length, 34);
+  assert.equal(new Set(json.columns).size, 34, "duplicate column names");
+  assert.deepEqual(json.columns.slice(23), REGULATORY_COLUMNS,
+    "the regulatory axis must append after the 23 existing columns");
+  for (const row of rows) {
+    for (const column of json.columns) {
+      assert.ok(Object.hasOwn(row, column), `${row.scf_id} is missing column ${column}`);
+    }
+  }
+  // Each axis keeps its own status column; none of the three is renamed over
+  // another, which is what keeps them from being silently merged.
+  for (const status of ["terminology_review_status", "relationship_review_status",
+    "regulatory_code_status"]) {
+    assert.ok(json.columns.includes(status), `${status} is not an emitted column`);
+  }
+});
+
+test("the regulatory axis is harvested from the catalog and reports nothing reconciled", () => {
+  assert.equal(check("H1").actual, 771);
+  assert.equal(check("H2").actual, 48);
+  assert.equal(check("H3").actual, 819);
+  assert.deepEqual(check("H4").actual, { references: 780, verified: 0 });
+  assert.deepEqual(check("H5").actual, []);
+  assert.equal(check("H6").actual, 819);
+  assert.equal(check("H7").actual, 819);
+
+  // Recounted from the rows rather than trusted from reconcile().
+  const cited = rows.filter((r) => r.existing_rating_schedule_citations.length > 0);
+  const uncited = rows.filter((r) => r.existing_rating_schedule_citations.length === 0);
+  assert.equal(cited.length, 771);
+  assert.equal(uncited.length, 48);
+  assert.equal(cited.length + uncited.length, rows.length);
+  assert.equal(rows.reduce((n, r) => n + r.existing_rating_schedule_citations.length, 0), 780);
+  for (const row of rows) {
+    assert.ok(Array.isArray(row.existing_rating_schedule_citations));
+    assert.equal(row.existing_rating_schedule_citations.length, row.rating_schedule_refs);
+    for (const citation of row.existing_rating_schedule_citations) {
+      assert.match(citation, /^38 CFR /, `${row.scf_id}: unexpected citation shape`);
+    }
+    assert.deepEqual(row.va_diagnostic_codes, [], `${row.scf_id}: codes must stay empty`);
+    assert.deepEqual(row.regulatory_rule_ids, [], `${row.scf_id}: rule ids must stay empty`);
+    assert.equal(row.regulatory_review_required, true);
+    assert.equal(row.regulatory_code_status, "pending_4b_reconciliation");
+    assert.equal(row.regulatory_hold_reason, "PENDING_STEP_4A_4D_38CFR_PART4_RECONCILIATION");
+    assert.equal(row.regulatory_hold_resolution,
+      "Complete 38 CFR Part 4 inventory, two-way reconciliation, and regulatory reviewer sign-off");
+  }
+});
+
+test("the regulatory citations are re-derivable from data/conditions independently", () => {
+  const catalog = new Map();
+  for (const name of inputs.catalogFiles) {
+    const file = JSON.parse(readFileSync(`data/conditions/${name}`, "utf8").replace(/^\uFEFF/, ""));
+    for (const condition of file.conditions ?? []) catalog.set(condition.id, condition);
+  }
+  assert.equal(catalog.size, 819);
+  let references = 0;
+  let withCitations = 0;
+  for (const row of rows) {
+    const list = (catalog.get(row.scf_id).ratingSchedule ?? []).map((entry) => entry.citation);
+    references += list.length;
+    if (list.length > 0) withCitations += 1;
+    // Same values in the same recorded order, so the artifact stays diffable.
+    assert.deepEqual(row.existing_rating_schedule_citations, list, row.scf_id);
+  }
+  assert.equal(references, 780);
+  assert.equal(withCitations, 771);
+  assert.equal(rows.length - withCitations, 48);
 });
 test("quarantined pointers are separated from genuine research gaps", () => {
   assert.equal(check("F1").actual, 3);
@@ -216,16 +344,16 @@ test("graph anchors resolve to real catalog identities and are labelled", () => 
   assert.ok(rows.some((r) => r.graph_anchor_role === "NOT_ANCHORED"));
 });
 
-test("CSV is 819 data rows by 23 columns with balanced quoting", () => {
+test("CSV is 819 data rows by 34 columns with balanced quoting", () => {
   const lines = csv.split("\n").filter((line) => line.length > 0);
   assert.equal(lines.length, 820, "header plus 819 rows");
   const header = lines[0].split(",");
-  assert.equal(header.length, 23);
+  assert.equal(header.length, 34);
   assert.equal(header[0], "scf_id");
   for (const required of ["relationship_cohort", "ontology_audit_status",
     "terminology_review_status", "relationship_review_status", "evidence_status",
     "publication_status", "hold_reason", "hold_way_forward", "terminology_reviewer",
-    "clinical_reviewer", "owner"]) {
+    "clinical_reviewer", "owner", ...REGULATORY_COLUMNS]) {
     assert.ok(header.includes(required), `CSV is missing required column ${required}`);
   }
   // Free-text fields contain commas, so they must be quoted and balanced.
@@ -239,11 +367,137 @@ test("CSV is 819 data rows by 23 columns with balanced quoting", () => {
   assert.deepEqual(json.columns, header);
 });
 
+test("every CSV cell round-trips back to its JSON row value", () => {
+  const lines = csv.split("\n").filter((line) => line.length > 0);
+  const header = lines[0].split(",");
+  const json = JSON.parse(built.json);
+  assert.equal(header.length, 34);
+  assert.equal(lines.length - 1, json.rows.length, "one CSV row per JSON row");
+  let citationCells = 0;
+  let multiCitationCells = 0;
+  for (let index = 1; index < lines.length; index += 1) {
+    const cells = decodeCsvLine(lines[index]);
+    assert.equal(cells.length, 34, `row ${index} decoded to ${cells.length} cells`);
+    // Re-encoding the decoded cells must reproduce the original line exactly,
+    // which is what proves the escaping is reversible rather than lossy.
+    assert.equal(cells.map(encodeCsvCell).join(","), lines[index],
+      `row ${index} does not re-encode to the original line`);
+    const row = json.rows[index - 1];
+    assert.equal(cells[0], row.scf_id, "CSV row order must match the JSON rows");
+    for (let position = 0; position < 34; position += 1) {
+      const name = header[position];
+      const value = row[name];
+      const cell = cells[position];
+      if (LIST_COLUMNS.has(name)) {
+        assert.deepEqual(cell === "" ? [] : cell.split("; "), value,
+          `${row.scf_id}.${name}: list did not round-trip`);
+        if (name === "existing_rating_schedule_citations" && cell !== "") {
+          citationCells += 1;
+          if (cell.includes("; ")) multiCitationCells += 1;
+        }
+      } else if (NULLABLE_COLUMNS.has(name)) {
+        assert.equal(cell, "", `${row.scf_id}.${name}: null must render as an empty cell`);
+        assert.equal(value, null, `${row.scf_id}.${name}: JSON side must stay null`);
+      } else {
+        assert.equal(cell, String(value), `${row.scf_id}.${name}: scalar mismatch`);
+      }
+    }
+  }
+  // The new axis is genuinely exercised by the round trip, not merely present.
+  assert.equal(citationCells, 771);
+  assert.equal(multiCitationCells, 9, "expected nine two-citation conditions");
+});
+
+test("the regulatory axis is independent of the terminology and relationship axes", () => {
+  assert.deepEqual(check("H9").actual, { published: 231, draft: 316, no_suggestion: 224 });
+  assert.deepEqual(check("H10").actual, { cohorts: 3, ontologyStatuses: 3 });
+  for (const cohort of ["published", "draft", "no_suggestion"]) {
+    const inCohort = rows.filter((r) => r.relationship_cohort === cohort);
+    const cited = inCohort
+      .filter((r) => r.existing_rating_schedule_citations.length > 0).length;
+    assert.ok(cited > 0 && cited < inCohort.length,
+      `${cohort}: citation presence is determined by the cohort alone`);
+  }
+  for (const status of [...new Set(rows.map((r) => r.ontology_audit_status))].sort()) {
+    const inStatus = rows.filter((r) => r.ontology_audit_status === status);
+    const cited = inStatus
+      .filter((r) => r.existing_rating_schedule_citations.length > 0).length;
+    assert.ok(cited > 0 && cited < inStatus.length,
+      `${status}: citation presence is determined by the ontology status alone`);
+  }
+  // The unstarted placeholders are uniform on purpose: no cohort, ontology status
+  // or evidence state may imply that regulatory reconciliation has happened.
+  for (const column of ["regulatory_code_status", "regulatory_review_required",
+    "regulatory_reviewer", "regulatory_hold_reason"]) {
+    assert.equal(new Set(rows.map((r) => String(r[column]))).size, 1, `${column} varies`);
+  }
+  // The original two axes still vary against each other.
+  assert.equal(check("G3").actual, true);
+  const pairs = new Set(rows
+    .map((r) => `${r.terminology_review_status}|${r.relationship_review_status}`));
+  assert.ok(pairs.size > 3, `only ${pairs.size} terminology/relationship combinations`);
+});
+
 test("the generator is deterministic across repeated runs", () => {
   const again = buildQueue();
   assert.equal(again.csv, csv);
   assert.equal(again.json, built.json);
   assert.equal(again.markdown, built.markdown);
+  // The regulatory columns are derived, not read from a cache, so they must be
+  // identical across runs too.
+  assert.deepEqual(again.rows.map((r) => r.existing_rating_schedule_citations),
+    rows.map((r) => r.existing_rating_schedule_citations));
+});
+
+test("claiming regulatory progress fails reconciliation", () => {
+  const reconciled = rows.map((r) => ({ ...r }));
+  reconciled[0].regulatory_code_status = "RECONCILED";
+  assert.ok(reconcile(reconciled, inputs).checks
+    .some((c) => c.id === "H7" && !c.pass), "H7 accepted a reconciled code status");
+
+  const signed = rows.map((r) => ({ ...r }));
+  signed[0].regulatory_reviewer = "Dr. Imagined Reviewer";
+  assert.ok(reconcile(signed, inputs).checks
+    .some((c) => c.id === "H8" && !c.pass), "an invented regulatory reviewer slipped through");
+
+  const dispositioned = rows.map((r) => ({ ...r }));
+  dispositioned[0].regulatory_disposition = "APPROVED";
+  assert.ok(reconcile(dispositioned, inputs).checks
+    .some((c) => c.id === "H8" && !c.pass), "an invented disposition slipped through");
+
+  const wiped = rows.map((r) => ({ ...r, existing_rating_schedule_citations: [] }));
+  const failed = reconcile(wiped, inputs).checks.filter((c) => !c.pass).map((c) => c.id);
+  for (const id of ["H1", "H2", "H4", "H5"]) {
+    assert.ok(failed.includes(id), `check ${id} did not fire on wiped citations`);
+  }
+
+  // Order is part of the harvested value, so reversing it is a real divergence.
+  const reversed = rows.map((r) => ({ ...r,
+    existing_rating_schedule_citations: [...r.existing_rating_schedule_citations].reverse() }));
+  assert.ok(reconcile(reversed, inputs).checks
+    .some((c) => c.id === "H5" && !c.pass), "reversed citation order slipped through");
+});
+
+test("the reconciliation document renders the regulatory axis in full", () => {
+  assert.match(built.markdown, /## Regulatory axis \(38 CFR Part 4\): tracked, not reconciled/);
+  assert.match(built.markdown, /\| Identities with an existing rating-schedule citation \| 771 \|/);
+  assert.match(built.markdown, /\| Identities with no rating-schedule citation \| 48 \|/);
+  assert.match(built.markdown, /\| Total rating-schedule references \| 780 \|/);
+  assert.match(built.markdown, /\| References marked `verified: true` \| 0 \|/);
+  assert.match(built.markdown, /\| relationship_cohort \| with citations \| without citations \|/);
+  assert.match(built.markdown, /### The 48 identities with no rating-schedule citation/);
+  assert.match(built.markdown, /\| `regulatory_hold_resolution` \| regulatory \|/);
+  assert.match(built.markdown, /\| Columns per row \| 34 \|/);
+  // Every uncited identity is listed by name, so Step 4A has an actual worklist.
+  const uncited = rows.filter((r) => r.existing_rating_schedule_citations.length === 0);
+  assert.equal(uncited.length, 48);
+  const listed = built.markdown
+    .match(/\| \d+ \| `[^`]+` \| (published|draft|no_suggestion) \|/g) ?? [];
+  assert.equal(listed.length, 48, "the uncited worklist is not rendered in full");
+  for (const row of uncited) {
+    assert.ok(built.markdown.includes(`\`${row.scf_id}\` | ${row.relationship_cohort} |`),
+      `${row.scf_id} is missing from the uncited worklist`);
+  }
 });
 
 test("a single changed row makes reconciliation fail", () => {
@@ -279,8 +533,8 @@ test("no clinical approval is claimed anywhere in the outputs", () => {
 });
 
 test("the reconciliation document reports a clean run with no failures rendered", () => {
-  assert.match(built.markdown, /\| Checks run \| 37 \|/);
-  assert.match(built.markdown, /\| Checks passed \| 37 \|/);
+  assert.match(built.markdown, /\| Checks run \| 47 \|/);
+  assert.match(built.markdown, /\| Checks passed \| 47 \|/);
   assert.match(built.markdown, /\| Checks failed \| 0 \|/);
   assert.ok(!built.markdown.includes("**FAIL**"), "a failed check was rendered into the document");
   assert.ok(!built.markdown.includes("**MISMATCH**"));
