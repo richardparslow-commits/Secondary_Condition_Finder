@@ -1007,8 +1007,8 @@ function buildReport(
       target: null,
       citation: null,
       reason:
-        `content-drift observability regressed: ${verifiedUndigestedActionable} verified references could carry a ` +
-        `contentDigest and do not (ratchet baseline ${MAX_UNDIGESTED_VERIFIED_REFS}). A digest must be recorded by ` +
+        `content-drift observability regressed: ${verifiedUndigestedActionable} verified references lack a ` +
+        `contentDigest or approved exemption (ratchet baseline ${MAX_UNDIGESTED_VERIFIED_REFS}). A digest must be recorded by ` +
         `the qualified human who verifies the source and cannot be backfilled by a script; see ` +
         `docs/citation-verification-sop.md ("Content digests and tiered staleness"). A further ` +
         `${verifiedDigestExempt} verified references are exempt because their source class was measured to be ` +

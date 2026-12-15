@@ -2,7 +2,7 @@
 
 **PREPARED — UNREVIEWED. No approvals or new source-verification decisions recorded.**
 
-**Historical snapshot:** The register subsequently recorded approvals on 2026-12-06. This packet and its snapshot predate those decisions and do not bind the current register or code; do not sign this stale packet. The E1 hash list does not associate each sample with a URL, so the strengthened validator rejects E1 until that evidence is supplied. The invalid register grants no exemptions, including E2 and E3, and fails the audits. No approval or source-verification state is changed by this update.
+**Historical snapshot:** The register subsequently recorded approvals on 2026-12-06. This packet and its snapshot predate those decisions and do not bind the current register or code; do not sign this stale packet. The [current disposition snapshot](citation-decay-518-dispositions-2026-12-15.json) binds the recorded decisions and current inputs without creating a new approval. The E1 hash list does not associate each sample with a URL, so the strengthened validator rejects E1 until that evidence is supplied. The invalid register grants no exemptions, including E2 and E3, and fails the audits. No approval or source-verification state is changed by this update.
 
 Prepared: **2026-11-08** · E2 corrected: **2026-11-09** · Packet ID: `citation-decay-518-review-2026-10-11`.
 Issue: [Citation decay detected — re-verification required #518](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/518).
@@ -30,15 +30,15 @@ aggregate hash binding all **819 top-level knowledge-base JSON files**. Its
 zero-based JSON Pointer. `cornellReferences` includes exact existing reference
 objects and their relationship context, not newly authored source claims.
 
-Before signing anything, validate the input bindings:
+The historical bindings are stale. Validate the current disposition snapshot with:
 
 ```bash
 npx vitest run tests/citation-decay-518-review-packet.test.ts
 ```
 
-A mismatch means the packet is stale. Re-extract and review the changed inputs;
-do not copy a signature onto a new hash. The snapshot is evidence for this
-review, not a runtime input or an approval file. Copied `verified: true` fields
+A mismatch means the current snapshot is stale. Re-extract the changed inputs;
+do not copy a signature onto a new hash. The historical snapshot is evidence for
+the original preparation, not a runtime input or an approval file. Copied `verified: true` fields
 are historical source state, **not** verification performed for this packet.
 
 The unsigned bindings were refreshed after integrating current `main`. Its

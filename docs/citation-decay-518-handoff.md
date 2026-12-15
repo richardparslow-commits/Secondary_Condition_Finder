@@ -1,8 +1,26 @@
 # Citation decay #518 — local continuation and review handoff
 
-Date: 2026-10-11. Base revision: `b9ae48be` on `fix/citation-decay-518-digest-exemptions`.
-Status: **code repair complete locally; #518 remains open pending qualified-human decisions**.
-No commit, push, PR, workflow dispatch, deployment, enablement change, or issue mutation was performed.
+## Current disposition — 2026-12-15
+
+The register records three exemption approvals by Richard Parslow (Owner/Veteran)
+dated 2026-12-06. These are exemption decisions only, not citation verification,
+digest capture, publication, or a decision on the separate P0 policy worksheet.
+The [current disposition snapshot](citation-decay-518-dispositions-2026-12-15.json)
+binds the recorded entries and audit inputs; it is not an additional approval.
+
+The validator rejects the PubMed entry because its six hashes are not associated
+with individual sample URLs. The entire register therefore fails closed: zero
+active exemptions, zero pending matches, and 398 actionable undigested uses,
+including the four Cornell uses; drift coverage remains 0%. The 394 potential
+pattern matches are not active exemptions. Supply independently supported
+per-sample URL associations or remeasure; do not infer them from array order.
+The policy and Cornell worksheets remain unsigned. No new source checks or
+digests were recorded in preparing the snapshot.
+
+## Historical continuation — 2026-10-11
+
+Base revision: `b9ae48be` on `fix/citation-decay-518-digest-exemptions`.
+The following describes the earlier state and actions, not the current register.
 
 ## Where Cline stopped
 
@@ -37,7 +55,7 @@ from the issue, which made its all-zero decay metrics misleading.
   preserving the probe's exit status. Fixture execution tests exercise both the
   summary and tracking-issue command without contacting/mutating GitHub.
 
-## Current data posture — intentionally not green
+## Historical data posture — intentionally not green
 
 The three register entries carried from Cline remain
 `pending-qualified-human`; their measurements have **not** been independently
@@ -58,7 +76,7 @@ pin is a **denominator/policy change**, not retirement of 394 digests or improve
 coverage. Both audits deliberately fail until that policy is approved; raising
 the old ceiling or silently applying pending exemptions would hide the problem.
 
-## Qualified-human work required
+## Historical qualified-human work list
 
 Prepared review materials: [unsigned #518 review packet](citation-decay-518-review-packet.md)
 and [source-bound input snapshot](citation-decay-518-review-inputs.json). They contain

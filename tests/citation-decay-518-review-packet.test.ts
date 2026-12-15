@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import snapshot from "../docs/citation-decay-518-review-inputs.json";
+import currentSnapshot from "../docs/citation-decay-518-dispositions-2026-12-15.json";
 import { buildReport } from "../scripts/audit-citation-decay";
 import { findDigestExemption, loadDigestExemptions } from "../scripts/lib/citation-digest-exemptions";
 
@@ -20,6 +21,8 @@ const files = readdirSync("data/knowledge-base").filter(file => file.endsWith(".
   file, data: JSON.parse(readFileSync(`data/knowledge-base/${file}`, "utf8")) as Mapping,
 }));
 const loaded = loadDigestExemptions();
+// Inventory matching is not exemption validation or approval.
+const inventoryPatterns = loaded.entries.map((entry: { urlPattern: string }) => ({ entry, regex: new RegExp(entry.urlPattern) }));
 const rows = files.flatMap(({ file, data }) => (data.suggestions ?? []).flatMap((suggestion, i) =>
   (suggestion.sourceReferences ?? []).map((reference, j) => ({
     path: `data/knowledge-base/${file}`, jsonPointer: `/suggestions/${i}/sourceReferences/${j}`,
@@ -31,7 +34,7 @@ const rows = files.flatMap(({ file, data }) => (data.suggestions ?? []).flatMap(
 function matchInventory(id: string) {
   return rows.filter(row => {
     if (row.reference.verified !== true) return false;
-    const match = findDigestExemption(row.reference.sourceUrl, loaded.compiled);
+    const match = findDigestExemption(row.reference.sourceUrl, inventoryPatterns);
     return match && !match.mismatchedHost && match.entry.id === id;
   }).map(({ path, jsonPointer, primary, target, rank, draft, reference }) => ({
     path, jsonPointer, primary, target, rank, draft,
@@ -40,26 +43,28 @@ function matchInventory(id: string) {
   }));
 }
 
-describe("#518 unsigned qualified-human review packet", () => {
-  it("binds its audit/policy inputs and all top-level corpus bytes to the extracted snapshot", () => {
-    for (const input of snapshot.inputFiles) {
-      expect(sha256(readFileSync(input.path)), `Review input changed: ${input.path}; regenerate and re-review the packet`).toBe(input.sha256);
+describe("#518 historical packet and current dispositions", () => {
+  it("binds current audit/policy inputs and all top-level corpus bytes to the disposition snapshot", () => {
+    for (const input of currentSnapshot.inputFiles) {
+      expect(sha256(readFileSync(input.path)), `Review input changed: ${input.path}; regenerate the disposition snapshot`).toBe(input.sha256);
     }
     const corpusFiles = files.map(({ file }) => ({ path: `data/knowledge-base/${file}`, sha256: sha256(readFileSync(`data/knowledge-base/${file}`)) }));
-    expect(corpusFiles).toHaveLength(snapshot.corpusBinding.fileCount);
-    expect(sha256(JSON.stringify(corpusFiles))).toBe(snapshot.corpusBinding.sha256);
+    expect(corpusFiles).toHaveLength(currentSnapshot.corpusBinding.fileCount);
+    expect(sha256(JSON.stringify(corpusFiles))).toBe(currentSnapshot.corpusBinding.sha256);
   });
 
-  it("copies all three proposals and their full affected-use inventory exactly, without approvals", () => {
-    expect(loaded.problems).toEqual([]);
+  it("preserves the unsigned historical proposals and binds recorded dispositions and potential uses separately", () => {
     expect(snapshot.exemptions).toHaveLength(3);
-    expect(snapshot.exemptions.map(entry => entry.proposal)).toEqual(loaded.entries);
-    for (const entry of snapshot.exemptions) {
+    expect(currentSnapshot.exemptions).toEqual(loaded.entries);
+    expect(currentSnapshot.potentialReferenceUses).toEqual([392, 1, 1]);
+    for (const [index, entry] of snapshot.exemptions.entries()) {
       const inventory = matchInventory(entry.proposal.id);
-      expect(entry.affectedReferences).toEqual(inventory);
-      expect(entry.verifiedReferenceUses).toBe(inventory.length);
-      expect(entry.uniqueSourceUrls).toBe(new Set(inventory.map(row => row.sourceUrl)).size);
+      expect(currentSnapshot.inventories[index].affectedReferences).toEqual(inventory);
+      expect(currentSnapshot.inventories[index].uniqueSourceUrls).toBe(new Set(inventory.map(row => row.sourceUrl)).size);
+      expect(entry.verifiedReferenceUses).toBe(entry.affectedReferences.length);
       expect(entry.proposal.review).toMatchObject({ status: "pending-qualified-human", reviewer: null, reviewedOn: null });
+      expect(currentSnapshot.potentialReferenceUses[index]).toBe(inventory.length);
+      expect(currentSnapshot.exemptions[index].review).toMatchObject({ status: "approved", reviewedOn: "2026-12-06" });
       expect(packet).toContain(entry.proposal.id);
       expect(packet).toContain(entry.proposal.urlPattern);
       for (const url of entry.proposal.assessment.sampleUrls) expect(packet).toContain(url);
@@ -89,11 +94,12 @@ describe("#518 unsigned qualified-human review packet", () => {
     }
   });
 
-  it("reports the unchanged blocked baseline without implying any network probe or new verification", () => {
-    // The corrected E2 assessment is dated 2026-11-09; evaluate the baseline on
-    // the correction date so a future-dated assessment is not silently ignored.
-    const report = buildReport(files, new Map(), snapshot.correctedOn ?? snapshot.preparedOn, loaded);
-    expect(snapshot.baseline).toEqual({
+  it("reports the current fail-closed baseline without implying any network probe or new verification", () => {
+    const report = buildReport(files, new Map(), currentSnapshot.evaluatedOn, loaded);
+    expect(currentSnapshot.registerProblems).toEqual(loaded.problems);
+    expect(loaded.problems.join("\n")).toContain("one sample URL per sample");
+    expect(loaded.compiled).toEqual([]);
+    expect(currentSnapshot.baseline).toEqual({
       liveReferences: report.liveReferences, verifiedReferences: report.verifiedReferenceCount,
       verifiedWithDigest: report.verifiedWithDigestCount, approvedExemptReferences: report.verifiedDigestExemptCount,
       pendingExemptionReferences: report.verifiedDigestExemptionPendingCount,
@@ -102,9 +108,9 @@ describe("#518 unsigned qualified-human review packet", () => {
       contentDriftCoveragePercent: report.contentDriftCoveragePercent,
       offlineStructuralStatus: report.status, networkProbesPerformed: 0,
     });
+    expect(currentSnapshot.liveNetworkReassessmentPerformed).toBe(false);
     expect(snapshot.status).toBe("PREPARED_UNREVIEWED");
     expect(snapshot.qualifiedHumanDecisionsRecorded).toBe(false);
-    expect(snapshot.liveNetworkReassessmentPerformed).toBe(false);
     expect(report.status).toBe("FAIL");
     expect(report.verifiedDigestExemptCount).toBe(0);
   });

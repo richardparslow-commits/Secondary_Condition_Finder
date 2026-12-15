@@ -197,14 +197,30 @@ describe("combined measured-class and approval policies", () => {
   it("does not treat the shipped measured-class register as proposal approval", () => {
     const measured = loadDigestIneligibilityRegister().register;
     const pending = volatileEntry({ review: { status: "pending-qualified-human", reviewer: null, reviewedOn: null } });
-    const result = buildReport(corpus(exempt(2)), new Map(), TODAY, measured, register([pending]));
+    const result = buildReport(corpus(exempt(5)), new Map(), TODAY, measured, register([pending]));
 
-    expect(result.digestIneligibleWithoutDigestCount).toBe(2);
+    expect(result.digestIneligibleWithoutDigestCount).toBe(5);
     expect(result.verifiedDigestExemptCount).toBe(0);
-    expect(result.verifiedDigestExemptionPendingCount).toBe(2);
-    expect(result.verifiedUndigestedActionableCount).toBe(2);
+    expect(result.verifiedDigestExemptionPendingCount).toBe(5);
+    expect(result.verifiedUndigestedActionableCount).toBe(5);
     expect(result.status).toBe("FAIL");
     expect(result.structuralFlags.some((f: { reason: string }) => f.reason.includes("awaiting qualified-human approval"))).toBe(true);
+    expect(result.structuralFlags.some((f: { reason: string }) => f.reason.includes("lack a contentDigest or approved exemption"))).toBe(true);
+    expect(result.actionableUndigested.every((r: { pendingExemptionId: string }) => r.pendingExemptionId === "test-volatile")).toBe(true);
+  });
+
+  it("does not count a future approval as pending or active, then activates it on its review date", () => {
+    const approved = volatileEntry({ review: { status: "approved", reviewer: "Synthetic reviewer", reviewedOn: "2026-12-06" } });
+    const input = corpus(exempt(2));
+    const future = buildReport(input, new Map(), "2026-11-09", register([approved]));
+    const current = buildReport(input, new Map(), "2026-12-06", register([approved]));
+
+    expect(future.verifiedDigestExemptCount).toBe(0);
+    expect(future.verifiedDigestExemptionPendingCount).toBe(0);
+    expect(future.verifiedUndigestedActionableCount).toBe(2);
+    expect(current.verifiedDigestExemptCount).toBe(2);
+    expect(current.verifiedDigestExemptionPendingCount).toBe(0);
+    expect(current.verifiedUndigestedActionableCount).toBe(0);
   });
 
   it("does not let an approved proposal bypass a broken measured-class register", () => {
