@@ -481,6 +481,17 @@ describe("doc-example policy visibility", () => {
         "condition-catalog.md",
         "evidence-architecture-v2.md",
         "operations.md",
+        // The Step 4a regulatory asset inventory quotes one real
+        // `ratingSchedule` entry verbatim from
+        // data/conditions/auditory-and-special-senses.json to show that no
+        // diagnostic code is asserted. It is a wire sketch of an existing
+        // record, not a schema contract, so it stays on the structural tier:
+        // the fence must parse as strict JSON, and nothing deeper is claimed.
+        // A deep-validation tier would be wrong here — the document is an
+        // inventory of what exists today, and pinning its example to a Zod
+        // schema would couple a read-only audit to a contract Step 4 has not
+        // yet designed.
+        "phase1-step4a-regulatory-asset-inventory-draft.md",
       ].sort(),
     );
   });
