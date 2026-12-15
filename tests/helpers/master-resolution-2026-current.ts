@@ -97,8 +97,8 @@ export const assertMasterResolution2026CurrentState = () => {
   const files = fs.readdirSync(kbDir).filter((name) => name.endsWith(".json"));
   expect(files).toHaveLength(819);
   const mappings: Mapping[] = files.map((name) => JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping);
-  expect(mappings.filter((m) => m.draft === false)).toHaveLength(250);
-  expect(mappings.filter((m) => m.draft === true)).toHaveLength(569);
+  expect(mappings.filter((m) => m.draft === false)).toHaveLength(256);
+  expect(mappings.filter((m) => m.draft === true)).toHaveLength(563);
 
   for (const row of v.rows) {
     const mapping = load(row.primaryId);
@@ -279,8 +279,8 @@ export const assertMasterResolution2026CurrentState = () => {
     (m.suggestions ?? []).flatMap((s) => s.sourceReferences ?? []),
   );
   expect(refs).toHaveLength(1704);
-  expect(refs.filter((r) => r.verified === true)).toHaveLength(398);
-  expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
+  expect(refs.filter((r) => r.verified === true)).toHaveLength(422);
+  expect(refs.filter((r) => r.verified === false)).toHaveLength(1282);
   const clinical = refs.filter((r) => r.verificationScope === "clinical-evidence");
   expect(clinical).toHaveLength(1699);
   expect(clinical.filter((r) => Boolean(r.sourceUrl))).toHaveLength(1699);

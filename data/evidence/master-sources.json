@@ -17,10 +17,10 @@
   },
   "counts": {
     "liveSourceReferenceUses": 1704,
-    "activeSourceEntities": 360,
-    "pendingVerificationSourceEntities": 1128,
-    "activeClinicalSourceEntities": 359,
-    "pendingClinicalSourceEntities": 1128,
+    "activeSourceEntities": 379,
+    "pendingVerificationSourceEntities": 1109,
+    "activeClinicalSourceEntities": 378,
+    "pendingClinicalSourceEntities": 1109,
     "activeLegalAuthorityEntities": 1,
     "retiredOnlySourceEntities": 1,
     "supersededUnverifiedSourceEntities": 7,
@@ -16126,7 +16126,7 @@
     },
     {
       "sourceId": "pmid-42506930",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "42506930",
       "doi": "10.1177/10538135261462562",
@@ -16141,9 +16141,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-22"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -16156,12 +16156,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "45e1585edbad7e90f638d8f69814eaf486b89dbe2ea0941d2dbe5e77f0a1dda1"
-      ]
+        "ba1b0b1a1de103d11ea4904d0cc8f3755cc094a0b2ed501a1b02e8e308bf7ed9"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-30711712",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "30711712",
       "doi": "10.1016/j.arr.2019.01.013",
@@ -16176,9 +16184,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-22"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -16191,12 +16199,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "62626167a3f0a2879fc9287942e4b5b8c33f5d4a272d0ef5e7a01b3d2fa40d64"
-      ]
+        "af3706e9e2d44c8a820f1e3626fd217c9f8e9881c5c971ae7e05de05bdce3b66"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-30107864",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "30107864",
       "doi": "10.1017/S0033291718002003",
@@ -16211,9 +16227,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-22"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -16226,8 +16242,16 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "d33877001c6fa2459528338a058bc2ca6a7c96ffee7c79917a5ba94f560fea5a"
-      ]
+        "498cfcd5d377276e7d5df0c22cd826da64c8bc91f17d684102156c58c84196f6"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-8164827",
@@ -29521,7 +29545,7 @@
     },
     {
       "sourceId": "pmid-29222544",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "29222544",
       "doi": "10.1001/jamaoto.2017.2513",
@@ -29536,9 +29560,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -29551,12 +29575,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "d2a1b5da69176e59a82111deec717a44519ebc68e6c859158ae721a7e9e37c4e"
-      ]
+        "5aafe7019a650c6b41622896cf8558ff6c09b64161529e1d9f48a9ad464ad633"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-40103444",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "40103444",
       "doi": "10.1177/08919887251328880",
@@ -29571,9 +29603,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -29586,12 +29618,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "4b4836ea430ec3f0a275c68d012cc6d4e63496094defadcf5d6e01f7495e7987"
-      ]
+        "d579b0a8d2d2cf014cd6cb659414f68e290290e74975af010019c06e28855bfd"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-39752630",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "39752630",
       "doi": "10.1371/journal.pone.0298495",
@@ -29606,9 +29646,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -29621,12 +29661,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "5c9946b9b1f5ad73a9a6f4a20de37890e3a3cbd6ba8b923e9740fb1102566905"
-      ]
+        "1585537454cd425dae684a7f7116c052bc31a193bcc184c37db3bacea5469db0"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-41275674",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "41275674",
       "doi": "10.1016/j.jpsychores.2025.112449",
@@ -29641,9 +29689,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -29656,8 +29704,16 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "ad4472b9f36a0267eff136d7ca3da7dd7294f7464540a64f5d10df0b16fc4123"
-      ]
+        "83ed982eceac8a94da773dd4406adca9aca7cfa6fb80617a401a6a151d6cf29c"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-30586772",
@@ -31901,7 +31957,7 @@
     },
     {
       "sourceId": "pmid-28040524",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "28040524",
       "doi": "10.1016/j.ajo.2016.12.014",
@@ -31916,9 +31972,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -31931,12 +31987,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "ea18a959b885699c414096eb1a8b2cdd1fdf9abd3feb1d69e00b9b88d9b6bec0"
-      ]
+        "fdd62fcd7ce132a9922e34535f6b8cafa04c6702d4b68be6d60687b0cfe49fed"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-28380101",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "28380101",
       "doi": "10.5935/0004-2749.20170011",
@@ -31951,9 +32015,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-24"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -31966,8 +32030,16 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "fc03f9218d269d5e7e7e595cc52aea5b81aa46701c76f616e9cb60c5ef9522bb"
-      ]
+        "6228cc011d3a4f10250995271a75d1a033bbb4010648908e309f6d6bd400fa1c"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-23824220",
@@ -43647,7 +43719,7 @@
     },
     {
       "sourceId": "pmid-36163201",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "36163201",
       "doi": null,
@@ -43662,9 +43734,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-26"
+        "2026-12-14"
       ],
       "liveUsageCount": 2,
       "liveUses": [
@@ -43683,13 +43755,21 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "37d847210060c813d76a9a410712cca31f2e4b7170086cd02c824ceb1c048791",
-        "b199e2682b1dbde7e822b1d623bd3a89d45ad2ab39055e5ca87d68056f971e14"
-      ]
+        "1c8eb965d756e7420b5865ecceb184256fa1e548643da157be69627203e8e79e",
+        "893f3d259559d35038eec7b856667acf9e07cbde1d967687146765df3611391e"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-42638615",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "42638615",
       "doi": null,
@@ -43704,9 +43784,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-26"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -43719,12 +43799,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "13681756bf7c29e186e035752fad7afead80844811af15c4ac2a3d11de60fbed"
-      ]
+        "659793a8a55d0afed7695fb1e2b865c026839d7ed663cffdbdd8fd2301cf1216"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-42232879",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "42232879",
       "doi": null,
@@ -43739,9 +43827,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-26"
+        "2026-12-14"
       ],
       "liveUsageCount": 2,
       "liveUses": [
@@ -43760,13 +43848,21 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "2fb1b2e194840e9fec6ba572075f0a1a213cb666be28b9dbd829e44e6475a308",
-        "0dc717f62db1f45fea7427f7bafae372792b68f7bd1869804dc35f8524ead538"
-      ]
+        "1408d89adbed874e89953ad0b3d3f21135c8836ccab4f81fb74b2ba493648e18",
+        "7cb390eedf95bbbde7a4030591d83b213ce8bf8c6fd7bc0f814ec1aac56d8bb0"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-41203039",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "41203039",
       "doi": null,
@@ -43781,9 +43877,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-26"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -43796,8 +43892,16 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "3769ab57be5ae5ed7c423e3f6c59a8a25961d5f36990a01b03bc2ff7d883e10d"
-      ]
+        "e14d8ea0baf95c00ea83d7e43904dde3dc1dc9fd668b1adbc7dc284c758338a7"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-31455543",
@@ -53139,7 +53243,7 @@
     },
     {
       "sourceId": "pmid-24368239",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "24368239",
       "doi": "10.1188/14.ONF.57-65",
@@ -53154,9 +53258,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-27"
+        "2026-12-14"
       ],
       "liveUsageCount": 2,
       "liveUses": [
@@ -53175,13 +53279,21 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "232cfcf13ea65413a4e454f8feaa64a912dca79f359441e27d6b0b2c5b6a51fa",
-        "aa967c0810bbf3cdcd71a80a0dd105d0e04ef5c4c939c63a1956d84659d22c2f"
-      ]
+        "4f58a851dc10aea136b2a02143a7ce3ce0935dd910202b863cc70c98ee604d04",
+        "57a395ce2d5ea4c93ccaa500857adf4b8d15f7064933c8a88b5f02d034531b6c"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-26236032",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "26236032",
       "doi": "10.1016/j.ejon.2015.07.006",
@@ -53196,9 +53308,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-27"
+        "2026-12-14"
       ],
       "liveUsageCount": 2,
       "liveUses": [
@@ -53217,13 +53329,21 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "b32fd7ee88d21276e7d4b8f8437eaea2560357acc9c3b27cff6e95a585ae00a4",
-        "16fe99e1d03134d30ad6b0fd147a27daa7cf5ce86bd83c72b58bb4991570aff0"
-      ]
+        "9aaeee63cc78b647ad6ccc0e7c0a9f73611b0e1fffd079d26f918a9b11875155",
+        "f4806dd0e230cdbffb6cdbd8ff0fff76b2405cff05d575cb9ec519d7af9c076b"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-38959518",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "38959518",
       "doi": "10.1080/07347332.2024.2371344",
@@ -53238,9 +53358,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-27"
+        "2026-12-14"
       ],
       "liveUsageCount": 2,
       "liveUses": [
@@ -53259,9 +53379,17 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "cb58d02a53da9cf73059946d2588d3125d1e98204db190fc22a513e8661a4d3d",
-        "ddb475c07c386e8505dbfee529ea9367a39104331d1849799b749ec500391819"
-      ]
+        "222f134dfe851cfd63609d1614621901c1f0a2b43b389f39c27d40ba0bd92ab1",
+        "cf199243ac36f8b7cb6482619bd1720dd2f2afd2e2ecb98b729b18b2e3cffd97"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-41174859",
@@ -54133,7 +54261,7 @@
     },
     {
       "sourceId": "pmid-37834805",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "37834805",
       "doi": "10.3390/jcm12196161",
@@ -54148,9 +54276,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-29"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -54163,12 +54291,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "ff0faf22723b02033ba88d5afac8ba06ec89df41cac0d77416862f900afff0f7"
-      ]
+        "3d6f6a3046e37f9e04e9c288f4a522f6926886b3bba6aff2f521e331ea9a5896"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-26429686",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "26429686",
       "doi": "10.1192/bjp.bp.114.156323",
@@ -54183,9 +54319,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-29"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -54198,12 +54334,20 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "f3777d619458a796b59cdbdb875176641205fa70d61e4579f3aa07a0ba412d8a"
-      ]
+        "8fed6f3c7b9ba403ecc3401672f93d65cfe4abd94d8187c5fd81aef75903e90d"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-38915100",
-      "status": "pending-verification",
+      "status": "active",
       "kind": "clinical-evidence",
       "pmid": "38915100",
       "doi": "10.1186/s40337-024-01050-8",
@@ -54218,9 +54362,9 @@
       "verificationScopes": [
         "clinical-evidence"
       ],
-      "verified": false,
+      "verified": true,
       "sourceCheckedOnValues": [
-        "2026-09-29"
+        "2026-12-14"
       ],
       "liveUsageCount": 1,
       "liveUses": [
@@ -54233,8 +54377,16 @@
       ],
       "retiredUses": [],
       "rawReferenceHashes": [
-        "c515a66d42b65fd4515d1cd32c0efc12d82cff81c55795c257b3a2f4fd4d13dc"
-      ]
+        "d69e4c080c80ea739580d0cfd2dc7ed4fe25e9cdcbda02149c0719f58420197a"
+      ],
+      "verificationState": {
+        "qualifiedHumanCitationReviewRequired": false,
+        "qualifiedHumanCitationReviewDecision": "approve-as-implemented",
+        "automaticPromotionAuthorized": false,
+        "mappingApprovalDoesNotEqualCitationVerification": true,
+        "reviewedOn": "2026-12-14",
+        "ledger": "docs/citation-verification-batch-14-approved-ledger.json"
+      }
     },
     {
       "sourceId": "pmid-34708282",
@@ -55280,6 +55432,6 @@
       ]
     }
   ],
-  "lastUpdatedBy": "batch-D1-draft-authoring",
+  "lastUpdatedBy": "citation-verification-batch-14",
   "currentState": "D1-DRAFT-AUTHORED"
 }

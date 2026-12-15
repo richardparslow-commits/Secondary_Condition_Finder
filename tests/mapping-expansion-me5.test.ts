@@ -146,18 +146,18 @@ describe("Mapping Expansion Batch ME-5", () => {
       JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping,
     );
     expect(files).toHaveLength(819);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(250);
-    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(569);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(256);
+    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(563);
     expect(mappings.reduce((sum, mapping) => sum + mapping.suggestions.length, 0)).toBe(875);
-    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length === 1)).toHaveLength(176);
-    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length >= 2)).toHaveLength(74);
+    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length === 1)).toHaveLength(178);
+    expect(mappings.filter((mapping) => mapping.draft === false && mapping.suggestions.length >= 2)).toHaveLength(78);
 
     const refs = mappings.flatMap((mapping) =>
       mapping.suggestions.flatMap((suggestion) => suggestion.sourceReferences ?? []),
     );
 expect(refs).toHaveLength(1704);
-    expect(refs.filter((ref) => ref.verified === true)).toHaveLength(398);
-expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
+    expect(refs.filter((ref) => ref.verified === true)).toHaveLength(422);
+expect(refs.filter((r) => r.verified === false)).toHaveLength(1282);
   });
 
   it("passes citation and master-registry gates after ME-7 verification", { timeout: 30_000 }, () => {
@@ -176,10 +176,10 @@ expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
     };
     expect(citation).toMatchObject({
       references: 1704,
-      verified: 398,
+      verified: 422,
       retiredVerified: 6,
-      verifiedProvenance: 404,
-      unverified: 1306,
+      verifiedProvenance: 428,
+      unverified: 1282,
       reviewFindingCount: 0,
       hardFindingCount: 0,
     });
@@ -199,10 +199,10 @@ expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
     expect(master).toMatchObject({
       status: "PASS",
       relationships: 875,
-      verifiedLiveSourceUses: 398,
-      pendingVerificationLiveSourceUses: 1306,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
+      verifiedLiveSourceUses: 422,
+      pendingVerificationLiveSourceUses: 1282,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
     });
   });
 });

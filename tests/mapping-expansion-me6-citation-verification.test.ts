@@ -161,10 +161,10 @@ describe("Mapping Expansion Batch ME-6 Qualified-Human Citation Verification", (
     };
     expect(result).toMatchObject({
       references: 1704,
-      verified: 398,
+      verified: 422,
       retiredVerified: 6,
-      verifiedProvenance: 404,
-      unverified: 1306,
+      verifiedProvenance: 428,
+      unverified: 1282,
       reviewFindingCount: 0,
       hardFindingCount: 0,
     });
@@ -185,12 +185,12 @@ describe("Mapping Expansion Batch ME-6 Qualified-Human Citation Verification", (
     expect(result).toMatchObject({
       status: "PASS",
       relationships: 875,
-      verifiedLiveSourceUses: 398,
-      pendingVerificationLiveSourceUses: 1306,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
-      activeClinicalSourceEntities: 359,
-      pendingClinicalSourceEntities: 1128,
+      verifiedLiveSourceUses: 422,
+      pendingVerificationLiveSourceUses: 1282,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
+      activeClinicalSourceEntities: 378,
+      pendingClinicalSourceEntities: 1109,
     });
   });
 });

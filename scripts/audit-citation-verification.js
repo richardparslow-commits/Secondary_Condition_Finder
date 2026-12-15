@@ -205,10 +205,10 @@ const retirements = Array.isArray(retirementLedger.retirements) ? retirementLedg
 // because PubMed record pages are dynamic per fetch.
 const CITATION_DEBT_BASELINE = Object.freeze({
   references: 1709,
-  liveVerified: 398,
+  liveVerified: 422,
   retiredVerified: 0,
-  verifiedProvenance: 398,
-  unverified: 1311,
+  verifiedProvenance: 422,
+  unverified: 1282,
   reviewFindings: 0,
   liveClinicalEvidenceWithUrls: 1699,
   retiredClinicalEvidenceWithUrls: 0,

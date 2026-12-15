@@ -1,15 +1,7 @@
 {
   "id": "squamous-cell-carcinoma",
-  "draft": true,
-  "todo": [
-    "Author condition-specific secondary-condition suggestions using condition-specific clinical evidence before publication.",
-    "Review dermatologic, autoimmune, and treatment-related pathways only where applicable; do not infer medical causation from rating-schedule authority.",
-    "D1 research authoring, batch 87 (2026-09-27): two ASSOCIATION_ONLY draft mappings added at ranks 1-2 (depressive-disorder, anxiety-disorder) pending qualified-human citation verification under docs/citation-verification-sop.md; mapping approval is not citation verification. The two edges SHARE ONE EVIDENCE SET of three studies because the located non-melanoma psychosocial literature is three studies in total and all three measure anxiety and depression together in the same participants. They are NOT independent lines of evidence and are registered as one evidence set supporting two targets, which is why the anxiety edge is ranked second.",
-    "SCOPE RESOLUTION, APPLIED TO BOTH EDGES: this catalog identity is named the bare 'Squamous cell carcinoma' with no site qualifier and no alias, which on its face is an UMBRELLA. It is resolved to CUTANEOUS AND MUCO-CUTANEOUS squamous cell carcinoma on three pieces of recorded evidence, namely its catalog body system of Skin Conditions, its rating schedule citation of 38 CFR 4.118, which is the skin rating framework, and the seven already-registered explicit incoming edges from lichen-sclerosus, actinic-keratosis, bowen-s-disease, erythroplasia-of-queyrat, lichen-planus, median-rhomboid-glossitis and necrobiosis-lipoidica, every one of which is a dermatologic or mucocutaneous precursor. The commonest squamous cell carcinomas overall, in lung, cervix and oesophagus, are therefore NOT within this identity, and the catalog already carries respiratory-cancer, laryngeal-cancer, oral-cancer and esophageal-cancer as separate identities. Any individual claim MUST state the cutaneous or mucocutaneous site.",
-    "HISTOLOGY-MIX DISCLOSURE, APPLIED TO BOTH EDGES: all three anchors on both edges enrol MIXED BASAL AND SQUAMOUS CELL CARCINOMA patients and none separates the two histologies, so the psychological findings cannot be attributed to this identity specifically. This is stated on the face of each edge and not only in the reference notes.",
-    "RECURRENCE-FEAR MEASUREMENT GAP: the single most prevalent concern identified by the anchors is fear of tumour recurrence, which is measured by recurrence-specific instruments rather than by the Hospital Anxiety and Depression Scale, so the anxiety captured on these edges MAY UNDERSTATE recurrence-related anxiety specifically. No located anchor in this batch uses a recurrence-specific instrument.",
-    "TWO WITHHELD ROUTES, both recorded rather than forced. (1) burn-scar carcinoma as DIRECTION REVERSAL: the systematic review of skin cancer arising from burn scars reports a mean latency of 21.7 years from burn to cancer, with squamous cell carcinoma the commonest malignancy at 67.19 percent, so the causal arrow runs from the burn to this identity and an edge in this identity's own name direction would have asserted the reverse. (2) perineural invasion as MECHANISM-VOCABULARY MISMATCH: perineural invasion is TUMOUR SPREAD ALONG a nerve, not a neuropathy of that nerve, and the located evidence is strong on it, 19.1 percent recurrence against 5.6 percent without and p EQUALS 0.005, but no catalog identity represents it, and registering peripheral-neuropathy would have converted a prognostic feature into a nerve disease."
-  ],
+  "draft": false,
+  "todo": [],
   "suggestions": [
     {
       "conditionId": "depressive-disorder",
@@ -49,8 +41,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24368239/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "Oncol Nurs Forum. 2014;41(1):57-65. Cross-sectional study of 56 patients with basal and/or squamous cell carcinoma: the most prevalent concerns were recurrence worry and scar size and conspicuousness, and skin cancer-specific quality-of-life concerns significantly predicted anxious and depressive symptomology."
         },
         {
@@ -59,8 +51,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26236032/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "Eur J Oncol Nurs. 2016;20(2):150-155. Cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma using the Skin Cancer Index, HADS and Supportive Care Needs survey: more than half reported unmet needs, psychological needs were strongly associated with skin cancer-specific and general distress, and higher anxious and depressive symptoms related to greater needs across all domains."
         },
         {
@@ -69,8 +61,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38959518/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "J Psychosoc Oncol. 2025;43(2):173-188. Cross-sectional dyadic study of 54 couples facing non-melanoma skin cancer or melanoma: similar distress in patients and spouses, patients' depression predicting spouses' depression and spouses' anxiety predicting patients' anxiety, and personal resources acting as a distress buffer."
         }
       ]
@@ -113,8 +105,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24368239/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "Oncol Nurs Forum. 2014;41(1):57-65. Cross-sectional study of 56 patients with basal and/or squamous cell carcinoma: recurrence worry and scar conspicuousness the most prevalent concerns, and skin cancer-specific quality-of-life concerns significantly predicted anxious and depressive symptomology, with social concerns the strongest predictor."
         },
         {
@@ -123,8 +115,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26236032/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "Eur J Oncol Nurs. 2016;20(2):150-155. Cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma using the Skin Cancer Index, HADS and Supportive Care Needs survey: over half reported unmet needs, psychological needs were strongly associated with skin cancer-specific and general distress, and higher anxious and depressive symptom levels related to greater needs across all domains."
         },
         {
@@ -133,8 +125,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38959518/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-27",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "J Psychosoc Oncol. 2025;43(2):173-188. Cross-sectional dyadic study of 54 couples facing non-melanoma skin cancer or melanoma: similar distress in patients and spouses, spouses' anxiety predicting patients' anxiety and patients' depression predicting spouses' depression, spouses of melanoma patients more distressed than spouses of non-melanoma patients."
         }
       ]

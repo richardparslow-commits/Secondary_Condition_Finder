@@ -66,9 +66,9 @@ describe("ME-10 qualified-human citation verification", () => {
       mapping.suggestions.flatMap((suggestion) => suggestion.sourceReferences ?? []),
     );
     expect(refs).toHaveLength(1704);
-    expect(refs.filter((reference) => reference.verified === true)).toHaveLength(398);
-    expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
-    expect(sources.sources.filter((source) => source.status === "active")).toHaveLength(360);
-    expect(sources.sources.filter((source) => source.status === "pending-verification")).toHaveLength(1128);
+    expect(refs.filter((reference) => reference.verified === true)).toHaveLength(422);
+    expect(refs.filter((r) => r.verified === false)).toHaveLength(1282);
+    expect(sources.sources.filter((source) => source.status === "active")).toHaveLength(379);
+    expect(sources.sources.filter((source) => source.status === "pending-verification")).toHaveLength(1109);
   });
 });

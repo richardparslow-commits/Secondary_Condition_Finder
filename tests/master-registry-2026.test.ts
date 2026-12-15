@@ -89,10 +89,10 @@ describe("Master Relationship & Evidence Registry 2026", () => {
     expect(sources.baselineCommit).toBe("ea005e50ccbc30800dd46f3872f764f98e977c1f");
     expect(sources.counts).toEqual({
       liveSourceReferenceUses: 1704,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
-      activeClinicalSourceEntities: 359,
-      pendingClinicalSourceEntities: 1128,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
+      activeClinicalSourceEntities: 378,
+      pendingClinicalSourceEntities: 1109,
       activeLegalAuthorityEntities: 1,
       retiredOnlySourceEntities: 1,
       supersededUnverifiedSourceEntities: 7,
@@ -254,8 +254,8 @@ describe("Master Relationship & Evidence Registry 2026", () => {
   });
 
   it("keeps source lineage states distinct while retaining all active ME-3 sources", () => {
-      expect(sources.sources.filter((source) => source.status === "active")).toHaveLength(360);
-    expect(sources.sources.filter((source) => source.status === "pending-verification")).toHaveLength(1128);
+      expect(sources.sources.filter((source) => source.status === "active")).toHaveLength(379);
+    expect(sources.sources.filter((source) => source.status === "pending-verification")).toHaveLength(1109);
     expect(sources.sources.filter((source) => source.status === "superseded-unverified")).toHaveLength(7);
     expect(sources.sources.filter((source) => source.status === "bibliographic-correction-only")).toHaveLength(1);
     expect(sources.sources.filter((source) => source.status === "retired-only")).toHaveLength(1);
@@ -301,10 +301,10 @@ describe("Master Relationship & Evidence Registry 2026", () => {
       status: "PASS",
       relationships: 875,
       liveSourceReferenceUses: 1704,
-      verifiedLiveSourceUses: 398,
-      pendingVerificationLiveSourceUses: 1306,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
+      verifiedLiveSourceUses: 422,
+      pendingVerificationLiveSourceUses: 1282,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
     });
   });
 

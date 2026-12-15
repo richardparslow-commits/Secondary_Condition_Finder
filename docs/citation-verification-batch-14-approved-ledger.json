@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "batch": "citation-verification-batch-14",
+  "reviewedOn": "2026-12-14",
+  "authority": "docs/citation-verification-sop.md",
+  "qualifiedHumanApproval": {
+    "approved": true,
+    "decision": "approve-as-implemented",
+    "automaticPromotionAuthorized": false,
+    "mappingApprovalDoesNotEqualCitationVerification": true,
+    "publicationPromotionApproved": true,
+    "digestIneligibleClass": "pubmed-record-page"
+  },
+  "promotedPrimaries": [
+    "bulimia-nervosa",
+    "cerebrovascular-accident-stroke-residuals",
+    "hearing-loss",
+    "keratitis",
+    "squamous-cell-carcinoma",
+    "phantom-limb-pain"
+  ],
+  "verifiedEdges": [
+    { "primaryId": "bulimia-nervosa", "targetId": "dental-abrasion-erosion-abfraction", "pmids": ["37834805", "26429686", "38915100"] },
+    { "primaryId": "cerebrovascular-accident-stroke-residuals", "targetId": "depressive-disorder", "pmids": ["42506930", "30711712", "30107864"] },
+    { "primaryId": "hearing-loss", "targetId": "cognitive-disorder", "pmids": ["29222544", "40103444"] },
+    { "primaryId": "hearing-loss", "targetId": "depressive-disorder", "pmids": ["39752630", "41275674"] },
+    { "primaryId": "keratitis", "targetId": "corneal-scarring", "pmids": ["28040524", "28380101"] },
+    { "primaryId": "squamous-cell-carcinoma", "targetId": "depressive-disorder", "pmids": ["24368239", "26236032", "38959518"] },
+    { "primaryId": "squamous-cell-carcinoma", "targetId": "anxiety-disorder", "pmids": ["24368239", "26236032", "38959518"] },
+    { "primaryId": "phantom-limb-pain", "targetId": "depressive-disorder", "pmids": ["36163201", "42638615", "42232879"] },
+    { "primaryId": "phantom-limb-pain", "targetId": "anxiety-disorder", "pmids": ["36163201", "41203039", "42232879"] }
+  ],
+  "counts": {
+    "uniquePmidsVerified": 19,
+    "liveReferenceUsesVerified": 24,
+    "primariesPromoted": 6,
+    "publishedBefore": 250,
+    "publishedAfter": 256,
+    "liveVerifiedBefore": 398,
+    "liveVerifiedAfter": 422,
+    "liveUnverifiedBefore": 1306,
+    "liveUnverifiedAfter": 1282,
+    "activeSourceEntitiesBefore": 360,
+    "activeSourceEntitiesAfter": 379,
+    "pendingVerificationSourceEntitiesBefore": 1128,
+    "pendingVerificationSourceEntitiesAfter": 1109
+  }
+}

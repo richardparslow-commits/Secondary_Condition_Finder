@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedBy": "npm run coverage:ledger -- --write",
-  "generatedOn": "2026-12-14",
+  "generatedOn": "2026-12-15",
   "description": "How much of the condition catalog carries authored secondary-condition mappings. 'Mapped' means the knowledge-base file holds at least one authored suggestion, whether published or still draft; a file without suggestions is researched work not yet done.",
   "ratchet": {
     "note": "Floors. The test fails if coverage drops below these, so a change that removes authored work has to argue for itself in the diff instead of passing quietly.",
@@ -11,8 +11,8 @@
   "metrics": {
     "catalogIdentities": 819,
     "withAuthoredSuggestions": 574,
-    "publishedWithSuggestions": 250,
-    "draftWithSuggestions": 324,
+    "publishedWithSuggestions": 256,
+    "draftWithSuggestions": 318,
     "withoutSuggestions": 245,
     "suggestionEdges": 875,
     "catalogIdentitiesWithoutKnowledgeBaseFile": 0
@@ -22,8 +22,8 @@
       "bodySystem": "Auditory & Special Senses",
       "catalogIdentities": 62,
       "withAuthoredSuggestions": 46,
-      "published": 12,
-      "draft": 34,
+      "published": 14,
+      "draft": 32,
       "withoutSuggestions": 16
     },
     {
@@ -86,8 +86,8 @@
       "bodySystem": "Mental Disorders",
       "catalogIdentities": 47,
       "withAuthoredSuggestions": 37,
-      "published": 18,
-      "draft": 19,
+      "published": 19,
+      "draft": 18,
       "withoutSuggestions": 10
     },
     {
@@ -102,8 +102,8 @@
       "bodySystem": "Neurological",
       "catalogIdentities": 91,
       "withAuthoredSuggestions": 60,
-      "published": 28,
-      "draft": 32,
+      "published": 30,
+      "draft": 30,
       "withoutSuggestions": 31
     },
     {
@@ -126,8 +126,8 @@
       "bodySystem": "Skin Conditions",
       "catalogIdentities": 70,
       "withAuthoredSuggestions": 45,
-      "published": 15,
-      "draft": 30,
+      "published": 16,
+      "draft": 29,
       "withoutSuggestions": 25
     }
   ],

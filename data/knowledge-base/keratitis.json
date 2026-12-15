@@ -1,12 +1,7 @@
 {
   "id": "keratitis",
-  "draft": true,
-  "todo": [
-    "D1 draft-authoring batch 50 (2026-09-24): one ASSOCIATION_ONLY draft mapping pending qualified-human citation verification under docs/citation-verification-sop.md; mapping approval is not citation verification.",
-    "Classification guard: the authored edge asserts association only (etiologicalConsensus NOT_ESTABLISHED, vaNexusProbabilityAlignment NOT_ASSERTED, hypothesizedOnly:true, mechanismCategory INFECTIOUS_SPREAD). The located evidence is referral and surgical-case-series level - infectious keratitis eyes with graded corneal opacity and higher-order aberrations that correlate with visual acuity, and keratoplasty series performed for herpetic corneal scarring - so individual claims require organism and depth characterization with dates, slit-lamp and topographic documentation of the opacity, chronology, and exclusion of the competing causes listed on the edge.",
-    "Prior-closure guard: the master-resolution program closed the harvested keratitis-to-visual-impairment proposition (PMID 37802392) as FINAL-CLOSE-PROPOSITION-MISMATCH with no approved targets, and that proposition is NOT reasserted here - no visual-impairment, blindness, or night-blindness edge is authored. The authored target is the structural corneal-sequela identity (corneal-scarring), and the proposition is limited to the opacity itself rather than to functional loss.",
-    "Duplicate-scope guard: the corneal-scarring identity already receives the adenoviral-epidemic-keratoconjunctivitis subepithelial-infiltrate window from conjunctivitis and the cicatricial-autoimmune window from cicatricial pemphigoid; this batch adds the microbial and herpetic stromal route on keratitis-primary evidence (bacterial, fungal, Acanthamoeba, and herpes simplex) rather than restating the adenoviral infiltrate pathway, and no glaucoma, cataract, uveitis, or dry-eye edge is authored because those windows belong to their own primaries."
-  ],
+  "draft": false,
+  "todo": [],
   "governanceNotes": [
     "D1 batch 50 (2026-09-24): one bounded association edge authored - keratitis to corneal-scarring (rank 1) - classified ASSOCIATION_ONLY with etiologicalConsensus NOT_ESTABLISHED, vaNexusProbabilityAlignment NOT_ASSERTED, and hypothesizedOnly:true; mechanismCategory INFECTIOUS_SPREAD. The proposition rests on the Shimizu 2017 retrospective consecutive series of 63 eyes of 62 patients with corneal scarring due to Acanthamoeba keratitis (20 eyes), bacterial keratitis (35 eyes), and fungal keratitis (8 eyes) compared with 18 normal subjects, in which total-cornea higher-order aberrations within a 4-mm diameter were significantly larger in the keratitis eyes (Acanthamoeba 1.15 +/- 2.06 micrometre, bacterial 0.91 +/- 0.88, fungal 1.39 +/- 1.46) than in controls (0.09 +/- 0.01; all P < .001), an asymmetric topographic pattern was the commonest (30%, 51.4%, and 37.5% respectively), and visual acuity correlated significantly with anterior-surface (R = 0.764), posterior-surface (R = 0.745), and total-cornea (R = 0.669) aberrations (all P < .0001); it rests also on the Altay 2017 retrospective analysis of 55 eyes undergoing penetrating keratoplasty for corneal scarring caused by herpes simplex keratitis, in which 42 eyes had a quiescent herpetic scar and 13 had developed a descemetocele or perforation secondary to persistent epithelial defects, 34 eyes (61.8%) achieved a postoperative visual acuity of 0.6 logMAR or better, and three-year graft survival was 65.1% and 63.6% in the two groups. The opacity is thus documented both as measured optical degradation and as the operative indication.",
     "Counter-evidence and caveat screens recorded 2026-09-24: (i) severity and organism dependence - the located eyes come from referral and surgical populations selected for scarring, so no cohort quantifies the proportion of keratitis episodes that leave a permanent opacity and mild epithelial disease resolves without residual scarring; (ii) pathway specificity - the adenoviral subepithelial-infiltrate route belongs to the conjunctivitis window and is not restated, while the located keratitis evidence is bacterial, fungal, Acanthamoeba, and herpes simplex stromal disease; (iii) structural rather than functional framing - the Shimizu cohort quantifies opacity grading and higher-order aberrations, so the edge records a structural and optical sequela and deliberately does not make the closed visual-impairment claim; (iv) treatment modification - the keratoplasty series measures outcomes after surgery, so the scarring is characterised as an indication rather than as an unmodified natural-history end point.",
@@ -52,8 +47,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28040524/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 28040524; corneal scarring in 63 eyes after Acanthamoeba, bacterial, and fungal keratitis with higher-order aberrations correlating with visual acuity"
         },
         {
@@ -62,8 +57,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28380101/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 28380101; penetrating keratoplasty for corneal scarring due to herpes simplex keratitis in 55 eyes"
         }
       ]

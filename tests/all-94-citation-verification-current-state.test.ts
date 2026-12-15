@@ -42,17 +42,17 @@ describe("all-94 citation verification current state", () => {
     });
     expect(sources.counts).toMatchObject({
       liveSourceReferenceUses: 1704,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
-      activeClinicalSourceEntities: 359,
-      pendingClinicalSourceEntities: 1128,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
+      activeClinicalSourceEntities: 378,
+      pendingClinicalSourceEntities: 1109,
       totalSourceEntitiesIncludingLineage: 1497,
     });
     expect(references).toHaveLength(1704);
-    expect(references.filter((reference) => reference.verified === true)).toHaveLength(398);
-    expect(references.filter((reference) => reference.verified !== true)).toHaveLength(1306);
+    expect(references.filter((reference) => reference.verified === true)).toHaveLength(422);
+    expect(references.filter((reference) => reference.verified !== true)).toHaveLength(1282);
     expect(mappings).toHaveLength(819);
-    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(250);
-    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(569);
+    expect(mappings.filter((mapping) => mapping.draft === false)).toHaveLength(256);
+    expect(mappings.filter((mapping) => mapping.draft === true)).toHaveLength(563);
   });
 });

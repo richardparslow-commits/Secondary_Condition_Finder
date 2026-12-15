@@ -1,11 +1,7 @@
 {
   "id": "hearing-loss",
-  "draft": true,
-  "todo": [
-    "D1 draft-authoring batch 43 (2026-09-24): two ASSOCIATION_ONLY draft mappings pending qualified-human citation verification under docs/citation-verification-sop.md; mapping approval is not citation verification.",
-    "Classification guard: both edges assert association only (etiologicalConsensus NOT_ESTABLISHED, hypothesizedOnly:true) - they record that audiometrically documented hearing loss co-occurs with cognitive impairment/dementia and with depression far more often than expected in pooled observational cohorts, not that hearing loss caused either outcome in any individual; a shared aging, cerebrovascular, and neurodegenerative substrate is a sufficient common cause of both sides, the located moderator and mediator analyses leave the mediating route unresolved, and no randomized evidence shows that hearing intervention prevents incident cognitive decline or incident depressive disorder; individual claims require audiometric documentation of the hearing loss (type, laterality, severity, date), a separately documented target diagnosis with later chronology, competing-cause review, and - for cognitive claims - exclusion of primary neurodegenerative disease.",
-    "Duplicate-scope guard: noise-induced-hearing-loss and conductive-hearing-loss are separate catalog identities owning the noise-exposure and middle-ear-mechanism windows, and conductive-hearing-loss already holds the hearing-deficit-to-tinnitus edge from this family; ototoxic-medication pathways run from the medication and oncologic-exposure side INTO hearing loss (this identity already receives otitis-media, meningitis, granulomatosis-with-polyangiitis, and acoustic-neuroma edges, and the head-and-neck-cancers scope note previews platinum and radiation ototoxicity as a class-level incoming target), so no ototoxic edge is authored from this side and the direction-inversion guard applies."
-  ],
+  "draft": false,
+  "todo": [],
   "governanceNotes": [
     "D1 batch 43 (2026-09-24): two bounded association edges authored - hearing-loss to cognitive-disorder (rank 1) and hearing-loss to depressive-disorder (rank 2), both ASSOCIATION_ONLY with etiologicalConsensus NOT_ESTABLISHED, vaNexusProbabilityAlignment NOT_ASSERTED, and hypothesizedOnly:true. The cognitive edge rests on the Loughrey 2018 systematic review and meta-analysis of prospective cohort studies documenting pooled associations between age-related hearing loss and cognitive impairment and dementia, paired with the Zhang 2025 systematic review and meta-analysis of moderators and mediators documenting that the association persists across analyzed moderators while the mediating pathway remains unresolved - the association-robust-but-mechanism-unresolved anchor; the depression edge rests on the Li F 2025 systematic review and meta-analysis of age-related hearing loss and depression, a pooled observational association without directional or interventional resolution - the pooled-prevalence anchor - paired with the Li J 2026 systematic review and meta-analysis of 19 studies documenting that social activity mediates and moderates part of the hearing-loss and mental-health relationship across depressive-symptom and cognitive outcomes - the social-mediation anchor. Neither edge is raised to causation: no randomized trial shows that hearing intervention prevents incident cognitive decline or incident depressive disorder, the pooled designs cannot orient the arrow in either window (depression and cognitive impairment may precede, accompany, or follow hearing loss), and a shared aging, cerebrovascular, and neurodegenerative substrate can independently produce both sides (shared-driver guard), so no probability estimate is asserted.",
     "Negative screens recorded 2026-09-24: (i) no tinnitus edge - conductive-hearing-loss already owns the hearing-deficit-to-tinnitus window (recorded sibling edge with three source references) and cochlear damage commonly produces hearing loss and tinnitus in parallel from one lesion (duplicate-scope and shared-driver guards); reopen only with directional evidence separating hearing-loss-primary from tinnitus-primary attribution; (ii) no vestibular-disorder, vertigo, or menieres-disease edge - no condition-specific directional evidence was located, and combined cochleo-vestibular presentations are typically one shared end-organ process rather than one identity causing the other (shared-driver guard); (iii) no ototoxic or medication edge - ototoxicity is authored from the medication or oncologic-exposure side (this identity is the target of that window per the head-and-neck-cancers scope preview and the otitis-media and acoustic-neuroma competing-cause notes), so an ototoxic edge from hearing loss would invert direction (direction-inversion guard); (iv) no social-isolation, falls, or cognitive-fatigue edge - no catalog identity exists for social isolation or falls (wrong-target guard) and no condition-specific direction evidence was located for the remaining windows (zero-record guard); (v) no acoustic-neuroma, meningitis, otitis-media, or granulomatosis-with-polyangiitis edge from this side - those are incoming primaries whose own windows hold the direction of evidence (duplicate-scope and direction guards); (vi) duplicate-scope note: this batch adds hearing loss's first outgoing edges while noise-induced-hearing-loss and conductive-hearing-loss keep their own unbacklogged windows."
@@ -50,8 +46,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/29222544/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 29222544; meta-analysis of prospective cohorts, age-related hearing loss vs cognitive impairment and dementia"
         },
         {
@@ -60,8 +56,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/40103444/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 40103444; moderator and mediator meta-analysis, unresolved mediation pathway"
         }
       ]
@@ -105,8 +101,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/39752630/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 39752630; systematic review and meta-analysis, age-related hearing loss vs depression"
         },
         {
@@ -115,8 +111,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41275674/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-24",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "PMID 41275674; 19 studies, social activity mediates and moderates hearing-loss and mental-health outcomes"
         }
       ]

@@ -60,7 +60,7 @@
 <body>
 <header class="page">
   <h1>Qualified-Human Citation Verification Dashboard</h1>
-  <p>Reviewer-ready batches, oldest source-check first. 1306 pending reference rows across 1132 distinct sources in 55 batches.</p>
+  <p>Reviewer-ready batches, oldest source-check first. 1282 pending reference rows across 1113 distinct sources in 53 batches.</p>
   <p>data/knowledge-base published and draft-quarantined mappings — generated, not transcribed. Regenerate with <code>npm run citations:dashboard</code>.</p>
 </header>
 <main>
@@ -99,8 +99,8 @@
   Extraction rule: every sourceReference whose verified is not true — identical to scripts/report-citation-verification-queue.js --include-drafts.
   Cohort order is the recorded <code>sourceCheckedOn</code> date of each row (oldest first), which tracks
   the authoring wave that entered the row. Batch 25-row cap is soft: an edge's
-  rows are never split across batches. Shared sources (152 of
-  1132 carry more than one pending use) need one open of the source per use —
+  rows are never split across batches. Shared sources (147 of
+  1113 carry more than one pending use) need one open of the source per use —
   the proposition differs per row even when the source repeats.
 </footer>
 
@@ -111,10 +111,10 @@
   "extractionRule": "every sourceReference whose verified is not true — identical to scripts/report-citation-verification-queue.js --include-drafts",
   "qualificationRule": "Only a qualified human reviewer may change repository source records to verified:true.",
   "batchSizeCap": 25,
-  "pendingRows": 1306,
-  "distinctSources": 1132,
-  "sharedSources": 152,
-  "batches": 55,
+  "pendingRows": 1282,
+  "distinctSources": 1113,
+  "sharedSources": 147,
+  "batches": 53,
   "cohorts": [
    "2026-09-22",
    "2026-09-23",
@@ -126,9 +126,9 @@
    "2026-09-29",
    "2026-10-04"
   ],
-  "draftQuarantinedRows": 1306,
+  "draftQuarantinedRows": 1282,
   "publishedRows": 0,
-  "clinicalEvidenceRows": 1306,
+  "clinicalEvidenceRows": 1282,
   "legalFrameworkRows": 0
  },
  "batches": [
@@ -1556,57 +1556,6 @@
      "totalUses": 1
     },
     {
-     "rowId": "cerebrovascular-accident-stroke-residuals::depressive-disorder::30711712",
-     "mappingId": "cerebrovascular-accident-stroke-residuals",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Meta-analytic and pooled cohort data establish post-stroke depression as a high-prevalence, prognostically consequential comorbidity of stroke populations: 25-50 percent prevalence in recent pooled cohorts (Liu 2026, seven cohorts n=10,643), pooled all-cause mortality hazard of 1.59 with PSD in 15 cohorts of 250,294 participants (Cai 2019), and inflammatory and metabolic markers (Hs-CRP SMD 0.16, homocysteine SMD 0.14, acute hyperglycemia) elevated in PSD patients across pooled prospective studies (Jaiswal 2023, Wang 2022).",
-     "boundary": "Neither causation nor aggravation is established at the mapping level: the primary is the residuals identity while the quantitative literature defines incidence within stroke populations generally, pre-stroke depression raises the odds of post-stroke depression roughly threefold (pooled OR 3.0) and is a documented dominant confounder, lesion location predicts depression inconsistently across studies, and disability, medication, and psychosocial-loss pathways are each independently sufficient, so no directional claim is made here.",
-     "citation": "Cai W, Mueller C, Li YJ, Shen WD, Stewart R. Post stroke depression and risk of stroke recurrence and mortality: a systematic review and meta-analysis. Ageing Res Rev. 2019;50:102-109. PMID 30711712. doi:10.1016/j.arr.2019.01.013.",
-     "pmid": "30711712",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/30711712/",
-     "sourceCheckedOn": "2026-09-22",
-     "sourceLocator": "PMID 30711712; results and conclusion",
-     "note": "Meta-analysis of 15 prospective cohorts (250,294 participants) reporting pooled all-cause mortality hazard of 1.59 (95% CI 1.30-1.96) with post-stroke depression; documents the prognostic weight of the comorbidity at population scale, at observational strength.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "cerebrovascular-accident-stroke-residuals::depressive-disorder::42506930",
-     "mappingId": "cerebrovascular-accident-stroke-residuals",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Meta-analytic and pooled cohort data establish post-stroke depression as a high-prevalence, prognostically consequential comorbidity of stroke populations: 25-50 percent prevalence in recent pooled cohorts (Liu 2026, seven cohorts n=10,643), pooled all-cause mortality hazard of 1.59 with PSD in 15 cohorts of 250,294 participants (Cai 2019), and inflammatory and metabolic markers (Hs-CRP SMD 0.16, homocysteine SMD 0.14, acute hyperglycemia) elevated in PSD patients across pooled prospective studies (Jaiswal 2023, Wang 2022).",
-     "boundary": "Neither causation nor aggravation is established at the mapping level: the primary is the residuals identity while the quantitative literature defines incidence within stroke populations generally, pre-stroke depression raises the odds of post-stroke depression roughly threefold (pooled OR 3.0) and is a documented dominant confounder, lesion location predicts depression inconsistently across studies, and disability, medication, and psychosocial-loss pathways are each independently sufficient, so no directional claim is made here.",
-     "citation": "Liu L, Zhang G, He Y, Zhang H. Post-stroke depression and its impact on mortality and functional outcomes: a systematic review and meta-analysis. NeuroRehabilitation. 2026;59(1):48-62. PMID 42506930. doi:10.1177/10538135261462562.",
-     "pmid": "42506930",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/42506930/",
-     "sourceCheckedOn": "2026-09-22",
-     "sourceLocator": "PMID 42506930; background, results, conclusions",
-     "note": "Pooled cohort analysis (seven cohorts, n=10,643) reporting 25-50 percent post-stroke depression prevalence with 3.5-fold disability odds independent of stroke severity; establishes population-level comorbidity burden without attributing depression causally to residual deficit.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "cerebrovascular-accident-stroke-residuals::depressive-disorder::30107864",
-     "mappingId": "cerebrovascular-accident-stroke-residuals",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Meta-analytic and pooled cohort data establish post-stroke depression as a high-prevalence, prognostically consequential comorbidity of stroke populations: 25-50 percent prevalence in recent pooled cohorts (Liu 2026, seven cohorts n=10,643), pooled all-cause mortality hazard of 1.59 with PSD in 15 cohorts of 250,294 participants (Cai 2019), and inflammatory and metabolic markers (Hs-CRP SMD 0.16, homocysteine SMD 0.14, acute hyperglycemia) elevated in PSD patients across pooled prospective studies (Jaiswal 2023, Wang 2022).",
-     "boundary": "Neither causation nor aggravation is established at the mapping level: the primary is the residuals identity while the quantitative literature defines incidence within stroke populations generally, pre-stroke depression raises the odds of post-stroke depression roughly threefold (pooled OR 3.0) and is a documented dominant confounder, lesion location predicts depression inconsistently across studies, and disability, medication, and psychosocial-loss pathways are each independently sufficient, so no directional claim is made here.",
-     "citation": "Taylor-Rowan M, Momoh O, Ayerbe L, Evans JJ, Stott DJ, Quinn TJ. Prevalence of pre-stroke depression and its association with post-stroke depression: a systematic review and meta-analysis. Psychol Med. 2019;49(4):685-696. PMID 30107864. doi:10.1017/S0033291718002003.",
-     "pmid": "30107864",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/30107864/",
-     "sourceCheckedOn": "2026-09-22",
-     "sourceLocator": "PMID 30107864; results and conclusions",
-     "note": "Meta-analysis (29 studies, n=164,993) reporting pre-stroke depression prevalence of 11.6 percent and a pooled odds ratio of 3.0 (95% CI 2.3-4.0) for post-stroke depression; deliberately entered as the documented competing-evidence anchor for the confounder recorded in the causation boundary.",
-     "totalUses": 1
-    },
-    {
      "rowId": "cervical-strain::post-traumatic-headache::22419306",
      "mappingId": "cervical-strain",
      "conditionId": "post-traumatic-headache",
@@ -1809,16 +1758,7 @@
      "sourceLocator": "PMID 25732447; results",
      "note": "Large case-based radiologic-pathologic review documenting lung disease patterns attributable to chronic aspiration, including fibrotic evolution on serial imaging; case-series class supporting the pathway without incidence data.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-04",
-   "number": 4,
-   "cohortFrom": "2026-09-22",
-   "cohortTo": "2026-09-22",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "choroiditis::retinal-detachment::28506603",
      "mappingId": "choroiditis",
@@ -1869,7 +1809,16 @@
      "sourceLocator": "PMID 28579215; abstract definition",
      "note": "VKH review defining the disease as severe bilateral granulomatous panuveitis associated with serous retinal detachments; supports the co-occurrence at syndrome-definition level rather than as an independently caused outcome.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-04",
+   "number": 4,
+   "cohortFrom": "2026-09-22",
+   "cohortTo": "2026-09-22",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "chronic-intestinal-pseudo-obstruction::malnutrition-residuals::25023191",
      "mappingId": "chronic-intestinal-pseudo-obstruction",
@@ -2226,16 +2175,7 @@
      "sourceLocator": "PMID 20301581; management and surveillance sections",
      "note": "GeneReviews entry documenting timely treatment of otitis media due to eustachian-tube dysfunction to prevent secondary hearing loss as standard cleft management, with otolaryngologic surveillance mandated into adolescence; establishes the complication relationship at guideline level.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-05",
-   "number": 5,
-   "cohortFrom": "2026-09-22",
-   "cohortTo": "2026-09-22",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "cluster-headache::depressive-disorder::41335330",
      "mappingId": "cluster-headache",
@@ -2286,7 +2226,16 @@
      "sourceLocator": "PMID 23296640; abstract",
      "note": "Review discussing depression, anxiety, bipolar disorder, aggression, and suicide in cluster headache with explicit attention to confounding variables; supports the comorbidity framing without directional claims.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-05",
+   "number": 5,
+   "cohortFrom": "2026-09-22",
+   "cohortTo": "2026-09-22",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "coccydynia::depressive-disorder::33085286",
      "mappingId": "coccydynia",
@@ -2643,16 +2592,7 @@
      "sourceLocator": "PMID 15150652; abstract",
      "note": "Reference review recording that atopic dermatitis patients tend to develop viral infections, with eczema herpeticum the most feared complication; corroborates the infection-predisposition framing in eczematous skin.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-06",
-   "number": 6,
-   "cohortFrom": "2026-09-22",
-   "cohortTo": "2026-09-22",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "conus-medullaris-syndrome::fecal-incontinence::31627870",
      "mappingId": "conus-medullaris-syndrome",
@@ -2703,7 +2643,16 @@
      "sourceLocator": "PMID 15902947; abstract",
      "note": "Case study of L1 burst fracture producing conus medullaris injury with bowel and bladder dysfunction; the direct bowel-outcome documentation in the batch.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-06",
+   "number": 6,
+   "cohortFrom": "2026-09-22",
+   "cohortTo": "2026-09-22",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "conus-medullaris-syndrome::urinary-incontinence::31627870",
      "mappingId": "conus-medullaris-syndrome",
@@ -3060,16 +3009,7 @@
      "sourceLocator": "PMID 38272437; results and conclusions",
      "note": "Meta-analysis of 26 studies: extraction risk RR 8.1 without cuspal coverage in vital cracked teeth and 11.3-fold without crowns after root canal treatment; the treatment-stratified risk anchor.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-07",
-   "number": 7,
-   "cohortFrom": "2026-09-22",
-   "cohortTo": "2026-09-22",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "cryptogenic-organizing-pneumonia::pulmonary-fibrosis::8004328",
      "mappingId": "cryptogenic-organizing-pneumonia",
@@ -3120,7 +3060,16 @@
      "sourceLocator": "PMID 9310948; matched case-control pathology findings",
      "note": "Matched case-control: background scarring in 89% of progressive COP versus 10% of steroid-responsive cases, with the underlying-UIP confound stated by the authors; the central pathologic-predictor anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-07",
+   "number": 7,
+   "cohortFrom": "2026-09-22",
+   "cohortTo": "2026-09-22",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "cyclic-vomiting-syndrome::depressive-disorder::36791365",
      "mappingId": "cyclic-vomiting-syndrome",
@@ -3477,16 +3426,7 @@
      "sourceLocator": "PMID 21928031; conclusion (hydrocephalus control determines outcome)",
      "note": "Definitive review dedicated to the hydrocephalus-DWM relationship: therapeutic control of hydrocephalus (single shunting of ventricle or cyst, or endoscopic third ventriculostomy) is effective, and prognosis and intellectual outcome depend on associated malformations and the adequate control of hydrocephalus.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-08",
-   "number": 8,
-   "cohortFrom": "2026-09-22",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "de-quervain-s-tenosynovitis::carpal-tunnel-syndrome::35762992",
      "mappingId": "de-quervain-s-tenosynovitis",
@@ -3537,7 +3477,16 @@
      "sourceLocator": "PMID 34632917; results (9.9% co-occurrence above baseline) and conclusion",
      "note": "Cohort of 310 patients/356 hands evaluated for idiopathic CTS: de Quervain's tenosynovitis was present in 9.9% of CTS hands (29 cases), a prevalence the authors report as higher than the normal population baseline; ultrasound-confirmed DQT with electrodiagnostic CTS.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-08",
+   "number": 8,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 19
+  },
+  {
+   "rows": [
     {
      "rowId": "decubitus-ulcers::osteomyelitis::37590857",
      "mappingId": "decubitus-ulcers",
@@ -3894,16 +3843,7 @@
      "sourceLocator": "PMID 33675326; sleep-disturbance prevalence and HADS mediation analysis",
      "note": "US population-based cross-sectional survey (n=2,893): 40.7% of adults meeting UK criteria for AD reported 1+ nights of sleep disturbance in the past week; more severe sleep disturbance was associated with higher HADS anxiety/depression scores, and sleep-disturbance severity mediated the AD-to-anxiety/depression associations.",
      "totalUses": 3
-    }
-   ],
-   "id": "batch-09",
-   "number": 9,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 22
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "dermatitis::impetigo::29219814",
      "mappingId": "dermatitis",
@@ -3954,7 +3894,16 @@
      "sourceLocator": "PMID 14524401; pruritus treatment preventing scratch-induced impetigo",
      "note": "Primary-care review: effective treatment of pruritus prevents scratch-induced complications such as lichen simplex chronicus and impetigo, linking chronic itch-scratch cycles to bacterial skin infection.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-09",
+   "number": 9,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 20
+  },
+  {
+   "rows": [
     {
      "rowId": "dermatitis::insomnia::33321263",
      "mappingId": "dermatitis",
@@ -4311,16 +4260,7 @@
      "sourceLocator": "PMID 18684853; REM-dominant SDB quantification in hemidiaphragm paralysis",
      "note": "Instrumented PSG cohort (n=11 hemidiaphragm paralysis/severe weakness vs 11 matched controls): respiratory disturbance index 8.1 events/h in NREM and 26.0 events/h in REM sleep versus 0.4 and 0.7 in controls; diaphragm EMG drive doubled and increased further in REM; unilateral diaphragm dysfunction puts patients at risk of REM sleep-disordered breathing.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-10",
-   "number": 10,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "diffuse-axonal-injury::cognitive-disorder::28847474",
      "mappingId": "diffuse-axonal-injury",
@@ -4371,7 +4311,16 @@
      "sourceLocator": "PMID 26583181; connectivity-disruption mechanism and 40-50% admission share",
      "note": "DAI review chapter: widespread axonal damage produces deficits in cerebral connectivity that may or may not recover; DAI is a component of injury in 40%-50% of TBI hospital admissions, commonly affecting brainstem, parasagittal white matter, and corpus callosum, and is increasingly recognized as an important cause of long-term disability.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-10",
+   "number": 10,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "diffuse-esophageal-spasm::gerd::29888236",
      "mappingId": "diffuse-esophageal-spasm",
@@ -4745,16 +4694,7 @@
      "sourceLocator": "PMID 30859045; same-hand co-occurrence and multivariate result",
      "note": "Retrospective cohort (n=238): 43 patients carried both diagnoses in the same hand; trigger finger significantly associated with Dupuytren's in the multivariate model; bidirectionality explicitly concluded; diabetes not significant.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-11",
-   "number": 11,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 25
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "dwarfism::sleep-apnea::20301650",
      "mappingId": "dwarfism",
@@ -4805,7 +4745,16 @@
      "sourceLocator": "PMID 28239978; 59% PSG-confirmed OSA prevalence",
      "note": "Retrospective PSG review (n=43 consecutive children, national reference center): 59% had obstructive sleep apnea; improvement after adeno-tonsillectomy.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-11",
+   "number": 11,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 25
+  },
+  {
+   "rows": [
     {
      "rowId": "dwarfism::spinal-stenosis::20301650",
      "mappingId": "dwarfism",
@@ -5162,16 +5111,7 @@
      "sourceLocator": "PMID 35432356; NAEB versus eosinophilic-asthma progenitor comparison",
      "note": "Case-control flow-cytometry study (NAEB n=15, eosinophilic asthma n=15, controls n=14): NAEB airway eosinophil-progenitor levels comparable to eosinophilic asthma - the shared-biology mechanistic anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-12",
-   "number": 12,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "eosinophilic-gastroenteritis::anemia::16707973",
      "mappingId": "eosinophilic-gastroenteritis",
@@ -5222,7 +5162,16 @@
      "sourceLocator": "PMID 29212311; 64/2,469 prevalence and outcome findings",
      "note": "Prospective 2,469-patient colonoscopy cohort with 64 EGE cases: prevalence, extent of disease, and severity outcomes - the population-context anchor in a rare-disease literature dominated by case reports.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-12",
+   "number": 12,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "eosinophilic-gastroenteritis::malnutrition-residuals::16707973",
      "mappingId": "eosinophilic-gastroenteritis",
@@ -5579,16 +5528,7 @@
      "sourceLocator": "PMID 27926760; nerve fiber pathology in erythromelalgia",
      "note": "Mayo Clinic 52-patient cohort documenting small-fiber structural pathology in erythromelalgia - the structural-basis anchor for the chronic neuropathic-pain alignment.",
      "totalUses": 4
-    }
-   ],
-   "id": "batch-13",
-   "number": 13,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "erythromelalgia::insomnia::37364616",
      "mappingId": "erythromelalgia",
@@ -5639,7 +5579,16 @@
      "sourceLocator": "PMID 24673364; 37% insomnia comorbidity in painful SFN",
      "note": "Burden survey of 100 painful idiopathic SFN patients: sleep disturbance/insomnia the most common comorbidity (37.0%), sleep index 45.1/100 worsening with pain severity (p \u003c 0.002) - the comorbidity quantification anchor, applied with the population-scope guard.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-13",
+   "number": 13,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 19
+  },
+  {
+   "rows": [
     {
      "rowId": "erythromelalgia::unexplained-chronic-pain::37364616",
      "mappingId": "erythromelalgia",
@@ -6013,16 +5962,7 @@
      "sourceLocator": "PMID 40064304; proptosis among EK causes and progression spectrum",
      "note": "Comprehensive review: exposure keratopathy results from eyelid insufficiency or blinking dysfunction with ocular globe protrusion named among the causes, progressing from superficial punctate keratitis to epithelial defects, stromal melting, and vision loss when untreated - the proptosis-to-EK mechanism anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-14",
-   "number": 14,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 18
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "exploding-head-syndrome::insomnia::32282101",
      "mappingId": "exploding-head-syndrome",
@@ -6073,7 +6013,16 @@
      "sourceLocator": "PMID 24703829; EHS review and etiological theories",
      "note": "Comprehensive review: EHS characterized by abrupt loud noises at sleep-wake transitions with fear and distress, five etiological theories none of which is dominant - the disorder-identity and mechanism-uncertainty anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-14",
+   "number": 14,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 20
+  },
+  {
+   "rows": [
     {
      "rowId": "factitious-disorder::scars::8234114",
      "mappingId": "factitious-disorder",
@@ -6430,16 +6379,7 @@
      "sourceLocator": "PMID 12445989; incidental FHCS across infertility laparoscopies",
      "note": "Prospective 320-woman laparoscopy study including a 60-patient infertility-workup group with incidental FHCS detection - the infertility-workup co-occurrence anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-15",
-   "number": 15,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "flatfoot::osteoarthritis::40693861",
      "mappingId": "flatfoot",
@@ -6490,7 +6430,16 @@
      "sourceLocator": "PMID 35846950; flatfoot severity with knee OA symptom correlation",
      "note": "95-patient study reporting strong correlation between flatfoot severity and knee-OA symptoms - the severity-correlation anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-15",
+   "number": 15,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "flexor-hallucis-longus-tendinitis::unexplained-chronic-pain::36315819",
      "mappingId": "flexor-hallucis-longus-tendinitis",
@@ -6847,16 +6796,7 @@
      "sourceLocator": "PMID 12475512; chronic gamekeeper's thumb reconstruction with ongoing MCP pain",
      "note": "Series of 22 thumbs with symptomatic chronic UCL laxity (one week to ten years after injury) treated by reconstruction with functional stability regained and two thumbs having ongoing MCP joint pain - the chronic-gamekeeper's-identity and persistent-symptom anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-16",
-   "number": 16,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "ganglion-cysts::carpal-tunnel-syndrome::42253780",
      "mappingId": "ganglion-cysts",
@@ -6907,7 +6847,16 @@
      "sourceLocator": "PMID 25105046; occult ganglion causing unilateral carpal tunnel syndrome",
      "note": "Two cases of unilateral carpal tunnel syndrome caused by occult ganglia within the carpal tunnel, noting that space-occupying lesion incidence is higher in unilateral than bilateral carpal tunnel syndrome - the occult-ganglion etiology anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-16",
+   "number": 16,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "gastrinoma::peptic-ulcer-disease::29019150",
      "mappingId": "gastrinoma",
@@ -7264,16 +7213,7 @@
      "sourceLocator": "PMID 39163445; chronic burning inguinal-genital neuropathic pain definition",
      "note": "Chapter documenting genitofemoral neuralgia as a chronic painful neuropathic condition caused by compression or trauma presenting with constant burning inguinal-region pain with hyperalgesia or anesthesia in the genitals and inner thighs and as a common cause of groin pain in both sexes - the condition-specific chronic-pain presentation anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-17",
-   "number": 17,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "giant-cell-myocarditis::cardiac-arrhythmia::38567279",
      "mappingId": "giant-cell-myocarditis",
@@ -7324,7 +7264,16 @@
      "sourceLocator": "PMID 40967662; electrical storm pleomorphic VT, EMB-confirmed GCM",
      "note": "Case report documenting pleomorphic ventricular tachycardia electrical storm with endomyocardial-biopsy-confirmed giant cell myocarditis - the biopsy-confirmed severe-arrhythmia anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-17",
+   "number": 17,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "giant-cell-myocarditis::congestive-heart-failure::42393943",
      "mappingId": "giant-cell-myocarditis",
@@ -7681,16 +7630,7 @@
      "sourceLocator": "PMID 42199438; 66 patients, dialysis independence about 50%, RTX accelerates recovery",
      "note": "Multicenter study of 66 confirmed anti-GBM patients documenting dialysis independence in about half recovering, accelerated dialysis independence with rituximab addition, and a trend toward higher renal survival with initial dialysis dependency a predictor - the subset-recovery and treatment-response anchor that grounds the PROBABLE (not WELL_ESTABLISHED) ceiling.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-18",
-   "number": 18,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 22
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "granulomatosis-with-polyangiitis::chronic-kidney-disease::27749233",
      "mappingId": "granulomatosis-with-polyangiitis",
@@ -7741,7 +7681,16 @@
      "sourceLocator": "PMID 20394635; 919 WG transplant recipients, leading cause of RPGN-induced ESRD",
      "note": "OPTN/UNOS analysis of 919 transplant recipients with end-stage renal disease caused by Wegener granulomatosis documenting it as the leading cause of rapidly-progressive-glomerulonephritis-induced end-stage renal disease - the registry-level renal-destruction attribution anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-18",
+   "number": 18,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-23",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "granulomatosis-with-polyangiitis::hearing-loss::35663680",
      "mappingId": "granulomatosis-with-polyangiitis",
@@ -8098,16 +8047,7 @@
      "sourceLocator": "PMID 32753975; ~90% intra-oral origin, psychological consequences incl. affective limitations",
      "note": "Expert consensus review documenting that about 90% of halitosis originates in the oral cavity, that the condition has a significant quality-of-life impact, and that it can result in psychological consequences including social, professional, and affective limitations - the consensus prevalence-and-consequence anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-19",
-   "number": 19,
-   "cohortFrom": "2026-09-23",
-   "cohortTo": "2026-09-23",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "hallux-valgus::metatarsalgia::19052445",
      "mappingId": "hallux-valgus",
@@ -8158,7 +8098,16 @@
      "sourceLocator": "PMID 41093741; n=1700, 419 HV, pain 33.6% mild vs 57.1% severe, pain shifts to metatarsal regions",
      "note": "Cross-sectional study of 1700 adults with photograph-measured HV angle and propensity matching (419 HV-positive) documenting foot pain in 33.6% of mild versus 57.1% of severe HV, pain migrating from the hallux to the lesser toes and metatarsal regions in severe deformity, and HV angle as the significant multivariate correlate of HV pain - the severity-gradient and metatarsal-region pain anchor.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-19",
+   "number": 19,
+   "cohortFrom": "2026-09-23",
+   "cohortTo": "2026-09-24",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "hallux-valgus::unexplained-chronic-pain::26246258",
      "mappingId": "hallux-valgus",
@@ -8466,83 +8415,6 @@
      "totalUses": 1
     },
     {
-     "rowId": "hearing-loss::cognitive-disorder::29222544",
-     "mappingId": "hearing-loss",
-     "conditionId": "cognitive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Loughrey 2018 systematic review and meta-analysis of prospective cohort studies documents that age-related hearing loss is associated with cognitive impairment and dementia, and the Zhang 2025 systematic review and meta-analysis of moderators and mediators documents that the association persists across analyzed moderators while the mediating mechanism remains unresolved - a reproducible pooled longitudinal and cross-sectional association that is not etiologically oriented.",
-     "boundary": "Neither causation nor aggravation is established: the located evidence is observational with residual confounding by age, education, vascular risk, and shared neurodegenerative burden, the direction and mediation remain unresolved in the moderator and mediator analyses, and no randomized intervention demonstrates that hearing amplification prevents incident cognitive decline, so an individual claim requires audiometric documentation of the hearing loss, a separately documented cognitive diagnosis with later chronology, and exclusion of primary neurodegenerative and vascular disease.",
-     "citation": "Loughrey DG, Kelly ME, Kelley GA, Brennan S, Lawlor BA. Association of Age-Related Hearing Loss With Cognitive Function, Cognitive Impairment, and Dementia: A Systematic Review and Meta-analysis. JAMA Otolaryngol Head Neck Surg. 2018 Feb 1;144(2):115-126. doi:10.1001/jamaoto.2017.2513. PMID 29222544.",
-     "pmid": "29222544",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/29222544/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 29222544; meta-analysis of prospective cohorts, age-related hearing loss vs cognitive impairment and dementia",
-     "note": "Systematic review and meta-analysis of prospective cohort studies documenting pooled associations between age-related hearing loss and cognitive impairment and dementia, with heterogeneity and confounding discussed - the pooled longitudinal association anchor.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "hearing-loss::cognitive-disorder::40103444",
-     "mappingId": "hearing-loss",
-     "conditionId": "cognitive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Loughrey 2018 systematic review and meta-analysis of prospective cohort studies documents that age-related hearing loss is associated with cognitive impairment and dementia, and the Zhang 2025 systematic review and meta-analysis of moderators and mediators documents that the association persists across analyzed moderators while the mediating mechanism remains unresolved - a reproducible pooled longitudinal and cross-sectional association that is not etiologically oriented.",
-     "boundary": "Neither causation nor aggravation is established: the located evidence is observational with residual confounding by age, education, vascular risk, and shared neurodegenerative burden, the direction and mediation remain unresolved in the moderator and mediator analyses, and no randomized intervention demonstrates that hearing amplification prevents incident cognitive decline, so an individual claim requires audiometric documentation of the hearing loss, a separately documented cognitive diagnosis with later chronology, and exclusion of primary neurodegenerative and vascular disease.",
-     "citation": "Zhang Z, Wang T, Cao H, Yang L, Chen X, Han Y. How to Break Stubborn Association Between Hearing Loss and Cognitive Impairment: A Systematic Review and Meta-Analysis of Moderators and Mediators. J Geriatr Psychiatry Neurol. 2025 Sep;38(5):339-352. doi:10.1177/08919887251328880. PMID 40103444.",
-     "pmid": "40103444",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/40103444/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 40103444; moderator and mediator meta-analysis, unresolved mediation pathway",
-     "note": "Systematic review and meta-analysis of moderators and mediators documenting that the hearing-loss and cognitive-impairment association persists across analyzed moderators while candidate mediating pathways remain unresolved - the association-robustness-but-mechanism-unresolved anchor.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "hearing-loss::depressive-disorder::39752630",
-     "mappingId": "hearing-loss",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Li 2025 systematic review and meta-analysis of age-related hearing loss and depression reports a pooled observational association between hearing loss and depression in older adults, and the Li J 2026 systematic review and meta-analysis of 19 studies (11 longitudinal, 8 cross-sectional) examining social activity in the hearing-loss and mental-health relationship reports a significant mediating and moderating role for social activity across depressive-symptom and cognitive-function outcomes - pooled observational associations that do not establish direction, mechanism, or individual causation.",
-     "boundary": "Neither causation nor aggravation is established: the pooled evidence is observational and largely cross-sectional, the arrow is unoriented (depression can precede, accompany, or follow hearing loss and both can arise from a shared aging and chronic-illness substrate), and individual claims require audiometric documentation of the hearing loss, a separately documented depressive disorder with chronology, and competing-cause review.",
-     "citation": "Li F, Jin M, Ma T, Cui C. Association between age-related hearing loss and depression: A systematic review and meta-analysis. PLoS One. 2025 Jan 3;20(1):e0298495. doi:10.1371/journal.pone.0298495. PMID 39752630.",
-     "pmid": "39752630",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/39752630/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 39752630; systematic review and meta-analysis, age-related hearing loss vs depression",
-     "note": "Systematic review and meta-analysis reporting a pooled observational association between age-related hearing loss and depression without directional or interventional resolution - the pooled-prevalence association anchor.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "hearing-loss::depressive-disorder::41275674",
-     "mappingId": "hearing-loss",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Li 2025 systematic review and meta-analysis of age-related hearing loss and depression reports a pooled observational association between hearing loss and depression in older adults, and the Li J 2026 systematic review and meta-analysis of 19 studies (11 longitudinal, 8 cross-sectional) examining social activity in the hearing-loss and mental-health relationship reports a significant mediating and moderating role for social activity across depressive-symptom and cognitive-function outcomes - pooled observational associations that do not establish direction, mechanism, or individual causation.",
-     "boundary": "Neither causation nor aggravation is established: the pooled evidence is observational and largely cross-sectional, the arrow is unoriented (depression can precede, accompany, or follow hearing loss and both can arise from a shared aging and chronic-illness substrate), and individual claims require audiometric documentation of the hearing loss, a separately documented depressive disorder with chronology, and competing-cause review.",
-     "citation": "Li J, Sun L, Zhao YY, Wang HT, Liu JE. What role does social activity play in the relationship between hearing loss and cognitive decline or mental health in older adults: A systematic review and meta-analysis. J Psychosom Res. 2026 Jan;200:112449. doi:10.1016/j.jpsychores.2025.112449. PMID 41275674.",
-     "pmid": "41275674",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41275674/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 41275674; 19 studies, social activity mediates and moderates hearing-loss and mental-health outcomes",
-     "note": "Systematic review and meta-analysis of 19 studies (11 longitudinal, 8 cross-sectional) covering cognitive function, depressive symptoms, and positive emotional outcomes, reporting a small but significant mediating and a significant moderating role for social activity in the hearing-loss and mental-health relationship - the social-mediation anchor.",
-     "totalUses": 1
-    }
-   ],
-   "id": "batch-20",
-   "number": 20,
-   "cohortFrom": "2026-09-24",
-   "cohortTo": "2026-09-24",
-   "sourceCount": 21
-  },
-  {
-   "rows": [
-    {
      "rowId": "heart-block::cardiomyopathy::30586772",
      "mappingId": "heart-block",
      "conditionId": "cardiomyopathy",
@@ -8643,7 +8515,16 @@
      "sourceLocator": "PMID 34453165; ESC/EACTS valvular heart disease guideline, overload progression to heart failure",
      "note": "European guideline framework for the management of valvular heart disease, documenting the progression of valvular stenosis and regurgitation to symptomatic heart failure and its management - the independent-guideline corroboration anchor for the probable direct nexus.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-20",
+   "number": 20,
+   "cohortFrom": "2026-09-24",
+   "cohortTo": "2026-09-24",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "hemangioma::congestive-heart-failure::42499732",
      "mappingId": "hemangioma",
@@ -8949,16 +8830,7 @@
      "sourceLocator": "PMID 39670650; refractory phantom limb pain in a hip disarticulation patient",
      "note": "Case report of a hip disarticulation patient with refractory phantom limb pain coexisting with sacroiliac mechanical pain - the case-level anchor recording phantom limb pain after hip disarticulation and its clinical salience.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-21",
-   "number": 21,
-   "cohortFrom": "2026-09-24",
-   "cohortTo": "2026-09-24",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "hip-labral-tear::post-traumatic-osteoarthritis::38476016",
      "mappingId": "hip-labral-tear",
@@ -9060,7 +8932,16 @@
      "sourceLocator": "PMID 34190853; anxiety symptoms in 81 primary-hyperhidrosis patients before and after oxybutynin treatment",
      "note": "Observational study of 81 patients with primary hyperhidrosis evaluating anxiety symptoms before and after oxybutynin treatment - the treatment-cohort anchor documenting anxiety symptoms in a primary-hyperhidrosis population and their course with sweating-directed therapy.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-21",
+   "number": 21,
+   "cohortFrom": "2026-09-24",
+   "cohortTo": "2026-09-24",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "hyperinsulinism::hypoglycemia::29280746",
      "mappingId": "hyperinsulinism",
@@ -9366,16 +9247,7 @@
      "sourceLocator": "PMID 24397709; lamellar ichthyosis tear break-up time 6.58 seconds, ocular surface staining 0.36-0.39, Schirmer 1 18.75 mm",
      "note": "Cohort of twelve patients with lamellar ichthyosis reporting mean tear break-up time of 6.58 seconds in both eyes with ocular surface staining grades of 0.36 and 0.39 and preserved mean Schirmer 1 production of 18.75 mm, concluding that eyelid malformations together with decreased tear break-up time might cause sight-threatening complications - the tear-film stability anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-22",
-   "number": 22,
-   "cohortFrom": "2026-09-24",
-   "cohortTo": "2026-09-24",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "iliohypogastric-ilioinguinal-nerve-neuralgia::unexplained-chronic-pain::40452294",
      "mappingId": "iliohypogastric-ilioinguinal-nerve-neuralgia",
@@ -9477,7 +9349,16 @@
      "sourceLocator": "PMID 29189171; resting sinus rate above 100 bpm with symptoms such as palpitations, dyspnoea, or dizziness; secondary causes and substances must be excluded",
      "note": "Review defining inappropriate sinus tachycardia as a sinus heart rate inexplicably above one hundred beats per minute at rest associated with symptoms such as palpitations, dyspnoea, or dizziness, and enumerating the secondary causes and substances the diagnosis requires excluding - the symptom anchor and the differential-exclusion list.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-22",
+   "number": 22,
+   "cohortFrom": "2026-09-24",
+   "cohortTo": "2026-09-24",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "insulinoma::hyperinsulinism::24557504",
      "mappingId": "insulinoma",
@@ -9800,49 +9681,6 @@
      "sourceLocator": "PMID 33841685; higher SCL-90 depression and anxiety scores in keloid patients with visible scars",
      "note": "Comparative survey of Chinese keloid patients using the Dermatology Life Quality Index and Symptom Checklist-90: interpersonal-sensitivity, depression, and anxiety scores higher in the visible-scar group than in the invisible-scar or normal groups (P \u003c .05), depression and anxiety also elevated in the invisible-scar group versus normal (P \u003c .05), and a greater effect on female patients (P \u003c .05) - the comparative psychosocial-impairment anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-23",
-   "number": 23,
-   "cohortFrom": "2026-09-24",
-   "cohortTo": "2026-09-24",
-   "sourceCount": 25
-  },
-  {
-   "rows": [
-    {
-     "rowId": "keratitis::corneal-scarring::28380101",
-     "mappingId": "keratitis",
-     "conditionId": "corneal-scarring",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Shimizu 2017 retrospective consecutive series examined 63 eyes of 62 patients with corneal scarring due to Acanthamoeba keratitis (20 eyes), bacterial keratitis (35 eyes), and fungal keratitis (8 eyes) together with 18 normal subjects, finding total-cornea higher-order aberrations within a 4-mm diameter significantly larger in the keratitis eyes (Acanthamoeba 1.15 +/- 2.06 micrometre, bacterial 0.91 +/- 0.88, fungal 1.39 +/- 1.46) than in controls (0.09 +/- 0.01, all P \u003c .001), an asymmetric topographic pattern as the commonest (30%, 51.4%, and 37.5%), and visual acuity correlating significantly with anterior-surface (R = 0.764), posterior-surface (R = 0.745), and total-cornea (R = 0.669) aberrations (all P \u003c .0001); the Altay 2017 retrospective analysis of 55 eyes undergoing penetrating keratoplasty for corneal scarring caused by herpes simplex keratitis reported 42 eyes with a quiescent herpetic scar and 13 with a descemetocele or perforation secondary to persistent epithelial defects, with 34 eyes (61.8%) reaching 0.6 logMAR or better and three-year graft survival of 65.1% and 63.6%; the literature documents corneal opacity as the structural sequela that degrades ocular-surface optics and that serves as the operative indication, without establishing that any individual's scarring followed the keratitis episode.",
-     "boundary": "Neither causation nor aggravation is established at the mapping level: no cohort quantifies the incidence of permanent corneal opacity after a defined keratitis episode, mild epithelial disease resolves without residual scarring, the located series are tertiary referral and surgical populations selected for severity, the degree of opacity depends on organism, depth of stromal involvement, treatment delay, and host response, and unrelated corneal disease (trauma, contact-lens pathology, ectasia, degenerations, dystrophies, and surgical scarring) produces identical opacification - so no directional claim is made at the keratitis level.",
-     "citation": "Altay Y, Tamer S, Kaya AS, Balta O, Burcu A, Ornek F. The outcome of penetrating keratoplasty for corneal scarring due to herpes simplex keratitis. Arq Bras Oftalmol. 2017 Jan-Feb;80(1):41-45. doi:10.5935/0004-2749.20170011. PMID 28380101.",
-     "pmid": "28380101",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28380101/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 28380101; penetrating keratoplasty for corneal scarring due to herpes simplex keratitis in 55 eyes",
-     "note": "Retrospective analysis of 55 eyes undergoing penetrating keratoplasty for corneal scarring caused by herpes simplex keratitis (42 quiescent herpetic scars and 13 with descemetocele or perforation), with 34 eyes (61.8%) reaching 0.6 logMAR or better and three-year graft survival of 65.1% and 63.6% - the scarring-as-surgical-indication anchor.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "keratitis::corneal-scarring::28040524",
-     "mappingId": "keratitis",
-     "conditionId": "corneal-scarring",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "The Shimizu 2017 retrospective consecutive series examined 63 eyes of 62 patients with corneal scarring due to Acanthamoeba keratitis (20 eyes), bacterial keratitis (35 eyes), and fungal keratitis (8 eyes) together with 18 normal subjects, finding total-cornea higher-order aberrations within a 4-mm diameter significantly larger in the keratitis eyes (Acanthamoeba 1.15 +/- 2.06 micrometre, bacterial 0.91 +/- 0.88, fungal 1.39 +/- 1.46) than in controls (0.09 +/- 0.01, all P \u003c .001), an asymmetric topographic pattern as the commonest (30%, 51.4%, and 37.5%), and visual acuity correlating significantly with anterior-surface (R = 0.764), posterior-surface (R = 0.745), and total-cornea (R = 0.669) aberrations (all P \u003c .0001); the Altay 2017 retrospective analysis of 55 eyes undergoing penetrating keratoplasty for corneal scarring caused by herpes simplex keratitis reported 42 eyes with a quiescent herpetic scar and 13 with a descemetocele or perforation secondary to persistent epithelial defects, with 34 eyes (61.8%) reaching 0.6 logMAR or better and three-year graft survival of 65.1% and 63.6%; the literature documents corneal opacity as the structural sequela that degrades ocular-surface optics and that serves as the operative indication, without establishing that any individual's scarring followed the keratitis episode.",
-     "boundary": "Neither causation nor aggravation is established at the mapping level: no cohort quantifies the incidence of permanent corneal opacity after a defined keratitis episode, mild epithelial disease resolves without residual scarring, the located series are tertiary referral and surgical populations selected for severity, the degree of opacity depends on organism, depth of stromal involvement, treatment delay, and host response, and unrelated corneal disease (trauma, contact-lens pathology, ectasia, degenerations, dystrophies, and surgical scarring) produces identical opacification - so no directional claim is made at the keratitis level.",
-     "citation": "Shimizu E, Yamaguchi T, Yagi-Yaguchi Y, Dogru M, Satake Y, Tsubota K, Shimazaki J. Corneal Higher-Order Aberrations in Infectious Keratitis. Am J Ophthalmol. 2017 Mar;175:148-158. doi:10.1016/j.ajo.2016.12.014. PMID 28040524.",
-     "pmid": "28040524",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28040524/",
-     "sourceCheckedOn": "2026-09-24",
-     "sourceLocator": "PMID 28040524; corneal scarring in 63 eyes after Acanthamoeba, bacterial, and fungal keratitis with higher-order aberrations correlating with visual acuity",
-     "note": "Retrospective consecutive series of 63 eyes with corneal scarring due to Acanthamoeba (20), bacterial (35), and fungal (8) keratitis versus 18 normal subjects: total-cornea higher-order aberrations larger in the keratitis eyes (1.15 +/- 2.06, 0.91 +/- 0.88, and 1.39 +/- 1.46 micrometre versus 0.09 +/- 0.01; all P \u003c .001), asymmetric topography the commonest pattern, and visual acuity correlating with anterior (R = 0.764), posterior (R = 0.745), and total-cornea (R = 0.669) aberrations - the measured-opacity anchor.",
-     "totalUses": 1
     },
     {
      "rowId": "kienbock-s-disease::osteoarthritis::29549407",
@@ -9928,7 +9766,16 @@
      "sourceLocator": "PMID 33082921; labyrinthitis ossificans as ossification of the membranous labyrinth with progressive bilateral sensorineural hearing loss",
      "note": "Case report with literature review describing labyrinthitis as inner-ear inflammation that disrupts transmission of sensory information from ear to brain and defining labyrinthitis ossificans as pathological ossification of the membranous labyrinthine spaces in response to an inner-ear insult, in a patient presenting with progressive bilateral sensorineural hearing loss and positional vertigo - the ossificans-mechanism anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-23",
+   "number": 23,
+   "cohortFrom": "2026-09-24",
+   "cohortTo": "2026-09-24",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "laryngeal-stenosis::sleep-apnea::28112014",
      "mappingId": "laryngeal-stenosis",
@@ -10234,16 +10081,7 @@
      "sourceLocator": "PMID 38116400; ischemic stroke revealing Libman-Sacks endocarditis, mitral vegetations with severe regurgitation, negative cultures",
      "note": "Case report of ischemic stroke presenting with fever that revealed mitral vegetations with severe mitral regurgitation, negative blood cultures, and positive antibodies establishing Libman-Sacks endocarditis with lupus and antiphospholipid syndrome - the stroke-as-presentation anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-24",
-   "number": 24,
-   "cohortFrom": "2026-09-24",
-   "cohortTo": "2026-09-25",
-   "sourceCount": 25
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "libman-sacks-endocarditis::heart-valve-disorders::14658823",
      "mappingId": "libman-sacks-endocarditis",
@@ -10362,7 +10200,16 @@
      "sourceLocator": "PMID 39152785; systematic review of LPP psychoemotional impact, depression and anxiety with activity and severity",
      "note": "Systematic review documenting that lichen planopilaris and frontal fibrosizing alopecia cause significant psychological distress and impaired quality of life, with higher disease activity and severity associated with higher depression and anxiety scores and psychiatric conditions including anxiety and depression identified in active and severe disease - the systematic-review anchor.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-24",
+   "number": 24,
+   "cohortFrom": "2026-09-24",
+   "cohortTo": "2026-09-25",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "lichen-planus::depressive-disorder::12224690",
      "mappingId": "lichen-planus",
@@ -10651,16 +10498,7 @@
      "sourceLocator": "PMID 22326447; 93 lingual nerve injuries within 216 iatrogenic trigeminal injuries, management pathway with CBT, medication, and surgery outcomes",
      "note": "Management cohort of 216 iatrogenic trigeminal nerve injuries including 93 lingual nerve injuries: reassurance and counselling sufficed for 55 percent, medication for 5 percent, cognitive behaviour therapy for 8 percent, lidocaine patches reduced pain and allodynia, and exploratory surgery improved symptoms in 18 lingual nerve injury patients - the chronic-neuropathic-pain management anchor.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-25",
-   "number": 25,
-   "cohortFrom": "2026-09-25",
-   "cohortTo": "2026-09-25",
-   "sourceCount": 17
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "lipoid-pneumonia::bronchiectasis::7773510",
      "mappingId": "lipoid-pneumonia",
@@ -10779,7 +10617,16 @@
      "sourceLocator": "PMID 33515066; 53-patient Sneddon cohort, 66 ischaemic strokes and 62 TIAs preceding diagnosis, biopsy microangiopathy",
      "note": "Retrospective review of 53 consecutive Sneddon syndrome patients (79 percent female, median age 40): 129 prior vascular events (66 ischaemic strokes, 62 TIAs, 1 amaurosis fugax) before diagnosis, skin biopsy positive in 67 percent with thickened vessel walls and deep-dermal neovascularization, 60 percent with three or more cardiovascular risk factors, and recurrent stroke in 4 despite therapy - the cohort and event-burden anchor.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-25",
+   "number": 25,
+   "cohortFrom": "2026-09-25",
+   "cohortTo": "2026-09-25",
+   "sourceCount": 17
+  },
+  {
+   "rows": [
     {
      "rowId": "liver-abscess::brain-abscess::42339155",
      "mappingId": "liver-abscess",
@@ -11051,16 +10898,7 @@
      "sourceLocator": "PMID 42028114; abstract opening (cerebral infarction as most common neurological complication) and literature review",
      "note": "Case report with literature review stating cerebral infarction is the most common neurological complication in hypereosinophilic syndromes, typically border-zone, and documenting acute ischemic stroke with intracranial large-artery stenosis; supports the bounded cerebrovascular-complication proposition only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-26",
-   "number": 26,
-   "cohortFrom": "2026-09-25",
-   "cohortTo": "2026-09-25",
-   "sourceCount": 17
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "loeffler-s-endocarditis::heart-valve-disorders::42425179",
      "mappingId": "loeffler-s-endocarditis",
@@ -11196,7 +11034,16 @@
      "sourceLocator": "PMID 42558230; case outcome assessment (corneal exposure as a clinical endpoint)",
      "note": "Single-stage full-thickness eyelid reconstruction case recording corneal exposure among the clinical endpoints the repair was designed to prevent, with no corneal exposure at follow-up; supports the bounded exposure-risk proposition only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-26",
+   "number": 26,
+   "cohortFrom": "2026-09-25",
+   "cohortTo": "2026-09-25",
+   "sourceCount": 19
+  },
+  {
+   "rows": [
     {
      "rowId": "loss-of-jaw::dysphagia::36717338",
      "mappingId": "loss-of-jaw",
@@ -11451,16 +11298,7 @@
      "sourceLocator": "PMID 41876249; case course (cavity progression with secondary abscess and tension pneumothorax)",
      "note": "Chinese-language case report documenting progressive pulmonary cavities complicated by secondary lung abscess and tension pneumothorax in a diabetic cirrhotic patient; supports the bounded complication proposition only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-27",
-   "number": 27,
-   "cohortFrom": "2026-09-25",
-   "cohortTo": "2026-09-25",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "lupus-profundus::scarring-alopecia::41994712",
      "mappingId": "lupus-profundus",
@@ -11596,7 +11434,16 @@
      "sourceLocator": "PMID 42701434; case presentation (recurrent chylous effusions confirmed on repeat analysis, LAM on HRCT)",
      "note": "Case report documenting recurrent lymphocyte-predominant exudative pleural effusions with milky triglyceride-rich fluid in sporadic LAM, initially misdiagnosed as tuberculosis; supports the bounded effusion proposition and the tuberculosis-mimic caveat.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-27",
+   "number": 27,
+   "cohortFrom": "2026-09-25",
+   "cohortTo": "2026-09-25",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "lymphangioleiomyomatosis::pneumothorax::42441190",
      "mappingId": "lymphangioleiomyomatosis",
@@ -11885,16 +11732,7 @@
      "sourceLocator": "PMID 41161993; review (etiologies of nutritional neuropathies)",
      "note": "Specialty review of nutritional neuropathy etiologies and presentations covering deficiency and excess syndromes including malabsorptive routes; supports the bounded etiologic-class framing only.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-28",
-   "number": 28,
-   "cohortFrom": "2026-09-25",
-   "cohortTo": "2026-09-25",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "mallet-finger::post-traumatic-osteoarthritis::37191605",
      "mappingId": "mallet-finger",
@@ -12030,7 +11868,16 @@
      "sourceLocator": "PMID 29362036; review (pathophysiology and classification of metatarsalgia)",
      "note": "Review documenting metatarsal head pain arising from intrinsic and extrinsic gait-cycle imbalances with primary, secondary, and iatrogenic metatarsalgia classification; supports the bounded load-transfer framing only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-28",
+   "number": 28,
+   "cohortFrom": "2026-09-25",
+   "cohortTo": "2026-09-25",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "malnutrition-residuals::anemia::38193299",
      "mappingId": "malnutrition-residuals",
@@ -12302,16 +12149,7 @@
      "sourceLocator": "PMID 41005859; case summary (systemic embolic complications of NBTE)",
      "note": "JACC case report: 52-year-old woman with ovarian clear cell carcinoma, aortic valve NBTE vegetations, embolic ischemic stroke and multiple systemic infarctions, recurrent mitral vegetations and upper-limb arterial embolism despite anticoagulation; supports the bounded embolic proposition only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-29",
-   "number": 29,
-   "cohortFrom": "2026-09-25",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "marantic-endocarditis::myocardial-infarction::37914173",
      "mappingId": "marantic-endocarditis",
@@ -12464,7 +12302,16 @@
      "sourceLocator": "PMID 42377467; review summary (intratemporal and intracranial complications of AOM)",
      "note": "German-language review of acute otitis media complications: lists labyrinthitis among intratemporal complications (with facial palsy, intratemporal abscess, sinus thrombosis, meningitis) in the chain where clinically manifest mastoiditis appears; same-chain context only, not mastoiditis-isolated incidence.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-29",
+   "number": 29,
+   "cohortFrom": "2026-09-25",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "mastoiditis::meningitis::42223618",
      "mappingId": "mastoiditis",
@@ -12702,16 +12549,7 @@
      "sourceLocator": "PMID 40887784; case 1 presentation (severe anemia with melena)",
      "note": "Two adult cases (Am J Case Rep, 2025): case 1 a 35-year-old man with 2-month epigastric pain, vomiting, melena, and severe anemia with low hemoglobin and hypoproteinemia; histopathology confirmed Menetrier disease; supports the bounded case-level association only.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-30",
-   "number": 30,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 21
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "menetrier-s-disease::malnutrition-residuals::37868436",
      "mappingId": "menetrier-s-disease",
@@ -12898,7 +12736,16 @@
      "sourceLocator": "PMID 32710780; results (site-specific cancer hazard ratios including lung cancer)",
      "note": "Swedish nationwide population-based cohort: 11,758 incident microscopic colitis patients versus 50,828 matched references; lung cancer aHR 1.32 (95% CI 1.04-1.68) over mean 6.7-year follow-up; supports the bounded cohort association only with smoking confounding unresolved.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-30",
+   "number": 30,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "microscopic-polyangiitis::chronic-kidney-disease::42796306",
      "mappingId": "microscopic-polyangiitis",
@@ -13119,16 +12966,7 @@
      "sourceLocator": "PMID 25565431; results (behavioural and mood measures by prior miscarriage count)",
      "note": "SCOPE prospective cohort of 5,465 healthy nulliparous women: one previous miscarriage associated with increased anxiety (adjusted mean difference 1.85, 0.61-3.09), perceived stress (0.76, 0.48-1.03), depression (aOR 1.26), and limiting/resting behaviour in a subsequent pregnancy; two miscarriages carried more depression; supports the bounded vulnerability association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-31",
-   "number": 31,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "miscarriage::depressive-disorder::41232802",
      "mappingId": "miscarriage",
@@ -13315,7 +13153,16 @@
      "sourceLocator": "PMID 33168237; review sections (anatomy and pathomechanism theories)",
      "note": "Imaging review of Morton's neuroma anatomy, pathomechanism, and ultrasound (Clin Radiol, 2021): common plantar digital nerve compression with characteristic symptoms and sonographic confirmation; supports the bounded nerve-entrapment route only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-31",
+   "number": 31,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 20
+  },
+  {
+   "rows": [
     {
      "rowId": "mucocele::sialadenitis::24862601",
      "mappingId": "mucocele",
@@ -13519,16 +13366,7 @@
      "sourceLocator": "PMID 32352164; background and results (MEN1 insulinoma frequency and outcomes)",
      "note": "International 46-center cohort of 96 MEN1-related insulinoma resections (1990-2016): insulinomas found in 10-15% of MEN1 patients; 63 localized and 33 multifocal; recurrent disease in 6 (four new insulinomas); 10-year hypoglycaemia-free survival 91%; supports the bounded component association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-32",
-   "number": 32,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "multiple-endocrine-neoplasia::pheochromocytoma::32388798",
      "mappingId": "multiple-endocrine-neoplasia",
@@ -13732,7 +13570,16 @@
      "sourceLocator": "PMID 31325324; results (case series of herniation-related nerve entrapments)",
      "note": "Case report with literature review (Muscle Nerve, 2019): superficial fibular neuropathy from fibularis brevis herniation plus eleven identified cases of nerve entrapment secondary to muscle herniation unrelated to compartment syndrome; superficial fibular nerve most commonly entrapped; pain, numbness, paresthesias, Tinel sign; fasciotomy salutary; supports the bounded entrapment association only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-32",
+   "number": 32,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 17
+  },
+  {
+   "rows": [
     {
      "rowId": "muscular-dystrophy::cardiomyopathy::42169468",
      "mappingId": "muscular-dystrophy",
@@ -13953,16 +13800,7 @@
      "sourceLocator": "PMID 32740854; results (PSG apnea prevalence and autonomic correlations)",
      "note": "Prospective polysomnography study (12 consecutive DMD males, mean age 9, versus 8 controls): OSAS in 42% of DMD by PSG versus 0% of controls (p=0.004); 58% with at least one OSAS symptom; cardiac autonomic dysfunction more pronounced with OSAS; supports the bounded obstructive association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-33",
-   "number": 33,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 23
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "myopia::cataracts::32347918",
      "mappingId": "myopia",
@@ -14166,7 +14004,16 @@
      "sourceLocator": "PMID 42130488; consensus framing (nasal resistance, upper-airway collapsibility, PAP outcomes)",
      "note": "Multidisciplinary expert consensus on nasal patency in obstructive sleep apnea (2026): converging physiological evidence, large-scale observational data, and controlled trials indicate nasal airway obstruction, particularly at the nasal valve, can be a fundamental limitation to CPAP success; nasal obstruction management framed as integral to OSA management; supports the bounded airway-patency association only, with its strongest claims concerning PAP adherence.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-33",
+   "number": 33,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 21
+  },
+  {
+   "rows": [
     {
      "rowId": "necrobiosis-lipoidica::squamous-cell-carcinoma::30870808",
      "mappingId": "necrobiosis-lipoidica",
@@ -14370,16 +14217,7 @@
      "sourceLocator": "PMID 40043694; results (kidney failure progression and edema stratification)",
      "note": "Danish multicenter cohort of 1,219 patients with nephrotic-range albuminuria and hypoalbuminemia (2012-2022): edema in 62%; edema associated with faster kidney failure progression (188 days IQR 28-581 versus 364 days IQR 116-920), higher UACR (4,245 versus 3,546 mg/g), lower albumin (26 versus 28 g/L), and higher 1-year mortality; supports the bounded nephrotic-progression association only.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-34",
-   "number": 34,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "nephrosis::deep-vein-thrombosis::36754010",
      "mappingId": "nephrosis",
@@ -14583,7 +14421,16 @@
      "sourceLocator": "PMID 36846157; case presentation and follow-up (dechallenge after resection)",
      "note": "Case report of catecholamine cardiomyopathy in a child with neuroblastoma (Front Pediatr 2023): 5-year-old with ventricular hypertrophy, hypertension, heart failure (EF 40%), enlarged coronaries, elevated urinary catecholamines; tumor resection normalized BP, catecholamines, and ventricular function at 7-month follow-up (dechallenge); supports the bounded case-level association only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-34",
+   "number": 34,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 17
+  },
+  {
+   "rows": [
     {
      "rowId": "neuroblastoma::hearing-loss::20194279",
      "mappingId": "neuroblastoma",
@@ -14804,16 +14651,7 @@
      "sourceLocator": "PMID 17071625; results (psychological problem rates by wetting status)",
      "note": "UK ALSPAC population cohort of over 8,000 children (J Pediatr Psychol 2007): higher parent-reported psychological problems in bedwetting and combined wetting children; supports the bounded population association only, with anxiety not separately quantified.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-35",
-   "number": 35,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "nocturnal-enuresis::depressive-disorder::27939179",
      "mappingId": "nocturnal-enuresis",
@@ -15017,7 +14855,16 @@
      "sourceLocator": "PMID 42599077; results (subdural collection management outcomes)",
      "note": "Retrospective cohort of shunted NPH patients with treated subdural collections (Neurosurgery 2026; 60 patients, 96 collections, 2014-2025): valve pressure adjustment (91 procedures), MMA embolization (23), evacuation (15+8 craniotomies); pretreatment volume >40.05 cm3 predicted valve-adjustment failure (AUC 0.75); supports the bounded overdrainage-complication association only, conditioned on treated collections.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-35",
+   "number": 35,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 19
+  },
+  {
+   "rows": [
     {
      "rowId": "nutcracker-esophagus::dysphagia::40698610",
      "mappingId": "nutcracker-esophagus",
@@ -15238,16 +15085,7 @@
      "sourceLocator": "PMID 35641273; results (hearing loss rates and cochlear dosimetry)",
      "note": "Prospective single-institution study of 35 locally advanced head and neck cancer patients (70 cochleae) treated with IMRT plus concomitant cisplatin (Anticancer Res 2022; 82.9% oral cavity/oropharynx/larynx primaries): significant hearing loss in 13 cases (37.1%) with serial audiometry; dose-dependent relationship between cochlear Dmin and hearing loss; Dmin \u003c14.4 Gy associated with reduced rates; supports the bounded combined-modality ototoxicity association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-36",
-   "number": 36,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 21
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "oral-cancer::hypothyroidism::40026960",
      "mappingId": "oral-cancer",
@@ -15451,7 +15289,16 @@
      "sourceLocator": "PMID 37090887; results (cranial nerve palsy prevalence and associated factors)",
      "note": "Single-center retrospective cohort of 119 malignant otitis externa patients 2011-2014 (Laryngoscope Investig Otolaryngol 2023): cranial nerve involvement in 33 (27.7%), facial nerve most common (26.1%); skull base osteomyelitis in 59; male gender and advanced age related to higher palsy rates; tinnitus correlated with skull base osteomyelitis on imaging (specificity 96.7%); supports the bounded subtype association only.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-36",
+   "number": 36,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 23
+  },
+  {
+   "rows": [
     {
      "rowId": "otosclerosis::conductive-hearing-loss::41174987",
      "mappingId": "otosclerosis",
@@ -15638,16 +15485,7 @@
      "sourceLocator": "PMID 42222871; results (mediation decomposition of the OAB-suicidal-ideation association)",
      "note": "NHANES 2007-2018 national cross-sectional analysis of 21,408 US adults (Neurourol Urodyn 2026): OAB prevalence 12.0%; OAB-suicidal-ideation crude OR 2.42 (1.92-3.06); counterfactual mediation showed depression mediated 79.8% (61.1-98.4) of the total association (TNIE OR 1.62, 1.49-1.76) with non-significant direct effect; authors reframe OAB as a marker of mental-health vulnerability; supports the bounded OAB-depression association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-37",
-   "number": 37,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 21
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "papilledema::visual-impairment::42435089",
      "mappingId": "papilledema",
@@ -15885,7 +15723,16 @@
      "sourceLocator": "PMID 42080086; results (pain and function scores by redislocation status)",
      "note": "Ten-year follow-up of 46 patients from a randomized trial of knee brace versus medial patellofemoral ligament repair for first-time traumatic patellar dislocation (Orthop J Sports Med 2026): redislocation rates 80% (brace) vs 62% (repair); patients with any redislocation reported significantly lower KOOS-Pain, KOOS-Quality-of-Life, and Kujala Anterior Knee Pain Scale scores than those stable; supports the bounded instability-pain-burden association only (dislocation-anchored).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-37",
+   "number": 37,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "patent-ductus-arteriosus::congestive-heart-failure::41986666",
      "mappingId": "patent-ductus-arteriosus",
@@ -16055,16 +15902,7 @@
      "sourceLocator": "PMID 41943019; results (composite cardiovascular prevalence and multivariable association)",
      "note": "Retrospective observational study of 472 hospital patients (BMC Oral Health 2026): cardiovascular disease prevalence 38.7% with versus 21.3% without periodontitis (P\u003c0.001); periodontitis independently associated with cardiovascular disease (adjusted OR 1.87, 95% CI 1.28-2.72) including coronary artery disease, myocardial infarction, and stroke as a composite; stronger with stage III/IV grade C disease; supports the bounded composite association only.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-38",
-   "number": 38,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 22
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "periodontitis::diabetes-mellitus::42089456",
      "mappingId": "periodontitis",
@@ -16319,109 +16157,16 @@
      "sourceLocator": "PMID 42240653; results (depression outcomes null across interventions)",
      "note": "Systematic review and network meta-analysis of 11 RCTs in 518 PPPD patients (J Neurol 2026): NO significant effects of any intervention on depression outcomes while anxiety and balance improved; COUNTERWEIGHT carried openly showing depression lags anxiety in treatment responsiveness; 81.8% of studies at high risk of bias.",
      "totalUses": 2
-    },
-    {
-     "rowId": "phantom-limb-pain::anxiety-disorder::36163201",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with anxiety at matched-cohort and cross-sectional level: the matched cohort of 44,028 below-knee amputees documents generalized anxiety disorder odds of 2.14 with phantom limb syndrome (p=0.04, PMID 36163201), the 163-person cross-sectional cohort of younger individuals with lower limb loss documents higher self-reported anxiety among those with phantom limb pain (p\u003c0.02, PMID 41203039), and the pilot rTMS trial documents anxiety improvement alongside pain improvement (PMID 42638615); recorded as documented association only with the direction-inversion limit carried openly - the war-amputee cross-lagged cohort documents anxiety predicting later phantom pain with no lagged association in the forward direction (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of an anxiety disorder is established for any individual: the anxiety signal is cross-sectional or syndrome-level wherever quantified, the only prospective directional analysis runs from anxiety to later pain rather than the reverse, self-reported anxiety subscales are not structured psychiatric diagnoses, and individual claims require dated psychiatric assessment with pre-existing anxiety, substance, and hyperthyroid exclusion.",
-     "citation": "Hogan WB, Anderson G, Kovoor M, et al. Phantom limb syndrome: Assessment of psychiatric and medical comorbidities associated with Phantom pain in 44,028 below knee amputees Injury. 2022 Nov;53(11):3697-3701. PMID 36163201.",
-     "pmid": "36163201",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/36163201/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 36163201; results (matched comorbidity odds for phantom limb syndrome)",
-     "note": "Retrospective matched cohort of 44,028 below-knee amputees (Injury 2022): phantom limb syndrome associated with increased odds of generalized anxiety disorder (OR 2.14, p=0.04) alongside MDD, PTSD, and suicidal ideation; COUNTERWEIGHT carried openly - painful versus painless phantom syndromes did not differ significantly; supports the bounded syndrome-level comorbidity association only.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "phantom-limb-pain::anxiety-disorder::41203039",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with anxiety at matched-cohort and cross-sectional level: the matched cohort of 44,028 below-knee amputees documents generalized anxiety disorder odds of 2.14 with phantom limb syndrome (p=0.04, PMID 36163201), the 163-person cross-sectional cohort of younger individuals with lower limb loss documents higher self-reported anxiety among those with phantom limb pain (p\u003c0.02, PMID 41203039), and the pilot rTMS trial documents anxiety improvement alongside pain improvement (PMID 42638615); recorded as documented association only with the direction-inversion limit carried openly - the war-amputee cross-lagged cohort documents anxiety predicting later phantom pain with no lagged association in the forward direction (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of an anxiety disorder is established for any individual: the anxiety signal is cross-sectional or syndrome-level wherever quantified, the only prospective directional analysis runs from anxiety to later pain rather than the reverse, self-reported anxiety subscales are not structured psychiatric diagnoses, and individual claims require dated psychiatric assessment with pre-existing anxiety, substance, and hyperthyroid exclusion.",
-     "citation": "Paulus P, Childers L, Butowicz C, et al. Correlates of Phantom Limb Pain in Young Individuals With Lower Limb Loss Arch Phys Med Rehabil. 2026 Jul;107(7):1473-1479. PMID 41203039.",
-     "pmid": "41203039",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41203039/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 41203039; results (PROMIS subscale differences by PLP presence)",
-     "note": "Cross-sectional cohort of 163 individuals aged 20-60 with lower limb loss (Arch Phys Med Rehabil 2026): 68.1% reported phantom limb pain (mean intensity 4.6/10); those with PLP reported higher PROMIS sleep disturbance, anxiety, fatigue, and pain interference (all p\u003c0.02); supports the bounded cross-sectional association only (subscale measures, no direction).",
-     "totalUses": 1
-    },
-    {
-     "rowId": "phantom-limb-pain::anxiety-disorder::42232879",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with anxiety at matched-cohort and cross-sectional level: the matched cohort of 44,028 below-knee amputees documents generalized anxiety disorder odds of 2.14 with phantom limb syndrome (p=0.04, PMID 36163201), the 163-person cross-sectional cohort of younger individuals with lower limb loss documents higher self-reported anxiety among those with phantom limb pain (p\u003c0.02, PMID 41203039), and the pilot rTMS trial documents anxiety improvement alongside pain improvement (PMID 42638615); recorded as documented association only with the direction-inversion limit carried openly - the war-amputee cross-lagged cohort documents anxiety predicting later phantom pain with no lagged association in the forward direction (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of an anxiety disorder is established for any individual: the anxiety signal is cross-sectional or syndrome-level wherever quantified, the only prospective directional analysis runs from anxiety to later pain rather than the reverse, self-reported anxiety subscales are not structured psychiatric diagnoses, and individual claims require dated psychiatric assessment with pre-existing anxiety, substance, and hyperthyroid exclusion.",
-     "citation": "Smolynets R, Barroso J, Pasquina PF, et al. The association between quality of life, anxiety and depression, and residual limb and phantom limb pain in war-related amputees: a year-long observational study EClinicalMedicine. 2026 May;95:103891. PMID 42232879.",
-     "pmid": "42232879",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/42232879/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 42232879; findings (cross-lagged directional associations)",
-     "note": "Year-long prospective cohort of 156 Ukrainian war-related amputees (EClinicalMedicine 2026): cross-lagged models show depressive symptoms and anxiety associated with higher subsequent phantom limb pain while PLP showed no lagged association with later anxiety; COUNTERWEIGHT carried openly as explicit direction-inversion evidence; erratum-linked record (EClinicalMedicine 2026 May 29;96:103999) noted at preflight and re-verified.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "phantom-limb-pain::depressive-disorder::36163201",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with major depressive disorder at matched-cohort and trial level: the matched retrospective cohort of 44,028 below-knee amputees documents phantom limb syndrome associated with increased odds of coexistent major depressive disorder (OR 1.86, p\u003c0.0001, PMID 36163201), and the pilot sham-controlled randomized trial of DLPFC rTMS in 27 traumatic amputees documents pain and depression ratings improving together (PMID 42638615); recorded as documented association only with the direction-inversion and null-pain-differentiation limits carried openly - the year-long cross-lagged cohort documents depressive symptoms predicting subsequent phantom limb pain and not the reverse (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of a depressive disorder is established for any individual: the largest anchor is a retrospective administrative comparison of phantom limb syndrome with and without pain showing no significant comorbidity difference attributable to pain itself, the only prospective directional analysis runs from depressive symptoms to later pain rather than the reverse, and individual claims require dated psychiatric and amputation-level assessment with pre-existing depressive disorder, medication effect, and adjustment-disorder exclusion.",
-     "citation": "Hogan WB, Anderson G, Kovoor M, et al. Phantom limb syndrome: Assessment of psychiatric and medical comorbidities associated with Phantom pain in 44,028 below knee amputees Injury. 2022 Nov;53(11):3697-3701. PMID 36163201.",
-     "pmid": "36163201",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/36163201/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 36163201; results (matched comorbidity odds for phantom limb syndrome)",
-     "note": "Retrospective matched cohort of 44,028 below-knee amputees in the PearlDiver database (Injury 2022): phantom limb syndrome (4.8% of the cohort) associated with increased odds of major depressive disorder (OR 1.86, p\u003c0.0001), generalized anxiety disorder (OR 2.14, p=0.04), PTSD (OR 1.7), and suicidal ideation (OR 1.62); COUNTERWEIGHT carried openly - phantom-syndrome cohorts with versus without pain showed no significant relationship to any dependent variable; supports the bounded syndrome-level comorbidity association only.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "phantom-limb-pain::depressive-disorder::42232879",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with major depressive disorder at matched-cohort and trial level: the matched retrospective cohort of 44,028 below-knee amputees documents phantom limb syndrome associated with increased odds of coexistent major depressive disorder (OR 1.86, p\u003c0.0001, PMID 36163201), and the pilot sham-controlled randomized trial of DLPFC rTMS in 27 traumatic amputees documents pain and depression ratings improving together (PMID 42638615); recorded as documented association only with the direction-inversion and null-pain-differentiation limits carried openly - the year-long cross-lagged cohort documents depressive symptoms predicting subsequent phantom limb pain and not the reverse (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of a depressive disorder is established for any individual: the largest anchor is a retrospective administrative comparison of phantom limb syndrome with and without pain showing no significant comorbidity difference attributable to pain itself, the only prospective directional analysis runs from depressive symptoms to later pain rather than the reverse, and individual claims require dated psychiatric and amputation-level assessment with pre-existing depressive disorder, medication effect, and adjustment-disorder exclusion.",
-     "citation": "Smolynets R, Barroso J, Pasquina PF, et al. The association between quality of life, anxiety and depression, and residual limb and phantom limb pain in war-related amputees: a year-long observational study EClinicalMedicine. 2026 May;95:103891. PMID 42232879.",
-     "pmid": "42232879",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/42232879/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 42232879; findings (cross-lagged directional associations)",
-     "note": "Year-long prospective observational cohort of 156 Ukrainian war-related amputees (EClinicalMedicine 2026): cross-lagged panel models show depressive symptoms and anxiety associated with higher subsequent phantom limb pain while phantom limb pain showed no lagged association with later depression, anxiety, or QoL; COUNTERWEIGHT carried openly as explicit direction-inversion evidence; erratum-linked record (EClinicalMedicine 2026 May 29;96:103999) noted at preflight and re-verified.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "phantom-limb-pain::depressive-disorder::42638615",
-     "mappingId": "phantom-limb-pain",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Phantom limb pain associates with major depressive disorder at matched-cohort and trial level: the matched retrospective cohort of 44,028 below-knee amputees documents phantom limb syndrome associated with increased odds of coexistent major depressive disorder (OR 1.86, p\u003c0.0001, PMID 36163201), and the pilot sham-controlled randomized trial of DLPFC rTMS in 27 traumatic amputees documents pain and depression ratings improving together (PMID 42638615); recorded as documented association only with the direction-inversion and null-pain-differentiation limits carried openly - the year-long cross-lagged cohort documents depressive symptoms predicting subsequent phantom limb pain and not the reverse (PMID 42232879).",
-     "boundary": "Neither causation nor aggravation of a depressive disorder is established for any individual: the largest anchor is a retrospective administrative comparison of phantom limb syndrome with and without pain showing no significant comorbidity difference attributable to pain itself, the only prospective directional analysis runs from depressive symptoms to later pain rather than the reverse, and individual claims require dated psychiatric and amputation-level assessment with pre-existing depressive disorder, medication effect, and adjustment-disorder exclusion.",
-     "citation": "Vats D, Bhatia R, Sagar S, et al. Effect of DLPFC Targeted rTMS on Phantom Limb Pain and Associated Psychological Comorbidities: A Pilot Randomized Controlled Trial Neurorehabil Neural Repair. 2026 Aug 25:15459683261477087. PMID 42638615.",
-     "pmid": "42638615",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/42638615/",
-     "sourceCheckedOn": "2026-09-26",
-     "sourceLocator": "PMID 42638615; results (pain, anxiety, depression, and QoL outcomes)",
-     "note": "Pilot randomized sham-controlled trial of DLPFC-targeted rTMS in 27 traumatic amputees with phantom limb pain (Neurorehabil Neural Repair 2026): 10 sessions over 2 weeks associated with improvement in pain (VAS), anxiety (HAM-A), depression (HAM-D), and WHOQOL-BREF; supports the bounded coupled pain-and-mood association only (pilot class, intervention entanglement).",
-     "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-38",
+   "number": 38,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "phimosis::urinary-frequency-retention::15291873",
      "mappingId": "phimosis",
@@ -16472,16 +16217,7 @@
      "sourceLocator": "PMID 39821927; results (acute retention etiology distribution)",
      "note": "Retrospective study of paediatric acute urinary retention presentations 2008-2018 at two regional Australian hospitals (J Paediatr Child Health 2025): 56 presentations in 53 children; commonest etiologies post-operative (23%), medications (13%), UTI (11%), phimosis/balanitis (11%), faecal impaction (11%); supports the bounded etiology-attribution association only (no phimosis-specific denominators).",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-39",
-   "number": 39,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "pleura-cancer::deep-vein-thrombosis::32113716",
      "mappingId": "pleura-cancer",
@@ -16855,7 +16591,16 @@
      "sourceLocator": "PMID 34988356; results (fragility fracture prevalence and falls association)",
      "note": "PMR Cohort Study cross-sectional survey with 12/24-month follow-up (Rheumatol Adv Pract 2021): 652 incident PMR respondents; 112 (17.2%) reported fragility fracture at baseline, 72 reported fracture at 12 months, 62 at 24 months; falls history most strongly associated with fracture (OR 2.35 at 12 months); fewer than 50% received osteoporosis treatments including supplements; supports the bounded fragility-fracture association only (self-reported data).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-39",
+   "number": 39,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "polymyositis::dysphagia::31012534",
      "mappingId": "polymyositis",
@@ -16872,16 +16617,7 @@
      "sourceLocator": "PMID 31012534; results (scintigraphic transit alterations and clinical correlations)",
      "note": "Cross-sectional cohort of 51 idiopathic inflammatory myopathy patients assessed with oro-pharyngeal-esophageal scintigraphy (Neurogastroenterol Motil 2019): at least one alteration in all patients, most marked with semisolids at oral and pharyngeal levels (more frequent than esophageal involvement, p\u003c0.05); good correlation between scintigraphic measures and patient-reported dysphagia severity; shorter disease duration associated with more oral/pharyngeal alterations; supports the bounded swallowing-dysfunction association only (mixed subtypes, cross-sectional).",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-40",
-   "number": 40,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "polymyositis::interstitial-lung-disease::30392161",
      "mappingId": "polymyositis",
@@ -17255,7 +16991,16 @@
      "sourceLocator": "PMID 33280488; results (CBFv and cognitive responses to prolonged cognitive stress)",
      "note": "Sustained cognitive stress test study (J Am Heart Assoc 2020): 22 POTS patients and 18 matched controls; greater cerebral blood-flow velocity reduction under prolonged cognitive stress (-7.8% vs -1.8%, interaction P=0.038), greater psychomotor slowing (6.1% vs 1.4%, interaction P=0.027), increased concentration difficulty (interaction P\u003c0.001) even without orthostatic stress; supports the bounded physiologic association only (small sample, surrogate perfusion measure).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-40",
+   "number": 40,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 20
+  },
+  {
+   "rows": [
     {
      "rowId": "premature-atrial-ventricular-contractions::cardiomyopathy::20512569",
      "mappingId": "premature-atrial-ventricular-contractions",
@@ -17306,16 +17051,7 @@
      "sourceLocator": "PMID 23099051; results (dysfunction prevalence and post-ablation recovery)",
      "note": "Consecutive PVC cohort (2012): 264 patients; left-ventricular dysfunction in 87 (33%); ejection-fraction normalization in 68% within 4 months of catheter ablation; supports the bounded reversible-cardiomyopathy association only (treatment-confounded natural history).",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-41",
-   "number": 41,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 22
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "prurigo-nodularis::anxiety-disorder::40439955",
      "mappingId": "prurigo-nodularis",
@@ -17655,7 +17391,16 @@
      "sourceLocator": "PMID 17658608; results (sex risk gradient)",
      "note": "Taiwanese adult cohort (Ophthalmic Epidemiol 2007): male sex as a risk factor for pseudophakic retinal detachment after cataract extraction; supports the bounded risk-gradient association only (risk-factor cohort).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-41",
+   "number": 41,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-26",
+   "sourceCount": 15
+  },
+  {
+   "rows": [
     {
      "rowId": "pulmonary-langerhans-cell-histiocytosis::diabetes-insipidus::38031464",
      "mappingId": "pulmonary-langerhans-cell-histiocytosis",
@@ -17740,16 +17485,7 @@
      "sourceLocator": "PMID 35545326; results (pneumothorax and multisystem involvement)",
      "note": "Single-centre retrospective PLCH cohort with literature review (2022): 15 pathology-confirmed patients (median age 33; 9 men); 5 of 15 (33%) suffered spontaneous pneumothorax during the disease course; 12 of 15 multisystem with 7 pituitary involvements (polyuria-polydipsia); CT dominated by nodules and cysts; supports the bounded small-cohort association only (referral selection).",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-42",
-   "number": 42,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-26",
-   "sourceCount": 16
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "pyoderma-gangrenosum::scars::30022021",
      "mappingId": "pyoderma-gangrenosum",
@@ -18055,7 +17791,16 @@
      "sourceLocator": "Int J Bipolar Disord. 2021;9(1):1. Retrospective cohort, 1,012 lithium-treated patients, Antes Centre for Mental Health Care, 2000-2015, eGFR by 4-variable CKD-EPI; abstract states CKD incidence 0.012 per exposed patient-year, average eGFR decline 1.8 mL/min/year in those developing stage 3, stage 4 incidence 0.0004 per patient-year, no cases of end-stage renal disease, and that odds of reaching stage 3 increased with longer lithium exposure.",
      "note": "Cohort of 1,012 lithium-treated bipolar outpatients over 2000 to 2015 reporting chronic kidney disease incidence of 0.012 per exposed patient-year, eGFR decline of 1.8 mL per minute per year in those reaching stage 3, stage 4 incidence of only 0.0004 per patient-year, and NO cases of end-stage renal disease.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-42",
+   "number": 42,
+   "cohortFrom": "2026-09-26",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 18
+  },
+  {
+   "rows": [
     {
      "rowId": "renal-toxicity::chronic-kidney-disease::37418264",
      "mappingId": "renal-toxicity",
@@ -18157,16 +17902,7 @@
      "sourceLocator": "PMID 32676936; results (anxiety, depression, sleep-quality and element comparisons)",
      "note": "Pregnancy case-control study (Biol Trace Elem Res 2021): 119 RLS versus 134 healthy pregnant women; Beck Anxiety Inventory higher in RLS (P\u003c0.001) with anxiety correlated to RLS severity in both groups (P\u003c0.001); magnesium and zinc lower (P\u003c0.001) - shared substrate carried openly; depression comparison null (P=0.269) - counterweight carried openly; supports the bounded association only (pregnancy scope, small sample).",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-43",
-   "number": 43,
-   "cohortFrom": "2026-09-26",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "restless-leg-syndrome::depressive-disorder::34985142",
      "mappingId": "restless-leg-syndrome",
@@ -18472,7 +18208,16 @@
      "sourceLocator": "Adv Lab Med. 2024;5(4):356-365. Methods and diagnostic review; abstract states evaluating the ejaculate may not be sufficient to identify RE and that diagnosis rests on spermatozoa in post-ejaculatory urine with low or normal seminal volume.",
      "note": "Laboratory-medicine review defining retrograde ejaculation as emission-phase reflux into the bladder with total or partial absence of sperm emission, and stating that infertility management may otherwise require epididymal fluid retrieval or testicular biopsy.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-43",
+   "number": 43,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "rhinitis-vasomotor::asthma::38467330",
      "mappingId": "rhinitis-vasomotor",
@@ -18574,16 +18319,7 @@
      "sourceLocator": "Clin Otolaryngol. 2026;51(3):449-457. Prospective cross-sectional; abstract states combined rhinitis migraine prevalence 24.9% vs controls 16.0% (OR 1.75, p=0.018), allergic 26.0% and non-allergic 22.9%, with both groups scoring worse than controls on TRS and NOSE (p\u003c0.001).",
      "note": "Prospective cross-sectional study of 200 allergic rhinitis, 109 non-allergic rhinitis, and 188 control participants with neurologist ICHD-3 migraine diagnosis, finding migraine prevalence of 26.0, 22.9, and 16.0 percent respectively.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-44",
-   "number": 44,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "rickets::loss-of-teeth::24616355",
      "mappingId": "rickets",
@@ -18889,7 +18625,16 @@
      "sourceLocator": "J Dermatol. 2019;46(2):110-116. Nationwide claims cohort; abstract states adjusted HR 2.761 (95% CI 2.650-2.877, P\u003c0.001) for psychiatric disorders, with phobic disorder 7.841 and OCD 6.389, and that the database lacks rosacea subtype, severity, and laboratory parameters.",
      "note": "Taiwanese nationwide database study of 7,881 patients with rosacea and 31,524 age- and sex-matched controls from 2000 to 2013 finding an adjusted hazard ratio of 2.761 for psychiatric disorders, with phobic disorder at 7.841 and obsessive-compulsive disorder at 6.389, and no subtype, severity, or laboratory data available.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-44",
+   "number": 44,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 24
+  },
+  {
+   "rows": [
     {
      "rowId": "rosacea::dry-eye-syndrome::12658088",
      "mappingId": "rosacea",
@@ -18991,16 +18736,7 @@
      "sourceLocator": "Front Med (Lausanne). 2022;9:1026447. Cross-sectional phenotyping study; abstract states prevalence of migraine of 54% in rosacea and of rosacea of 65% in migraine, with flushing OR 2.6 (1.4-4.7), ocular symptoms OR 2.4 (1.5-3.9), burning OR 2.1 (1.3-3.4), and papules/pustules inversely related OR 0.5 (0.3-0.8).",
      "note": "Cross-sectional study of 604 patients phenotyped by interview and clinical examination finding migraine prevalence of 54 percent in rosacea patients and rosacea prevalence of 65 percent in migraine patients, with concomitant migraine associated with flushing (OR 2.6), ocular symptoms (OR 2.4), and burning (OR 2.1), and inversely related to papules and pustules (OR 0.5).",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-45",
-   "number": 45,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "rumination-syndrome::anxiety-disorder::33988353",
      "mappingId": "rumination-syndrome",
@@ -19306,7 +19042,16 @@
      "sourceLocator": "Int Forum Allergy Rhinol. 2026;16(1):132-137. Retrospective cohort, 70 patients undergoing revision ESS January 2018 to December 2023, of which 49 (70.0%) had preoperative CoSI\u003c70; abstract states the CoSI\u003c70 group had greater SNOT-22 improvement (30.8+/-20.5 vs 20.4+/-14.9, p=0.042) and that in uncontrolled asthma the average ACT improvement was significantly greater for the CoSI\u003c70 group (3.9+/-2.2 vs 0.88+/-1.4, p=0.029).",
      "note": "Surgical-outcome cohort of 70 chronic rhinosinusitis with nasal polyp patients with comorbid asthma undergoing revision endoscopic sinus surgery, reporting significantly greater long-term improvement on both SNOT-22 and the Asthma Control Test where the preoperative Completeness of Surgery Index was below 70, with Asthma Control Test improvement of 3.9 versus 0.88 in uncontrolled asthma (p=0.029).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-45",
+   "number": 45,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 18
+  },
+  {
+   "rows": [
     {
      "rowId": "samter-s-triad::chronic-sinusitis::39665076",
      "mappingId": "samter-s-triad",
@@ -19408,16 +19153,7 @@
      "sourceLocator": "J Eur Acad Dermatol Venereol. 2015;29(12):2399-404. Retrospective multicentre study, 44 patients (26 men), mean age at diagnosis 53.8 years; abstract states the most common associated disorders were endocrine/metabolic diseases including 30 patients suffering from diabetes mostly type 2, that monoclonal gammopathies were confirmed in five cases, that a preceding respiratory tract infection was not a feature, and that two patients died of cardiovascular complications due to myeloma and severe diabetes.",
      "note": "Multicentre retrospective study of 44 patients with scleredema reporting endocrine and metabolic disease as the most common association with 30 patients suffering from diabetes, mostly type 2, monoclonal gammopathies confirmed in 5 cases, and expressly that a preceding respiratory tract infection was NOT a feature; concludes scleredema is associated with diabetes and metabolic syndrome and recommends strict glycaemic control plus physical therapy.",
      "totalUses": 3
-    }
-   ],
-   "id": "batch-46",
-   "number": 46,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 16
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "scleredema::interstitial-lung-disease::33865279",
      "mappingId": "scleredema",
@@ -19723,7 +19459,16 @@
      "sourceLocator": "Brain Behav. 2021;11(10):e2345. Retrospective review of medical records and follow-up examinations; abstract states 36 patients met inclusion criteria, 26 (72%) had VFD at onset, 13 (36%) had remaining VFD >1 year after stroke (5 hemianopia, 5 quadrantanopia, 3 homonymous scotomas), and that GCIPL and RNFL were significantly reduced in each eye in VFD compared to non-VFD (p\u003c.01 for all comparisons).",
      "note": "Retrospective cohort of 36 patients with acute occipital stroke reporting that stroke is the most common cause of homonymous visual field defects, that 26 patients (72 percent) had a visual field defect at onset by confrontation or perimetry, and that at follow-up beyond one year 13 patients (36 percent) had a remaining defect comprising 5 homonymous hemianopias, 5 homonymous quadrantanopias, and 3 homonymous scotomas, with GCIPL and RNFL thickness significantly reduced in each eye in patients with a defect versus those without (p\u003c0.01).",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-46",
+   "number": 46,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 18
+  },
+  {
+   "rows": [
     {
      "rowId": "scotoma::migraine-headaches::40873917",
      "mappingId": "scotoma",
@@ -19825,16 +19570,7 @@
      "sourceLocator": "Front Neurol. 2026;17:1875359. Narrative review; abstract states that while visual dysfunction related to optic neuritis and brainstem involvement is well recognized, visual impairment associated with post-geniculate visual pathways remains comparatively under-studied and under-recognized, and that lesions in post-geniculate white and gray matter contribute to both symptomatic and subclinical visual dysfunction.",
      "note": "Review of visual impairment in multiple sclerosis involving post-geniculate gray and white matter, stating that visual impairment is one of the most common and disabling manifestations of the disease, that post-geniculate involvement including the optic radiations and visual cortex remains comparatively under-studied and under-recognised in clinical practice, and that the resulting abnormalities include homonymous visual field defects, visuoperceptual dysfunction, visual cognitive impairment, and higher-order ocular motor abnormalities.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-47",
-   "number": 47,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "scotoma::seizure-disorder::33900448",
      "mappingId": "scotoma",
@@ -20140,7 +19876,16 @@
      "sourceLocator": "Psychopathology. 2016;49(2):95-107. Participants aged 3-18, SM n=95, SP n=74, INT n=46, CG n=119, CBCL and YSR assessment with diagnostic interview for comorbidity; abstract states SP was detected in 94% of children with SM, that SM participants were more frequently affected by lifetime separation anxiety disorder (45% vs 26%) and oppositional defiant disorder (22% vs 5%) and less by generalized anxiety disorder (6% vs 20%) and major depression (12% vs 26%), and that adolescents with SM showed high rates of agoraphobia (SM 27%, SP 10%).",
      "note": "Comparative behavioral study of 95 children and adolescents with selective mutism, 74 with social phobia, 46 with internalizing disorders, and 119 typically developing controls assessed by Child Behavior Checklist with diagnostic-interview comorbidity assessment, finding social phobia detected in 94 percent of children with selective mutism, more lifetime separation anxiety disorder (45 vs 26 percent) and oppositional defiant disorder (22 vs 5 percent) but LESS generalized anxiety disorder (6 vs 20 percent) and major depression (12 vs 26 percent) than in social phobia, and higher adolescent agoraphobia rates (27 vs 10 percent).",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-47",
+   "number": 47,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 21
+  },
+  {
+   "rows": [
     {
      "rowId": "separation-anxiety-disorder::anxiety-disorder::32809628",
      "mappingId": "separation-anxiety-disorder",
@@ -20242,16 +19987,7 @@
      "sourceLocator": "J Pediatr Orthop. 2018;38(6). Case-control study of centre-of-pressure velocity and heel pressure in Sever's disease; MEDLINE-indexed record supplying the direct plantar-loading link. Reports LOAD as a risk factor for the apophysitis, not a stress-fracture outcome.",
      "note": "Case-control study reporting that slow velocity of the centre of pressure and high heel pressures may increase the risk of Sever's disease, directly linking plantar loading to the condition.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-48",
-   "number": 48,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 21
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "short-qt-syndrome::cardiac-arrhythmia::40137421",
      "mappingId": "short-qt-syndrome",
@@ -20557,7 +20293,16 @@
      "sourceLocator": "Front Immunol. 2021;12:699722. Cross-sectional analysis of paraffin-embedded labial salivary gland slides from 20 female Sjogren's syndrome patients, RIFA quantified by digital scanning of Masson's trichrome sections, microarray gene expression and DNase I hypersensitive sites sequencing; abstract states RIFA was significantly correlated with unstimulated whole saliva flow rate in SS patients, sixteen genes were significantly and positively correlated with RIFA, and that loss of gland function may be associated with salivary gland fibrosis.",
      "note": "Study quantifying relative interstitial fibrosis area in Masson's trichrome-stained labial salivary gland sections from 20 female Sjogren's syndrome patients drawn from the Sjogren's International Collaborative Clinical Alliance, finding that RIFA WAS SIGNIFICANTLY CORRELATED WITH UNSTIMULATED WHOLE SALIVA FLOW RATE, that sixteen genes were significantly and positively correlated with RIFA and were distinct from differentially expressed genes in lung epithelium from idiopathic pulmonary fibrosis patients, and concluding that loss of gland function may be associated with salivary gland fibrosis likely driven by a unique set of genes mainly expressed by fibroblasts.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-48",
+   "number": 48,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 18
+  },
+  {
+   "rows": [
     {
      "rowId": "sialolithiasis::sialadenitis::24862601",
      "mappingId": "sialolithiasis",
@@ -20659,16 +20404,7 @@
      "sourceLocator": "J Oral Maxillofac Surg. 2026;84(3):389-400. Prospective single-arm cohort, 41 patients with sialolithiasis obstructive sialadenitis, sialometry and MSGS questionnaire at 3, 6 and 12 months postoperatively, covariates age, sex, stone size/number/location, gland affected and surgical approach; abstract states mean overall sialometry improved from 2.21 +/- 1.02 g to 3.42 +/- 1.23 g for submandibular and 1.87 +/- 1.48 g to 2.92 +/- 1.28 g for parotid at 12 months (P \u003c .001) and that secondary outcome showed significant subjective improvement in total MSGS score.",
      "note": "Prospective cohort of 41 patients (56.1% male, mean age 37.88 +/- 12.79 years) with sialolithiasis obstructive sialadenitis, excluding patients with acute sialadenitis, prior gland excision or radiographic gland atrophy, showing mean whole-saliva sialometry improving from 2.21 +/- 1.02 g preoperatively to 3.42 +/- 1.23 g for the submandibular gland and from 1.87 +/- 1.48 g to 2.92 +/- 1.28 g for the parotid at 12 months after gland-sparing sialolithotomy (P \u003c .001), with the Multidisciplinary Salivary Gland Society score improving from 65.92 +/- 28.63 to 3.84 +/- 9.59 for the submandibular and 72.42 +/- 38.27 to 7.11 +/- 12.13 for the parotid (P \u003c .001).",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-49",
-   "number": 49,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 16
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "sick-sinus-syndrome::cardiac-arrhythmia::40607080",
      "mappingId": "sick-sinus-syndrome",
@@ -20974,7 +20710,16 @@
      "sourceLocator": "Psychol Med. 1999;29(8):1461-1466. Cross-sectional self-report questionnaire survey, Inventory of Nocturnal Eating administered to out-patients and in-patients with eating disorders, obese subjects in an anorexic trial, depressed subjects in an antidepressant trial and college students; abstract states subjects with SRED endorsed more sleep disorder symptoms and had higher levels of depression and dissociation than those without nocturnal eating.",
      "note": "Study administering the Inventory of Nocturnal Eating self-report questionnaire to 700 subjects across five groups, operationally defining sleep-related eating disorder as nocturnal eating with a self-reported reduced level of awareness occurring at least once per week, finding almost 5.0% (33/700) described symptoms consistent with the syndrome, that the in-patient eating disorders group had nearly twice the prevalence (16.7%) of the out-patient sample (8.7%) which had nearly twice the prevalence of the student sample (4.6%), and that SUBJECTS WITH SLEEP-RELATED EATING DISORDER ENDORSED MORE SYMPTOMS CONSISTENT WITH SLEEP DISORDERS AND HAD HIGHER LEVELS OF DEPRESSION AND DISSOCIATION than those without nocturnal eating, concluding that evaluation of individuals with eating disorders should include assessment for sleep-related eating.",
      "totalUses": 2
-    },
+    }
+   ],
+   "id": "batch-49",
+   "number": 49,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "sleep-related-eating-disorder::depressive-disorder::24424097",
      "mappingId": "sleep-related-eating-disorder",
@@ -21076,16 +20821,7 @@
      "sourceLocator": "Sleep Med Rev. 2025;80:102043. Systematic review per PRISMA-P of case-control studies in NREM sleep parasomnias across children and adults, databases searched from inception until March 2024; abstract states psychopathological issues are common in NREM sleep parasomnias with higher prevalence in affected patients, that NREM sleep parasomnias are more common among patients with various psychopathological conditions, and that medications did not significantly bias these results.",
      "note": "PRISMA-P systematic review of case-control studies reporting psychopathological or neurodevelopmental data in NREM sleep parasomnias, or NREM parasomnia data across different mental disorders, in children and adults, searching PubMed, Scopus, Embase and Web of Science from inception to March 2024, finding that psychopathological and neurodevelopmental issues are common in NREM sleep parasomnias with a higher prevalence in affected patients compared to non-affected individuals, and that NREM parasomnias are more common among patients with various psychopathological conditions than in the general population, that medications did not significantly bias these results, and that psychopathological aspects should become a core focus of research and treatment strategies for NREM sleep parasomnias.",
      "totalUses": 2
-    }
-   ],
-   "id": "batch-50",
-   "number": 50,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 20
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "sleepwalking-disorder::anxiety-disorder::10544999",
      "mappingId": "sleepwalking-disorder",
@@ -21408,7 +21144,16 @@
      "sourceLocator": "JPRAS Open. 2026;51:703-709. Single case of refractory lymphorrhea after medial-thigh myxoid liposarcoma resection resolved by deep lymphaticovenular anastomosis after two-compartment lymphoscintigraphy; drain output approximately 200 to 19 mL/day within seven days, no recurrence at 94 days.",
      "note": "Single case report of a 53-year-old man who underwent wide resection of a left medial-thigh myxoid liposarcoma with femoral artery and vein resection, contralateral small saphenous vein graft and pedicled rectus abdominis musculocutaneous flap, and developed profuse refractory lymphorrhea with lower-extremity oedema. Initial superficial-system anastomoses at two sites did not improve drainage and a concurrent free omental graft failed and was removed; two-compartment lymphoscintigraphy localised deep-system leakage near the femoral canal resection margin; three further anastomoses targeting the deep system reduced drain output from approximately 200 to 19 mL/day within seven days with complete resolution of leakage and no recurrence within 94 days. Registered for the MECHANISM observation, that the lymphatic territory disrupted by a medial-thigh resection can lie in the deep system, which is what makes the deep-versus-superficial distinction in the mechanism claim necessary, and NOT for any frequency statement.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-50",
+   "number": 50,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 22
+  },
+  {
+   "rows": [
     {
      "rowId": "solitary-rectal-ulcer-syndrome::anemia::18188027",
      "mappingId": "solitary-rectal-ulcer-syndrome",
@@ -21476,16 +21221,7 @@
      "sourceLocator": "Ann Afr Med. 2026;25(4):1013-1016. Solitary rectal ulcer syndrome presenting with fibrotic rectal stricture in a 60-year-old patient, treated with fibre, laxatives, biofeedback, argon plasma coagulation and stricture dilatation; pathogenesis given as compression, ischemia, chronic inflammation and repeated digital trauma, with fibrosis and stricture formation in some cases.",
      "note": "Single case report of SOLITARY RECTAL ULCER SYNDROME WITH FIBROTIC RECTAL STRICTURE in a 60-year-old patient, diagnosed with colonoscopy, anorectal manometry, magnetic resonance defecography and histopathology and managed with a high-fibre diet, laxatives, biofeedback therapy, argon plasma coagulation and DILATATION OF THE STRICTURE. The authors set out the pathogenesis as RECTAL WALL COMPRESSION, ischemia due to poor blood supply, chronic inflammation and MECHANICAL TRAUMA DUE TO REPEATED DIGITAL EVACUATION, leading to mucosal ulceration and, in some cases, FIBROSIS AND STRICTURE FORMATION; they state that STRICTURE IN THIS SYNDROME IS RARE, that it may MIMIC MALIGNANCY leading to delays in diagnosis, that the differential includes inflammatory bowel disease and neoplasms, and that HISTOPATHOLOGICAL CONFIRMATION REMAINS THE GOLD STANDARD. Registered as the sole anchor for this edge, for both the documented presentation and its mechanistic account. DISCLOSED: a SINGLE CASE, the anchor describes a RECTAL rather than anorectal stricture, and its mechanism is explicitly composite with no contributor isolated.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-51",
-   "number": 51,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 22
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "solitary-rectal-ulcer-syndrome::rectal-prolapse::38756112",
      "mappingId": "solitary-rectal-ulcer-syndrome",
@@ -21842,7 +21578,16 @@
      "sourceLocator": "Int Braz J Urol. 2011;37(3):307-312. Sclerotherapy of hydroceles and spermatoceles with 99.5 percent alcohol in 69 patients, 114 procedures, 97.62 percent success; post-sclerotherapy spermograms showed reduced concentration, motility and morphology for up to 6 months with return to normal by 12 months.",
      "note": "Uncontrolled treatment series of 69 patients with 114 alcohol sclerotherapy procedures over 84 units between April 2003 and June 2007 for HYDROCele AND/OR SPERMATOCELE, with an overall success rate of 97.62 PERCENT, mean pre-sclerotherapy drained volume 279.82 mL and median follow-up 43 months. Pain was reported immediately after the procedure by 10.14 PERCENT as minor, 4.35 percent as moderate and 2.89 percent as intense. POST-SCLEROTHERAPY SPERMOGRAMS REVEALED REDUCTION of concentration, motility and morphology UP TO 6 MONTHS after the procedure, WITH RETURN TO NORMAL PARAMETERS at the 12th month. Registered because it supplies the TIME COURSE that makes this edge a graded null rather than a flat one. DISCLOSED: an uncontrolled series, hydrocele and spermatocele patients are combined, and the located evidence does not establish that the reduction is fully reversible in every patient.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-51",
+   "number": 51,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 20
+  },
+  {
+   "rows": [
     {
      "rowId": "spermatocele::varicocele-hydrocele::42295361",
      "mappingId": "spermatocele",
@@ -21893,16 +21638,7 @@
      "sourceLocator": "Urologe A. 2014;53(5):671-675. Management review of hydrocele, spermatocele and vasectomy complications: treatment indications based on high-resolution ultrasonography, asymptomatic findings need no correction, and in younger men fertility wishes must be weighed because spermatocele resection may cause epididymal obstruction; pre-operative semen cryopreservation discussed. German-language article.",
      "note": "German narrative management review of HYDROCele, SPERMATOCELE AND VASECTOMY AND THEIR COMPLICATIONS. The authors state that treatment indications are based on diagnosis with high-resolution ultrasonography and that IT MUST BE CLEAR WHETHER HYDROCele OR SPERMATOCELE LEADS TO IMPAIRMENT, since ASYMPTOMATIC FINDINGS DO NOT NEED CORRECTION; that in younger men the wish for children must be taken into account as BOTH SURGICAL PROCEDURES MAY LEAD TO INFERTILITY, ESPECIALLY SPERMATOCELE RESECTION, WHICH MAY LEAD TO EPIDIDYMAL OBSTRUCTION; and that advantages and disadvantages must be discussed in detail with the patient, that all three treatment options may be accompanied by fertility preservation procedures such as pre-operative semen cryopreservation, and that postoperative follow-up with documented semen analysis is required, with the follow-up appointment best scheduled at the time of surgery. Registered for the treatment-indication principle and the fertility and epididymal-obstruction caution. DISCLOSED: a NARRATIVE REVIEW available only in German in the source database, contributing principles rather than data.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-52",
-   "number": 52,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 19
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "spina-bifida::chronic-kidney-disease::36999336",
      "mappingId": "spina-bifida",
@@ -22038,108 +21774,6 @@
      "sourceLocator": "Int Orthop. 2024;48(6):1589-1598. Retrospective series of 247 children with congenital scoliosis or kyphosis: occult spinal dysraphism on MRI in 53.7 percent of the congenital scoliosis group and 38.8 percent of the kyphosis group, highest in failure-of-segmentation and mixed deformities.",
      "note": "RETROSPECTIVE SERIES OF 247 CHILDREN PRESENTING WITH CONGENITAL SCOLIOSIS OR KYPHOSIS at a single centre, 229 congenital scoliosis and 18 congenital kyphosis, mean age seven years. ABNORMAL MRI FINDINGS CONSISTENT WITH OCCULT SPINAL DYSRAPHISM WERE FOUND IN 130 OF 229 CONGENITAL SCOLIOSIS CASES, 53.7 PERCENT, and 38.8 percent of the kyphosis group; the highest incidence was in failure-of-segmentation deformities at 66.6 percent and mixed deformities at 65 percent, with dorsal-region deformities at 61.9 percent, and diastematomyelia followed by tethered cord the most common anomalies. Mean Cobb angle at presentation was 49.4 degrees in those with abnormal MRI and 42.45 degrees in those with normal MRI. The authors report a higher incidence of occult dysraphism than other published series and recommend whole-spine and craniovertebral-junction MRI screening. Registered as a REVERSE-SELECTION ANCHOR, retained precisely so that it is not mistaken for convergent evidence with the spina bifida-selected cohort.",
      "totalUses": 1
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::anxiety-disorder::26236032",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "This edge shares its entire anchor set with the depressive-disorder edge, and that sharing is the located finding rather than a convenience: the non-melanoma skin cancer psychosocial literature located in this batch is three studies in total, and all three measure BOTH anxious and depressive symptoms with the same instrument, so the two edges are NOT INDEPENDENT lines of evidence and are registered as one evidence set supporting two targets. The content is the same. The 56-patient clinic sample found that skin cancer-specific quality-of-life concerns significantly predicted distress manifesting through anxious and depressive symptomology, and identified the most prevalent concerns as worries about tumour recurrence and the potential size and conspicuousness of the scar (PMID 24368239). The 60-patient consecutive sample found that psychological needs were strongly associated with skin cancer-specific and general distress, and that higher levels of anxious and depressive symptoms were related to greater patient needs across all domains (PMID 26236032). The 54-couple study found similar distress levels in patients and spouses, that spouses' anxiety predicted patients' anxiety, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that the anxiety-specific evidence is thinner than the mood evidence generally, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and THE SHARED ANCHOR SET IS THE FIRST LIMITATION: all three anchors measure anxiety and depression TOGETHER on the same instrument in the same participants, so this edge contains NO ANCHOR THAT REPORTS AN ANXIETY OUTCOME ALONE, and the anxiety content is a secondary stratum of a distress measure rather than a finding about anxiety in its own right. All three anchors enrol MIXED BASAL AND SQUAMOUS CELL POPULATIONS and none separates the two histologies, so the finding cannot be attributed to this identity. All three are CROSS-SECTIONAL and CLINIC-BASED, with samples of 56 and 60 patients, and the third is a DYADIC study in which the anxiety result of interest is that a SPOUSE'S ANXIETY PREDICTED THE PATIENT'S ANXIETY, which is a relation between two people rather than a property of the disease, and which cannot support a claim that this identity produces anxiety in the patient. A FURTHER LIMITATION IS SPECIFIC TO ANXIETY AND IS RECORDED RATHER THAN SMOOTHED: fear of cancer recurrence, which the first anchor identifies as the single most prevalent concern, is measured by recurrence-specific instruments rather than by the Hospital Anxiety and Depression Scale, so the anxiety reported by these three anchors may understate recurrence-related anxiety specifically, and no located anchor in this batch uses a recurrence-specific instrument. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with site and grade recorded, a structured anxiety instrument administered and scored with the instrument and its threshold named, a SEPARATE recurrence-specific measure where recurrence fear is at issue, an explicit timeline distinguishing anxiety that predates the diagnosis from that which follows it, and a clinical determination separating an anxiety disorder from anticipatory fear of recurrence, from social anxiety about a visible scar, from a pre-existing anxiety disorder and from anxiety attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Körner A, Garland R, Czajkowska Z, et al. Supportive care needs and distress in patients with non-melanoma skin cancer: Nothing to worry about?. Eur J Oncol Nurs. 2016 Feb;20:150-5. doi: 10.1016/j.ejon.2015.07.006. PMID 26236032.",
-     "pmid": "26236032",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26236032/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "Eur J Oncol Nurs. 2016;20(2):150-155. Cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma using the Skin Cancer Index, HADS and Supportive Care Needs survey: over half reported unmet needs, psychological needs were strongly associated with skin cancer-specific and general distress, and higher anxious and depressive symptom levels related to greater needs across all domains.",
-     "note": "CROSS-SECTIONAL STUDY OF 60 CONSECUTIVE PATIENTS WITH SQUAMOUS AND/OR BASAL CELL CARCINOMA assessed with the Skin Cancer Index, HOSPITAL ANXIETY AND DEPRESSION SCALE and Supportive Care Needs survey. More than half reported unmet needs, most frequently for help with prevention of future skin cancers and with the health system and informational matters. Psychological needs were strongly associated with skin cancer-specific and general distress, and HIGHER LEVELS OF ANXIOUS AND DEPRESSIVE SYMPTOMS WERE RELATED TO GREATER PATIENT NEEDS ACROSS ALL DOMAINS. The authors note that these malignancies mainly develop on the head and neck, frequently recur and are associated with an increased risk for other cancers, and conclude that despite the disease NOT BEING LIFE THREATENING IN MOST CASES a significant proportion of patients have unmet needs and heightened distress. Registered for the symptom-to-need relationship. DISCLOSED: MIXED histology, single centre, cross-sectional, no control group, and anxiety is again a stratum of a combined instrument.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::anxiety-disorder::24368239",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "This edge shares its entire anchor set with the depressive-disorder edge, and that sharing is the located finding rather than a convenience: the non-melanoma skin cancer psychosocial literature located in this batch is three studies in total, and all three measure BOTH anxious and depressive symptoms with the same instrument, so the two edges are NOT INDEPENDENT lines of evidence and are registered as one evidence set supporting two targets. The content is the same. The 56-patient clinic sample found that skin cancer-specific quality-of-life concerns significantly predicted distress manifesting through anxious and depressive symptomology, and identified the most prevalent concerns as worries about tumour recurrence and the potential size and conspicuousness of the scar (PMID 24368239). The 60-patient consecutive sample found that psychological needs were strongly associated with skin cancer-specific and general distress, and that higher levels of anxious and depressive symptoms were related to greater patient needs across all domains (PMID 26236032). The 54-couple study found similar distress levels in patients and spouses, that spouses' anxiety predicted patients' anxiety, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that the anxiety-specific evidence is thinner than the mood evidence generally, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and THE SHARED ANCHOR SET IS THE FIRST LIMITATION: all three anchors measure anxiety and depression TOGETHER on the same instrument in the same participants, so this edge contains NO ANCHOR THAT REPORTS AN ANXIETY OUTCOME ALONE, and the anxiety content is a secondary stratum of a distress measure rather than a finding about anxiety in its own right. All three anchors enrol MIXED BASAL AND SQUAMOUS CELL POPULATIONS and none separates the two histologies, so the finding cannot be attributed to this identity. All three are CROSS-SECTIONAL and CLINIC-BASED, with samples of 56 and 60 patients, and the third is a DYADIC study in which the anxiety result of interest is that a SPOUSE'S ANXIETY PREDICTED THE PATIENT'S ANXIETY, which is a relation between two people rather than a property of the disease, and which cannot support a claim that this identity produces anxiety in the patient. A FURTHER LIMITATION IS SPECIFIC TO ANXIETY AND IS RECORDED RATHER THAN SMOOTHED: fear of cancer recurrence, which the first anchor identifies as the single most prevalent concern, is measured by recurrence-specific instruments rather than by the Hospital Anxiety and Depression Scale, so the anxiety reported by these three anchors may understate recurrence-related anxiety specifically, and no located anchor in this batch uses a recurrence-specific instrument. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with site and grade recorded, a structured anxiety instrument administered and scored with the instrument and its threshold named, a SEPARATE recurrence-specific measure where recurrence fear is at issue, an explicit timeline distinguishing anxiety that predates the diagnosis from that which follows it, and a clinical determination separating an anxiety disorder from anticipatory fear of recurrence, from social anxiety about a visible scar, from a pre-existing anxiety disorder and from anxiety attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Radiotis G, Roberts N, Czajkowska Z, et al. Nonmelanoma skin cancer: disease-specific quality-of-life concerns and distress. Oncol Nurs Forum. 2014 Jan 1;41(1):57-65. doi: 10.1188/14.ONF.57-65. PMID 24368239.",
-     "pmid": "24368239",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24368239/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "Oncol Nurs Forum. 2014;41(1):57-65. Cross-sectional study of 56 patients with basal and/or squamous cell carcinoma: recurrence worry and scar conspicuousness the most prevalent concerns, and skin cancer-specific quality-of-life concerns significantly predicted anxious and depressive symptomology, with social concerns the strongest predictor.",
-     "note": "CROSS-SECTIONAL STUDY OF 56 PATIENTS WITH BASAL CELL CARCINOMA AND/OR SQUAMOUS CELL CARCINOMA measuring appearance importance, psychological distress and quality of life. THE MOST PREVALENT CONCERNS WERE WORRIES ABOUT TUMOUR RECURRENCE AND THE POTENTIAL SIZE AND CONSPICUOUSNESS OF THE SCAR, and skin cancer-specific quality-of-life concerns significantly predicted distress manifesting through ANXIOUS AND DEPRESSIVE SYMPTOMOLOGY, with social concerns the most significant predictor. Registered as the anchor that supplies the anticipatory and social content, and as the located source that identifies recurrence fear as the most prevalent concern while using an instrument that does not measure recurrence fear specifically. DISCLOSED: MIXED BASAL AND SQUAMOUS population, single clinic, cross-sectional, n = 56, and the anxiety finding is a stratum of a combined distress measure.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::anxiety-disorder::38959518",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "anxiety-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "This edge shares its entire anchor set with the depressive-disorder edge, and that sharing is the located finding rather than a convenience: the non-melanoma skin cancer psychosocial literature located in this batch is three studies in total, and all three measure BOTH anxious and depressive symptoms with the same instrument, so the two edges are NOT INDEPENDENT lines of evidence and are registered as one evidence set supporting two targets. The content is the same. The 56-patient clinic sample found that skin cancer-specific quality-of-life concerns significantly predicted distress manifesting through anxious and depressive symptomology, and identified the most prevalent concerns as worries about tumour recurrence and the potential size and conspicuousness of the scar (PMID 24368239). The 60-patient consecutive sample found that psychological needs were strongly associated with skin cancer-specific and general distress, and that higher levels of anxious and depressive symptoms were related to greater patient needs across all domains (PMID 26236032). The 54-couple study found similar distress levels in patients and spouses, that spouses' anxiety predicted patients' anxiety, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that the anxiety-specific evidence is thinner than the mood evidence generally, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and THE SHARED ANCHOR SET IS THE FIRST LIMITATION: all three anchors measure anxiety and depression TOGETHER on the same instrument in the same participants, so this edge contains NO ANCHOR THAT REPORTS AN ANXIETY OUTCOME ALONE, and the anxiety content is a secondary stratum of a distress measure rather than a finding about anxiety in its own right. All three anchors enrol MIXED BASAL AND SQUAMOUS CELL POPULATIONS and none separates the two histologies, so the finding cannot be attributed to this identity. All three are CROSS-SECTIONAL and CLINIC-BASED, with samples of 56 and 60 patients, and the third is a DYADIC study in which the anxiety result of interest is that a SPOUSE'S ANXIETY PREDICTED THE PATIENT'S ANXIETY, which is a relation between two people rather than a property of the disease, and which cannot support a claim that this identity produces anxiety in the patient. A FURTHER LIMITATION IS SPECIFIC TO ANXIETY AND IS RECORDED RATHER THAN SMOOTHED: fear of cancer recurrence, which the first anchor identifies as the single most prevalent concern, is measured by recurrence-specific instruments rather than by the Hospital Anxiety and Depression Scale, so the anxiety reported by these three anchors may understate recurrence-related anxiety specifically, and no located anchor in this batch uses a recurrence-specific instrument. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with site and grade recorded, a structured anxiety instrument administered and scored with the instrument and its threshold named, a SEPARATE recurrence-specific measure where recurrence fear is at issue, an explicit timeline distinguishing anxiety that predates the diagnosis from that which follows it, and a clinical determination separating an anxiety disorder from anticipatory fear of recurrence, from social anxiety about a visible scar, from a pre-existing anxiety disorder and from anxiety attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Sauer C, Ullerich C, Livingstone E, et al. Psychosocial distress and psychosocial resources in couples facing non-melanoma skin cancers and malignant melanoma. J Psychosoc Oncol. 2025;43(2):173-188. doi: 10.1080/07347332.2024.2371344. PMID 38959518.",
-     "pmid": "38959518",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38959518/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "J Psychosoc Oncol. 2025;43(2):173-188. Cross-sectional dyadic study of 54 couples facing non-melanoma skin cancer or melanoma: similar distress in patients and spouses, spouses' anxiety predicting patients' anxiety and patients' depression predicting spouses' depression, spouses of melanoma patients more distressed than spouses of non-melanoma patients.",
-     "note": "QUANTITATIVE CROSS-SECTIONAL STUDY OF 54 HETEROSEXUAL COUPLES FACING NON-MELANOMA SKIN CANCER OR MALIGNANT MELANOMA DIAGNOSED WITHIN THE PREVIOUS 12 MONTHS, with patients and spouses reporting depression and anxiety on the HOSPITAL ANXIETY AND DEPRESSION SCALE and dyadic dynamics analysed by multiple regression. Similar distress levels were found in patients and spouses. SPOUSES' ANXIETY PREDICTED PATIENTS' ANXIETY and patients' depression predicted spouses' depression. Spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer. Personal resources were indicated as a distress buffer. Registered because it is the ONLY located anchor reporting an anxiety result, and the result it reports is dyadic. DISCLOSED: a COUPLE STUDY, so the anxiety finding is a relation between two people rather than a property of the disease, and the melanoma comparison is a relative figure with no non-cancer reference.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::depressive-disorder::26236032",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Psychological distress is the one documented accompaniment of this identity that the catalog can carry, and the located non-melanoma psychosocial literature reports it three times over. In a cross-sectional study of 56 patients with basal cell carcinoma and/or squamous cell carcinoma at a skin cancer clinic, the most prevalent concerns were WORRIES ABOUT TUMOUR RECURRENCE and THE POTENTIAL SIZE AND CONSPICUOUSNESS OF THE SCAR, and SKIN CANCER-SPECIFIC QUALITY-OF-LIFE CONCERNS SIGNIFICANTLY PREDICTED DISTRESS MANIFESTING THROUGH ANXIOUS AND DEPRESSIVE SYMPTOMOLOGY, with the social concerns related to the disease being the most significant predictor of distress (PMID 24368239). A cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma, assessed with the Skin Cancer Index, the Hospital Anxiety and Depression Scale and the Supportive Care Needs survey, found that MORE THAN HALF indicated unmet needs, most frequently for help with PREVENTION OF FUTURE SKIN CANCERS and with the health system and informational matters, that PSYCHOLOGICAL NEEDS WERE STRONGLY ASSOCIATED with skin cancer-specific and general distress, and that HIGHER LEVELS OF ANXIOUS AND DEPRESSIVE SYMPTOMS WERE RELATED TO GREATER PATIENT NEEDS ACROSS ALL DOMAINS, despite the authors' framing that non-melanoma skin cancer is NOT LIFE THREATENING IN MOST CASES (PMID 26236032). A study of 54 heterosexual couples in which one partner had been diagnosed with a skin cancer within the previous 12 months found SIMILAR DISTRESS LEVELS IN PATIENTS AND SPOUSES, that PATIENTS' DEPRESSION PREDICTED SPOUSES' DEPRESSION and that SPOUSES' ANXIETY PREDICTED PATIENTS' ANXIETY, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that all three anchors enrol mixed basal and squamous cell populations, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and ALL THREE ANCHORS ENROL MIXED BASAL AND SQUAMOUS CELL POPULATIONS rather than this identity alone, which is the central limitation of this edge and is stated first: no located source in this batch reports a psychological outcome in a squamous cell carcinoma population that is separated from basal cell carcinoma, so the distress levels cannot be attributed to this identity specifically and the edge is registered as a non-melanoma skin cancer finding applied to a cutaneous squamous cell carcinoma identity with that mapping disclosed. All three anchors are CROSS-SECTIONAL and SELF-SELECTED, and the largest is a single skin cancer clinic sample of 56 and 60 patients respectively. The third anchor is a COUPLE STUDY, so its central finding is a dyadic one, that distress is mutual between partners, and that dyadic finding cannot be reduced to a property of the patient alone; its melanoma comparison also places this identity's cohort in the lower-distress group, which is a relative and not an absolute figure. DIRECTION IS ALSO PARTLY CONTRADICTED WITHIN THE LOCATED EVIDENCE, because the first anchor reports that the concerns which PREDICT distress are worry about recurrence and the scar, that is anticipatory responses to the disease, while the third reports that a partner's mood PREDICTS the patient's mood, so the located set contains both disease-to-mood and mood-to-mood pathways and cannot settle the direction for an individual. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with the site and the differentiation grade recorded, a structured depression instrument administered and scored with the instrument and its threshold named, an explicit timeline distinguishing mood symptoms that predate the diagnosis from those that follow it, an assessment of the functional and cosmetic impact of the resection site, and a clinical determination separating a depressive disorder from anticipatory distress about recurrence, from adjustment to a visible scar, from a pre-existing mood disorder and from distress attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Körner A, Garland R, Czajkowska Z, et al. Supportive care needs and distress in patients with non-melanoma skin cancer: Nothing to worry about?. Eur J Oncol Nurs. 2016 Feb;20:150-5. doi: 10.1016/j.ejon.2015.07.006. PMID 26236032.",
-     "pmid": "26236032",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26236032/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "Eur J Oncol Nurs. 2016;20(2):150-155. Cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma using the Skin Cancer Index, HADS and Supportive Care Needs survey: more than half reported unmet needs, psychological needs were strongly associated with skin cancer-specific and general distress, and higher anxious and depressive symptoms related to greater needs across all domains.",
-     "note": "CROSS-SECTIONAL STUDY OF 60 CONSECUTIVE PATIENTS WITH SQUAMOUS AND/OR BASAL CELL CARCINOMA, assessed with the Skin Cancer Index, the HOSPITAL ANXIETY AND DEPRESSION SCALE, the Supportive Care Needs survey, an inquiry on informational needs regarding skin cancer prevention and a socio-demographic questionnaire. MORE THAN HALF OF THE PATIENTS INDICATED UNMET NEEDS, most frequently endorsing moderate and high needs for help with THE PREVENTION OF FUTURE SKIN CANCERS and with the health system and informational matters. PSYCHOLOGICAL NEEDS WERE STRONGLY ASSOCIATED with skin cancer-specific and general distress, and HIGHER LEVELS OF ANXIOUS AND DEPRESSIVE SYMPTOMS WERE RELATED TO GREATER PATIENT NEEDS ACROSS ALL DOMAINS. The authors open by noting the paucity of psychosocial research on non-melanoma skin cancer, state that these malignancies mainly develop on the head and neck, frequently recur and are associated with an increased risk for other cancers, and conclude that despite non-melanoma skin cancer NOT BEING LIFE THREATENING IN MOST CASES there is a significant proportion of patients with unmet supportive care needs and heightened distress. Registered for the needs analysis and for the authors' explicit framing that the disease is not usually life-threatening, which is the located reason the distress is not dismissed. DISCLOSED: MIXED squamous and basal population, single-centre, cross-sectional, no control group.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::depressive-disorder::24368239",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Psychological distress is the one documented accompaniment of this identity that the catalog can carry, and the located non-melanoma psychosocial literature reports it three times over. In a cross-sectional study of 56 patients with basal cell carcinoma and/or squamous cell carcinoma at a skin cancer clinic, the most prevalent concerns were WORRIES ABOUT TUMOUR RECURRENCE and THE POTENTIAL SIZE AND CONSPICUOUSNESS OF THE SCAR, and SKIN CANCER-SPECIFIC QUALITY-OF-LIFE CONCERNS SIGNIFICANTLY PREDICTED DISTRESS MANIFESTING THROUGH ANXIOUS AND DEPRESSIVE SYMPTOMOLOGY, with the social concerns related to the disease being the most significant predictor of distress (PMID 24368239). A cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma, assessed with the Skin Cancer Index, the Hospital Anxiety and Depression Scale and the Supportive Care Needs survey, found that MORE THAN HALF indicated unmet needs, most frequently for help with PREVENTION OF FUTURE SKIN CANCERS and with the health system and informational matters, that PSYCHOLOGICAL NEEDS WERE STRONGLY ASSOCIATED with skin cancer-specific and general distress, and that HIGHER LEVELS OF ANXIOUS AND DEPRESSIVE SYMPTOMS WERE RELATED TO GREATER PATIENT NEEDS ACROSS ALL DOMAINS, despite the authors' framing that non-melanoma skin cancer is NOT LIFE THREATENING IN MOST CASES (PMID 26236032). A study of 54 heterosexual couples in which one partner had been diagnosed with a skin cancer within the previous 12 months found SIMILAR DISTRESS LEVELS IN PATIENTS AND SPOUSES, that PATIENTS' DEPRESSION PREDICTED SPOUSES' DEPRESSION and that SPOUSES' ANXIETY PREDICTED PATIENTS' ANXIETY, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that all three anchors enrol mixed basal and squamous cell populations, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and ALL THREE ANCHORS ENROL MIXED BASAL AND SQUAMOUS CELL POPULATIONS rather than this identity alone, which is the central limitation of this edge and is stated first: no located source in this batch reports a psychological outcome in a squamous cell carcinoma population that is separated from basal cell carcinoma, so the distress levels cannot be attributed to this identity specifically and the edge is registered as a non-melanoma skin cancer finding applied to a cutaneous squamous cell carcinoma identity with that mapping disclosed. All three anchors are CROSS-SECTIONAL and SELF-SELECTED, and the largest is a single skin cancer clinic sample of 56 and 60 patients respectively. The third anchor is a COUPLE STUDY, so its central finding is a dyadic one, that distress is mutual between partners, and that dyadic finding cannot be reduced to a property of the patient alone; its melanoma comparison also places this identity's cohort in the lower-distress group, which is a relative and not an absolute figure. DIRECTION IS ALSO PARTLY CONTRADICTED WITHIN THE LOCATED EVIDENCE, because the first anchor reports that the concerns which PREDICT distress are worry about recurrence and the scar, that is anticipatory responses to the disease, while the third reports that a partner's mood PREDICTS the patient's mood, so the located set contains both disease-to-mood and mood-to-mood pathways and cannot settle the direction for an individual. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with the site and the differentiation grade recorded, a structured depression instrument administered and scored with the instrument and its threshold named, an explicit timeline distinguishing mood symptoms that predate the diagnosis from those that follow it, an assessment of the functional and cosmetic impact of the resection site, and a clinical determination separating a depressive disorder from anticipatory distress about recurrence, from adjustment to a visible scar, from a pre-existing mood disorder and from distress attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Radiotis G, Roberts N, Czajkowska Z, et al. Nonmelanoma skin cancer: disease-specific quality-of-life concerns and distress. Oncol Nurs Forum. 2014 Jan 1;41(1):57-65. doi: 10.1188/14.ONF.57-65. PMID 24368239.",
-     "pmid": "24368239",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24368239/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "Oncol Nurs Forum. 2014;41(1):57-65. Cross-sectional study of 56 patients with basal and/or squamous cell carcinoma: the most prevalent concerns were recurrence worry and scar size and conspicuousness, and skin cancer-specific quality-of-life concerns significantly predicted anxious and depressive symptomology.",
-     "note": "CROSS-SECTIONAL STUDY OF 56 PATIENTS WITH BASAL CELL CARCINOMA AND/OR SQUAMOUS CELL CARCINOMA at a skin cancer clinic, measuring the importance of appearance, psychological distress and quality of life with quantitative self-report data. THE MOST PREVALENT CONCERNS WERE WORRIES ABOUT TUMOUR RECURRENCE AND THE POTENTIAL SIZE AND CONSPICUOUSNESS OF THE SCAR. SKIN CANCER-SPECIFIC QUALITY-OF-LIFE CONCERNS SIGNIFICANTLY PREDICTED DISTRESS MANIFESTING THROUGH ANXIOUS AND DEPRESSIVE SYMPTOMOLOGY, and the social concerns related to the disease were the MOST SIGNIFICANT PREDICTOR of distress. The authors conclude that the findings give healthcare professionals a broad picture of the most prevalent non-melanoma skin cancer-specific concerns and emphasise the often-overlooked psychosocial effects of the disease. Registered as the anchor that supplies the CONTENT of the distress, which is what makes the mechanism claim concrete. DISCLOSED: the sample is MIXED BASAL AND SQUAMOUS CELL CARCINOMA and is not separated by histology, and it is a single-clinic cross-sectional sample of 56.",
-     "totalUses": 2
-    },
-    {
-     "rowId": "squamous-cell-carcinoma::depressive-disorder::38959518",
-     "mappingId": "squamous-cell-carcinoma",
-     "conditionId": "depressive-disorder",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Psychological distress is the one documented accompaniment of this identity that the catalog can carry, and the located non-melanoma psychosocial literature reports it three times over. In a cross-sectional study of 56 patients with basal cell carcinoma and/or squamous cell carcinoma at a skin cancer clinic, the most prevalent concerns were WORRIES ABOUT TUMOUR RECURRENCE and THE POTENTIAL SIZE AND CONSPICUOUSNESS OF THE SCAR, and SKIN CANCER-SPECIFIC QUALITY-OF-LIFE CONCERNS SIGNIFICANTLY PREDICTED DISTRESS MANIFESTING THROUGH ANXIOUS AND DEPRESSIVE SYMPTOMOLOGY, with the social concerns related to the disease being the most significant predictor of distress (PMID 24368239). A cross-sectional study of 60 consecutive patients with squamous and/or basal cell carcinoma, assessed with the Skin Cancer Index, the Hospital Anxiety and Depression Scale and the Supportive Care Needs survey, found that MORE THAN HALF indicated unmet needs, most frequently for help with PREVENTION OF FUTURE SKIN CANCERS and with the health system and informational matters, that PSYCHOLOGICAL NEEDS WERE STRONGLY ASSOCIATED with skin cancer-specific and general distress, and that HIGHER LEVELS OF ANXIOUS AND DEPRESSIVE SYMPTOMS WERE RELATED TO GREATER PATIENT NEEDS ACROSS ALL DOMAINS, despite the authors' framing that non-melanoma skin cancer is NOT LIFE THREATENING IN MOST CASES (PMID 26236032). A study of 54 heterosexual couples in which one partner had been diagnosed with a skin cancer within the previous 12 months found SIMILAR DISTRESS LEVELS IN PATIENTS AND SPOUSES, that PATIENTS' DEPRESSION PREDICTED SPOUSES' DEPRESSION and that SPOUSES' ANXIETY PREDICTED PATIENTS' ANXIETY, and that spouses of patients with melanoma reported significantly higher distress than spouses of patients with non-melanoma skin cancer (PMID 38959518). Recorded as documented association only, with the fact that all three anchors enrol mixed basal and squamous cell populations, carried openly.",
-     "boundary": "Neither causation nor aggravation is established for any individual, and ALL THREE ANCHORS ENROL MIXED BASAL AND SQUAMOUS CELL POPULATIONS rather than this identity alone, which is the central limitation of this edge and is stated first: no located source in this batch reports a psychological outcome in a squamous cell carcinoma population that is separated from basal cell carcinoma, so the distress levels cannot be attributed to this identity specifically and the edge is registered as a non-melanoma skin cancer finding applied to a cutaneous squamous cell carcinoma identity with that mapping disclosed. All three anchors are CROSS-SECTIONAL and SELF-SELECTED, and the largest is a single skin cancer clinic sample of 56 and 60 patients respectively. The third anchor is a COUPLE STUDY, so its central finding is a dyadic one, that distress is mutual between partners, and that dyadic finding cannot be reduced to a property of the patient alone; its melanoma comparison also places this identity's cohort in the lower-distress group, which is a relative and not an absolute figure. DIRECTION IS ALSO PARTLY CONTRADICTED WITHIN THE LOCATED EVIDENCE, because the first anchor reports that the concerns which PREDICT distress are worry about recurrence and the scar, that is anticipatory responses to the disease, while the third reports that a partner's mood PREDICTS the patient's mood, so the located set contains both disease-to-mood and mood-to-mood pathways and cannot settle the direction for an individual. Individual claims require a dated histopathologically confirmed cutaneous squamous cell carcinoma with the site and the differentiation grade recorded, a structured depression instrument administered and scored with the instrument and its threshold named, an explicit timeline distinguishing mood symptoms that predate the diagnosis from those that follow it, an assessment of the functional and cosmetic impact of the resection site, and a clinical determination separating a depressive disorder from anticipatory distress about recurrence, from adjustment to a visible scar, from a pre-existing mood disorder and from distress attributable to a concurrent or prior cancer diagnosis.",
-     "citation": "Sauer C, Ullerich C, Livingstone E, et al. Psychosocial distress and psychosocial resources in couples facing non-melanoma skin cancers and malignant melanoma. J Psychosoc Oncol. 2025;43(2):173-188. doi: 10.1080/07347332.2024.2371344. PMID 38959518.",
-     "pmid": "38959518",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38959518/",
-     "sourceCheckedOn": "2026-09-27",
-     "sourceLocator": "J Psychosoc Oncol. 2025;43(2):173-188. Cross-sectional dyadic study of 54 couples facing non-melanoma skin cancer or melanoma: similar distress in patients and spouses, patients' depression predicting spouses' depression and spouses' anxiety predicting patients' anxiety, and personal resources acting as a distress buffer.",
-     "note": "QUANTITATIVE CROSS-SECTIONAL STUDY OF 54 HETEROSEXUAL COUPLES in which one partner had been diagnosed with a non-melanoma skin cancer or malignant melanoma WITHIN THE PREVIOUS 12 MONTHS, with patients and spouses reporting depression and anxiety on the HOSPITAL ANXIETY AND DEPRESSION SCALE, psychosocial resources within the last four weeks and last three years on the Essen Resource Inventory, and partnership quality on a short Partnership Questionnaire, analysed by multiple regression for dyadic dynamics. SIMILAR DISTRESS LEVELS WERE FOUND IN PATIENTS AND SPOUSES, as well as in patients with different skin cancers. SPOUSES FROM PATIENTS WITH MELANOMA REPORTED SIGNIFICANTLY HIGHER DISTRESS than spouses of patients with non-melanoma skin cancer. PATIENTS' DEPRESSION PREDICTED SPOUSES' DEPRESSION and SPOUSES' ANXIETY PREDICTED PATIENTS' ANXIETY, and personal resources were indicated as a DISTRESS BUFFER. The authors conclude that the psychological interdependencies between patients' and spouses' depression and anxiety highlight the importance of a DYADIC PERSPECTIVE and of couple interventions. Registered for the dyadic finding, which is the located evidence that the burden is relational. DISCLOSED: a COUPLE STUDY whose central result is mutual rather than patient-level, and whose melanoma comparison gives a RELATIVE rather than an absolute figure with no non-cancer reference.",
-     "totalUses": 2
     },
     {
      "rowId": "stevens-johnson-syndrome::anxiety-disorder::33950191",
@@ -22293,16 +21927,7 @@
      "sourceLocator": "Indian J Ophthalmol. 2023;71(4):1626-1629. Pilot study of 5-fluorouracil as a targeted lacrimal gland therapy for chronic Stevens-Johnson syndrome, locative of the lacrimal unit as the failing structure in the chronic ocular sequelae of this identity.",
      "note": "PILOT STUDY OF 5-FLUOROURACIL AS A TARGETED LACRIMAL GLAND THERAPY FOR CHRONIC STEVENS-JOHNSON SYNDROME. Registered for a STRUCTURAL REASON RATHER THAN A NUMERICAL ONE: a targeted lacrimal gland therapy exists for this identity at all, which locates the failing structure as the lacrimal unit rather than the corneal epithelium alone, and that structural point is what makes the ocular surface rehabilitation framing in the mechanism claim necessary rather than convenient. DISCLOSED: A PILOT STUDY, so it supplies no rate, no controlled comparison and no long-term outcome, and it is the lowest-tier of the three anchors on this edge.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-53",
-   "number": 53,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-09-27",
-   "sourceCount": 18
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "stomatitis::depressive-disorder::38154442",
      "mappingId": "stomatitis",
@@ -22353,7 +21978,16 @@
      "sourceLocator": "Front Oral Health. 2025;6:1652658. Cross-sectional study of patients with recurrent aphthous stomatitis: larger ulcer diameter (B 2.09, p 0.017) and higher recurrence frequency (B 4.74, p LESS THAN 0.001) exacerbated depressive symptoms; prolonged ulcer duration and preference for traditional Chinese medicine were significant risk factors for anxious and depressive symptoms.",
      "note": "CROSS-SECTIONAL STUDY of patients with RECURRENT APHTHOUS STOMATITS recruited by online and paper questionnaire, collecting demographic data, clinical information, and the level of anxiety, depression and oral health-related quality of life. PROLONGED ULCER DURATION and a preference for traditional Chinese medicine interventions were significant risk factors for ANXIOUS AND DEPRESSIVE SYMPTOMS. LARGER ULCER DIAMETER (B EQUALS 2.09, p EQUALS 0.017) and HIGHER ULCER RECURRENCE FREQUENCY (B EQUALS 4.74, p LESS THAN 0.001) EXACERBATED DEPRESSIVE SYMPTOMS, and worsening of pain, frequent fried-food consumption and preference for traditional Chinese medicine interventions were associated with poorer oral health-related quality of life. Registered for the only located evidence tying LESION BURDEN to mood, with reported regression coefficients. DISCLOSED: a DIFFERENT AETIOLOGY from the treatment-induced form this identity's alias also reaches, and the identity is recurrent aphthous stomatitis rather than stomatitis generally.",
      "totalUses": 1
-    },
+    }
+   ],
+   "id": "batch-52",
+   "number": 52,
+   "cohortFrom": "2026-09-27",
+   "cohortTo": "2026-09-27",
+   "sourceCount": 21
+  },
+  {
+   "rows": [
     {
      "rowId": "stomatitis::dysphagia::41914550",
      "mappingId": "stomatitis",
@@ -22542,57 +22176,6 @@
      "totalUses": 1
     },
     {
-     "rowId": "bulimia-nervosa::dental-abrasion-erosion-abfraction::26429686",
-     "mappingId": "bulimia-nervosa",
-     "conditionId": "dental-abrasion-erosion-abfraction",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Authoring registers this relationship only as the bounded association the located eating-disorder dental literature supports: a 2023 PRISMA systematic review and meta-analysis of 31 studies reports erosive tooth wear in 54.4 percent of patients with bulimia nervosa against 26.7 percent with anorexia nervosa and 42.1 percent of all 1,699 eating-disorder patients, with bulimia nervosa carrying more than ten times the odds of dental erosion of healthy individuals (OR 10.383, 95 percent CI 4.882-22.086) and self-induced vomiting carrying more than sixteen times the odds (OR 16.176, 95 percent CI 1.438-181.918) (PMID 37834805); the 2015 systematic review and meta-analysis of ten controlled studies (556 eating-disorder patients and 556 controls) reports approximately five times the odds of dental erosion in eating-disorder patients (95 percent CI 3.31-7.58), rising to OR 7.32 in those practicing self-induced vomiting, with higher DMFS scores (mean difference 3.07, 95 percent CI 0.66-5.48) and reduced salivary flow (OR 2.24, 95 percent CI 1.44-3.51) (PMID 26429686); and a 2024 systematic review of 32 studies confirms the association with erosion while reporting gingival recession, dentinal hypersensitivity and salivary-flow thresholds as receiving increasing rather than settled support (PMID 38915100). The registered claim is the narrowest these anchors jointly permit: that bulimia nervosa in its self-induced-vomiting presentation is associated with prevalent erosive tooth wear consistent with chronic gastric-acid exposure, with the vomiting-stratified odds ratios supplying the exposure gradient, and with NO anchor measuring incidence, onset order or reversibility.",
-     "boundary": "Neither causation nor aggravation of erosive tooth wear is established for any individual by these anchors: all three are cross-sectional prevalence designs, so their odds ratios are PREVALENCE odds and establish neither that the erosion postdates the eating disorder nor that it would not have occurred without it; the vomiting-stratified OR 16.176 rests on an extremely wide confidence interval (1.438-181.918) indicating sparse exposed data, and the pooled bulimia-versus-healthy OR of 10.383 spans 4.882-22.086 across a small study base; eating-disorder samples are selected toward treatment-seeking and disclosure-ready patients, so under-ascertainment of both the vomiting behavior and its duration is expected and none of the denominators is a population denominator; erosive tooth wear is multifactorial in etiology, and no anchor can separate gastric-acid exposure from dietary acid, xerostomia or abrasive hygiene within an individual. Individual claims require independently established bulimia nervosa with a dated record of self-induced vomiting frequency and duration, a dental examination documenting an erosion pattern consistent with perimolysis (palatal and lingual enamel surfaces of the maxillary teeth), and exclusion of extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine), gastroesophageal reflux and rumination, occupational acid exposure, medication-induced xerostomia and mechanical abrasion from abrasive dentifrices or hard brushing before any attribution.",
-     "citation": "Kisely S, Baghaie H, Lalloo R, Johnson NW. Association between poor oral health and eating disorders: systematic review and meta-analysis. Br J Psychiatry. 2015 Oct;207(4):299-305. doi:10.1192/bjp.bp.114.156323. PMID 26429686.",
-     "pmid": "26429686",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26429686/",
-     "sourceCheckedOn": "2026-09-29",
-     "sourceLocator": "Br J Psychiatry. 2015;207(4):299-305. Systematic review and meta-analysis, 10 studies, 556 versus 556; abstract states eating disorder five times odds of dental erosion (95% CI 3.31-7.58), self-induced vomiting OR 7.32, DMFS mean difference 3.07 [0.66-5.48], reduced salivary flow OR 2.24 [1.44-3.51].",
-     "note": "Systematic review and random-effects meta-analysis of ten controlled studies (556 psychiatric patients with eating disorders and 556 controls), registered as the CONTROLLED-COMPARATIVE anchor: approximately five times the odds of dental erosion in eating-disorder patients (95 percent CI 3.31-7.58), highest in self-induced vomiting (OR 7.32), higher DMFS scores (mean difference 3.07, 95 percent CI 0.66-5.48) and reduced salivary flow (OR 2.24, 95 percent CI 1.44-3.51). The anchor's own background documents erosion in eating disorders even WITHOUT self-induced vomiting, naming psychotropic-induced dry mouth, nutritional deficiency and acidic diet as co-factors, which is why the edge's mechanism is filed as MULTIFACTORIAL with acid named as the dominant vector. LIMITATIONS CARRIED: prevalence odds from controlled studies of mixed eating-disorder diagnoses, not bulimia-specific incidence. Mapping approval is not citation verification; this source enters verified:false pending separate qualified-human citation review.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "bulimia-nervosa::dental-abrasion-erosion-abfraction::37834805",
-     "mappingId": "bulimia-nervosa",
-     "conditionId": "dental-abrasion-erosion-abfraction",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Authoring registers this relationship only as the bounded association the located eating-disorder dental literature supports: a 2023 PRISMA systematic review and meta-analysis of 31 studies reports erosive tooth wear in 54.4 percent of patients with bulimia nervosa against 26.7 percent with anorexia nervosa and 42.1 percent of all 1,699 eating-disorder patients, with bulimia nervosa carrying more than ten times the odds of dental erosion of healthy individuals (OR 10.383, 95 percent CI 4.882-22.086) and self-induced vomiting carrying more than sixteen times the odds (OR 16.176, 95 percent CI 1.438-181.918) (PMID 37834805); the 2015 systematic review and meta-analysis of ten controlled studies (556 eating-disorder patients and 556 controls) reports approximately five times the odds of dental erosion in eating-disorder patients (95 percent CI 3.31-7.58), rising to OR 7.32 in those practicing self-induced vomiting, with higher DMFS scores (mean difference 3.07, 95 percent CI 0.66-5.48) and reduced salivary flow (OR 2.24, 95 percent CI 1.44-3.51) (PMID 26429686); and a 2024 systematic review of 32 studies confirms the association with erosion while reporting gingival recession, dentinal hypersensitivity and salivary-flow thresholds as receiving increasing rather than settled support (PMID 38915100). The registered claim is the narrowest these anchors jointly permit: that bulimia nervosa in its self-induced-vomiting presentation is associated with prevalent erosive tooth wear consistent with chronic gastric-acid exposure, with the vomiting-stratified odds ratios supplying the exposure gradient, and with NO anchor measuring incidence, onset order or reversibility.",
-     "boundary": "Neither causation nor aggravation of erosive tooth wear is established for any individual by these anchors: all three are cross-sectional prevalence designs, so their odds ratios are PREVALENCE odds and establish neither that the erosion postdates the eating disorder nor that it would not have occurred without it; the vomiting-stratified OR 16.176 rests on an extremely wide confidence interval (1.438-181.918) indicating sparse exposed data, and the pooled bulimia-versus-healthy OR of 10.383 spans 4.882-22.086 across a small study base; eating-disorder samples are selected toward treatment-seeking and disclosure-ready patients, so under-ascertainment of both the vomiting behavior and its duration is expected and none of the denominators is a population denominator; erosive tooth wear is multifactorial in etiology, and no anchor can separate gastric-acid exposure from dietary acid, xerostomia or abrasive hygiene within an individual. Individual claims require independently established bulimia nervosa with a dated record of self-induced vomiting frequency and duration, a dental examination documenting an erosion pattern consistent with perimolysis (palatal and lingual enamel surfaces of the maxillary teeth), and exclusion of extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine), gastroesophageal reflux and rumination, occupational acid exposure, medication-induced xerostomia and mechanical abrasion from abrasive dentifrices or hard brushing before any attribution.",
-     "citation": "Nijakowski K, Jankowski J, Gruszczynski D, Surdacka A. Eating Disorders and Dental Erosion: A Systematic Review. J Clin Med. 2023 Sep 24;12(19):6161. doi:10.3390/jcm12196161. PMID 37834805.",
-     "pmid": "37834805",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/37834805/",
-     "sourceCheckedOn": "2026-09-29",
-     "sourceLocator": "J Clin Med. 2023;12(19):6161. Systematic review and meta-analysis (PRISMA), 31 studies, 1,699 eating-disorder patients; abstract states erosion in 54.4% bulimia nervosa, 26.7% anorexia nervosa, 42.1% overall; bulimics versus healthy OR 10.383 [4.882-22.086]; self-induced vomiting OR 16.176 [1.438-181.918].",
-     "note": "PRISMA systematic review and meta-analysis of 31 studies, registered as this edge's PRIMARY anchor: erosive tooth wear in 54.4 percent of patients with bulimia nervosa and 26.7 percent with anorexia nervosa, 42.1 percent across all 1,699 eating-disorder patients; bulimia nervosa versus healthy individuals OR 10.383 (95 percent CI 4.882-22.086); self-induced vomiting OR 16.176 (95 percent CI 1.438-181.918), the extremely wide interval indicating sparse exposed data. The vomiting stratum is the acid-exposure evidence that distinguishes this edge from the batch-81 rumination refusal. LIMITATIONS CARRIED: cross-sectional prevalence odds only, no incidence or onset order. Mapping approval is not citation verification; this source enters verified:false pending separate qualified-human citation review.",
-     "totalUses": 1
-    },
-    {
-     "rowId": "bulimia-nervosa::dental-abrasion-erosion-abfraction::38915100",
-     "mappingId": "bulimia-nervosa",
-     "conditionId": "dental-abrasion-erosion-abfraction",
-     "publicationState": "draft-quarantined",
-     "nexusClassification": "ASSOCIATION_ONLY",
-     "claim": "Authoring registers this relationship only as the bounded association the located eating-disorder dental literature supports: a 2023 PRISMA systematic review and meta-analysis of 31 studies reports erosive tooth wear in 54.4 percent of patients with bulimia nervosa against 26.7 percent with anorexia nervosa and 42.1 percent of all 1,699 eating-disorder patients, with bulimia nervosa carrying more than ten times the odds of dental erosion of healthy individuals (OR 10.383, 95 percent CI 4.882-22.086) and self-induced vomiting carrying more than sixteen times the odds (OR 16.176, 95 percent CI 1.438-181.918) (PMID 37834805); the 2015 systematic review and meta-analysis of ten controlled studies (556 eating-disorder patients and 556 controls) reports approximately five times the odds of dental erosion in eating-disorder patients (95 percent CI 3.31-7.58), rising to OR 7.32 in those practicing self-induced vomiting, with higher DMFS scores (mean difference 3.07, 95 percent CI 0.66-5.48) and reduced salivary flow (OR 2.24, 95 percent CI 1.44-3.51) (PMID 26429686); and a 2024 systematic review of 32 studies confirms the association with erosion while reporting gingival recession, dentinal hypersensitivity and salivary-flow thresholds as receiving increasing rather than settled support (PMID 38915100). The registered claim is the narrowest these anchors jointly permit: that bulimia nervosa in its self-induced-vomiting presentation is associated with prevalent erosive tooth wear consistent with chronic gastric-acid exposure, with the vomiting-stratified odds ratios supplying the exposure gradient, and with NO anchor measuring incidence, onset order or reversibility.",
-     "boundary": "Neither causation nor aggravation of erosive tooth wear is established for any individual by these anchors: all three are cross-sectional prevalence designs, so their odds ratios are PREVALENCE odds and establish neither that the erosion postdates the eating disorder nor that it would not have occurred without it; the vomiting-stratified OR 16.176 rests on an extremely wide confidence interval (1.438-181.918) indicating sparse exposed data, and the pooled bulimia-versus-healthy OR of 10.383 spans 4.882-22.086 across a small study base; eating-disorder samples are selected toward treatment-seeking and disclosure-ready patients, so under-ascertainment of both the vomiting behavior and its duration is expected and none of the denominators is a population denominator; erosive tooth wear is multifactorial in etiology, and no anchor can separate gastric-acid exposure from dietary acid, xerostomia or abrasive hygiene within an individual. Individual claims require independently established bulimia nervosa with a dated record of self-induced vomiting frequency and duration, a dental examination documenting an erosion pattern consistent with perimolysis (palatal and lingual enamel surfaces of the maxillary teeth), and exclusion of extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine), gastroesophageal reflux and rumination, occupational acid exposure, medication-induced xerostomia and mechanical abrasion from abrasive dentifrices or hard brushing before any attribution.",
-     "citation": "Valeriani L, Frigerio F, Piciocchi C, Piana G, Montevecchi M, Donini LM, Mocini E. Oro-dental manifestations of eating disorders: a systematic review. J Eat Disord. 2024 Jun 24;12(1):87. doi:10.1186/s40337-024-01050-8. PMID 38915100.",
-     "pmid": "38915100",
-     "verificationScope": "clinical-evidence",
-     "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38915100/",
-     "sourceCheckedOn": "2026-09-29",
-     "sourceLocator": "J Eat Disord. 2024;12(1):87. Systematic review, 32 studies included of 3,990 screened, AXIS appraisal; abstract states erosion association confirmed, other oro-dental outcomes receiving increasing support; predominantly female European samples.",
-     "note": "Systematic review of 32 studies (of 3,990 screened) with AXIS appraisal, registered as the CONTEMPORARY CORROBORATION anchor: the association with dental erosion is CONFIRMED while gingival recession, dentinal hypersensitivity, salivary-flow thresholds and mucosal findings are described as receiving increasing rather than settled support, so the edge is registered on the erosion member only. LIMITATIONS CARRIED: predominantly female European samples, largely cross-sectional comparative designs, and the authors themselves note that identification of oral signs still depends on clinician experience, limiting early-diagnosis claims. Mapping approval is not citation verification; this source enters verified:false pending separate qualified-human citation review.",
-     "totalUses": 1
-    },
-    {
      "rowId": "tinnitus::insomnia::34708282",
      "mappingId": "tinnitus",
      "conditionId": "insomnia",
@@ -22727,16 +22310,7 @@
      "sourceLocator": "Evid Based Dent. 2023;24(3):144. Systematic review and meta-analysis, 20 studies; abstract states pooled OR 2.25 (95% CI 1.94-2.56), awake bruxism OR 2.51 (2.02-2.99), sleep bruxism OR 2.06 (1.82-2.30); both-types line printed as OR 2.17 with CI 2.30-3.05 (point outside interval; not relied on).",
      "note": "Systematic review and meta-analysis of 20 eligible studies (searches through March 2022; Newcastle-Ottawa quality assessment; random-effects model), registered as this edge's PRIMARY adult association anchor: bruxism associated with temporomandibular disorders at pooled odds ratio 2.25 (95 percent CI 1.94-2.56), awake bruxism 2.51 (2.02-2.99) and sleep bruxism 2.06 (1.82-2.30). LIMITATIONS CARRIED: the pooled studies are observational and predominantly cross-sectional, so the association is method-conditioned and cannot establish direction; the abstract's both-types pooled estimate is printed as OR 2.17 with a confidence interval of 2.30-3.05 that excludes its own point estimate, an apparent typographical error in the published abstract, and it is not relied on here; the authors' conclusion that bruxism increases the likelihood of developing temporomandibular disorders in the future outruns the cross-sectional designs. Mapping approval is not citation verification; this source enters verified:false pending separate qualified-human citation review.",
      "totalUses": 1
-    }
-   ],
-   "id": "batch-54",
-   "number": 54,
-   "cohortFrom": "2026-09-27",
-   "cohortTo": "2026-10-04",
-   "sourceCount": 24
-  },
-  {
-   "rows": [
+    },
     {
      "rowId": "stress-fractures::malunion-nonunion-of-fractures::33615403",
      "mappingId": "stress-fractures",
@@ -22823,11 +22397,11 @@
      "totalUses": 1
     }
    ],
-   "id": "batch-55",
-   "number": 55,
-   "cohortFrom": "2026-10-04",
+   "id": "batch-53",
+   "number": 53,
+   "cohortFrom": "2026-09-27",
    "cohortTo": "2026-10-04",
-   "sourceCount": 5
+   "sourceCount": 23
   }
  ]
 }

@@ -138,15 +138,15 @@ describe("Mapping Expansion Batch ME-3", () => {
       JSON.parse(fs.readFileSync(path.join(kbDir, name), "utf8")) as Mapping,
     );
     expect(files).toHaveLength(819);
-    expect(mappings.filter((m) => m.draft === false)).toHaveLength(250);
-    expect(mappings.filter((m) => m.draft === true)).toHaveLength(569);
+    expect(mappings.filter((m) => m.draft === false)).toHaveLength(256);
+    expect(mappings.filter((m) => m.draft === true)).toHaveLength(563);
     expect(mappings.reduce((sum, m) => sum + (m.suggestions ?? []).length, 0)).toBe(875);
     expect(mappings.filter((m) => m.draft === false && (m.suggestions ?? []).length === 1)).toHaveLength(176);
     expect(mappings.filter((m) => m.draft === false && (m.suggestions ?? []).length >= 2)).toHaveLength(74);
     const refs = mappings.flatMap((m) => (m.suggestions ?? []).flatMap((s) => s.sourceReferences ?? []));
 expect(refs).toHaveLength(1704);
-    expect(refs.filter((r) => r.verified === true)).toHaveLength(398);
-    expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
+    expect(refs.filter((r) => r.verified === true)).toHaveLength(422);
+    expect(refs.filter((r) => r.verified === false)).toHaveLength(1282);
   });
 
   it("passes the fail-closed master-registry parity audit after approved citation promotion", () => {
@@ -156,6 +156,6 @@ expect(refs).toHaveLength(1704);
     });
     const result = JSON.parse(output) as { status: string; pendingVerificationSourceEntities: number };
     expect(result.status).toBe("PASS");
-    expect(result.pendingVerificationSourceEntities).toBe(1128);
+    expect(result.pendingVerificationSourceEntities).toBe(1109);
   });
 });

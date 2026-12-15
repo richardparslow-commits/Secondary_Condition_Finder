@@ -49,7 +49,7 @@ describe("mapping expansion ME-9", () => {
   it("pins the exact final ME-9 citation totals", () => {
     const refs = kb.flatMap((mapping) => mapping.suggestions.flatMap((suggestion) => suggestion.sourceReferences ?? []));
 expect(refs).toHaveLength(1704);
-    expect(refs.filter((source) => source.verified === true)).toHaveLength(398);
-expect(refs.filter((r) => r.verified === false)).toHaveLength(1306);
+    expect(refs.filter((source) => source.verified === true)).toHaveLength(422);
+expect(refs.filter((r) => r.verified === false)).toHaveLength(1282);
   });
 });

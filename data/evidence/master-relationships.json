@@ -8109,7 +8109,7 @@
       "primaryId": "bulimia-nervosa",
       "targetId": "depressive-disorder",
       "direction": "bulimia-nervosa -> depressive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "approved-me16-bounded-proposition",
@@ -12935,7 +12935,7 @@
       "primaryId": "cerebrovascular-accident-stroke-residuals",
       "targetId": "depressive-disorder",
       "direction": "cerebrovascular-accident-stroke-residuals -> depressive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -12962,7 +12962,7 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "e66c20a181c064f1a1b0d4aa21157d29517c80ac340e73eb793585f4c1239bb1"
+      "suggestionObjectHash": "23ab4aca7da67d20de698d6063a94fff9cf3eff484c6760d8718706b49240f7c"
     },
     {
       "relationshipId": "rel-cervical-strain-to-post-traumatic-headache",
@@ -17623,7 +17623,7 @@
       "primaryId": "hearing-loss",
       "targetId": "cognitive-disorder",
       "direction": "hearing-loss -> cognitive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -17646,14 +17646,14 @@
       ],
       "sourceReferenceCount": 2,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "70c8cfaf34f0c4785cc102db5dd8f3a4a3c6ca49d489c3858723aca74d7ed1c7"
+      "suggestionObjectHash": "16e67869e586fec5e4409607571b49e571b7e7c4bbf325d747518108b2ae172e"
     },
     {
       "relationshipId": "rel-hearing-loss-to-depressive-disorder",
       "primaryId": "hearing-loss",
       "targetId": "depressive-disorder",
       "direction": "hearing-loss -> depressive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 2,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -17676,7 +17676,7 @@
       ],
       "sourceReferenceCount": 2,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "afd85198893a19f001707d1606e826360b0d193130630e3a56f899f393244e6a"
+      "suggestionObjectHash": "ac443d9670b23865c2e319c9c773915ec78d61c943b450e89087419c16cbaa98"
     },
     {
       "relationshipId": "rel-heart-block-to-cardiomyopathy",
@@ -18673,7 +18673,7 @@
       "primaryId": "keratitis",
       "targetId": "corneal-scarring",
       "direction": "keratitis -> corneal-scarring",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -18696,7 +18696,7 @@
       ],
       "sourceReferenceCount": 2,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "b9f971379aabb0d95bc2c94a450a313fa132926de68552015a85b90e85778b63"
+      "suggestionObjectHash": "833373f58d9f9c329b08bfc244660118182d2b3666251f8c0e345502753d44d0"
     },
     {
       "relationshipId": "rel-kienbock-s-disease-to-osteoarthritis",
@@ -23678,7 +23678,7 @@
       "primaryId": "phantom-limb-pain",
       "targetId": "depressive-disorder",
       "direction": "phantom-limb-pain -> depressive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -23702,14 +23702,14 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "a21108a9bbfbf5ae9b3f6c746865f7b0ffe3dd30f959a564b59c58b61c7c277c"
+      "suggestionObjectHash": "854e6c749c82fa937cf5e5dab0525e0aa85e6edd4fd7293ddbc363e450ddaaa6"
     },
     {
       "relationshipId": "rel-phantom-limb-pain-to-anxiety-disorder",
       "primaryId": "phantom-limb-pain",
       "targetId": "anxiety-disorder",
       "direction": "phantom-limb-pain -> anxiety-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 2,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -23733,7 +23733,7 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "c6aea257b5d512fee4ad8e9230cd74fb0ba204dabef5b57891bf205a3493b5f9"
+      "suggestionObjectHash": "c1347fc5b5b85264604ca6103604021b4c0e64c6b5deef9a061f2321987fa8a6"
     },
     {
       "relationshipId": "rel-phimosis-to-urinary-frequency-retention",
@@ -27194,7 +27194,7 @@
       "primaryId": "squamous-cell-carcinoma",
       "targetId": "depressive-disorder",
       "direction": "squamous-cell-carcinoma -> depressive-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 1,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -27218,14 +27218,14 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "208f7edc1ce32eea41e2f88e89727ca5a0d8622083a85678ae4e8c6f8e776fbc"
+      "suggestionObjectHash": "61bc5a1ef641c02ca2f682077af1279c895e3ec66505cc4dcdfa8ecf6b702c66"
     },
     {
       "relationshipId": "rel-squamous-cell-carcinoma-to-anxiety-disorder",
       "primaryId": "squamous-cell-carcinoma",
       "targetId": "anxiety-disorder",
       "direction": "squamous-cell-carcinoma -> anxiety-disorder",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 2,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
@@ -27249,7 +27249,7 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "f09b5edada69f5a7768086a1006bef56002d7d636340370a9a5f657af5eb1275"
+      "suggestionObjectHash": "227e54224bec3d0c8fb4176bf2c510e2bf66b920719ed564348be972d812cf11"
     },
     {
       "relationshipId": "rel-stevens-johnson-syndrome-to-depressive-disorder",
@@ -27565,16 +27565,16 @@
       "primaryId": "bulimia-nervosa",
       "targetId": "dental-abrasion-erosion-abfraction",
       "direction": "bulimia-nervosa -> dental-abrasion-erosion-abfraction",
-      "primaryPublicationState": "draft",
+      "primaryPublicationState": "published",
       "rank": 2,
       "clinicalProposition": {
         "status": "authored-d1-bounded-proposition",
-        "text": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing todo asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md."
+        "text": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing review checklist asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md."
       },
-      "rationale": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing todo asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
+      "rationale": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing review checklist asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
       "publicationGuard": {
         "status": "explicit",
-        "structuredGuardText": "Publishes as association only (NOT_ESTABLISHED, hypothesizedOnly), mechanism MULTIFACTORIAL, with the mechanistic vector named as hypothesized: A hypothesized acid-dissolution pathway (perimolysis): repetitive exposure of enamel to gastric hydrochloric acid during self-induced vomiting drops oral pH below the enamel demineralization threshold and chemically dissolves hydroxyapatite at the palatal and lingual surfaces, the pathway the vomiting-stratified odds ratios (OR 7.32 and OR 16.176) track directly; reduced salivary flow (OR 2.24 in the controlled meta-analysis) removes buffering and clearance that would otherwise limit the exposure, and acidic dietary habits add a second acid source, so MULTIFACTORIAL is the closest available mechanism category although the dominant vector is chemical (acid) rather than mechanical, metabolic or nutritional: the schema's strict category list carries NO chemical-injury category, and that vocabulary-imperfect fit is disclosed on the edge rather than concealed (the batch-83 vocabulary-mismatch precedent). Whether any individual's erosion was produced by gastric acid rather than by dietary acid, xerostomia or abrasion remains hypothesized until the erosion pattern is read against the documented behavioral history. Conservative basis: Authored at ASSOCIATION_ONLY at systematic-review-and-meta-analysis prevalence class and deliberately no stronger: this is the FIRST dental route from this identity and the FIRST registered incoming edge to dental-abrasion-erosion-abfraction, whose only registered relationship is its own outgoing dentin-hypersensitivity edge. THE MECHANISM DISTINCTION AGAINST THE BATCH-81 REFUSAL IS STATED EXPLICITLY because it changes what the edge may claim: batch 81 WITHHELD rumination-syndrome to dental-abrasion-erosion-abfraction as MECHANISM-UNSUPPORTED on the reasoning that rumination regurgitates undigested food without the gastric-acid exposure that drives erosive tooth wear in bulimia nervosa, and the bulimia route is registered precisely because its anchors MEASURE the acid-exposure presentation, the self-induced-vomiting strata carrying OR 7.32 and OR 16.176 against weaker gradients without documented vomiting, so the edge's evidence is the vomiting pathway and may not be extended to purging behaviors without documented acid exposure, to eating disorders at large, or to the withheld rumination route; the anorexia nervosa figure (26.7 percent) is comorbidity context in the same anchor and is not a claim window. A TARGET-SCOPE DISCLOSURE is carried on the face of the edge: the catalog identity is the umbrella Dental Abrasion / Erosion / Abfraction while EVERY located anchor measures EROSION (perimolysis) only, so the evidence supports the erosion member of the umbrella and neither the abrasive-wear nor the abfraction members, following the slap-tear and rotator-cuff target-scope precedent; the identity's registered outgoing edge to dentin-hypersensitivity is untouched and no chain from this edge through it is claimed. Causation and direction limits: Neither causation nor aggravation of erosive tooth wear is established for any individual by these anchors: all three are cross-sectional prevalence designs, so their odds ratios are PREVALENCE odds and establish neither that the erosion postdates the eating disorder nor that it would not have occurred without it; the vomiting-stratified OR 16.176 rests on an extremely wide confidence interval (1.438-181.918) indicating sparse exposed data, and the pooled bulimia-versus-healthy OR of 10.383 spans 4.882-22.086 across a small study base; eating-disorder samples are selected toward treatment-seeking and disclosure-ready patients, so under-ascertainment of both the vomiting behavior and its duration is expected and none of the denominators is a population denominator; erosive tooth wear is multifactorial in etiology, and no anchor can separate gastric-acid exposure from dietary acid, xerostomia or abrasive hygiene within an individual. Individual claims require independently established bulimia nervosa with a dated record of self-induced vomiting frequency and duration, a dental examination documenting an erosion pattern consistent with perimolysis (palatal and lingual enamel surfaces of the maxillary teeth), and exclusion of extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine), gastroesophageal reflux and rumination, occupational acid exposure, medication-induced xerostomia and mechanical abrasion from abrasive dentifrices or hard brushing before any attribution. Evidence gaps carried openly: All three anchors are cross-sectional prevalence designs, so NO located anchor measures erosion incidence in bulimia nervosa, establishes that erosion follows the eating disorder in time, or reports reversibility with sustained remission and vomiting cessation; the vomiting-stratified OR 16.176 has an extremely wide confidence interval (1.438-181.918) and the bulimia-versus-healthy OR 10.383 spans 4.882-22.086 across a small study base; eating-disorder ascertainment is treatment-selected and disclosure-dependent, so both vomiting prevalence and duration are under-measured; the umbrella target's abrasion and abfraction members have NO supporting evidence on this edge; and the 2024 review reports that non-erosion oro-dental outcomes in this population are supported by emerging rather than settled evidence. Alternatives requiring exclusion before any individual attribution: Extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine, vinegar diets) producing erosion independent of any eating disorder; Gastroesophageal reflux disease and rumination syndrome as non-vomiting sources of gastric acid reaching the enamel; Medication-induced xerostomia and reduced salivary buffering (antidepressants, antihistamines, stimulants) worsening erosive wear; Mechanical abrasion from abrasive dentifrices, hard brushing or occupational grinding, and abfraction from occlusal loading, which the umbrella target also covers but no anchor measures; Dental caries, attrition and age-related wear misread as erosive lesions in the absence of a documented erosion pattern. Anchors: PMID 37834805, PMID 26429686, PMID 38915100. Authoring rationale: Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing todo asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
+        "structuredGuardText": "Publishes as association only (NOT_ESTABLISHED, hypothesizedOnly), mechanism MULTIFACTORIAL, with the mechanistic vector named as hypothesized: A hypothesized acid-dissolution pathway (perimolysis): repetitive exposure of enamel to gastric hydrochloric acid during self-induced vomiting drops oral pH below the enamel demineralization threshold and chemically dissolves hydroxyapatite at the palatal and lingual surfaces, the pathway the vomiting-stratified odds ratios (OR 7.32 and OR 16.176) track directly; reduced salivary flow (OR 2.24 in the controlled meta-analysis) removes buffering and clearance that would otherwise limit the exposure, and acidic dietary habits add a second acid source, so MULTIFACTORIAL is the closest available mechanism category although the dominant vector is chemical (acid) rather than mechanical, metabolic or nutritional: the schema's strict category list carries NO chemical-injury category, and that vocabulary-imperfect fit is disclosed on the edge rather than concealed (the batch-83 vocabulary-mismatch precedent). Whether any individual's erosion was produced by gastric acid rather than by dietary acid, xerostomia or abrasion remains hypothesized until the erosion pattern is read against the documented behavioral history. Conservative basis: Authored at ASSOCIATION_ONLY at systematic-review-and-meta-analysis prevalence class and deliberately no stronger: this is the FIRST dental route from this identity and the FIRST registered incoming edge to dental-abrasion-erosion-abfraction, whose only registered relationship is its own outgoing dentin-hypersensitivity edge. THE MECHANISM DISTINCTION AGAINST THE BATCH-81 REFUSAL IS STATED EXPLICITLY because it changes what the edge may claim: batch 81 WITHHELD rumination-syndrome to dental-abrasion-erosion-abfraction as MECHANISM-UNSUPPORTED on the reasoning that rumination regurgitates undigested food without the gastric-acid exposure that drives erosive tooth wear in bulimia nervosa, and the bulimia route is registered precisely because its anchors MEASURE the acid-exposure presentation, the self-induced-vomiting strata carrying OR 7.32 and OR 16.176 against weaker gradients without documented vomiting, so the edge's evidence is the vomiting pathway and may not be extended to purging behaviors without documented acid exposure, to eating disorders at large, or to the withheld rumination route; the anorexia nervosa figure (26.7 percent) is comorbidity context in the same anchor and is not a claim window. A TARGET-SCOPE DISCLOSURE is carried on the face of the edge: the catalog identity is the umbrella Dental Abrasion / Erosion / Abfraction while EVERY located anchor measures EROSION (perimolysis) only, so the evidence supports the erosion member of the umbrella and neither the abrasive-wear nor the abfraction members, following the slap-tear and rotator-cuff target-scope precedent; the identity's registered outgoing edge to dentin-hypersensitivity is untouched and no chain from this edge through it is claimed. Causation and direction limits: Neither causation nor aggravation of erosive tooth wear is established for any individual by these anchors: all three are cross-sectional prevalence designs, so their odds ratios are PREVALENCE odds and establish neither that the erosion postdates the eating disorder nor that it would not have occurred without it; the vomiting-stratified OR 16.176 rests on an extremely wide confidence interval (1.438-181.918) indicating sparse exposed data, and the pooled bulimia-versus-healthy OR of 10.383 spans 4.882-22.086 across a small study base; eating-disorder samples are selected toward treatment-seeking and disclosure-ready patients, so under-ascertainment of both the vomiting behavior and its duration is expected and none of the denominators is a population denominator; erosive tooth wear is multifactorial in etiology, and no anchor can separate gastric-acid exposure from dietary acid, xerostomia or abrasive hygiene within an individual. Individual claims require independently established bulimia nervosa with a dated record of self-induced vomiting frequency and duration, a dental examination documenting an erosion pattern consistent with perimolysis (palatal and lingual enamel surfaces of the maxillary teeth), and exclusion of extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine), gastroesophageal reflux and rumination, occupational acid exposure, medication-induced xerostomia and mechanical abrasion from abrasive dentifrices or hard brushing before any attribution. Evidence gaps carried openly: All three anchors are cross-sectional prevalence designs, so NO located anchor measures erosion incidence in bulimia nervosa, establishes that erosion follows the eating disorder in time, or reports reversibility with sustained remission and vomiting cessation; the vomiting-stratified OR 16.176 has an extremely wide confidence interval (1.438-181.918) and the bulimia-versus-healthy OR 10.383 spans 4.882-22.086 across a small study base; eating-disorder ascertainment is treatment-selected and disclosure-dependent, so both vomiting prevalence and duration are under-measured; the umbrella target's abrasion and abfraction members have NO supporting evidence on this edge; and the 2024 review reports that non-erosion oro-dental outcomes in this population are supported by emerging rather than settled evidence. Alternatives requiring exclusion before any individual attribution: Extrinsic dietary acid (citrus, soft drinks, acidic sports drinks, wine, vinegar diets) producing erosion independent of any eating disorder; Gastroesophageal reflux disease and rumination syndrome as non-vomiting sources of gastric acid reaching the enamel; Medication-induced xerostomia and reduced salivary buffering (antidepressants, antihistamines, stimulants) worsening erosive wear; Mechanical abrasion from abrasive dentifrices, hard brushing or occupational grinding, and abfraction from occlusal loading, which the umbrella target also covers but no anchor measures; Dental caries, attrition and age-related wear misread as erosive lesions in the absence of a documented erosion pattern. Anchors: PMID 37834805, PMID 26429686, PMID 38915100. Authoring rationale: Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing review checklist asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
         "boundarySource": "authored-d1-implementation-scope",
         "structuredGuardReviewPending": false,
         "semanticRewriteAuthorized": false
@@ -27589,7 +27589,7 @@
       ],
       "sourceReferenceCount": 3,
       "pathwayIntelligencePresent": false,
-      "suggestionObjectHash": "4e6de8170a27a1c2d31c96601cc147b99d12a374b317c670a07c4814acead2b3"
+      "suggestionObjectHash": "53e0b6540a56fe94b4e960d3ed05554ea11023689c510bceaf14134d7b5ae665"
     },
     {
       "relationshipId": "rel-tinnitus-to-insomnia",
@@ -27919,6 +27919,6 @@
       "suggestionObjectHash": "3f73b13bf1aeb493c37d417aca4bd651a310a4a81f31eccd0016ace0ecf368e3"
     }
   ],
-  "lastUpdatedBy": "batch-D1-draft-authoring",
+  "lastUpdatedBy": "citation-verification-batch-14",
   "currentState": "D1-DRAFT-AUTHORED"
 }

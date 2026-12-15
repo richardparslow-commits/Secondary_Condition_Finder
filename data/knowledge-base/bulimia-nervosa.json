@@ -1,9 +1,7 @@
 {
   "id": "bulimia-nervosa",
-  "draft": true,
-  "todo": [
-    "Rebuild secondary-condition suggestions with bulimia-nervosa-specific clinical evidence; prior generic depression and medication-to-GERD pathways lacked direct supporting citations."
-  ],
+  "draft": false,
+  "todo": [],
   "suggestions": [
     {
       "conditionId": "depressive-disorder",
@@ -84,7 +82,7 @@
       "evidenceGaps": [
         "All three anchors are cross-sectional prevalence designs, so NO located anchor measures erosion incidence in bulimia nervosa, establishes that erosion follows the eating disorder in time, or reports reversibility with sustained remission and vomiting cessation; the vomiting-stratified OR 16.176 has an extremely wide confidence interval (1.438-181.918) and the bulimia-versus-healthy OR 10.383 spans 4.882-22.086 across a small study base; eating-disorder ascertainment is treatment-selected and disclosure-dependent, so both vomiting prevalence and duration are under-measured; the umbrella target's abrasion and abfraction members have NO supporting evidence on this edge; and the 2024 review reports that non-erosion oro-dental outcomes in this population are supported by emerging rather than settled evidence."
       ],
-      "rationale": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing todo asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
+      "rationale": "Authoring registers this edge because the request-driven corpus review identified bulimia-nervosa dental erosion as an unmapped route whose literature is quantified at meta-analytic class, because the file's standing review checklist asks for bulimia-nervosa-specific clinical evidence in place of the withdrawn generic pathways, and because the located anchors measure the acid-exposure presentation directly; the edge is registered at association only with the batch-81 rumination mechanism distinction, the erosion-only target-scope disclosure, the prevalence-odds limits and the multifactorial etiology carried on every face. The corpus's own mappings were BVA decision letters and NONE is registered here, since a Board grant is authority for what may be awarded rather than evidence of what the medicine shows; the three registered anchors are peer-reviewed PubMed sources confirmed absent from data/evidence/master-sources.json and cleared by source-status preflight on 2026-09-29 with zero blocking flags. All references enter verified:false pending qualified-human citation review under docs/citation-verification-sop.md.",
       "sourceReferences": [
         {
           "citation": "Nijakowski K, Jankowski J, Gruszczynski D, Surdacka A. Eating Disorders and Dental Erosion: A Systematic Review. J Clin Med. 2023 Sep 24;12(19):6161. doi:10.3390/jcm12196161. PMID 37834805.",
@@ -92,8 +90,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/37834805/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-29",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "J Clin Med. 2023;12(19):6161. Systematic review and meta-analysis (PRISMA), 31 studies, 1,699 eating-disorder patients; abstract states erosion in 54.4% bulimia nervosa, 26.7% anorexia nervosa, 42.1% overall; bulimics versus healthy OR 10.383 [4.882-22.086]; self-induced vomiting OR 16.176 [1.438-181.918]."
         },
         {
@@ -102,8 +100,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26429686/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-29",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "Br J Psychiatry. 2015;207(4):299-305. Systematic review and meta-analysis, 10 studies, 556 versus 556; abstract states eating disorder five times odds of dental erosion (95% CI 3.31-7.58), self-induced vomiting OR 7.32, DMFS mean difference 3.07 [0.66-5.48], reduced salivary flow OR 2.24 [1.44-3.51]."
         },
         {
@@ -112,8 +110,8 @@
           "verificationScope": "clinical-evidence",
           "authorityCategory": "medical-scientific-evidence",
           "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38915100/",
-          "verified": false,
-          "sourceCheckedOn": "2026-09-29",
+          "verified": true,
+          "sourceCheckedOn": "2026-12-14",
           "sourceLocator": "J Eat Disord. 2024;12(1):87. Systematic review, 32 studies included of 3,990 screened, AXIS appraisal; abstract states erosion association confirmed, other oro-dental outcomes receiving increasing support; predominantly female European samples."
         }
       ]

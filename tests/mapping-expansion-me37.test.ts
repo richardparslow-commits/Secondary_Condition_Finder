@@ -137,10 +137,10 @@ describe("Mapping Expansion Batch ME-37", () => {
     expect(relationships.relationships).toHaveLength(875);
     expect(sources.counts).toMatchObject({
       liveSourceReferenceUses: 1704,
-      activeSourceEntities: 360,
-      pendingVerificationSourceEntities: 1128,
-      activeClinicalSourceEntities: 359,
-      pendingClinicalSourceEntities: 1128,
+      activeSourceEntities: 379,
+      pendingVerificationSourceEntities: 1109,
+      activeClinicalSourceEntities: 378,
+      pendingClinicalSourceEntities: 1109,
       totalSourceEntitiesIncludingLineage: 1497,
     });
     expect(sources.sources).toHaveLength(1497);
