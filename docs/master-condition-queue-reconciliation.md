@@ -369,6 +369,17 @@ here today would be fabricated provenance. The same rule holds `regulatory_dispo
 Steps 4A, 4B and 4D have produced no inventory, no reconciliation and no sign-off, so
 there is nothing truthful to put in those fields yet.
 
+### Future Step 4C admissions and versioned release manifests
+
+When Phase 1 Step 4C (two-way 38 CFR Part 4 reconciliation) produces approved admissions
+through `scripts/catalog-identity-admission.ts`, those admitted identities will be recorded
+in a **versioned release scope manifest** — never by editing the 819 historical baseline or
+this queue. The historical baseline of 819 identities at `08bb2dcc` remains immutable;
+release inventories and regulatory denominators are computed dynamically from approved
+release identities at report time. Campaign scope manifests are superseded by successor
+versions rather than edited in place. This queue's 34-column structure and 819-row count
+are pinned to the historical baseline and will not change when new admissions are approved.
+
 ## Regenerating
 
 ```
