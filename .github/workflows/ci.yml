@@ -277,6 +277,10 @@ jobs:
           # because those tallies are reported dynamically rather than gated.
           python3 -m unittest discover -s tests -p 'test_expanded_evidence_campaign.py' 2>&1 | tee ci-expanded-evidence-campaign.log
           node --test tests/expanded-evidence-campaign.test.mjs 2>&1 | tee ci-expanded-evidence-coverage.log
+          # Phase 1 Step 3 master condition queue: the generator refuses to write
+          # any artifact unless all 37 reconciliation checks pass, and this suite
+          # pins those figures plus the committed artifacts' byte equality.
+          node --test tests/master-condition-queue.test.mjs 2>&1 | tee ci-master-condition-queue.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
