@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "queueId": "phase1-new-diagnosis-admission-queue",
+  "title": "Phase 1 new-diagnosis admission queue",
+  "specification": "docs/phase1-new-diagnosis-admission-queue-v1.md",
+  "generatedOn": "2026-12-15",
+  "authority": {
+    "admissionCli": "scripts/catalog-identity-admission.ts",
+    "admissionProcedure": "docs/catalog-identity-admission.md",
+    "npmScript": "npm run catalog:admission",
+    "regressionTests": "tests/catalog-identity-admission.test.ts"
+  },
+  "phase1IdentityFreeze": {
+    "inForce": true,
+    "statement": "Phase 1 completes against a frozen catalog of 819 identities. A diagnosis discovered during Phase 1 is queued here and is not admitted into data/conditions/ or data/knowledge-base/ until Phase 1 closes and the owner approves it through scripts/catalog-identity-admission.ts.",
+    "frozenCatalogIdentityCount": 819,
+    "frozenKnowledgeBaseFileCount": 819,
+    "frozenSuggestionEdgeCount": 875,
+    "frozenNormalizedTermCount": 2165,
+    "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "catalogSnapshotEdition": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+    "priorSnapshotEditionRetained": "b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21",
+    "ontologyRelease": "v2026-10-06",
+    "ontologySnapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
+    "clinicalApproval": "NOT_GRANTED"
+  },
+  "entries": [],
+  "counts": {
+    "queued": 0,
+    "preflightRecorded": 0,
+    "pendingOwnerDecision": 0,
+    "approvedCandidateValidated": 0,
+    "rejected": 0,
+    "landed": 0
+  },
+  "preExistingPendingProposals": [
+    {
+      "proposalId": "chronic-pain-admission-v1",
+      "proposedConditionId": "chronic-pain",
+      "proposalPath": "docs/catalog-admissions/chronic-pain-proposal-v1.json",
+      "currentReviewPath": "docs/catalog-admissions/chronic-pain-review-2026-10-10/owner-decision.json",
+      "outcome": "pending",
+      "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted.",
+      "note": "Predates this queue and remains governed by docs/catalog-identity-admission.md. Recorded here for completeness only; this queue does not admit it and does not change its state."
+    }
+  ]
+}
