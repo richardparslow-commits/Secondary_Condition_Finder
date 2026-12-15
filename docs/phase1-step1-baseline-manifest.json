@@ -11,6 +11,97 @@
   },
   "clinicalApproval": "NOT_GRANTED",
   "automatedMedicalApprovals": 0,
+
+  "gitSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "vercelDeploymentId": "2EABRCvSLs36Pr8PBsepupRMf1RQ",
+
+  "reverification": {
+    "performedOn": "2026-12-15",
+    "purpose": "Independent re-derivation of every pinned value from a freshly created isolated worktree, reusing the Step 1 artifacts committed at ade891d2 rather than re-authoring them.",
+    "worktreePath": "/Users/richardparslow/WebstormProjects/Secondary_Condition_Finder-step1-baseline-08bb2dc",
+    "branch": "chore/phase1-step1-baseline-verified-08bb2dc",
+    "headCommit": "ade891d20f7109f386fd02ac5b543a64c46fb727",
+    "requestedWorktreePathUnavailable": {
+      "path": "/Users/richardparslow/WebstormProjects/Secondary_Condition_Finder-clean-08bb2dc",
+      "reason": "Already occupied by branch chore/phase1-step3-master-condition-queue at b01ba837 (Phase 1 Step 3, pull request 750). Resetting it would have discarded checked-out committed work, so a separate isolated worktree was created instead and nothing existing was modified.",
+      "step3WorktreeLeftUntouched": true
+    },
+    "dataIntegrity": {
+      "claim": "ade891d2 is 08bb2dcc plus four docs/ files and nothing else.",
+      "verifiedWith": "git diff --stat 08bb2dcce2ed48d3d7448fa533d0608079123b58 HEAD -- data/ src/ scripts/ .github/ package.json package-lock.json",
+      "result": "empty diff - catalog, knowledge-base, graph, schema, script, workflow and lockfile content are byte-identical to 08bb2dcc",
+      "filesAdded": [
+        "docs/phase1-admission-queue-v1.json",
+        "docs/phase1-new-diagnosis-admission-queue-v1.md",
+        "docs/phase1-step1-3-diagnostic-2026-12-15.md",
+        "docs/phase1-step1-baseline-manifest.json"
+      ]
+    },
+    "dependencies": "npm ci --ignore-scripts --no-audit --no-fund, 788 packages, so the artifacts below come only from the explicit build commands and not from postinstall",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "commands": ["npm run build:client-corpus", "npm run build:embedded-data"],
+    "buildOutput": [
+      "wrote public/kb/client-corpus.json - 819 conditions, 250 published mappings, 5 graph nodes, 5 anchored graph edges, 2367 KB",
+      "wrote .data-bundle/embedded-data.generated.{json,ts} - 33 catalog, 819 knowledgeBase, 5 graph, 2 presumptives, 4 regulatoryActions, 8.7 MB raw / 2.1 MB compressed"
+    ],
+    "confirmedCounts": {
+      "catalogConditions": 819,
+      "publishedMappings": 250,
+      "knowledgeBaseFiles": 819,
+      "graphNodes": 5,
+      "regulatoryActionFiles": 4,
+      "catalogFiles": 33,
+      "presumptiveFiles": 2,
+      "clientCorpusSchemaVersion": 2,
+      "embeddedBundleSchemaVersion": 1,
+      "publishedMappingsIsNotTheDirtyTreeValue256": true
+    },
+    "reproducedDigests": [
+      { "path": "public/kb/client-corpus.json", "sha256": "9c8a87df0bf209a157407a2287d047f0e34e3e811508928e96c0c9f04d4ce372", "bytes": 2424866 },
+      { "path": ".data-bundle/embedded-data.generated.json", "sha256": "c7d2045322131a1e1b57644afffe05cb2efa8d98575dee62c90c6d5271d8f708", "bytes": 9092356 },
+      { "path": ".data-bundle/embedded-data.generated.ts", "sha256": "103468598ca35919f6e9bea3766aaefb3ea626d4e7e88bb242f4ced83a72e5db", "bytes": 2169159 }
+    ],
+    "digestsMatchOriginallyRecordedValues": true,
+    "determinismNote": "This is the third independent reproduction of these three digests, in a third separate worktree with its own npm ci. All three agree byte for byte, confirming the build is deterministic over data/ at 08bb2dcc.",
+    "tigerDevReconfirmed": {
+      "method": "SELECT only, through scripts/lib/tiger-lab-client.mjs. No --dev-write flag and no seed command was run in this pass.",
+      "validationDev": {
+        "serviceId": "lntiisvfhb",
+        "snapshotEditions": [
+          { "snapshotShort": "b24de5cf", "published": 140, "conditions": 819, "terms": 2165, "edges": 875 },
+          { "snapshotShort": "b28559f0", "published": 250, "conditions": 819, "terms": 2165, "edges": 875 }
+        ]
+      },
+      "fixtureSource": {
+        "serviceId": "tm27sgdhai",
+        "snapshotEditions": [
+          { "snapshotShort": "b24de5cf", "published": 140, "conditions": 819 },
+          { "snapshotShort": "b28559f0", "published": 250, "conditions": 819 }
+        ]
+      },
+      "clinicalReviewRun": { "runIdShort": "dcd66813", "conditionCount": 819, "pathwayCount": 875, "referenceCount": 1704, "approvalState": "UNREVIEWED_ONLY", "createdAt": "2026-12-04T17:57:16.098797Z" },
+      "mondoRelease": { "releaseVersion": "v2026-10-06", "snapshotShort": "a165dc2f", "clinicalStatus": "UNREVIEWED_ONTOLOGY_MAPPING", "installedAt": "2026-12-04T18:00:22.201186Z" },
+      "matchesOriginallyRecordedValues": true
+    },
+    "divergenceFlagged": {
+      "item": "b28559f0 is described in the re-verification request as the 'expected clean' snapshot.",
+      "actualState": "b28559f0 is not merely expected - it is resident and verified on BOTH Tiger DEV services, alongside the retained b24de5cf edition.",
+      "howItGotThere": "Seeded during the earlier authorized Step 1 work on branch chore/phase1-step1-baseline-package (pull request 747), after scripts/test-tiger-catalog.mjs:56-94 was confirmed strictly append-only and idempotent with no DELETE, TRUNCATE, DROP, UPDATE or ALTER.",
+      "thisPass": "No seed and no --dev-write. State reconfirmed by SELECT only.",
+      "b24de5cfPreserved": true
+    },
+    "constraintsHonoured": {
+      "modifiedOrResetTheDirtyWorkingTree": false,
+      "batch14PathsUntouched": true,
+      "batch14Branch": "wip/citation-verification-batch-14 at a50e79f0b004ec125607c94d738150a4033e5586, 70 files",
+      "ranAnyTigerDevWrite": false,
+      "ranAnyTigerSeedCommand": false,
+      "alteredAnyCatalogKnowledgeBaseOrGraphDataFile": false,
+      "resetTheStep3Worktree": false,
+      "duplicatedAnExistingStep1Artifact": false
+    }
+  },
   "codeBaseline": {
     "pinnedLedgerSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
     "mainHeadSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
