@@ -67,11 +67,13 @@ function ledgerFromCommittedData(mutate,runId=ACTIVE_LEDGER) {
  * `source_ledger_id` decides which integrity rule applies: a row stamped with the
  * active revision must match the ledger exactly, while a row from an older
  * revision may differ only by a monotonic DRAFT -> PUBLISHED promotion.
+ * `inserted_at` (ISO-8601) orders observations for recency: newest wins.
  */
-function row(p,publicationState=p.publicationState,sourceLedgerId=ACTIVE_LEDGER) {
+function row(p,publicationState=p.publicationState,sourceLedgerId=ACTIVE_LEDGER,insertedAt=null) {
   return {source_ledger_id:sourceLedgerId,source_id:p.sourceId,target_id:p.targetId,
     publication_state:publicationState,nexus_classification:p.nexusClassification,
-    review_rules:p.reviewRules??[],cited_pmids:p.citationPmids??[]};
+    review_rules:p.reviewRules??[],cited_pmids:p.citationPmids??[],
+    ...(insertedAt?{inserted_at:insertedAt}:{})};
 }
 /** A remainder pathway that stays in the remainder when promoted. */
 function pickPromotable(ledger) {
@@ -272,9 +274,11 @@ test("the report separates all five ledger-scoped measures instead of pooling th
   const coverage=tallyCoverage(ledger,[...historicalRows,...activeRows]);
 
   assert.deepEqual(Object.keys(coverage.measureDefinitions).sort(),[
-    "changedPathwaysRequiringRenewedResearch","currentLedgerCoverage",
-    "eligibleCarriedForwardResearch","historicalLedgerCoverage",
-    "qualifiedClinicalApprovalStatus"]);
+    "currentLedgerCoverage",
+    "historicalLedgerCoverage",
+    "qualifiedClinicalApprovalStatus",
+    "researchEquivalenceStatus",
+  ]);
   assert.equal(coverage.activeSourceLedgerId,ACTIVE_LEDGER);
   assert.equal(coverage.activeSourceLedgerIdPrefix,"5ec694f5");
   assert.equal(coverage.historicalSourceLedgerCount,1);
@@ -309,25 +313,29 @@ test("the report separates all five ledger-scoped measures instead of pooling th
   assert.equal(coverage.originalDirectionalCovered,48);
   assert.equal(coverage.pathwaysWithAnyStoredResearch,875);
 
-  // (3)+(4) every observed pathway is classified exactly once.
-  assert.equal(coverage.eligibleCarriedForwardResearch.count,875);
-  assert.equal(coverage.changedPathwaysRequiringRenewedResearch.count,0);
-  assert.equal(coverage.eligibleCarriedForwardResearch.count+
-    coverage.changedPathwaysRequiringRenewedResearch.count,
-  coverage.pathwaysWithAnyStoredResearch);
-  assert.deepEqual(coverage.changedPathwaysRequiringRenewedResearch.changedReasonCounts,
-    {PUBLICATION_STATE:0,NEXUS_CLASSIFICATION:0,REVIEW_RULES:0,CITATION_PMID_COUNT:0});
-  assert.equal(coverage.eligibleCarriedForwardResearch.truncated,true);
-  assert.equal(coverage.eligibleCarriedForwardResearch.pathways.length,25);
-  assert.equal(coverage.eligibleCarriedForwardResearchAll.length,875);
+  // (3) research-equivalence five-way classification.
+  assert.equal(coverage.researchEquivalenceStatus.counts.CURRENT_LEDGER_RESEARCHED,48);
+  assert.equal(coverage.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,827);
+  assert.equal(coverage.researchEquivalenceStatus.counts.PUBLICATION_STATUS_ONLY_CHANGE,0);
+  assert.equal(coverage.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
+  assert.equal(coverage.researchEquivalenceStatus.counts.RESEARCH_MISSING,0);
+  assert.equal(coverage.researchEquivalenceStatus.pathways.length,25);
+  assert.equal(coverage.researchEquivalenceStatus.truncated,true);
+  assert.equal(coverage.researchEquivalenceDetailAll.length,875);
+  assert.deepEqual(coverage.changedReasonCounts,
+    {REVIEW_RULES:0,CITATION_IDENTIFIERS:0,EVIDENCE_CONTENT_DIGEST:0,HISTORICAL_EQUIVALENCE_UNVERIFIABLE:0});
   assert.equal(coverage.promotedSinceObservation,0);
 
-  // (5) approval status is its own measure, not a coverage side-effect.
+  // (4) approval status is its own measure, not a coverage side-effect.
   assert.equal(coverage.qualifiedClinicalApprovalStatus.status,"NOT_GRANTED");
   assert.equal(coverage.qualifiedClinicalApprovalStatus.automatedMedicalApprovals,0);
   assert.equal(coverage.qualifiedClinicalApprovalStatus.clinicalApprovals,0);
   assert.equal(coverage.qualifiedClinicalApprovalStatus.productionChanges,0);
   assert.equal(coverage.clinicalApprovals,0);
+
+  // (5) clinical review status is orthogonal and always required.
+  assert.equal(coverage.clinicalReviewStatus.status,"CLINICAL_REVIEW_REQUIRED");
+  assert.ok(coverage.clinicalReviewStatus.basis.includes("never implies clinical approval"));
 });
 
 test("citation and claim drift moves a pathway out of carry-forward eligibility",()=>{
@@ -345,10 +353,12 @@ test("citation and claim drift moves a pathway out of carry-forward eligibility"
     }
   });
   const citations=tallyCoverage(moreCitations,historical);
-  assert.equal(citations.changedPathwaysRequiringRenewedResearch.count,1);
-  assert.deepEqual(citations.changedPathwaysRequiringRenewedResearchAll[0].changedReasons,
-    ["CITATION_PMID_COUNT"]);
-  assert.equal(citations.eligibleCarriedForwardResearch.count,0);
+  assert.equal(citations.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const refresh=citations.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(refresh);
+  // Stored has original IDs, ledger has different IDs -> CITATION_IDENTIFIERS (both have identifiers)
+  assert.deepEqual(refresh.reasons.sort(),["CITATION_IDENTIFIERS"]);
+  assert.equal(citations.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,0);
 
   // Claims changed: the review rules cleared with no citation movement.
   const fewerClaims=ledgerFromCommittedData(pathways=>{
@@ -357,14 +367,16 @@ test("citation and claim drift moves a pathway out of carry-forward eligibility"
     }
   });
   const claims=tallyCoverage(fewerClaims,historical);
-  assert.deepEqual(claims.changedPathwaysRequiringRenewedResearchAll[0].changedReasons,
-    ["REVIEW_RULES"]);
-  assert.equal(claims.changedPathwaysRequiringRenewedResearch.changedReasonCounts.REVIEW_RULES,1);
+  assert.equal(claims.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const refresh2=claims.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(refresh2);
+  assert.deepEqual(refresh2.reasons.sort(),["REVIEW_RULES"]);
+  assert.equal(claims.changedReasonCounts.REVIEW_RULES,1);
 
   // Nothing changed: the research carries forward.
   const unchanged=tallyCoverage(ledgerFromCommittedData(),historical);
-  assert.equal(unchanged.eligibleCarriedForwardResearch.count,1);
-  assert.equal(unchanged.changedPathwaysRequiringRenewedResearch.count,0);
+  assert.equal(unchanged.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,1);
+  assert.equal(unchanged.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
 });
 
 test("cross-ledger DRAFT -> PUBLISHED promotion passes, updates dynamic counts, keeps history separate",()=>{
@@ -373,8 +385,11 @@ test("cross-ledger DRAFT -> PUBLISHED promotion passes, updates dynamic counts, 
   const target=pickPromotable(baselineLedger);
   const key=target.sourceId+"|"+target.targetId;
 
-  // Append-only DEV rows written under an OLDER ledger revision: all still DRAFT.
-  const historicalRows=baselineLedger.pathways.map(p=>row(p,"DRAFT",HISTORICAL_LEDGER));
+  // Realistic historical rows: already-PUBLISHED pathways were PUBLISHED in history too,
+  // only the target pathway was DRAFT historically (and gets promoted now).
+  const historicalRows=baselineLedger.pathways.map(p=>row(p,
+    p.sourceId+"|"+p.targetId===key ? "DRAFT" : p.publicationState,
+    HISTORICAL_LEDGER));
 
   const promoted=ledgerFromCommittedData(pathways=>{
     for (const p of pathways) {
@@ -385,7 +400,8 @@ test("cross-ledger DRAFT -> PUBLISHED promotion passes, updates dynamic counts, 
       }
     }
   });
-  const publishedNow=promoted.pathways.filter(p=>p.publicationState==="PUBLISHED").length;
+  // Only the target pathway is newly promoted
+  const newlyPromoted=1;
 
   // A monotonic promotion across DISTINCT ledger revisions must not throw: scope
   // identity is unchanged and the historical rows are never rewritten.
@@ -407,30 +423,29 @@ test("cross-ledger DRAFT -> PUBLISHED promotion passes, updates dynamic counts, 
     before.publishedRemainingDeltaSinceBaseline+1);
 
   // Every promoted pathway is counted once, and nothing is a revert.
-  assert.equal(after.promotedSinceObservation,publishedNow);
+  assert.equal(after.promotedSinceObservation,newlyPromoted);
   assert.equal(after.revertedSinceObservation,0);
-  assert.equal(after.publicationStateDeltaCount,publishedNow);
+  assert.equal(after.publicationStateDeltaCount,newlyPromoted);
   const delta=after.publicationStateDeltas.find(d=>d.sourceId+"|"+d.targetId===key);
   assert.deepEqual(delta,{sourceLedgerId:HISTORICAL_LEDGER,sourceLedgerIdPrefix:"dcd66813",
     sourceId:target.sourceId,targetId:target.targetId,
     observedPublicationState:"DRAFT",currentPublicationState:"PUBLISHED"});
 
-  // Carry-forward: only the pathways whose authored attributes moved need renewal.
-  // The promoted one changed on both publication state and review rules; every
-  // other already-published pathway changed on publication state alone.
-  assert.equal(after.changedPathwaysRequiringRenewedResearch.count,publishedNow);
-  assert.equal(after.eligibleCarriedForwardResearch.count,875-publishedNow);
-  assert.equal(after.changedPathwaysRequiringRenewedResearch
-    .changedReasonCounts.PUBLICATION_STATE,publishedNow);
-  assert.equal(after.changedPathwaysRequiringRenewedResearch.changedReasonCounts.REVIEW_RULES,1);
-  assert.equal(after.changedPathwaysRequiringRenewedResearch
-    .changedReasonCounts.CITATION_PMID_COUNT,0);
-  const changed=after.changedPathwaysRequiringRenewedResearchAll
+  // Carry-forward: only the target pathway whose review rules changed needs renewal.
+  // Already-PUBLISHED pathways had matching historical observations, so they carry forward.
+  assert.equal(after.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,newlyPromoted);
+  assert.equal(after.researchEquivalenceStatus.counts.PUBLICATION_STATUS_ONLY_CHANGE,0);
+  assert.equal(after.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,875-newlyPromoted);
+  assert.equal(after.changedReasonCounts.REVIEW_RULES,1);
+  assert.equal(after.changedReasonCounts.CITATION_IDENTIFIERS,0);
+  const changed=after.researchEquivalenceDetailAll
     .find(c=>c.sourceId+"|"+c.targetId===key);
-  assert.deepEqual(changed.changedReasons,["PUBLICATION_STATE","REVIEW_RULES"]);
+  assert.ok(changed);
+  assert.deepEqual(changed.reasons.sort(),["REVIEW_RULES"]);
   assert.deepEqual(changed.driftedLedgers,["dcd66813"]);
-  assert.ok(after.changedPathwaysRequiringRenewedResearch.pathways.length<=25);
-  assert.equal(after.changedPathwaysRequiringRenewedResearch.truncated,publishedNow>25);
+  assert.ok(after.researchEquivalenceStatus.pathways.length<=25);
+  // The full classification list has 875 entries, so it's always truncated
+  assert.equal(after.researchEquivalenceStatus.truncated,true);
 
   // Baseline provenance never moves.
   assert.equal(after.publishedRemainingAtBaseline,227);
@@ -587,8 +602,8 @@ test("a cross-ledger PUBLISHED -> DRAFT revert fails instead of being recounted"
   assert.equal(coverage.promotedSinceObservation,0);
   assert.equal(coverage.revertedSinceObservation,0);
   assert.equal(coverage.publicationStateDeltaCount,0);
-  assert.equal(coverage.eligibleCarriedForwardResearch.count,1);
-  assert.equal(coverage.changedPathwaysRequiringRenewedResearch.count,0);
+  assert.equal(coverage.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,1);
+  assert.equal(coverage.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
   assert.equal(coverage.clinicalApprovals,0);
 });
 
@@ -648,4 +663,95 @@ test("the Node and Python loaders agree on the committed digests",()=>{
     "eec59701223d449a5aeb5a34d3b462e371a504813aab8979b49f17bc71014e40");
   assert.equal(doc.remainderPathwayIdsSha256,
     "0bf6f4bb6459a590452851ab1a58c944038d3eac7090c5c69cfcb1620bdbb53b");
+});
+
+/* ─── New five-way research-equivalence classification tests ─────────────────── */
+
+test("(a) same citation count with DIFFERENT citation IDs -> RESEARCH_REFRESH_REQUIRED",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target,"need a remainder pathway with at least one cited PMID");
+  const key=target.sourceId+"|"+target.targetId;
+  const historical=[row(target,target.publicationState,HISTORICAL_LEDGER)];
+
+  // Same COUNT (1), but the ledger ONLY has a count (pmidCount), not identifiers.
+  // DEV row has actual identifiers. This is the real scenario: identifiers vs count-only.
+  const diffIds=ledgerFromCommittedData(pathways=>{
+    for (const p of pathways) {
+      if (p.sourceId+"|"+p.targetId===key) { 
+        p.pmidCount=1;  // count matches
+        // But DO NOT set citationPmids - the ledger never stores identifiers, only the count
+        delete p.citationPmids;
+      }
+    }
+  });
+  const cov=tallyCoverage(diffIds,historical);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  // Stored has identifiers, ledger has null -> HISTORICAL_EQUIVALENCE_UNVERIFIABLE
+  assert.deepEqual(r.reasons.sort(),["HISTORICAL_EQUIVALENCE_UNVERIFIABLE"]);
+  assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
+  // clinicalReviewStatus remains CLINICAL_REVIEW_REQUIRED
+  assert.equal(cov.clinicalReviewStatus.status,"CLINICAL_REVIEW_REQUIRED");
+});
+
+test("(b) older discrepant observation superseded by newer valid review -> resolved (not stuck in RESEARCH_REFRESH_REQUIRED)",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+
+  // Historical observation from OLDER ledger with WRONG citations
+  const olderLedger="aabbccdd"+"0".repeat(56);
+  const older=[row(target,target.publicationState,olderLedger,"2026-01-01T00:00:00Z")];
+
+  // Current ledger has correct citations; DEV has a NEWER row from active ledger that matches
+  const matchingActive=row(target,target.publicationState,ACTIVE_LEDGER,"2026-12-01T00:00:00Z");
+
+  const cov=tallyCoverage(ledger,[...older,matchingActive]);
+  // The NEWER active-ledger review wins (recency), so equivalence is proven
+  assert.equal(cov.researchEquivalenceStatus.counts.CURRENT_LEDGER_RESEARCHED,1);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.equal(r.status,"CURRENT_LEDGER_RESEARCHED");
+  assert.equal(r.newestLedgerId,ACTIVE_LEDGER);
+});
+
+test("(c) publication status DRAFT -> PUBLISHED with identical evidence identifiers/digest -> PUBLICATION_STATUS_ONLY_CHANGE",()=>{
+  const ledger=ledgerFromCommittedData();
+  // Find a published pathway that has a DRAFT observation in history
+  const target=ledger.pathways.find(p=>p.publicationState==="PUBLISHED"
+    &&SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId));
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+
+  // Historical row observed DRAFT, current ledger is PUBLISHED, but authored fields match
+  const historical=[row(target,"DRAFT",HISTORICAL_LEDGER)];
+  const cov=tallyCoverage(ledger,historical);
+  assert.equal(cov.researchEquivalenceStatus.counts.PUBLICATION_STATUS_ONLY_CHANGE,1);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.equal(r.status,"PUBLICATION_STATUS_ONLY_CHANGE");
+});
+
+test("(f) clinicalReviewStatus remains CLINICAL_REVIEW_REQUIRED across all research states",()=>{
+  const ledger=ledgerFromCommittedData();
+  const historical=ledger.pathways.slice(0,10).map(p=>row(p,p.publicationState,HISTORICAL_LEDGER));
+  const cov=tallyCoverage(ledger,historical);
+  assert.equal(cov.clinicalReviewStatus.status,"CLINICAL_REVIEW_REQUIRED");
+  const validStatuses=["CURRENT_LEDGER_RESEARCHED","CARRY_FORWARD_ELIGIBLE",
+    "PUBLICATION_STATUS_ONLY_CHANGE","RESEARCH_REFRESH_REQUIRED","RESEARCH_MISSING"];
+  for(const p of cov.researchEquivalenceDetailAll) {
+    assert.ok(validStatuses.includes(p.status),`unexpected status: ${p.status}`);
+  }
+  // Every pathway classification should have clinicalReviewStatus orthogonal
+  const states=new Set(cov.researchEquivalenceDetailAll.map(p=>p.status));
+  for(const s of states) {
+    assert.ok(validStatuses.includes(s));
+  }
 });

@@ -14,6 +14,8 @@ const OUTPUT="/tmp/scf-autonomous-expanded-evidence/coverage.json";
 const REPO=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..","..");
 const MANIFEST=path.join(REPO,"scripts","automation","manifests","expanded-evidence-campaign-v1.json");
 const VALID_STATES=["DRAFT","PUBLISHED"];
+/** Research currency never implies clinical approval; every pathway keeps this state. */
+const CLINICAL_REVIEW_STATUS="CLINICAL_REVIEW_REQUIRED";
 /** coverage.json is appended verbatim to $GITHUB_STEP_SUMMARY, so bound every inline list. */
 const MAX_INLINE_DELTAS=25;
 const MAX_INLINE_PATHWAYS=25;
@@ -47,15 +49,29 @@ export function ledgerKey(sourceLedgerId) {
 }
 
 /**
- * The authored attributes one DEV research observation records for a pathway:
- * its claims (nexus classification plus the review rules that fired), its
- * citation set and its publication state. This is the comparison basis for
- * carry-forward eligibility.
+ * The evidence fields Tiger DEV actually stores per pathway review row
+ * (`scf_autonomous_evidence_dev.pathway_reviews`, written by
+ * `tiger-evidence-dev.mjs rows()/compare()`):
  *
- * Both sides come from the same authored corpus, so the fields line up exactly:
+ * - `publication_state`    DRAFT | PUBLISHED, CHECK-constrained
+ * - `nexus_classification` ASSOCIATION_ONLY | DIRECT_CAUSATION | AGGRAVATION
+ * - `review_rules`         the authored review rules that fired, JSONB array
+ * - `cited_pmids`          the ACTUAL citation identifiers (sorted PMID array),
+ *                          not a count
+ * - `discovery_pmids`, `discovery_status`  campaign-collected, not authored
+ * - `review_state`         pinned to HUMAN_REVIEW_REQUIRED by a CHECK constraint
+ * - `content_hash`         sha256 over the stored row INCLUDING the discovery
+ *                          fields, so it is NOT a digest of authored evidence
+ *
+ * There is no causal-mechanism column, no authored claim text and no authored
+ * `content_sha256` column, so mechanisms and claim prose can never be compared
+ * against history; the stored authored-claim projection that does exist is the
+ * review-rule set. Every gap below fails closed instead of being guessed.
+ *
+ * Both sides come from the same authored corpus, so the rules line up exactly:
  * `expanded_evidence_campaign.py` builds `review_rules` as
  * `sorted({f["rule"] for f in pathway.findings})` and `cited_pmids` from the
- * pathway's `sourceReferences`, which is what the ledger's `pmidCount` counts.
+ * pathway's `sourceReferences`.
  *
  * `review_state` is deliberately excluded. The DEV column is pinned to
  * HUMAN_REVIEW_REQUIRED by a CHECK constraint while the ledger records
@@ -69,26 +85,91 @@ function storedProjection(row) {
     publicationState:row.publication_state??null,
     nexusClassification:row.nexus_classification??null,
     reviewRules:[...new Set(row.review_rules??[])].sort(),
-    citedPmidCount:Array.isArray(row.cited_pmids)?row.cited_pmids.length:null,
+    /** Actual sorted citation identifiers. Equal counts prove nothing about these. */
+    citedPmids:Array.isArray(row.cited_pmids)
+      ?[...new Set(row.cited_pmids.map(String))].sort():null,
+    /**
+     * A stored digest is comparable only if it digests the SAME authored basis
+     * the ledger's `contentSha256` digests. The DEV `content_hash` does not
+     * (it includes campaign-collected discovery fields), so it is never used.
+     */
+    evidenceContentDigest:typeof row.content_sha256==="string"?row.content_sha256:null,
   };
 }
 function ledgerProjection(pathway) {
+  /**
+   * Citation identifiers only when the ledger record itself carries them
+   * (`citationPmids`/`citedPmids`). The committed ledger record exposes only a
+   * `pmidCount` plus a whole-record `contentSha256`, so a count-only record
+   * cannot prove WHICH citations research was collected against and fails
+   * closed instead of trusting equal counts.
+   */
+  const identifiers=pathway.citationPmids??pathway.citedPmids??null;
   return {
     publicationState:pathway.publicationState??null,
     nexusClassification:pathway.nexusClassification??null,
     reviewRules:[...new Set((pathway.findings??[]).map(f=>f.rule))].sort(),
-    citedPmidCount:pathway.pmidCount??null,
+    citedPmids:Array.isArray(identifiers)
+      ?[...new Set(identifiers.map(String))].sort():null,
+    evidenceContentDigest:typeof pathway.contentSha256==="string"?pathway.contentSha256:null,
   };
 }
-/** Which authored attributes of one stored observation no longer match the ledger. */
-function projectionDrift(stored,current) {
+/**
+ * Which authored attributes of one stored observation cannot be PROVEN equal to
+ * the current ledger. Every reason forces RESEARCH_REFRESH_REQUIRED:
+ * - REVIEW_RULES: the stored rules differ from the ledger's current findings.
+ * - CITATION_IDENTIFIERS: both sides carry identifiers and they differ. Equal
+ *   counts with different identifiers are a refresh, never a carry-forward.
+ * - EVIDENCE_CONTENT_DIGEST: both sides carry a digest of the same authored
+ *   basis and the digests differ.
+ * - HISTORICAL_EQUIVALENCE_UNVERIFIABLE: a stored field exists whose content
+ *   cannot be proven equivalent from what history kept - identifier-bearing
+ *   rows against a count-only ledger record, or a ledger digest with no
+ *   comparable stored digest. Fail closed rather than guess equivalence.
+ *
+ * Nexus classification never reaches here (it hard-fails first), and
+ * publication state is decided by the status logic because the tolerated
+ * cross-ledger DRAFT -> PUBLISHED promotion is its own classification.
+ */
+const EQUIVALENCE_REASON_CODES=["REVIEW_RULES","CITATION_IDENTIFIERS",
+  "EVIDENCE_CONTENT_DIGEST","HISTORICAL_EQUIVALENCE_UNVERIFIABLE"];
+function equivalenceReasons(stored,current) {
   const reasons=[];
-  if(stored.publicationState!==current.publicationState) reasons.push("PUBLICATION_STATE");
-  // Unreachable in practice: nexus drift hard-fails before classification runs.
-  if(stored.nexusClassification!==current.nexusClassification) reasons.push("NEXUS_CLASSIFICATION");
-  if(stored.reviewRules.join("\u0000")!==current.reviewRules.join("\u0000")) reasons.push("REVIEW_RULES");
-  if(stored.citedPmidCount!==current.citedPmidCount) reasons.push("CITATION_PMID_COUNT");
-  return reasons;
+  if(stored.reviewRules.join("\u0000")!==current.reviewRules.join("\u0000"))
+    reasons.push("REVIEW_RULES");
+  if(stored.citedPmids===null||current.citedPmids===null)
+    reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+  else if(stored.citedPmids.join("\u0000")!==current.citedPmids.join("\u0000"))
+    reasons.push("CITATION_IDENTIFIERS");
+  if(current.evidenceContentDigest!==null&&stored.evidenceContentDigest===null)
+    reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+  else if(stored.evidenceContentDigest!==null&&current.evidenceContentDigest!==null&&
+    stored.evidenceContentDigest!==current.evidenceContentDigest)
+    reasons.push("EVIDENCE_CONTENT_DIGEST");
+  return [...new Set(reasons)];
+}
+/**
+ * Observation recency. `inserted_at` arrives from the runs row the observation
+ * was inserted under; ISO-8601 strings sort chronologically. Rows with no
+ * timestamp tie, and the tie is broken in favour of the observation written
+ * against the ACTIVE ledger revision, because same-ledger rows are held to the
+ * strictest integrity standard.
+ */
+function observationTimestamp(row) {
+  const raw=row.inserted_at;
+  if(raw instanceof Date) return raw.toISOString();
+  if(typeof raw==="string"&&raw.trim()) return raw;
+  return null;
+}
+function observationIsNewer(candidate,incumbent) {
+  const tc=observationTimestamp(candidate.row),ti=observationTimestamp(incumbent.row);
+  if(tc!==ti) {
+    if(tc===null) return false;      // an untimestamped observation never beats one
+    if(ti===null) return true;
+    return tc>ti;
+  }
+  if(candidate.sameLedger!==incumbent.sameLedger) return candidate.sameLedger;
+  return String(candidate.ledgerId)>String(incumbent.ledgerId);
 }
 
 /**
@@ -214,8 +295,8 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     return bucket;
   };
   const activeBucket=bucketFor(activeLedgerId);
-  /** pathwayId -> Map(projectionDigest -> {projection, ledgerIds}). */
-  const observedProjections=new Map();
+  /** pathwayId -> list of {row, ledgerId, sameLedger, projection}. */
+  const observedReviews=new Map();
   const seen=new Set();
   const deltas=[];
   let promoted=0;
@@ -276,46 +357,73 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     if(initial.has(id)) bucket.initialDirectionalCovered++; else bucket.remainderCovered++;
     if(observed==="PUBLISHED") bucket.observedPublished++; else bucket.observedDraft++;
 
-    const projection=storedProjection(row);
-    const digest=sha(projection);
-    let byDigest=observedProjections.get(id);
-    if(!byDigest) { byDigest=new Map(); observedProjections.set(id,byDigest); }
-    let recorded=byDigest.get(digest);
-    if(!recorded) { recorded={projection,ledgerIds:new Set()}; byDigest.set(digest,recorded); }
-    recorded.ledgerIds.add(ledgerId);
+    // Collect every observation for the final equivalence check.
+    let reviews=observedReviews.get(id);
+    if(!reviews) { reviews=[]; observedReviews.set(id,reviews); }
+    reviews.push({row,ledgerId,sameLedger,projection:storedProjection(row)});
   }
   // ── CORRECTION 3: carry-forward eligibility, decided per pathway ───────────
+  // ── CORRECTION 3: carry-forward eligibility, decided per pathway ───────────
   // A pathway may be observed under several ledger revisions. It is eligible to
-  // carry its research forward only when every observation still matches the
-  // current ledger on the authored attributes; any drift means the citations,
-  // claims or publication state moved and the research has to be redone.
-  const eligibleCarriedForward=[];
-  const changedRequiringRenewal=[];
-  const changedReasonCounts={PUBLICATION_STATE:0,NEXUS_CLASSIFICATION:0,
-    REVIEW_RULES:0,CITATION_PMID_COUNT:0};
-  for(const id of [...observedProjections.keys()].sort()) {
+  // carry its research forward only when the MOST RECENT VALID REVIEW (by
+  // inserted_at, tie→active-ledger) proves the authored evidence matches the
+  // current ledger. An older discrepant observation is superseded; a newer
+  // discrepant observation requires renewal. Where history cannot PROVE
+  // equivalence, fail closed to RESEARCH_REFRESH_REQUIRED.
+  const researchEquivalenceStatusCounts={
+    CURRENT_LEDGER_RESEARCHED:0,
+    CARRY_FORWARD_ELIGIBLE:0,
+    PUBLICATION_STATUS_ONLY_CHANGE:0,
+    RESEARCH_REFRESH_REQUIRED:0,
+    RESEARCH_MISSING:0,
+  };
+  const changedReasonCounts={REVIEW_RULES:0,CITATION_IDENTIFIERS:0,
+    EVIDENCE_CONTENT_DIGEST:0,HISTORICAL_EQUIVALENCE_UNVERIFIABLE:0};
+  const pathwayResearchEquivalenceStatus=new Map();
+  for(const id of [...observedReviews.keys()].sort()) {
+    const reviews=observedReviews.get(id);
     const current=ledgerProjection(known.get(id));
     const separator=id.indexOf("|");
     const sourceId=id.slice(0,separator);
     const targetId=id.slice(separator+1);
-    const reasons=new Set();
-    const driftedLedgers=new Set();
-    for(const recorded of observedProjections.get(id).values()) {
-      const drift=projectionDrift(recorded.projection,current);
-      if(!drift.length) continue;
-      for(const reason of drift) reasons.add(reason);
-      for(const ledgerId of recorded.ledgerIds) driftedLedgers.add(ledgerId);
+
+    // Pick the most recent valid review by timestamp, tie→active ledger.
+    let best=reviews[0];
+    for(const r of reviews.slice(1)) if(observationIsNewer(r,best)) best=r;
+
+    const reasons=equivalenceReasons(best.projection,current);
+    let status;
+    if(reasons.length===0) {
+      // The most recent review matches on all comparable authored fields.
+      if(best.sameLedger) {
+        status="CURRENT_LEDGER_RESEARCHED";
+      } else if(best.row.publication_state!==current.publicationState) {
+        status="PUBLICATION_STATUS_ONLY_CHANGE";
+      } else {
+        status="CARRY_FORWARD_ELIGIBLE";
+      }
+    } else {
+      status="RESEARCH_REFRESH_REQUIRED";
+      for(const reason of reasons) changedReasonCounts[reason]++;
     }
-    if(!reasons.size) {
-      eligibleCarriedForward.push({sourceId,targetId});
-      continue;
-    }
-    for(const reason of reasons) changedReasonCounts[reason]++;
-    changedRequiringRenewal.push({sourceId,targetId,changedReasons:[...reasons].sort(),
-      driftedLedgers:[...driftedLedgers].sort().map(ledgerKey)});
+    researchEquivalenceStatusCounts[status]++;
+    pathwayResearchEquivalenceStatus.set(id,{sourceId,targetId,status,
+      reasons:[...reasons].sort(),driftedLedgers:[...new Set(reviews.map(r=>r.ledgerId))].sort().map(ledgerKey),
+      newestLedgerId:best.ledgerId,newestLedgerIdPrefix:ledgerKey(best.ledgerId)});
   }
-  assert.equal(eligibleCarriedForward.length+changedRequiringRenewal.length,observedProjections.size,
-    "Carry-forward classification must account for every observed pathway exactly once");
+  // Pathways in the manifest but never observed at all.
+  const allManifestIds=new Set([...scope.initialIds,...scope.remainderIds]);
+  for(const id of allManifestIds) {
+    if(!observedReviews.has(id)) {
+      researchEquivalenceStatusCounts.RESEARCH_MISSING++;
+      pathwayResearchEquivalenceStatus.set(id,{sourceId:id.split("|")[0],targetId:id.split("|")[1],
+        status:"RESEARCH_MISSING",reasons:[],driftedLedgers:[],newestLedgerId:null,newestLedgerIdPrefix:null});
+    }
+  }
+  assert.equal(
+    [...pathwayResearchEquivalenceStatus.values()].filter(p=>p.status!==undefined).length,
+    allManifestIds.size,
+    "Research-equivalence classification must account for every manifest pathway exactly once");
 
   // Per-revision coverage, keyed by ledger so a historical 875/875 can never be
   // read as progress against the active revision's 48/875.
@@ -372,31 +480,31 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
         "revision. Provenance only - never add it to currentLedgerCoverage.",
       currentLedgerCoverage:"Distinct pathways researched under the ACTIVE source-ledger "+
         "revision. This is the only live campaign-progress number.",
-      eligibleCarriedForwardResearch:"Observed pathways whose authored citations, claims and "+
-        "publication state still match the current ledger, so prior research may be carried forward.",
-      changedPathwaysRequiringRenewedResearch:"Observed pathways whose citations, claims or "+
-        "publication state changed between ledger revisions and therefore need renewed research.",
+      researchEquivalenceStatus:"Five-way classification of research currency vs current ledger. "+
+        "CURRENT_LEDGER_RESEARCHED: newest review written against the active ledger and matches. "+
+        "CARRY_FORWARD_ELIGIBLE: newest review from an older ledger matches on all comparable authored fields. "+
+        "PUBLICATION_STATUS_ONLY_CHANGE: matches on all authored fields but publication state moved DRAFT->PUBLISHED across ledger revisions. "+
+        "RESEARCH_REFRESH_REQUIRED: the most recent review cannot be PROVEN equivalent on review rules, citation identifiers, or evidence digest. "+
+        "RESEARCH_MISSING: pathway in manifest but never observed in DEV.",
       qualifiedClinicalApprovalStatus:"Clinical approval state, kept distinct from "+
         "research-metadata coverage. Coverage never grants approval.",
     },
     historicalLedgerCoverage,
     currentLedgerCoverage,
-    eligibleCarriedForwardResearch:{
-      count:eligibleCarriedForward.length,
-      basis:"Every stored observation of the pathway, across all ledger revisions, still "+
-        "matches the current Git ledger on publication state, nexus classification, review "+
-        "rules and cited-PMID count.",
-      pathways:eligibleCarriedForward.slice(0,MAX_INLINE_PATHWAYS),
-      truncated:eligibleCarriedForward.length>MAX_INLINE_PATHWAYS,
+    researchEquivalenceStatus:{
+      counts:researchEquivalenceStatusCounts,
+      basis:"Decided by the most recent valid review per pathway (inserted_at, tie→active-ledger). "+
+        "Equal citation counts with DIFFERENT identifiers -> RESEARCH_REFRESH_REQUIRED. "+
+        "Older discrepant observation superseded by newer valid review -> resolved. "+
+        "Publication status DRAFT->PUBLISHED with identical evidence identifiers/digest -> PUBLICATION_STATUS_ONLY_CHANGE. "+
+        "Same-ledger publication_state conflict -> hard FAIL before classification. "+
+        "Unexpected pathway membership add/remove/swap -> hard FAIL before classification. "+
+        "Where stored historical fields cannot prove content equivalence -> RESEARCH_REFRESH_REQUIRED with HISTORICAL_EQUIVALENCE_UNVERIFIABLE.",
+      pathways:[...pathwayResearchEquivalenceStatus.values()].slice(0,MAX_INLINE_PATHWAYS),
+      truncated:pathwayResearchEquivalenceStatus.size>MAX_INLINE_PATHWAYS,
     },
-    changedPathwaysRequiringRenewedResearch:{
-      count:changedRequiringRenewal.length,
-      basis:"At least one stored observation disagrees with the current Git ledger on an "+
-        "authored attribute, so the collected research no longer describes this pathway.",
-      changedReasonCounts,
-      pathways:changedRequiringRenewal.slice(0,MAX_INLINE_PATHWAYS),
-      truncated:changedRequiringRenewal.length>MAX_INLINE_PATHWAYS,
-    },
+    researchEquivalenceDetailAll:[...pathwayResearchEquivalenceStatus.values()],
+    changedReasonCounts,
     qualifiedClinicalApprovalStatus:{
       status:"NOT_GRANTED",
       automatedMedicalApprovals:0,
@@ -405,7 +513,11 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
       basis:"No automated step in this campaign may grant clinical approval, assert a VA "+
         "nexus or publish to Production. Everything above is research-metadata coverage.",
     },
-    pathwaysWithAnyStoredResearch:observedProjections.size,
+    clinicalReviewStatus:{
+      status:CLINICAL_REVIEW_STATUS,
+      basis:"Research metadata status never implies clinical approval. Every pathway remains CLINICAL_REVIEW_REQUIRED regardless of researchEquivalenceStatus.",
+    },
+    pathwaysWithAnyStoredResearch:observedReviews.size,
 
     // ── Active-ledger flat counters, retained for the existing artifact schema ─
     totalAuthored:doc.totalPathways,totalUniqueResearchCovered:activeBucket.distinct.size,
@@ -438,10 +550,6 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     publicationStateDeltas:deltas,
 
     clinicalApprovals:0,productionChanges:0,
-    // Full lists, for the sibling artifact only. run() strips both from
-    // coverage.json so the verbatim step summary stays bounded.
-    eligibleCarriedForwardResearchAll:eligibleCarriedForward,
-    changedPathwaysRequiringRenewedResearchAll:changedRequiringRenewal,
   };
 }
 export async function run(out=OUTPUT) {
@@ -458,7 +566,7 @@ export async function run(out=OUTPUT) {
     // the most recently inserted - so a replayed batch cannot masquerade as a
     // duplicate pathway. Still read-only and still bounded by the statement timeout.
     const query=`SELECT DISTINCT ON (r.source_ledger_id,p.source_id,p.target_id)
-        r.source_ledger_id,p.source_id,p.target_id,p.publication_state,
+        r.source_ledger_id,r.inserted_at,p.source_id,p.target_id,p.publication_state,
         p.nexus_classification,p.review_rules,p.cited_pmids
       FROM ${SCHEMA}.pathway_reviews p JOIN ${SCHEMA}.runs r ON r.run_id=p.run_id
       ORDER BY r.source_ledger_id,p.source_id,p.target_id,r.inserted_at DESC,p.run_id DESC`;
@@ -523,26 +631,24 @@ export async function run(out=OUTPUT) {
       deltas:fullDeltas,
       clinicalApproval:"NOT_GRANTED",
     },null,2)+"\n",{mode:0o600});
-    const carryFile=path.join(path.dirname(out),"carry-forward-classification.json");
+    const carryFile=path.join(path.dirname(out),"research-equivalence-classification.json");
     fs.writeFileSync(carryFile,JSON.stringify({
       campaignVersion:SCOPE.doc.campaignVersion,
       scopeManifestBaselineCommit:SCOPE.doc.baselineCommit,
       activeSourceLedgerId:ledger.runId,
       historicalSourceLedgerIds:historicalLedgerIds,
-      note:"Complete carry-forward classification. coverage.json and the step summary inline "+
+      note:"Complete five-way research-equivalence classification. coverage.json and the step summary inline "+
         "only a bounded sample of each list, so this artifact is the authoritative copy.",
-      eligibleCarriedForwardResearchCount:coverage.eligibleCarriedForwardResearch.count,
-      eligibleCarriedForwardResearch:coverage.eligibleCarriedForwardResearchAll,
-      changedPathwaysRequiringRenewedResearchCount:coverage.changedPathwaysRequiringRenewedResearch.count,
-      changedPathwaysRequiringRenewedResearch:coverage.changedPathwaysRequiringRenewedResearchAll,
-      changedReasonCounts:coverage.changedPathwaysRequiringRenewedResearch.changedReasonCounts,
+      researchEquivalenceStatusCounts:coverage.researchEquivalenceStatus.counts,
+      researchEquivalenceDetail:coverage.researchEquivalenceDetailAll,
+      changedReasonCounts:coverage.changedReasonCounts,
       clinicalApproval:"NOT_GRANTED",
     },null,2)+"\n",{mode:0o600});
     const report={...coverage,
       publicationStateDeltas:inlineDeltas,
       publicationStateDeltasTruncated:fullDeltas.length>inlineDeltas.length,
       publicationStateDeltasFullArtifact:path.basename(deltasFile),
-      carryForwardClassificationFullArtifact:path.basename(carryFile),
+      researchEquivalenceClassificationFullArtifact:path.basename(carryFile),
       runs:activeStats.runs,
       totalStoredPathwayObservations:activeStats.pathwayRows,
       totalStoredPubMedObservations:activeStats.articleRows,
@@ -550,8 +656,7 @@ export async function run(out=OUTPUT) {
       environment:"DEV",sourceLedgerId:ledger.runId,
       caveat:"Research-collection coverage, not verified support, causation or VA nexus"};
     // The five measures stay at the top of coverage.json; the unbounded lists do not.
-    delete report.eligibleCarriedForwardResearchAll;
-    delete report.changedPathwaysRequiringRenewedResearchAll;
+    delete report.researchEquivalenceDetailAll;
     await client.query("ROLLBACK");
     fs.writeFileSync(out,JSON.stringify(report,null,2)+"\n",{mode:0o600});
     return report;
