@@ -929,3 +929,118 @@ graph edges` and `33 catalog, 819 knowledgeBase, 5 graph, 2 presumptives,
    for § 3.310 and the 311 recomputed at `08bb2dcc` worth reconciling, or should
    `inventoryReferences()` stop walking `data/knowledge-base/graph/` so the count
    is taken over 819 files like every other KB metric?
+
+## Architecture Decisions Recorded (2026-12-15)
+
+The following five decisions were approved by the owner and recorded here to
+anchor the regulatory inventory against future scope creep and to document the
+rationale for every regulatory data path.
+
+### Q1: Dedicated, independently versioned regulatory registry & terminology crosswalk
+
+**Decision:** The regulatory inventory and terminology crosswalk live in a dedicated,
+independently versioned registry under `data/regulatory/` and `data/terminology/`:
+- `data/regulatory/ecfr-part4-inventory/` — the 38 CFR Part 4 section inventory
+- `data/regulatory/reconciliation/` — two-way reconciliation artifacts
+- `data/regulatory/rules/` — rating-principle logic implementations
+- `data/terminology/crosswalk/` — MONDO/VA diagnostic code crosswalk tables
+- `src/lib/regulatory/` — TypeScript modules for regulatory reasoning
+
+All entries are keyed on stable `scf_id` (the catalog identity). Before any
+database rebaseline is required, the generator tests which digest inputs change
+(catalog digest, knowledge-base digest, ontology snapshot, regulatory registry
+digest, rules digest). A rebaseline is triggered only when an input digest that
+feeds `scf_clinical_review_dev.runs` or the Tiger `snapshot` changes.
+
+### Q2: Classification of the 48 empty rating schedules
+
+**Decision:** All 48 identities with an empty `ratingSchedule` array are classified
+as `REGULATORY_REVIEW_REQUIRED`, prioritized in three tiers:
+- **P1 Published (19):** Published conditions that carry zero rating-schedule
+  citations. These are the highest regulatory debt because they are in production
+  use without any 38 CFR Part 4 citation.
+- **P2 Draft (8):** Draft-authored conditions with zero rating-schedule citations.
+- **P3 No authored suggestions (21):** Conditions in the `no_suggestion` cohort
+  with zero rating-schedule citations.
+
+The prioritization is recorded in the queue's `regulatory_hold_reason` and
+`regulatory_hold_resolution` columns so Step 4A triage starts from a ranked list.
+
+### Q3: Diagnostic-code validation strengthened beyond regex
+
+**Decision:** The `[5-9]\d{3}` regex constraint (already enforced by the eCFR
+extractor on `diagnostic_codes[]`) is necessary but not sufficient. Validation
+adds five layers:
+1. **Format:** Strict `[5-9]\d{3}` pattern.
+2. **Official inventory membership:** Code must exist in the `scf_ecfr_title38_dev`
+   `latest_section_status` Part 4 inventory (99 sections, 142 distinct codes).
+3. **Effective date:** The `amendment_date` of the carrying section must be on or
+   before the review date; a code from a future-dated amendment is rejected.
+4. **Removed/superseded detection:** Codes from sections marked `removed: true`
+   (the 14 rescinded Part 4 sections) are flagged; codes from sections where
+   `recently_amended` is true within the last 12 months require re-verification.
+5. **Separate analogous/hyphenated handling:** Codes used under § 4.20 (analogous
+   rating) are recorded with `analogous: true` and do not count as primary
+   diagnostic codes; hyphenated ranges (e.g., "5240-5243") are split into the
+   constituent codes with `range: true`.
+
+Provenance and reviewer decision are recorded: every validated code carries
+`validated_by`, `validated_at`, `validation_method` (exact-match / analogous /
+range) and `review_decision` (accepted / rejected / deferred).
+
+### Q4: Dedicated Federal Register Parts 3 & 4 monitoring/reconciliation
+
+**Decision:** A dedicated Federal Register probe monitors 38 CFR Parts 3 and 4
+independently of the existing eCFR title-38 collector. The probe tracks five
+event types separately, each with its own reconciliation artifact:
+- **Proposed rules:** `FR_TYPE=PRORULE` — captured before publication, held for
+  comment period tracking.
+- **Final rules:** `FR_TYPE=FINAL` — the authoritative source for inventory
+  updates; triggers a full Part 4 re-inventory.
+- **Corrections:** `FR_TYPE=CORRECTION` — text-only fixes; updates `correction_count`
+  and `latest_correction_date` without changing diagnostic codes.
+- **Delays:** `FR_TYPE=DELAY` — effective-date postponements; updates the
+  `effective_date` field on affected sections.
+- **Withdrawals and rescissions:** `FR_TYPE=WITHDRAWAL` / `RESCISSION` — sections
+  marked `removed: true`; diagnostic codes from these sections are flagged as
+  `superseded: true` and excluded from new validation.
+
+Cross-references between Parts 3 and 4 (e.g., § 3.310 referencing § 4.71a) are
+preserved as explicit `cross_references[]` arrays in the inventory so a change
+in one part can be traced to the other without re-parsing the full CFR.
+
+### Q5: Reconciling the 312 vs 311 discrepancy
+
+**Decision:** The discrepancy between the recorded `kb_reference_count` of 312
+for § 3.310 and the 311 recomputed at `08bb2dcc` is resolved by reporting
+**separate metrics** rather than forcing a single number:
+- **Raw text occurrences:** Total string matches of the citation across all KB
+  files (including `graph/`). This is the 312 figure.
+- **Distinct condition identities:** Unique `scf_id` values carrying the citation
+  (over 819 catalog files, non-recursive). This is the authoritative denominator
+  for Step 4A.
+- **Structured regulatory citations:** Citations where the catalog's
+  `ratingSchedule[].citation` explicitly contains "38 CFR 3.310" or "38 CFR
+  4.x". This subset is always ≤ distinct condition identities.
+- **Graph references:** `regulatoryActionRefs` edges from CRG anchor nodes that
+  cite the section. Currently 0 of 5 anchor nodes carry this.
+- **Verified regulatory references:** The subset of structured citations with
+  `verified: true`. Currently 0 of 780.
+
+The authoritative denominator for Step 4A (the regulatory inventory Step 4
+starts from) is **distinct condition identities over 819 catalog files**.
+`inventoryReferences()` will be updated to walk only `data/knowledge-base/*.json`
+(non-recursive) so the count aligns with every other KB metric. The raw-text
+and graph-reference counts are retained as supplementary provenance.
+
+### The 142 Tiger DEV diagnostic-code candidates vs verified regulatory mappings
+
+The 142 distinct VA diagnostic codes extracted from 23 Part 4 sections in
+`scf_ecfr_title38_dev.latest_section_status` are **candidates only**. They
+represent raw eCFR harvest, not verified regulatory mappings. The authoritative
+denominator for Step 4A (the regulatory inventory this document establishes)
+remains **pending** — it will be the set of distinct condition identities over
+819 catalog files that carry a validated diagnostic code after Step 4A
+two-way reconciliation completes and a qualified regulatory reviewer signs off.
+No figure in this document asserts that the 142 candidates equal the verified
+mapping count.
