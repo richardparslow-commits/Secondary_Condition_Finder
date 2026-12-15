@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "campaign": "expanded-evidence-remainder",
+  "manifestVersion": 2,
+  "status": "ACTIVE",
+  "supersedes": 1,
+  "title": "Expanded-evidence remainder campaign scope, active baseline v2",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "baselineDate": "2026-12-14",
+  "baselineCommitSubject": "feat(kb): promote Batch 6 verified mappings (231 -> 250 published) (#745)",
+  "adoptedBy": "Phase 1 Step 2 reconciliation, fix/phase1-step2-expanded-evidence-reconciliation",
+  "decisionRecord": "docs/campaign-scope/DECISION-RECORD.md",
+  "immutableInvariants": {
+    "catalogIdentities": 819,
+    "totalPathways": 875,
+    "initialDirectional": 48,
+    "remainderCount": 827,
+    "batchSize": 100,
+    "batchCount": 9,
+    "finalBatchSize": 27,
+    "initialDirectionalEdgeSet": "docs/campaign-scope/initial-directional-edges-v1.json",
+    "initialDirectionalSelectionDigest": "eec59701223d449a5aeb5a34d3b462e371a504813aab8979b49f17bc71014e40"
+  },
+  "expectedTallies": {
+    "publishedConditions": 250,
+    "draftConditions": 324,
+    "conditionsWithoutSuggestions": 245,
+    "publishedPathways": 358,
+    "publishedRemainder": 337,
+    "citationDebtRemainder": 480,
+    "totalCitations": 1704
+  },
+  "derivationNote": "publishedRemainder 337 = publishedPathways 358 minus the 21 PUBLISHED edges inside the immutable initial-directional 48. citationDebtRemainder 480 is unchanged from v1: the six promotion batches marked clinical references verified on the promoted conditions only, and at this baseline the citation-debt tally over the 827-pathway remainder is still exactly 480.",
+  "reviewerInstruction": "These tallies are a reviewed snapshot, not a self-fulfilling echo of the generated ledger. When a promotion or citation-verification pull request changes them, CI fails and the author must add a new manifest version with status ACTIVE, move this one to SUPERSEDED with supersededBy set, and explain the delta. Never edit expectedTallies in place, and never relax the immutableInvariants block.",
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0
+}

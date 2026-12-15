@@ -1,0 +1,363 @@
+{
+  "formatVersion": 1,
+  "campaign": "expanded-evidence-remainder",
+  "title": "Immutable initial-directional edge set excluded from the expanded remainder campaign",
+  "description": "The 48 pathway identities selected by the original directional campaign. The expanded campaign covers the 827 pathways that are NOT in this set. This set is an immutable scope invariant: it is identical at c4eb0542 and at 08bb2dcc, so a change to it means the selection rule or the authored corpus changed shape, and must be reviewed rather than absorbed.",
+  "selectionRule": "nexusClassification in {DIRECT_CAUSATION, AGGRAVATION} OR (publicationState == \"PUBLISHED\" AND vaNexusProbabilityAlignment == \"AT_LEAST_AS_LIKELY_AS_NOT\")",
+  "ruleSource": "scripts/automation/directional_evidence_campaign.py inputs()",
+  "digestAlgorithm": "sha256 of json.dumps(sorted [[sourceId,targetId],...], sort_keys=True, ensure_ascii=False, separators=(\",\",\":\"))",
+  "count": 48,
+  "selectionDigest": "eec59701223d449a5aeb5a34d3b462e371a504813aab8979b49f17bc71014e40",
+  "stableAcrossBaselineCommits": [
+    "c4eb05421fbceafabb5f85543d7ab118cbe34e8d",
+    "08bb2dcce2ed48d3d7448fa533d0608079123b58"
+  ],
+  "composition": {
+    "byNexusClassification": {
+      "AGGRAVATION": 2,
+      "DIRECT_CAUSATION": 46
+    },
+    "byPublicationState": {
+      "DRAFT": 27,
+      "PUBLISHED": 21
+    }
+  },
+  "edges": [
+    {
+      "sourceId": "anal-fistula",
+      "targetId": "fecal-incontinence",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "brain-cancer",
+      "targetId": "seizure-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "cauda-equina-syndrome",
+      "targetId": "erectile-dysfunction",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "cerebral-contusion",
+      "targetId": "seizure-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "chronic-liver-disease",
+      "targetId": "cirrhosis-of-the-liver",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "chronic-pyelonephritis",
+      "targetId": "chronic-kidney-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "chronic-sinusitis",
+      "targetId": "sleep-apnea",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "coronary-bypass-residuals",
+      "targetId": "cardiac-arrhythmia",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "coronary-bypass-residuals",
+      "targetId": "cognitive-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "cushings-syndrome",
+      "targetId": "hypertension",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "cystitis-or-neurogenic-bladder",
+      "targetId": "hydronephrosis",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "dandy-walker-syndrome",
+      "targetId": "hydrocephalus",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "depressive-disorder",
+      "targetId": "erectile-dysfunction",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "diabetes-insipidus",
+      "targetId": "hydronephrosis",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "diffuse-axonal-injury",
+      "targetId": "cognitive-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "encephalitis",
+      "targetId": "seizure-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "eosinophilic-myocarditis",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "esophageal-stricture",
+      "targetId": "dysphagia",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "esophagitis",
+      "targetId": "esophageal-stricture",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "fecal-impaction",
+      "targetId": "fecal-incontinence",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "gastrinoma",
+      "targetId": "peptic-ulcer-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "gastritis",
+      "targetId": "peptic-ulcer-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "giant-cell-myocarditis",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "glucagonoma",
+      "targetId": "diabetes-mellitus",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "goodpasture-syndrome",
+      "targetId": "chronic-kidney-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "granulomatosis-with-polyangiitis",
+      "targetId": "chronic-kidney-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "guyon-s-canal-syndrome",
+      "targetId": "muscle-atrophy",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "NOT_ASSERTED",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "heart-valve-disorders",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "hepatic-steatosis",
+      "targetId": "cirrhosis-of-the-liver",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "hyperinsulinism",
+      "targetId": "hypoglycemia",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "hyperparathyroidism",
+      "targetId": "kidney-stones",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "hypertension",
+      "targetId": "chronic-kidney-disease",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "hypertension",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "hypertensive-heart-disease",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "hypogonadism",
+      "targetId": "osteoporosis",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "impetigo",
+      "targetId": "nephritis",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "implantable-cardiac-pacemaker",
+      "targetId": "heart-valve-disorders",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "insulinoma",
+      "targetId": "hyperinsulinism",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "intracranial-injury-without-skull-fracture",
+      "targetId": "epilepsy",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "intracranial-injury-without-skull-fracture",
+      "targetId": "hypopituitarism",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "DRAFT"
+    },
+    {
+      "sourceId": "ovarian-cancer",
+      "targetId": "peripheral-neuropathy",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "pituitary-neoplasm",
+      "targetId": "visual-impairment",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "ptsd",
+      "targetId": "erectile-dysfunction",
+      "nexusClassification": "AGGRAVATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "pulmonary-hypertension",
+      "targetId": "congestive-heart-failure",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "sleep-apnea",
+      "targetId": "anxiety-disorder",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "sleep-apnea",
+      "targetId": "depressive-disorder",
+      "nexusClassification": "AGGRAVATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "testicular-cancer",
+      "targetId": "hypogonadism",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    },
+    {
+      "sourceId": "urethral-stricture",
+      "targetId": "hydronephrosis",
+      "nexusClassification": "DIRECT_CAUSATION",
+      "vaNexusProbabilityAlignment": "AT_LEAST_AS_LIKELY_AS_NOT",
+      "publicationState": "PUBLISHED"
+    }
+  ]
+}

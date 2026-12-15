@@ -2,14 +2,28 @@
 import csv
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/automation/build_claim_review_packets.py"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/automation/build_claim_review_packets.py"
 spec = importlib.util.spec_from_file_location("scf_claim_review_packets", SCRIPT)
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
+
+# Inventory expectations come from the committed campaign scope manifest rather
+# than from literals here. This suite used to pin `published == 248`, which was
+# correct at the v1 baseline (140 published conditions) and silently went stale
+# across promotion PRs #738-#745; it is the same defect class that broke the
+# expanded-evidence campaign. See docs/campaign-scope/DECISION-RECORD.md.
+sys.path.insert(0, str(ROOT / "scripts/automation"))
+import expanded_evidence_campaign as campaign  # noqa: E402
+
+INVARIANTS = campaign.INVARIANTS
+EXPECTED = campaign.EXPECTED
+TOTAL_PATHWAYS = INVARIANTS["totalPathways"]
 
 
 class ClaimReviewPackTests(unittest.TestCase):
@@ -40,16 +54,16 @@ class ClaimReviewPackTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             manifest = mod.build(root)
-            self.assertEqual(manifest["packets"], 875)
-            self.assertEqual(manifest["sourceReferences"], 1704)
-            self.assertEqual(manifest["published"], 248)
+            self.assertEqual(manifest["packets"], TOTAL_PATHWAYS)
+            self.assertEqual(manifest["sourceReferences"], EXPECTED["totalCitations"])
+            self.assertEqual(manifest["published"], EXPECTED["publishedPathways"])
             self.assertEqual(manifest["publishedHighPriority"], 21)
             self.assertEqual(manifest["qualifiedReviewCompleted"], 0)
             self.assertEqual(manifest["productionChanges"], 0)
-            self.assertEqual(mod.verify(root)["pathways"], 875)
+            self.assertEqual(mod.verify(root)["pathways"], TOTAL_PATHWAYS)
             packets = [json.loads(s) for s in
                        (root / "review-packets.jsonl").read_text().splitlines()]
-            self.assertEqual(len(packets), 875)
+            self.assertEqual(len(packets), TOTAL_PATHWAYS)
             self.assertTrue(all(p["claimSpecificEvidenceAssessment"] == "NOT_ASSESSED"
                                 for p in packets))
             self.assertTrue(all(p["individualVaNexusAssessment"] == "NOT_ASSESSED"
@@ -60,7 +74,7 @@ class ClaimReviewPackTests(unittest.TestCase):
                 for p in packets for r in p["references"]))
             with (root / "reviewer-decisions-EMPTY.csv").open(newline="") as f:
                 decisions = list(csv.DictReader(f))
-            self.assertEqual(len(decisions), 875)
+            self.assertEqual(len(decisions), TOTAL_PATHWAYS)
             self.assertTrue(all(not r["reviewDisposition"] for r in decisions))
 
     def test_artifact_tamper_detection(self):

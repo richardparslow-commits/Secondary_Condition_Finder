@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "campaign": "expanded-evidence-remainder",
+  "manifestVersion": 1,
+  "status": "SUPERSEDED",
+  "supersededBy": 2,
+  "title": "Expanded-evidence remainder campaign scope, historical baseline v1",
+  "baselineCommit": "c4eb05421fbceafabb5f85543d7ab118cbe34e8d",
+  "baselineDate": "2026-11-09",
+  "introducedBy": "PR #670, feat: expand unattended Tiger DEV evidence review across remaining 827 pathways",
+  "lastCommitWhereValid": "2f72287cc16595a50c1f1e08e79598c1d2053a9e",
+  "firstCommitWhereStale": "c58ff60720d7345cafdf613140fda8ef116ddd4a",
+  "immutableInvariants": {
+    "catalogIdentities": 819,
+    "totalPathways": 875,
+    "initialDirectional": 48,
+    "remainderCount": 827,
+    "batchSize": 100,
+    "batchCount": 9,
+    "finalBatchSize": 27,
+    "initialDirectionalEdgeSet": "docs/campaign-scope/initial-directional-edges-v1.json",
+    "initialDirectionalSelectionDigest": "eec59701223d449a5aeb5a34d3b462e371a504813aab8979b49f17bc71014e40"
+  },
+  "expectedTallies": {
+    "publishedConditions": 140,
+    "draftConditions": 434,
+    "conditionsWithoutSuggestions": 245,
+    "publishedPathways": 248,
+    "publishedRemainder": 227,
+    "citationDebtRemainder": 480,
+    "totalCitations": 1704
+  },
+  "historicalRecord": {
+    "whyPreserved": "Phase 1 Step 2 of SCF-Lighthouse-Master-Plan.md requires prior manifests to be preserved rather than overwritten. This file is the frozen record of the scope expectations that were correct when the campaign was introduced, and it is the value that the constants 227 and 480 hardcoded in scripts/automation/expanded_evidence_campaign.py were transcribed from.",
+    "howItBecameStale": "Six knowledge-base promotion pull requests (#738, #739, #741, #742, #743, #745) moved 110 conditions from draft to published between 2026-12-11 and 2026-12-14. Each promotion added exactly its promoted count to publishedRemainder: 227 -> 247 -> 267 -> 287 -> 298 -> 318 -> 337. The immutable invariants never moved; only the publication-status tallies did.",
+    "workflowImpact": "The first failing scheduled run was 48924703646 at 2026-12-12T03:22:17Z on c58ff607. The last passing run was 48877718360 at 2026-12-11T21:17:50Z on 2f72287c. Thirteen consecutive scheduled runs failed with ValueError('Published remainder scope drift') before this manifest scheme replaced the hardcoded constants.",
+    "clinicalApproval": "NOT_GRANTED",
+    "automatedMedicalApprovals": 0
+  }
+}

@@ -1,10 +1,23 @@
 #!/usr/bin/env python3
-"""Scheduled continuation: all 827 *remaining* authored pathways, public PubMed only.
+"""Scheduled continuation: all *remaining* authored pathways, public PubMed only.
 
-Batch 0-2 prioritize published pathways. Later batches prioritize draft paths
-with citation registry/verification debt. A missed/failed batch is revisited
-when its nine-slot rotation repeats; completion is confirmed independently in
+The remainder is the authored pathway inventory minus the original directional
+campaign's fixed edge set. Its scope numbers are not literals here: they are
+read from the committed ACTIVE manifest under ``docs/campaign-scope/``, which is
+reviewed in Git and versioned so prior expectations are preserved rather than
+overwritten. Publication-status tallies move whenever a verified batch is
+promoted, so a promotion PR is expected to add the next manifest version; the
+immutable invariants (875 authored pathways, the exact 48-member initial edge
+set, the 827 remainder and the 100 x 9 batch geometry) may not move at all.
+
+Earlier batches prioritize published pathways and later batches prioritize draft
+paths with citation registry/verification debt; how many batches that spans is
+a function of the active manifest, not a constant. A missed/failed batch is
+revisited when its rotation repeats; completion is confirmed independently in
 Tiger Cloud DEV rather than inferred from a workflow success.
+
+See ``docs/campaign-scope/DECISION-RECORD.md`` for why this replaced the
+hardcoded 227/480 literals that broke thirteen consecutive scheduled runs.
 """
 import argparse
 import json
@@ -19,13 +32,90 @@ import directional_evidence_campaign as base
 REPO = base.REPO
 LEDGER = base.LEDGER
 OUT = Path("/tmp/scf-autonomous-expanded-evidence")
-BATCH_SIZE = 100
-REMAINDER_COUNT = 827
-TOTAL_PATHWAYS = 875
-INITIAL_DIRECTIONAL = 48
-BATCH_COUNT = 9
+SCOPE_DIR = REPO / "docs/campaign-scope"
+CAMPAIGN = "expanded-evidence-remainder"
 CITATION_DEBT = {"SOURCE_REGISTRY_REVIEW", "CLINICAL_REFERENCE_STATUS_REVIEW"}
 EXCLUDED_NEXUS = {"DIRECT_CAUSATION", "AGGRAVATION"}
+
+
+def load_active_scope(scope_dir=SCOPE_DIR, repo=REPO):
+    """Load the committed, versioned campaign scope expectation.
+
+    Scope expectations live in reviewed Git, never in the ephemeral ledger this
+    same CI step generates. Validating a generated artifact against itself
+    would prove nothing; validating it against a committed expectation that a
+    human had to edit in a visible diff is the actual gate. Prior versions are
+    preserved as SUPERSEDED so the campaign's history stays auditable.
+
+    Returns (active_manifest, invariants, expected_tallies, initial_edge_ids).
+    """
+    paths = sorted(scope_dir.glob("expanded-evidence-v*.json"))
+    if not paths:
+        try:
+            shown = str(scope_dir.relative_to(repo))
+        except ValueError:
+            shown = str(scope_dir)
+        raise ValueError("No committed campaign scope manifest under " + shown)
+    manifests = []
+    for path in paths:
+        doc = json.loads(path.read_text(encoding="utf8"))
+        if doc.get("formatVersion") != 1 or doc.get("campaign") != CAMPAIGN:
+            raise ValueError(f"Unrecognized campaign scope manifest: {path.name}")
+        for required in ("manifestVersion", "status", "immutableInvariants",
+                         "expectedTallies", "baselineCommit"):
+            if required not in doc:
+                raise ValueError(f"Campaign scope manifest missing {required}: {path.name}")
+        try:
+            doc["_path"] = str(path.relative_to(repo))
+        except ValueError:  # a caller-supplied scope dir outside the repo (tests)
+            doc["_path"] = path.name
+        manifests.append(doc)
+
+    versions = sorted(m["manifestVersion"] for m in manifests)
+    if versions != list(range(1, len(versions) + 1)):
+        raise ValueError("Campaign scope manifest versions are not contiguous from 1")
+    active = [m for m in manifests if m["status"] == "ACTIVE"]
+    if len(active) != 1:
+        raise ValueError(f"Expected exactly one ACTIVE campaign scope manifest, found {len(active)}")
+    current = active[0]
+    if current["manifestVersion"] != max(versions):
+        raise ValueError("ACTIVE campaign scope manifest is not the highest version")
+    for m in manifests:
+        if m is current:
+            continue
+        if m["status"] != "SUPERSEDED" or not isinstance(m.get("supersededBy"), int):
+            raise ValueError(f"Superseded manifest lacks status/supersededBy: {m['_path']}")
+        if m["immutableInvariants"] != current["immutableInvariants"]:
+            raise ValueError(f"Immutable invariants changed between manifest versions: {m['_path']}")
+
+    invariants = current["immutableInvariants"]
+    tallies = current["expectedTallies"]
+    # The batch geometry has to be self-consistent, or choose_batch() would
+    # silently produce a short or empty final batch.
+    if (invariants["batchCount"] - 1) * invariants["batchSize"] + invariants["finalBatchSize"] \
+            != invariants["remainderCount"]:
+        raise ValueError("Campaign batch geometry is not self-consistent")
+    if invariants["initialDirectional"] + invariants["remainderCount"] != invariants["totalPathways"]:
+        raise ValueError("Initial scope plus remainder does not equal the authored inventory")
+    edge_doc = json.loads((repo / invariants["initialDirectionalEdgeSet"]).read_text(encoding="utf8"))
+    edge_ids = sorted([e["sourceId"], e["targetId"]] for e in edge_doc["edges"])
+    if len(edge_ids) != invariants["initialDirectional"]:
+        raise ValueError("Committed initial-directional edge set disagrees with its own count")
+    if len({tuple(x) for x in edge_ids}) != len(edge_ids):
+        raise ValueError("Duplicate identity in the committed initial-directional edge set")
+    if base.digest(edge_ids) != invariants["initialDirectionalSelectionDigest"]:
+        raise ValueError("Committed initial-directional edge set digest mismatch")
+    return current, invariants, tallies, {tuple(x) for x in edge_ids}
+
+
+SCOPE, INVARIANTS, EXPECTED, INITIAL_EDGE_IDS = load_active_scope()
+CATALOG_IDENTITIES = INVARIANTS["catalogIdentities"]
+BATCH_SIZE = INVARIANTS["batchSize"]
+REMAINDER_COUNT = INVARIANTS["remainderCount"]
+TOTAL_PATHWAYS = INVARIANTS["totalPathways"]
+INITIAL_DIRECTIONAL = INVARIANTS["initialDirectional"]
+BATCH_COUNT = INVARIANTS["batchCount"]
+FINAL_BATCH_SIZE = INVARIANTS["finalBatchSize"]
 
 
 def selection(repo=REPO, ledger_file=LEDGER):
@@ -33,6 +123,10 @@ def selection(repo=REPO, ledger_file=LEDGER):
     excluded = {(r["sourceId"], r["targetId"]) for r in initial}
     if len(excluded) != INITIAL_DIRECTIONAL:
         raise ValueError("Unexpected initial campaign scope — fail closed")
+    if excluded != INITIAL_EDGE_IDS:
+        raise ValueError(
+            "Initial directional edge identities drifted from the committed "
+            "invariant " + INVARIANTS["initialDirectionalEdgeSet"])
     authored = ledger["pathways"]
     if len(authored) != TOTAL_PATHWAYS:
         raise ValueError("Unexpected authored catalog — fail closed")
@@ -46,7 +140,7 @@ def selection(repo=REPO, ledger_file=LEDGER):
             if row["id"] in names:
                 raise ValueError("Duplicate condition label")
             names[row["id"]] = base.query_name(row["name"])
-    if len(names) != 819:
+    if len(names) != CATALOG_IDENTITIES:
         raise ValueError("Unreviewed condition catalog change")
     authored_refs = {}
     for path in sorted((repo / "data/knowledge-base").glob("*.json")):
@@ -75,11 +169,25 @@ def selection(repo=REPO, ledger_file=LEDGER):
         )
 
     ordered = sorted(remaining, key=review_priority)
-    if sum(x["publicationState"] == "PUBLISHED" for x in ordered) != 227:
-        raise ValueError("Published remainder scope drift")
-    if sum(bool({f["rule"] for f in x["findings"]} & CITATION_DEBT)
-           for x in ordered) != 480:
-        raise ValueError("Citation review inventory drift")
+    # Both tallies come from the committed ACTIVE scope manifest, so a promotion
+    # or citation-verification change fails here with a named file to update
+    # rather than silently breaking the scheduled workflow later. See
+    # docs/campaign-scope/DECISION-RECORD.md.
+    published_remainder = sum(x["publicationState"] == "PUBLISHED" for x in ordered)
+    if published_remainder != EXPECTED["publishedRemainder"]:
+        raise ValueError(
+            f"Published remainder scope drift: ledger has {published_remainder}, "
+            f"committed manifest {SCOPE['_path']} expects "
+            f"{EXPECTED['publishedRemainder']}. Add the next manifest version "
+            f"with status ACTIVE and supersede this one; never edit it in place.")
+    citation_debt = sum(bool({f["rule"] for f in x["findings"]} & CITATION_DEBT)
+                        for x in ordered)
+    if citation_debt != EXPECTED["citationDebtRemainder"]:
+        raise ValueError(
+            f"Citation review inventory drift: ledger has {citation_debt}, "
+            f"committed manifest {SCOPE['_path']} expects "
+            f"{EXPECTED['citationDebtRemainder']}. Add the next manifest version "
+            f"with status ACTIVE and supersede this one; never edit it in place.")
     rows = []
     for r in ordered:
         key = (r["sourceId"], r["targetId"])
@@ -161,6 +269,9 @@ def run(out=OUT, batch_index=0, client=None, repo=REPO, ledger_file=LEDGER,
     (out / "directional-evidence-review.csv").rename(out / "expanded-evidence-review.csv")
     (out / "batch-selection.json").write_text(json.dumps(
         {**metadata, "sourceLedgerId": ledger["runId"], "runId": doc["runId"],
+         "scopeManifest": SCOPE["_path"],
+         "scopeManifestVersion": SCOPE["manifestVersion"],
+         "scopeBaselineCommit": SCOPE["baselineCommit"],
          "selected": len(batch), "selectedPublished": sum(
              e["publicationState"] == "PUBLISHED" for e in batch),
          "selectedCitationFlagged": sum(bool(set(e["reviewRules"]) & CITATION_DEBT)
@@ -173,7 +284,7 @@ def run(out=OUT, batch_index=0, client=None, repo=REPO, ledger_file=LEDGER,
         fp.write(f"- Paths in this batch: {len(batch)}; published paths: "
                  f"{sum(e['publicationState'] == 'PUBLISHED' for e in batch)}\n")
         fp.write("- Coverage must be verified against Tiger DEV's distinct stored pathway IDs; "
-                 "workflow success does not imply all 827 paths have been processed.\n")
+                 f"workflow success does not imply all {REMAINDER_COUNT} paths have been processed.\n")
         fp.write("- **No medical causal conclusions or individual VA nexus verification.**\n")
     return {**summary, **metadata, "selected": len(batch),
             "publishedSelected": sum(e["publicationState"] == "PUBLISHED" for e in batch)}

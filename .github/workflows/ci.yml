@@ -267,6 +267,15 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_candidate_publication_preflight.py' 2>&1 | tee ci-candidate-metadata.log
           node --test tests/candidate-review-tiger-dev.test.mjs 2>&1 | tee ci-candidate-dev.log
           node --test tests/reviewer-intake-dev.test.mjs 2>&1 | tee ci-qualified-review-intake.log
+          # Expanded-evidence campaign scope gate. These two suites also run in
+          # tiger-dev-expanded-evidence.yml, but only on a schedule against main
+          # and only after the pinned ontology is staged. Running them here makes
+          # the ledger-independent half a pull-request gate: a KB promotion that
+          # moves a scope tally must add the next committed manifest version in
+          # the same reviewed diff, instead of silently breaking the scheduled
+          # campaign thirteen runs later. See docs/campaign-scope/DECISION-RECORD.md.
+          python3 -m unittest discover -s tests -p 'test_expanded_evidence_campaign.py' 2>&1 | tee ci-expanded-evidence-campaign.log
+          node --test tests/expanded-evidence-campaign.test.mjs 2>&1 | tee ci-expanded-evidence-coverage.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
