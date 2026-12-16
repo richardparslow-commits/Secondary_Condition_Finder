@@ -1,0 +1,101 @@
+id,variant,template,primary,secondary,excerpt,draft_label,review_status
+1,3,3,Delta,Sigma,"The report explicitly identifies Delta as the cause of new-onset Sigma, despite an earlier inconclusive study.",CAUSE,UNREVIEWED
+2,3,2,Delta,Sigma,Sigma was attributed to Delta as its cause.,CAUSE,UNREVIEWED
+3,5,12,Alpha,Beta,The report discusses Alpha. No Beta outcomes were collected.,INSUFFICIENT,UNREVIEWED
+4,1,10,A,B,B was an adverse consequence of surgery for A.,TREATMENT,UNREVIEWED
+5,4,6,M,N,The association between M and N could reflect a common risk factor.,ASSOCIATION,UNREVIEWED
+6,3,11,Delta,Sigma,Delta preceded Sigma in a single case. The relationship was not assessed.,INSUFFICIENT,UNREVIEWED
+7,1,2,A,B,B was attributed to A as its cause.,CAUSE,UNREVIEWED
+8,4,11,M,N,M preceded N in a single case. The relationship was not assessed.,INSUFFICIENT,UNREVIEWED
+9,1,16,A,B,Only B was shown to cause A.,REVERSE,UNREVIEWED
+10,4,19,M,N,The label M is shared by two different disorders. The chart lacks a distinguishing feature.,AMBIGUOUS,UNREVIEWED
+11,4,14,M,N,One study states that M causes N. An equally weighted replication explicitly rejects that conclusion. Neither was preferred.,CONFLICT,UNREVIEWED
+12,1,11,A,B,A preceded B in a single case. The relationship was not assessed.,INSUFFICIENT,UNREVIEWED
+13,3,16,Delta,Sigma,Only Sigma was shown to cause Delta.,REVERSE,UNREVIEWED
+14,3,17,Delta,Sigma,Delta was caused by Sigma. The opposite direction was never studied.,REVERSE,UNREVIEWED
+15,4,13,M,N,The link from M to N was a hypothesis for a future project.,INSUFFICIENT,UNREVIEWED
+16,3,6,Delta,Sigma,The association between Delta and Sigma could reflect a common risk factor.,ASSOCIATION,UNREVIEWED
+17,3,9,Delta,Sigma,Delta medication prescribed for Delta caused Sigma. The underlying disorder did not.,TREATMENT,UNREVIEWED
+18,5,13,Alpha,Beta,The link from Alpha to Beta was a hypothesis for a future project.,INSUFFICIENT,UNREVIEWED
+19,4,17,M,N,M was caused by N. The opposite direction was never studied.,REVERSE,UNREVIEWED
+20,2,18,X,Y,The abbreviation for Y may refer to either of two diagnoses. The source does not specify which.,AMBIGUOUS,UNREVIEWED
+21,2,11,X,Y,X preceded Y in a single case. The relationship was not assessed.,INSUFFICIENT,UNREVIEWED
+22,2,2,X,Y,Y was attributed to X as its cause.,CAUSE,UNREVIEWED
+23,2,13,X,Y,The link from X to Y was a hypothesis for a future project.,INSUFFICIENT,UNREVIEWED
+24,5,17,Alpha,Beta,Alpha was caused by Beta. The opposite direction was never studied.,REVERSE,UNREVIEWED
+25,5,1,Alpha,Beta,The authors conclude that Alpha directly caused Beta.,CAUSE,UNREVIEWED
+26,3,10,Delta,Sigma,Sigma was an adverse consequence of surgery for Delta.,TREATMENT,UNREVIEWED
+27,5,4,Alpha,Beta,Beta was more common among those with Alpha. Causality was not established.,ASSOCIATION,UNREVIEWED
+28,2,7,X,Y,Y existed first. X increased its severity beyond the expected course.,AGGRAVATION,UNREVIEWED
+29,5,8,Alpha,Beta,The investigators attribute worsening of established Beta to Alpha and exclude new onset.,AGGRAVATION,UNREVIEWED
+30,2,14,X,Y,One study states that X causes Y. An equally weighted replication explicitly rejects that conclusion. Neither was preferred.,CONFLICT,UNREVIEWED
+31,1,9,A,B,A medication prescribed for A caused B. The underlying disorder did not.,TREATMENT,UNREVIEWED
+32,3,8,Delta,Sigma,The investigators attribute worsening of established Sigma to Delta and exclude new onset.,AGGRAVATION,UNREVIEWED
+33,3,20,Delta,Sigma,The assertion that Delta causes Sigma cites S9. Only S1 and S2 are supplied. Neither addresses Sigma.,UNSUPPORTED,UNREVIEWED
+34,4,4,M,N,N was more common among those with M. Causality was not established.,ASSOCIATION,UNREVIEWED
+35,4,15,M,N,Two teams disagree on whether M worsens N. One found worsening and one ruled it out. The dispute remains unresolved.,CONFLICT,UNREVIEWED
+36,3,5,Delta,Sigma,Delta correlated with Sigma after adjustment. The authors make no causal inference.,ASSOCIATION,UNREVIEWED
+37,5,19,Alpha,Beta,The label Alpha is shared by two different disorders. The chart lacks a distinguishing feature.,AMBIGUOUS,UNREVIEWED
+38,3,13,Delta,Sigma,The link from Delta to Sigma was a hypothesis for a future project.,INSUFFICIENT,UNREVIEWED
+39,5,6,Alpha,Beta,The association between Alpha and Beta could reflect a common risk factor.,ASSOCIATION,UNREVIEWED
+40,1,13,A,B,The link from A to B was a hypothesis for a future project.,INSUFFICIENT,UNREVIEWED
+41,2,17,X,Y,X was caused by Y. The opposite direction was never studied.,REVERSE,UNREVIEWED
+42,2,4,X,Y,Y was more common among those with X. Causality was not established.,ASSOCIATION,UNREVIEWED
+43,2,20,X,Y,The assertion that X causes Y cites S9. Only S1 and S2 are supplied. Neither addresses Y.,UNSUPPORTED,UNREVIEWED
+44,3,1,Delta,Sigma,The authors conclude that Delta directly caused Sigma.,CAUSE,UNREVIEWED
+45,1,19,A,B,The label A is shared by two different disorders. The chart lacks a distinguishing feature.,AMBIGUOUS,UNREVIEWED
+46,4,7,M,N,N existed first. M increased its severity beyond the expected course.,AGGRAVATION,UNREVIEWED
+47,4,2,M,N,N was attributed to M as its cause.,CAUSE,UNREVIEWED
+48,4,1,M,N,The authors conclude that M directly caused N.,CAUSE,UNREVIEWED
+49,1,8,A,B,The investigators attribute worsening of established B to A and exclude new onset.,AGGRAVATION,UNREVIEWED
+50,2,15,X,Y,Two teams disagree on whether X worsens Y. One found worsening and one ruled it out. The dispute remains unresolved.,CONFLICT,UNREVIEWED
+51,5,20,Alpha,Beta,The assertion that Alpha causes Beta cites S9. Only S1 and S2 are supplied. Neither addresses Beta.,UNSUPPORTED,UNREVIEWED
+52,3,7,Delta,Sigma,Sigma existed first. Delta increased its severity beyond the expected course.,AGGRAVATION,UNREVIEWED
+53,1,3,A,B,"The report explicitly identifies A as the cause of new-onset B, despite an earlier inconclusive study.",CAUSE,UNREVIEWED
+54,3,12,Delta,Sigma,The report discusses Delta. No Sigma outcomes were collected.,INSUFFICIENT,UNREVIEWED
+55,1,17,A,B,A was caused by B. The opposite direction was never studied.,REVERSE,UNREVIEWED
+56,2,19,X,Y,The label X is shared by two different disorders. The chart lacks a distinguishing feature.,AMBIGUOUS,UNREVIEWED
+57,3,19,Delta,Sigma,The label Delta is shared by two different disorders. The chart lacks a distinguishing feature.,AMBIGUOUS,UNREVIEWED
+58,4,9,M,N,M medication prescribed for M caused N. The underlying disorder did not.,TREATMENT,UNREVIEWED
+59,2,3,X,Y,"The report explicitly identifies X as the cause of new-onset Y, despite an earlier inconclusive study.",CAUSE,UNREVIEWED
+60,4,3,M,N,"The report explicitly identifies M as the cause of new-onset N, despite an earlier inconclusive study.",CAUSE,UNREVIEWED
+61,2,5,X,Y,X correlated with Y after adjustment. The authors make no causal inference.,ASSOCIATION,UNREVIEWED
+62,1,6,A,B,The association between A and B could reflect a common risk factor.,ASSOCIATION,UNREVIEWED
+63,1,7,A,B,B existed first. A increased its severity beyond the expected course.,AGGRAVATION,UNREVIEWED
+64,4,8,M,N,The investigators attribute worsening of established N to M and exclude new onset.,AGGRAVATION,UNREVIEWED
+65,5,3,Alpha,Beta,"The report explicitly identifies Alpha as the cause of new-onset Beta, despite an earlier inconclusive study.",CAUSE,UNREVIEWED
+66,1,20,A,B,The assertion that A causes B cites S9. Only S1 and S2 are supplied. Neither addresses B.,UNSUPPORTED,UNREVIEWED
+67,4,20,M,N,The assertion that M causes N cites S9. Only S1 and S2 are supplied. Neither addresses N.,UNSUPPORTED,UNREVIEWED
+68,3,4,Delta,Sigma,Sigma was more common among those with Delta. Causality was not established.,ASSOCIATION,UNREVIEWED
+69,5,11,Alpha,Beta,Alpha preceded Beta in a single case. The relationship was not assessed.,INSUFFICIENT,UNREVIEWED
+70,2,1,X,Y,The authors conclude that X directly caused Y.,CAUSE,UNREVIEWED
+71,1,1,A,B,The authors conclude that A directly caused B.,CAUSE,UNREVIEWED
+72,5,16,Alpha,Beta,Only Beta was shown to cause Alpha.,REVERSE,UNREVIEWED
+73,3,18,Delta,Sigma,The abbreviation for Sigma may refer to either of two diagnoses. The source does not specify which.,AMBIGUOUS,UNREVIEWED
+74,5,14,Alpha,Beta,One study states that Alpha causes Beta. An equally weighted replication explicitly rejects that conclusion. Neither was preferred.,CONFLICT,UNREVIEWED
+75,3,14,Delta,Sigma,One study states that Delta causes Sigma. An equally weighted replication explicitly rejects that conclusion. Neither was preferred.,CONFLICT,UNREVIEWED
+76,5,10,Alpha,Beta,Beta was an adverse consequence of surgery for Alpha.,TREATMENT,UNREVIEWED
+77,2,6,X,Y,The association between X and Y could reflect a common risk factor.,ASSOCIATION,UNREVIEWED
+78,4,12,M,N,The report discusses M. No N outcomes were collected.,INSUFFICIENT,UNREVIEWED
+79,5,5,Alpha,Beta,Alpha correlated with Beta after adjustment. The authors make no causal inference.,ASSOCIATION,UNREVIEWED
+80,4,18,M,N,The abbreviation for N may refer to either of two diagnoses. The source does not specify which.,AMBIGUOUS,UNREVIEWED
+81,4,5,M,N,M correlated with N after adjustment. The authors make no causal inference.,ASSOCIATION,UNREVIEWED
+82,2,10,X,Y,Y was an adverse consequence of surgery for X.,TREATMENT,UNREVIEWED
+83,2,8,X,Y,The investigators attribute worsening of established Y to X and exclude new onset.,AGGRAVATION,UNREVIEWED
+84,5,9,Alpha,Beta,Alpha medication prescribed for Alpha caused Beta. The underlying disorder did not.,TREATMENT,UNREVIEWED
+85,5,18,Alpha,Beta,The abbreviation for Beta may refer to either of two diagnoses. The source does not specify which.,AMBIGUOUS,UNREVIEWED
+86,1,5,A,B,A correlated with B after adjustment. The authors make no causal inference.,ASSOCIATION,UNREVIEWED
+87,3,15,Delta,Sigma,Two teams disagree on whether Delta worsens Sigma. One found worsening and one ruled it out. The dispute remains unresolved.,CONFLICT,UNREVIEWED
+88,4,16,M,N,Only N was shown to cause M.,REVERSE,UNREVIEWED
+89,1,12,A,B,The report discusses A. No B outcomes were collected.,INSUFFICIENT,UNREVIEWED
+90,4,10,M,N,N was an adverse consequence of surgery for M.,TREATMENT,UNREVIEWED
+91,5,7,Alpha,Beta,Beta existed first. Alpha increased its severity beyond the expected course.,AGGRAVATION,UNREVIEWED
+92,1,14,A,B,One study states that A causes B. An equally weighted replication explicitly rejects that conclusion. Neither was preferred.,CONFLICT,UNREVIEWED
+93,1,18,A,B,The abbreviation for B may refer to either of two diagnoses. The source does not specify which.,AMBIGUOUS,UNREVIEWED
+94,2,9,X,Y,X medication prescribed for X caused Y. The underlying disorder did not.,TREATMENT,UNREVIEWED
+95,2,12,X,Y,The report discusses X. No Y outcomes were collected.,INSUFFICIENT,UNREVIEWED
+96,2,16,X,Y,Only Y was shown to cause X.,REVERSE,UNREVIEWED
+97,5,15,Alpha,Beta,Two teams disagree on whether Alpha worsens Beta. One found worsening and one ruled it out. The dispute remains unresolved.,CONFLICT,UNREVIEWED
+98,1,4,A,B,B was more common among those with A. Causality was not established.,ASSOCIATION,UNREVIEWED
+99,1,15,A,B,Two teams disagree on whether A worsens B. One found worsening and one ruled it out. The dispute remains unresolved.,CONFLICT,UNREVIEWED
+100,5,2,Alpha,Beta,Beta was attributed to Alpha as its cause.,CAUSE,UNREVIEWED
