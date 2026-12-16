@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "artifact": "ecfr-part4-reconciliation-anomalies",
+  "editionDate": "2026-12-11",
+  "extractorVersion": "1.0.0",
+  "reconciledCandidateTotal": 759,
+  "buckets": {
+    "appendixBIndexTotal": 752,
+    "operativeEvaluatedTotal": 729,
+    "tigerDevLexicalTotal": 142,
+    "indexedAndOperative": 723,
+    "appendixBOnly": 29,
+    "operativeNotIndexed": 6,
+    "tigerOnly": 1,
+    "proseOnlySurfaced": 2,
+    "unaccountedFor": 0
+  },
+  "appendixBOnly": [
+    {
+      "code": "6003",
+      "title": "Iritis.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6004",
+      "title": "Cyclitis.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6005",
+      "title": "Choroiditis.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6028",
+      "title": "Cataract, senile, and others.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6031",
+      "title": "Dacryocystitis.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6033",
+      "title": "Lens, crystalline, dislocation.",
+      "bodySystem": "Diseases of the Eye",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6067",
+      "title": "Other eye 5/200 (1.5/60).",
+      "bodySystem": "Blindness in 1 eye, only light perception:",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6068",
+      "title": "Other eye 10/200 (3/60).",
+      "bodySystem": "Blindness in 1 eye, only light perception:",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6069",
+      "title": "Other eye 20/100 (6/30).",
+      "bodySystem": "Blindness in 1 eye, only light perception:",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6070",
+      "title": "Other eye 20/40 (6/12).",
+      "bodySystem": "Blindness in 1 eye, only light perception:",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6071",
+      "title": "Other eye 5/200 (1.5/60).",
+      "bodySystem": "Vision in 1 eye 5/200 (1.5/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6072",
+      "title": "Other eye 10/200 (3/60).",
+      "bodySystem": "Vision in 1 eye 5/200 (1.5/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6073",
+      "title": "Other eye 20/100 (6/30).",
+      "bodySystem": "Vision in 1 eye 5/200 (1.5/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6074",
+      "title": "Other eye 20/40 (6/12).",
+      "bodySystem": "Vision in 1 eye 5/200 (1.5/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6075",
+      "title": "Other eye 10/200 (3/60).",
+      "bodySystem": "Vision in 1 eye 10/200 (3/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6076",
+      "title": "Other eye 20/100 (6/30).",
+      "bodySystem": "Vision in 1 eye 10/200 (3/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6077",
+      "title": "Other eye 20/40 (6/12).",
+      "bodySystem": "Vision in 1 eye 10/200 (3/60):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6078",
+      "title": "Other eye 20/100 (6/30).",
+      "bodySystem": "Vision in 1 eye 20/100 (6/30):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "conflicting",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "appendix-b-duplicate-titles"
+    },
+    {
+      "code": "6079",
+      "title": "Other eye 20/40 (6/12).",
+      "bodySystem": "Vision in 1 eye 20/100 (6/30):",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "6092",
+      "title": "Diplopia, limited muscle function.",
+      "bodySystem": "Impairment of Muscle Function:",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "transitional",
+      "appendixBStatus": "indexed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    },
+    {
+      "code": "7305",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Evaluation November 1, 1962; Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7306",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Criterion April 8, 1959; Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7316",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7321",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Evaluation July 6, 1950; criterion March 10, 1976; Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7322",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7324",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7339",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Criterion March 10, 1976; removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7340",
+      "title": "[Removed].",
+      "bodySystem": "The Digestive System",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Removed May 19, 2024."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "7700",
+      "title": "[Removed]",
+      "bodySystem": "The Hematologic and Lymphatic Systems",
+      "sectionCitation": "Appendix B to Part 4",
+      "status": "removed",
+      "appendixBStatus": "indexed_as_removed",
+      "operativeSectionStatus": "absent",
+      "carryingSections": [],
+      "appendixARemovedNotes": [
+        "Removed December 9, 2018."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    }
+  ],
+  "operativeNotIndexed": [
+    {
+      "code": "6037",
+      "title": "Pinguecula:",
+      "bodySystem": "The Organs of Special Sense",
+      "sectionCitation": "38 CFR 4.79",
+      "status": "active",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_rating_table",
+      "carryingSections": [
+        "4.79"
+      ],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Active diagnostic code in the 2026-12-11 edition."
+    },
+    {
+      "code": "9202",
+      "title": "[Removed]",
+      "bodySystem": "Mental Disorders",
+      "sectionCitation": "38 CFR 4.130",
+      "status": "removed",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_schedule_entry",
+      "carryingSections": [
+        "4.130"
+      ],
+      "appendixARemovedNotes": [
+        "Criterion February 3, 1988; removed August 4, 2014."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "9203",
+      "title": "[Removed]",
+      "bodySystem": "Mental Disorders",
+      "sectionCitation": "38 CFR 4.130",
+      "status": "removed",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_schedule_entry",
+      "carryingSections": [
+        "4.130"
+      ],
+      "appendixARemovedNotes": [
+        "Criterion February 3, 1988; removed August 4, 2014."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "9204",
+      "title": "[Removed]",
+      "bodySystem": "Mental Disorders",
+      "sectionCitation": "38 CFR 4.130",
+      "status": "removed",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_schedule_entry",
+      "carryingSections": [
+        "4.130"
+      ],
+      "appendixARemovedNotes": [
+        "Criterion February 3, 1988; removed August 4, 2014."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "9205",
+      "title": "[Removed]",
+      "bodySystem": "Mental Disorders",
+      "sectionCitation": "38 CFR 4.130",
+      "status": "removed",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_schedule_entry",
+      "carryingSections": [
+        "4.130"
+      ],
+      "appendixARemovedNotes": [
+        "Criterion February 3, 1988; criterion November 7, 1996; Removed August 4, 2014."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    },
+    {
+      "code": "9327",
+      "title": "[Removed]",
+      "bodySystem": "Mental Disorders",
+      "sectionCitation": "38 CFR 4.130",
+      "status": "removed",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "evaluated_by_schedule_entry",
+      "carryingSections": [
+        "4.130"
+      ],
+      "appendixARemovedNotes": [
+        "Added November 7, 1996; removed August 4, 2014."
+      ],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Removed from the active schedule; excluded from active mapping."
+    }
+  ],
+  "tigerOnly": [
+    {
+      "code": "6100",
+      "title": null,
+      "bodySystem": "Impairment of Auditory Acuity",
+      "sectionCitation": "38 CFR 4.87",
+      "status": "transitional",
+      "appendixBStatus": "absent",
+      "operativeSectionStatus": "referenced_only",
+      "carryingSections": [
+        "4.87"
+      ],
+      "appendixARemovedNotes": [],
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "disposition": "Present in the edition but with no operative schedule row; reviewer adjudication required."
+    }
+  ],
+  "proseOnlySurfaced": [
+    {
+      "code": "7803",
+      "sections": [
+        "4.118"
+      ],
+      "origins": [
+        "table_cell"
+      ],
+      "occurrenceCount": 2,
+      "excerpt": "Rate as disfigurement of the head, face, or neck (DC 7800), scars (DC's 7801, 7802, 7803, 7804, or 7805), or dermatitis (DC 7806), depending upon the predominant disability",
+      "disposition": "Cited in operative section text but absent from the Appendix B index and from every schedule row. A reviewer must decide whether the code is live, superseded, or a citation defect.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "9999",
+      "sections": [
+        "4.27"
+      ],
+      "origins": [
+        "section_prose"
+      ],
+      "occurrenceCount": 1,
+      "excerpt": "for statistical analysis in the Department of Veterans Affairs, and as will be observed, extend from 5000 to a possible 9999. Great care will be exercised in the selection of the applicable code number and in its citation on the rating shee",
+      "disposition": "Not a diagnostic code: it is the upper bound of the numbering range stated in 38 CFR 4.27 (\"extend from 5000 to a possible 9999\"). Excluded from the inventory as a non-code artifact.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    }
+  ],
+  "appendixBDuplicateTitles": [
+    {
+      "code": "6064",
+      "titles": [
+        "Other eye 10/200 (3/60).",
+        "Other eye 15/200 (4.5/60).",
+        "Other eye 20/200 (6/60)."
+      ],
+      "groups": [
+        "Anatomical loss of 1 eye:"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6065",
+      "titles": [
+        "Other eye 20/100 (6/30).",
+        "Other eye 20/70 (6/21).",
+        "Other eye 20/50 (6/15)."
+      ],
+      "groups": [
+        "Anatomical loss of 1 eye:"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6068",
+      "titles": [
+        "Other eye 10/200 (3/60).",
+        "Other eye 15/200 (4.5/60).",
+        "Other eye 20/200 (6/60)."
+      ],
+      "groups": [
+        "Blindness in 1 eye, only light perception:"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6069",
+      "titles": [
+        "Other eye 20/100 (6/30).",
+        "Other eye 20/70 (6/21).",
+        "Other eye 20/50 (6/15)."
+      ],
+      "groups": [
+        "Blindness in 1 eye, only light perception:"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6072",
+      "titles": [
+        "Other eye 10/200 (3/60).",
+        "Other eye 15/200 (4.5/60).",
+        "Other eye 20/200 (6/60)."
+      ],
+      "groups": [
+        "Vision in 1 eye 5/200 (1.5/60):"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6073",
+      "titles": [
+        "Other eye 20/100 (6/30).",
+        "Other eye 20/70 (6/21).",
+        "Other eye 20/50 (6/15)."
+      ],
+      "groups": [
+        "Vision in 1 eye 5/200 (1.5/60):"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6075",
+      "titles": [
+        "Other eye 10/200 (3/60).",
+        "Other eye 15/200 (4.5/60).",
+        "Other eye 20/200 (6/60)."
+      ],
+      "groups": [
+        "Vision in 1 eye 10/200 (3/60):",
+        "Vision in 1 eye 15/200 (4.5/60):",
+        "Vision in 1 eye 20/200 (6/60):"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6076",
+      "titles": [
+        "Other eye 20/100 (6/30).",
+        "Other eye 20/70 (6/21).",
+        "Other eye 20/50 (6/15)."
+      ],
+      "groups": [
+        "Vision in 1 eye 10/200 (3/60):",
+        "Vision in 1 eye 15/200 (4.5/60):",
+        "Vision in 1 eye 20/200 (6/60):"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "6078",
+      "titles": [
+        "Other eye 20/100 (6/30).",
+        "Other eye 20/70 (6/21).",
+        "Other eye 20/50 (6/15)."
+      ],
+      "groups": [
+        "Vision in 1 eye 20/100 (6/30):",
+        "Vision in 1 eye 20/70 (6/21):",
+        "Vision in 1 eye 20/50 (6/15):"
+      ],
+      "disposition": "One diagnostic code is indexed under more than one title. A regulatory reviewer must choose a title or record the split before the code is mapped.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    }
+  ],
+  "appendixAContradictions": [
+    {
+      "code": "6260",
+      "sectionCitation": "38 CFR 4.87",
+      "appendixBTitle": "Tinnitus, recurrent.",
+      "appendixARemovedNotes": [
+        "Added October 1, 1961; criterion October 1, 1961; evaluation March 10, 1976; removed December 18, 1987; re-designated § 4.87a December 18, 1987."
+      ],
+      "disposition": "Appendix A records a removal while the schedule and Appendix B still carry the code. A reviewer must decide whether the criteria remain applicable for the claim period.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "9208",
+      "sectionCitation": "38 CFR 4.130",
+      "appendixBTitle": "Delusional disorder.",
+      "appendixARemovedNotes": [
+        "Criterion February 3, 1988; removed November 7, 1996."
+      ],
+      "disposition": "Appendix A records a removal while the schedule and Appendix B still carry the code. A reviewer must decide whether the criteria remain applicable for the claim period.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "9326",
+      "sectionCitation": "38 CFR 4.130",
+      "appendixBTitle": "Major or mild neurocognitive disorder due to another medical condition or substance/medication-induced major or mild neurocognitive disorder.",
+      "appendixARemovedNotes": [
+        "Added March 10, 1976; removed February 3, 1988; added November 7, 1996; Title August 4, 2014."
+      ],
+      "disposition": "Appendix A records a removal while the schedule and Appendix B still carry the code. A reviewer must decide whether the criteria remain applicable for the claim period.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    }
+  ],
+  "removedStillIndexedInAppendixB": [
+    {
+      "code": "5018",
+      "appendixBTitle": "[Removed]",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "5020",
+      "appendixBTitle": "[Removed]",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "5022",
+      "appendixBTitle": "[Removed]",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7305",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7306",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7316",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7321",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7322",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7324",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7339",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7340",
+      "appendixBTitle": "[Removed].",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "code": "7700",
+      "appendixBTitle": "[Removed]",
+      "disposition": "Appendix B keeps the row only to record the removal. Excluded from active mapping.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    }
+  ],
+  "rangeExpressions": [
+    {
+      "expression": "5004-5009",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5013-5024",
+      "expandedMemberCount": 12,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5051-5053",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5051-5056",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5055-5056",
+      "expandedMemberCount": 2,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5205-5208",
+      "expandedMemberCount": 4,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5205-5213",
+      "expandedMemberCount": 9,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5235-5243",
+      "expandedMemberCount": 9,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5250-5254",
+      "expandedMemberCount": 5,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5250-5255",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5256-5262",
+      "expandedMemberCount": 7,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "expression": "5301-5306",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.55"
+      ]
+    },
+    {
+      "expression": "5301-5323",
+      "expandedMemberCount": 23,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.56",
+        "4.73"
+      ]
+    },
+    {
+      "expression": "5307-5309",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.55"
+      ]
+    },
+    {
+      "expression": "5310-5312",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.55"
+      ]
+    },
+    {
+      "expression": "5313-5318",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.55"
+      ]
+    },
+    {
+      "expression": "5319-5323",
+      "expandedMemberCount": 5,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.55"
+      ]
+    },
+    {
+      "expression": "6061-6066",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.119"
+      ]
+    },
+    {
+      "expression": "6061-6091",
+      "expandedMemberCount": 31,
+      "membersOutsideTheIndex": [
+        "6082",
+        "6083",
+        "6084",
+        "6085",
+        "6086",
+        "6087",
+        "6088",
+        "6089"
+      ],
+      "sections": [
+        "4.79"
+      ]
+    },
+    {
+      "expression": "6065-6066",
+      "expandedMemberCount": 2,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.78"
+      ]
+    },
+    {
+      "expression": "6510-6514",
+      "expandedMemberCount": 5,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.97"
+      ]
+    },
+    {
+      "expression": "6701-6724",
+      "expandedMemberCount": 24,
+      "membersOutsideTheIndex": [
+        "6705",
+        "6706",
+        "6707",
+        "6708",
+        "6709",
+        "6710",
+        "6711",
+        "6712",
+        "6713",
+        "6714",
+        "6715",
+        "6716",
+        "6717",
+        "6718",
+        "6719",
+        "6720"
+      ],
+      "sections": [
+        "4.97"
+      ]
+    },
+    {
+      "expression": "6822-6824",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.97"
+      ]
+    },
+    {
+      "expression": "6822-6847",
+      "expandedMemberCount": 26,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.96"
+      ]
+    },
+    {
+      "expression": "6825-6833",
+      "expandedMemberCount": 9,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.96",
+        "4.97"
+      ]
+    },
+    {
+      "expression": "6834-6839",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.97"
+      ]
+    },
+    {
+      "expression": "6840-6845",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.96",
+        "4.97"
+      ]
+    },
+    {
+      "expression": "7301-7329",
+      "expandedMemberCount": 29,
+      "membersOutsideTheIndex": [
+        "7302",
+        "7313",
+        "7320"
+      ],
+      "sections": [
+        "4.114"
+      ]
+    },
+    {
+      "expression": "7345-7350",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [
+        "7349"
+      ],
+      "sections": [
+        "4.114"
+      ]
+    },
+    {
+      "expression": "7355-7357",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.114"
+      ]
+    },
+    {
+      "expression": "7610-7615",
+      "expandedMemberCount": 6,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.116"
+      ]
+    },
+    {
+      "expression": "7813-7816",
+      "expandedMemberCount": 4,
+      "membersOutsideTheIndex": [
+        "7814"
+      ],
+      "sections": [
+        "4.118"
+      ]
+    },
+    {
+      "expression": "7820-7822",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.118"
+      ]
+    },
+    {
+      "expression": "8000-8025",
+      "expandedMemberCount": 26,
+      "membersOutsideTheIndex": [
+        "8001",
+        "8006",
+        "8016"
+      ],
+      "sections": [
+        "4.124a"
+      ]
+    },
+    {
+      "expression": "8007-8009",
+      "expandedMemberCount": 3,
+      "membersOutsideTheIndex": [],
+      "sections": [
+        "4.124a"
+      ]
+    }
+  ],
+  "hyphenatedComposites": [
+    {
+      "composite": "5001-5250",
+      "sections": [
+        "4.88c",
+        "4.89"
+      ]
+    },
+    {
+      "composite": "5002-5240",
+      "sections": [
+        "4.27"
+      ]
+    },
+    {
+      "composite": "5051-5053",
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "composite": "5051-5056",
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "composite": "5055-5056",
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "composite": "5250-5254",
+      "sections": [
+        "4.71a"
+      ]
+    },
+    {
+      "composite": "6061-6066",
+      "sections": [
+        "4.119"
+      ]
+    },
+    {
+      "composite": "6061-6091",
+      "sections": [
+        "4.79"
+      ]
+    },
+    {
+      "composite": "6825-6833",
+      "sections": [
+        "4.96"
+      ]
+    },
+    {
+      "composite": "6840-6845",
+      "sections": [
+        "4.96"
+      ]
+    },
+    {
+      "composite": "7813-7816",
+      "sections": [
+        "4.118"
+      ]
+    },
+    {
+      "composite": "7820-7822",
+      "sections": [
+        "4.118"
+      ]
+    },
+    {
+      "composite": "8000-8025",
+      "sections": [
+        "4.124a"
+      ]
+    },
+    {
+      "composite": "8046-8207",
+      "sections": [
+        "4.124a"
+      ]
+    }
+  ],
+  "removedSections": [
+    {
+      "sectionId": "4.110",
+      "disposition": "Rescinded in the pinned 2026-12-11 edition with no retained text. The validator rejects any code mapped to this section.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    },
+    {
+      "sectionId": "4.111",
+      "disposition": "Rescinded in the pinned 2026-12-11 edition with no retained text. The validator rejects any code mapped to this section.",
+      "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+      "regulatoryApproval": "NOT_GRANTED"
+    }
+  ],
+  "checksumFindings": [],
+  "unaccountedFor": [],
+  "summary": {
+    "editionDate": "2026-12-11",
+    "extractorVersion": "1.0.0",
+    "codes": {
+      "total": 759,
+      "appendixBIndex": 752,
+      "appendixCCorroboration": 736,
+      "appendixAamendmentRows": 530,
+      "operativeEvaluated": 729,
+      "tableOnlyExtraction": 691,
+      "citedInProseOrNotes": 167,
+      "tigerDevLexicalDistinct": 142,
+      "reconciledCandidates": 759,
+      "proseOnlySurfaced": 2,
+      "active": 716,
+      "removed": 17,
+      "transitional": 14,
+      "conflicting": 12
+    },
+    "sources": {
+      "table": 691,
+      "prose_or_note": 38,
+      "appendix_b_only": 29,
+      "tiger_only": 1
+    },
+    "sections": {
+      "total": 99,
+      "subparts": {
+        "A": 27,
+        "B": 72,
+        "other": 0
+      },
+      "active": 97,
+      "removed": 2,
+      "reserved": 0,
+      "reservedRanges": 4,
+      "appendices": 3,
+      "notes": 317,
+      "ruleOccurrences": 46,
+      "sectionsWithSpecialRules": 28
+    },
+    "checksumVerification": {
+      "findings": 0,
+      "divergences": 0
+    }
+  }
+}
