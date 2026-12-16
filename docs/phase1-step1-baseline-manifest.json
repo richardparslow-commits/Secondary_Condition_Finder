@@ -1,0 +1,630 @@
+{
+  "formatVersion": 1,
+  "manifestId": "phase1-step1-baseline",
+  "title": "Phase 1 Step 1 baseline work package",
+  "generatedOn": "2026-12-15",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": 1,
+    "requiredOutput": "Baseline manifest and read-only inventory"
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+
+  "gitSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "vercelDeploymentId": "2EABRCvSLs36Pr8PBsepupRMf1RQ",
+
+  "reverification": {
+    "performedOn": "2026-12-15",
+    "purpose": "Independent re-derivation of every pinned value from a freshly created isolated worktree, reusing the Step 1 artifacts committed at ade891d2 rather than re-authoring them.",
+    "worktreePath": "/Users/richardparslow/WebstormProjects/Secondary_Condition_Finder-step1-baseline-08bb2dc",
+    "branch": "chore/phase1-step1-baseline-verified-08bb2dc",
+    "headCommit": "ade891d20f7109f386fd02ac5b543a64c46fb727",
+    "requestedWorktreePathUnavailable": {
+      "path": "/Users/richardparslow/WebstormProjects/Secondary_Condition_Finder-clean-08bb2dc",
+      "reason": "Already occupied by branch chore/phase1-step3-master-condition-queue at b01ba837 (Phase 1 Step 3, pull request 750). Resetting it would have discarded checked-out committed work, so a separate isolated worktree was created instead and nothing existing was modified.",
+      "step3WorktreeLeftUntouched": true
+    },
+    "dataIntegrity": {
+      "claim": "ade891d2 is 08bb2dcc plus four docs/ files and nothing else.",
+      "verifiedWith": "git diff --stat 08bb2dcce2ed48d3d7448fa533d0608079123b58 HEAD -- data/ src/ scripts/ .github/ package.json package-lock.json",
+      "result": "empty diff - catalog, knowledge-base, graph, schema, script, workflow and lockfile content are byte-identical to 08bb2dcc",
+      "filesAdded": [
+        "docs/phase1-admission-queue-v1.json",
+        "docs/phase1-new-diagnosis-admission-queue-v1.md",
+        "docs/phase1-step1-3-diagnostic-2026-12-15.md",
+        "docs/phase1-step1-baseline-manifest.json"
+      ]
+    },
+    "dependencies": "npm ci --ignore-scripts --no-audit --no-fund, 788 packages, so the artifacts below come only from the explicit build commands and not from postinstall",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "commands": ["npm run build:client-corpus", "npm run build:embedded-data"],
+    "buildOutput": [
+      "wrote public/kb/client-corpus.json - 819 conditions, 250 published mappings, 5 graph nodes, 5 anchored graph edges, 2367 KB",
+      "wrote .data-bundle/embedded-data.generated.{json,ts} - 33 catalog, 819 knowledgeBase, 5 graph, 2 presumptives, 4 regulatoryActions, 8.7 MB raw / 2.1 MB compressed"
+    ],
+    "confirmedCounts": {
+      "catalogConditions": 819,
+      "publishedMappings": 250,
+      "knowledgeBaseFiles": 819,
+      "graphNodes": 5,
+      "regulatoryActionFiles": 4,
+      "catalogFiles": 33,
+      "presumptiveFiles": 2,
+      "clientCorpusSchemaVersion": 2,
+      "embeddedBundleSchemaVersion": 1,
+      "publishedMappingsIsNotTheDirtyTreeValue256": true
+    },
+    "reproducedDigests": [
+      { "path": "public/kb/client-corpus.json", "sha256": "9c8a87df0bf209a157407a2287d047f0e34e3e811508928e96c0c9f04d4ce372", "bytes": 2424866 },
+      { "path": ".data-bundle/embedded-data.generated.json", "sha256": "c7d2045322131a1e1b57644afffe05cb2efa8d98575dee62c90c6d5271d8f708", "bytes": 9092356 },
+      { "path": ".data-bundle/embedded-data.generated.ts", "sha256": "103468598ca35919f6e9bea3766aaefb3ea626d4e7e88bb242f4ced83a72e5db", "bytes": 2169159 }
+    ],
+    "digestsMatchOriginallyRecordedValues": true,
+    "determinismNote": "This is the third independent reproduction of these three digests, in a third separate worktree with its own npm ci. All three agree byte for byte, confirming the build is deterministic over data/ at 08bb2dcc.",
+    "tigerDevReconfirmed": {
+      "method": "SELECT only, through scripts/lib/tiger-lab-client.mjs. No --dev-write flag and no seed command was run in this pass.",
+      "validationDev": {
+        "serviceId": "lntiisvfhb",
+        "snapshotEditions": [
+          { "snapshotShort": "b24de5cf", "published": 140, "conditions": 819, "terms": 2165, "edges": 875 },
+          { "snapshotShort": "b28559f0", "published": 250, "conditions": 819, "terms": 2165, "edges": 875 }
+        ]
+      },
+      "fixtureSource": {
+        "serviceId": "tm27sgdhai",
+        "snapshotEditions": [
+          { "snapshotShort": "b24de5cf", "published": 140, "conditions": 819 },
+          { "snapshotShort": "b28559f0", "published": 250, "conditions": 819 }
+        ]
+      },
+      "clinicalReviewRun": { "runIdShort": "dcd66813", "conditionCount": 819, "pathwayCount": 875, "referenceCount": 1704, "approvalState": "UNREVIEWED_ONLY", "createdAt": "2026-12-04T17:57:16.098797Z" },
+      "mondoRelease": { "releaseVersion": "v2026-10-06", "snapshotShort": "a165dc2f", "clinicalStatus": "UNREVIEWED_ONTOLOGY_MAPPING", "installedAt": "2026-12-04T18:00:22.201186Z" },
+      "matchesOriginallyRecordedValues": true
+    },
+    "divergenceFlagged": {
+      "item": "b28559f0 is described in the re-verification request as the 'expected clean' snapshot.",
+      "actualState": "b28559f0 is not merely expected - it is resident and verified on BOTH Tiger DEV services, alongside the retained b24de5cf edition.",
+      "howItGotThere": "Seeded during the earlier authorized Step 1 work on branch chore/phase1-step1-baseline-package (pull request 747), after scripts/test-tiger-catalog.mjs:56-94 was confirmed strictly append-only and idempotent with no DELETE, TRUNCATE, DROP, UPDATE or ALTER.",
+      "thisPass": "No seed and no --dev-write. State reconfirmed by SELECT only.",
+      "b24de5cfPreserved": true
+    },
+    "constraintsHonoured": {
+      "modifiedOrResetTheDirtyWorkingTree": false,
+      "batch14PathsUntouched": true,
+      "batch14Branch": "wip/citation-verification-batch-14 at a50e79f0b004ec125607c94d738150a4033e5586, 70 files",
+      "ranAnyTigerDevWrite": false,
+      "ranAnyTigerSeedCommand": false,
+      "alteredAnyCatalogKnowledgeBaseOrGraphDataFile": false,
+      "resetTheStep3Worktree": false,
+      "duplicatedAnExistingStep1Artifact": false
+    }
+  },
+  "codeBaseline": {
+    "pinnedLedgerSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "mainHeadSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "originMainSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "matchesPinnedLedgerSha": true,
+    "commitSubject": "feat(kb): promote Batch 6 verified mappings (231 -> 250 published) (#745)",
+    "commitDate": "2026-12-14",
+    "workingTreeCleanAtGeneration": true,
+    "packageVersion": "0.1.0",
+    "enginesNode": "22.x"
+  },
+  "preservedWorkInProgress": {
+    "branch": "wip/citation-verification-batch-14",
+    "commit": "a50e79f0",
+    "parentCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "pathsPreserved": 70,
+    "diffstat": "70 files changed, 1339 insertions(+), 1554 deletions(-)",
+    "originalBranch": "feat/kb-batch-14-verify-promote",
+    "purpose": "The 70 uncommitted Batch-14 citation-verification paths were committed to this branch so the baseline could be regenerated from a clean checkout. Nothing was discarded and no content was edited.",
+    "status": "WIP only. Not reviewed, not validated, not for merge."
+  },
+  "deployment": {
+    "provider": "vercel",
+    "projectName": "secondary-condition-finder",
+    "projectId": "prj_yI6rWSRSC6s54Z7mVH9OaaeAO1X2",
+    "orgId": "team_i4rGGqGqW61Drc7w0HBx2Kbu",
+    "deploymentId": "2EABRCvSLs36Pr8PBsepupRMf1RQ",
+    "deploymentUrl": "https://vercel.com/secondary-condition-finder/secondary-condition-finder/2EABRCvSLs36Pr8PBsepupRMf1RQ",
+    "commitStatusContext": "Vercel",
+    "commitStatusState": "success",
+    "commitStatusDescription": "Deployment has completed",
+    "commitStatusUpdatedAt": "2026-12-14T20:34:05Z",
+    "builtFromSha": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+    "deployedBuildEqualsCodeBaseline": true,
+    "vercelCliInstalledLocally": false,
+    "metadataSource": "GitHub commit-status API, because the vercel CLI is not installed on this workstation",
+    "resolver": "scripts/resolve-review-build-identity.mjs"
+  },
+  "generatedDatasets": {
+    "regeneratedFromCleanBaseline": true,
+    "regeneratedWithNode": "v24.16.0",
+    "commands": [
+      "npm run build:client-corpus",
+      "npm run build:embedded-data"
+    ],
+    "artifacts": [
+      {
+        "path": "public/kb/client-corpus.json",
+        "bytes": 2424866,
+        "sha256": "9c8a87df0bf209a157407a2287d047f0e34e3e811508928e96c0c9f04d4ce372",
+        "schemaVersion": 2,
+        "trackedInGit": false,
+        "gitignoreRule": ".gitignore:79 /public/kb/",
+        "contents": {
+          "conditions": 819,
+          "publishedMappings": 250,
+          "graph": 5,
+          "graphAnchors": 5
+        },
+        "assertion": "publishedMappings === 250",
+        "assertionResult": "PASS",
+        "supersededDirtyTreeSha256": "9c2839f9d0fe12db25522aa94f1ca1d055df2edde75159441e608e12736481f7"
+      },
+      {
+        "path": ".data-bundle/embedded-data.generated.json",
+        "bytes": 9092356,
+        "sha256": "c7d2045322131a1e1b57644afffe05cb2efa8d98575dee62c90c6d5271d8f708",
+        "schemaVersion": 1,
+        "trackedInGit": false,
+        "gitignoreRule": ".gitignore:176 /.data-bundle/",
+        "domains": {
+          "catalog": 33,
+          "knowledgeBase": 819,
+          "graph": 5,
+          "presumptives": 2,
+          "regulatoryActions": 4
+        },
+        "supersededDirtyTreeSha256": "7297b5e06874a0229ffd289ee1502757512f7f6054685f6fcae45b25d53dc93b"
+      },
+      {
+        "path": ".data-bundle/embedded-data.generated.ts",
+        "bytes": 2169159,
+        "sha256": "103468598ca35919f6e9bea3766aaefb3ea626d4e7e88bb242f4ced83a72e5db",
+        "trackedInGit": false,
+        "gitignoreRule": ".gitignore:176 /.data-bundle/",
+        "note": "gzip+base64 form of the same corpus, imported only by the instrumentation entry",
+        "supersededDirtyTreeSha256": "17371afdb94339d4b8973ff7a18e735c250114c34676ef1917e69b7155653d20"
+      }
+    ],
+    "finding": "All three digests changed when rebuilt from the clean baseline. The previously present artifacts had been built from the dirty Batch-14 working tree and reported publishedMappings 256, so they were not valid pins for 08bb2dcc. This resolves blocker B2 in the diagnostic report."
+  },
+  "catalogAndGraph": {
+    "catalog": {
+      "explicitVersionField": null,
+      "note": "data/conditions/*.json carry only bodySystem and conditions; there is no version field. Catalog identity is content-addressed via catalogDigest and the Tiger snapshot hash.",
+      "files": 33,
+      "identities": 819,
+      "recordFields": ["id", "name", "aliases", "bodySystem", "ratingSchedule", "reviewNotes"],
+      "schema": "src/lib/catalog/schema.ts:24-33 catalogConditionSchema (.strict())"
+    },
+    "graph": {
+      "name": "CRG (Causal Relational Graph)",
+      "directory": "data/knowledge-base/graph",
+      "nodeFiles": 5,
+      "nodeFileNames": [
+        "alcohol-use-disorder.json",
+        "bruxism-awake-sleep.json",
+        "liver-cancer.json",
+        "stress-fractures.json",
+        "stress-urinary-incontinence.json"
+      ],
+      "clientCorpusSchemaVersion": 2,
+      "embeddedBundleSchemaVersion": 1,
+      "lastGraphCommit": "0a67f154 Checkpoint the full catalog-v2 movement-identities landing",
+      "anchoredGraphEdges": 5,
+      "schemas": [
+        "src/lib/kb/schema.ts:618-660 KbEdgeSchema (.strict())",
+        "src/lib/kb/schema.ts:669-698 KbNodeMappingSchema (.strict())"
+      ],
+      "loaderCaution": "data/knowledge-base/graph/ is a subdirectory of the KB corpus root and is deliberately excluded by the non-recursive readdirSync in scripts/lib/kb-coverage.js:18 and scripts/test-tiger-catalog.mjs:17-22. Recursive globs report 824 files instead of 819."
+    }
+  },
+  "terminologyRelease": {
+    "system": "MONDO Disease Ontology",
+    "releaseVersion": "v2026-10-06",
+    "sourceUrl": "https://github.com/monarch-initiative/mondo/releases/download/v2026-10-06/mondo.obo",
+    "sourceSha256": "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b",
+    "ontologySnapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
+    "attribution": "MONDO Disease Ontology, CC BY 4.0, Monarch Initiative.",
+    "committedManifest": "scripts/automation/fixtures/mondo-v2026-10-06/manifest.json",
+    "stagingScript": "scripts/automation/stage_pinned_ontology.py",
+    "clinicalStatus": "UNREVIEWED_ONTOLOGY_MAPPING",
+    "conditionCoverage": {
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444,
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+      "NO_EXACT_ONTOLOGY_MATCH": 324
+    },
+    "tableCounts": {
+      "concepts": 36055,
+      "synonyms": 94313,
+      "parents": 46732,
+      "xrefs": 148013,
+      "app_candidates": 565,
+      "app_audits": 819,
+      "app_pathways": 875
+    },
+    "fixtureHashesVerified": {
+      "app_audits.csv": "c19ee92c68b985dec8e3dc91eaf29abecb78745a212d6c1080aaed51547731e6",
+      "app_candidates.csv": "60abb80c7db9ddad6f1d220b433f47d9dbfe31c05e106fdfefa67d80baadc27e"
+    },
+    "caution": "NO_EXACT_ONTOLOGY_MATCH is 324 and ledger draftWithSuggestions is also 324 at this baseline, but they are different populations overlapping in only 127 IDs. Never merge them into one cohort."
+  },
+  "tigerDev": {
+    "project": "a7rfekzmk7",
+    "services": {
+      "fixtureSource": {
+        "serviceId": "tm27sgdhai",
+        "name": "secondary-condition-finder-fixture-source",
+        "environment": "DEV",
+        "status": "READY",
+        "host": "tm27sgdhai.a7rfekzmk7.tsdb.cloud.timescale.com",
+        "port": 36951
+      },
+      "validationDestination": {
+        "serviceId": "lntiisvfhb",
+        "name": "secondary-condition-finder-test",
+        "environment": "DEV",
+        "status": "READY",
+        "host": "lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com",
+        "directPort": 30169,
+        "poolerPort": 37188
+      },
+      "productionNotUsed": {
+        "serviceId": "pvzqvn8wsn",
+        "name": "db-41579",
+        "environment": "PROD",
+        "status": "PAUSED",
+        "note": "Not used and not reachable; the CLI safeguard read_only: prod remains in force."
+      }
+    },
+    "schema": "scf_tiger_lab",
+    "tables": ["conditions", "terms", "edges"],
+    "snapshotEditions": [
+      {
+        "snapshot": "b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21",
+        "gitRevision": "382c354",
+        "documentedBaselineDate": "2026-11-08",
+        "publishedConditions": 140,
+        "conditions": 819,
+        "terms": 2165,
+        "edges": 875,
+        "statusAfterThisStep": "RETAINED",
+        "note": "Append-only seeding preserved every row of this edition. Verified present with 819/2165/875 rows on both services after the new seed."
+      },
+      {
+        "snapshot": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+        "gitRevision": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+        "publishedConditions": 250,
+        "conditions": 819,
+        "terms": 2165,
+        "edges": 875,
+        "statusAfterThisStep": "SEEDED_AND_VERIFIED",
+        "seedCommand": "node scripts/test-tiger-catalog.mjs seed tm27sgdhai",
+        "seedOutput": "{\"snapshot\":\"b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214\",\"conditions\":819,\"terms\":2165,\"edges\":875}",
+        "independentlyRecomputedBeforeSeeding": true
+      }
+    ],
+    "distinctSnapshotEditionsResident": 2,
+    "seedAppendOnlyAnalysis": {
+      "conclusion": "APPEND_ONLY_AND_IDEMPOTENT",
+      "destructiveStatementsFound": [],
+      "evidence": [
+        "scripts/test-tiger-catalog.mjs:56-94 contains no DELETE, TRUNCATE, DROP TABLE, DROP SCHEMA, UPDATE, ALTER or CREATE OR REPLACE",
+        "CREATE SCHEMA IF NOT EXISTS and CREATE TABLE IF NOT EXISTS are non-destructive",
+        "CREATE INDEX IF NOT EXISTS on edges(snapshot,target_id) and terms(snapshot,condition_id) is non-destructive",
+        "The three CREATE TEMP TABLE ... ON COMMIT DROP statements affect only session-temporary staging tables, never scf_tiger_lab",
+        "SELECT EXISTS(... WHERE snapshot = '<new>') with a psql \\if :already_seeded guard makes the INSERT idempotent per snapshot",
+        "INSERT INTO scf_tiger_lab.{conditions,terms,edges} SELECT * FROM seed_* is a pure insert keyed by the new snapshot",
+        "The whole transaction takes pg_advisory_xact_lock(171006, 819) for concurrency safety"
+      ],
+      "authorizationBasis": "Confirmed append-only before execution, as required. No --dev-write flag is used by this script. Post-seed verification confirmed b24de5cf still holds 819/2165/875 rows."
+    },
+    "leastPrivilegeGrants": {
+      "preview_catalog_reader": {
+        "privileges": ["SELECT"],
+        "tables": ["scf_tiger_lab.conditions", "scf_tiger_lab.terms", "scf_tiger_lab.edges"]
+      },
+      "scf_evidence_ci_writer": {
+        "privileges": ["INSERT", "SELECT"],
+        "neverGranted": ["UPDATE", "DELETE"],
+        "scope": "the scf_* evidence schemas"
+      }
+    }
+  },
+  "recordLevelParity": {
+    "snapshot": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+    "method": "Per-primary-key MD5 over every column of every row, computed independently on the fixture source and the validation destination, then diffed by primary key in process. Not a COUNT(*) comparison.",
+    "fixtureSourceToValidationDev": {
+      "verdict": "PASS",
+      "tables": {
+        "conditions": {
+          "primaryKey": "(snapshot, id)",
+          "rowsSource": 819,
+          "rowsDest": 819,
+          "missingInDest": 0,
+          "extraInDest": 0,
+          "valueMismatch": 0
+        },
+        "terms": {
+          "primaryKey": "(snapshot, term)",
+          "rowsSource": 2165,
+          "rowsDest": 2165,
+          "missingInDest": 0,
+          "extraInDest": 0,
+          "valueMismatch": 0
+        },
+        "edges": {
+          "primaryKey": "(snapshot, source_id, target_id)",
+          "rowsSource": 875,
+          "rowsDest": 875,
+          "missingInDest": 0,
+          "extraInDest": 0,
+          "valueMismatch": 0
+        }
+      },
+      "rowLevelMismatchesByPrimaryKey": [],
+      "orderedWholeTableDigests": {
+        "conditions": "6a2fdd36d8b820b7643d6069364b6b92",
+        "terms": "09ef4829bcd84b756fffa3e6b8f201ea",
+        "edges": "277ab5e0ecf11da2a246ea8fe9dd0785"
+      },
+      "orphanEdges": 0
+    },
+    "scriptVerify": {
+      "direct": {
+        "command": "node scripts/test-tiger-catalog.mjs verify lntiisvfhb",
+        "output": "{\"snapshot\":\"b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214\",\"conditions\":819,\"terms\":2165,\"edges\":875,\"orphan_edges\":0,\"published\":250,\"lookup_probes\":2168,\"app_lookup_ms\":2}",
+        "result": "PASS"
+      },
+      "pooled": {
+        "command": "node scripts/test-tiger-catalog.mjs verify lntiisvfhb --pooled",
+        "output": "{\"snapshot\":\"b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214\",\"conditions\":819,\"terms\":2165,\"edges\":875,\"orphan_edges\":0,\"published\":250,\"lookup_probes\":2168,\"app_lookup_ms\":2}",
+        "result": "PASS"
+      },
+      "assertionsSatisfied": [
+        "condition_rows deepEqual the checked-in reference, 819 rows",
+        "edge_rows deepEqual the checked-in reference, 875 rows",
+        "Tiger term lookup deepEqual the application lookup across 2168 probes",
+        "summary deepEqual {conditions:819, terms:2165, edges:875, orphan_edges:0, published:250}"
+      ]
+    },
+    "gitToTiger": {
+      "verdict": "PASS_AFTER_THIS_STEP",
+      "priorVerdict": "FAIL",
+      "priorFailureDetail": "Before this step Tiger held only b24de5cf (140 published) while HEAD computes b28559f0 (250 published). 110 condition rows differed, every one exclusively in the published boolean; terms and edges were already identical.",
+      "resolution": "Seeding b28559f0 makes Git HEAD and Tiger agree record-for-record. The 110 previously mismatching primary keys are listed in the diagnostic report and now match.",
+      "termsAndEdgesUnchangedAcrossEditions": true
+    },
+    "crossValidationOfMethod": "The independent re-implementation of the snapshot algorithm reproduces both the documented 382c354 baseline snapshot b24de5cf... and all three live database digests for that edition, byte for byte. The post-seed digests for b28559f0 also match the values that implementation predicted before the seed ran."
+  },
+  "databaseEditions": {
+    "migrationFramework": "NONE. There is no migrations/ directory and no schema_migrations or schema_version table. Schema is created idempotently with CREATE TABLE IF NOT EXISTS inside each pipeline script, at 28 call sites. Versioning is by content-keyed immutable editions.",
+    "scfSchemas": 16,
+    "scfTables": 63,
+    "ontologyRelease": {
+      "table": "scf_medical_ontology_dev.releases",
+      "rows": 1,
+      "releaseVersion": "v2026-10-06",
+      "snapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
+      "sourceSha256": "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b",
+      "clinicalStatus": "UNREVIEWED_ONTOLOGY_MAPPING",
+      "installedAt": "2026-12-04T18:00:22.201186Z"
+    },
+    "clinicalReviewRun": {
+      "table": "scf_clinical_review_dev.runs",
+      "rows": 1,
+      "runId": "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+      "ontologySnapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
+      "catalogDigest": "f4da44c43f83c8292d05e6b775bcef18750d21e9fae52909d043a9c0685d89da",
+      "kbDigest": "1801fc024ca1e9595b4ce9789531f69cd9f120283c0670d4c26da92fe121e785",
+      "registryDigest": "3bef86125ebd7abc05cbd60321e40a4876b30eb0faa8614fc234004635cea04f",
+      "conditionCount": 819,
+      "pathwayCount": 875,
+      "referenceCount": 1704,
+      "approvalState": "UNREVIEWED_ONLY",
+      "createdAt": "2026-12-04T17:57:16.098797Z",
+      "childRows": { "conditions": 819, "pathways": 875 }
+    },
+    "runIdDrift": {
+      "databaseResidentRunId": "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+      "ciGeneratedRunIdAtBaseline": "5ec694f5b55d8a369c74135fbc15aed55fc38e8ac67294f6b1ee73d44e73401d",
+      "ciRunIdPresentInDatabase": false,
+      "explanation": "The clinical-review ledger is regenerated from committed inputs on every CI run, and its runId is a SHA-256 self-digest of the whole manifest. The database holds the 2026-12-04 edition dcd66813..., built when the KB had 140 published conditions. Six promotion batches later the same generator emits 5ec694f5... at 08bb2dcc. These are two editions of the same deterministic function over different inputs, not a corruption.",
+      "impact": "Eight scripts hardcode dcd66813... as SOURCE_LEDGER: scripts/automation/clinical-accuracy-tiger-dev.mjs:16, source-specific-tiger-dev.mjs:13, citation_provenance_reconcile.py:70, source_specific_preflight.py:26, clinical_accuracy_triage.py:188, secondary_evidence_discovery.py:25, citation-research-dev.mjs:8, candidate-review-tiger-dev.mjs:13.",
+      "actionThisPass": "NOT TOUCHED. Reconciling these eight scripts is explicitly out of scope for Step 1 and is recorded as blocker B6 for a later decision.",
+      "decisionRequired": "Either re-apply the ledger to DEV so the database edition matches Git, or keep dcd66813... as the pinned historical research baseline and document the offset. Phase 1 Step 9 reconciliation must explain this difference either way."
+    },
+    "autonomousEvidence": {
+      "schema": "scf_autonomous_evidence_dev",
+      "tables": ["runs", "pathway_reviews", "pubmed_articles"],
+      "runRows": 225,
+      "distinctSourceCommits": 33,
+      "latestObservedAt": "2026-12-15T02:34:55Z",
+      "distinctPathwaysResearched": 875,
+      "pathwayReviewsByPublicationState": { "DRAFT": 627, "PUBLISHED": 248 },
+      "note": "248 PUBLISHED equals publishedPathways at the b24de5cf edition. Git HEAD now reports 358, a difference of exactly the 110 drifted pathways. That is the assertion which fails at expanded-evidence-coverage.mjs:32, addressed in Phase 1 Step 2."
+    }
+  },
+  "coverageAtBaseline": {
+    "source": "computeMappingCoverage() in scripts/lib/kb-coverage.js, re-implemented independently and cross-checked against docs/mapping-coverage-ledger.json at 08bb2dcc",
+    "catalogIdentities": 819,
+    "withAuthoredSuggestions": 574,
+    "publishedWithSuggestions": 250,
+    "draftWithSuggestions": 324,
+    "withoutSuggestions": 245,
+    "suggestionEdges": 875,
+    "catalogIdentitiesWithoutKnowledgeBaseFile": 0,
+    "ratchet": { "withoutSuggestionsMax": 555, "withAuthoredSuggestionsMin": 574 },
+    "noSuggestionCohortByBodySystem": {
+      "Musculoskeletal System": 61,
+      "Neurological": 31,
+      "Skin Conditions": 25,
+      "Respiratory System": 19,
+      "Genitourinary & Gynecological Systems": 19,
+      "Auditory & Special Senses": 16,
+      "Cardiovascular System": 14,
+      "Dental & Oral Conditions": 13,
+      "Endocrine": 11,
+      "Mental Disorders": 10,
+      "Oncological Conditions": 8,
+      "Infectious & Tropical Diseases": 8,
+      "Hemic, Lymphatic & Immune Systems": 6,
+      "Digestive System": 4
+    },
+    "planFigureVerification": {
+      "published250": true,
+      "draft324": true,
+      "noSuggestion245": true,
+      "musculoskeletal61": true,
+      "neurological31": true,
+      "skin25": true,
+      "remaining128": true
+    }
+  },
+  "identityFreeze": {
+    "inForce": true,
+    "frozenCatalogIdentityCount": 819,
+    "specification": "docs/phase1-new-diagnosis-admission-queue-v1.md",
+    "queueArtifact": "docs/phase1-admission-queue-v1.json",
+    "queueFormatVersion": 1,
+    "queueEntriesAtBaseline": 0,
+    "admissionCli": "scripts/catalog-identity-admission.ts",
+    "admissionProcedure": "docs/catalog-identity-admission.md",
+    "preExistingPendingProposal": {
+      "proposalId": "chronic-pain-admission-v1",
+      "proposedConditionId": "chronic-pain",
+      "outcome": "pending",
+      "note": "Predates this queue and remains governed by docs/catalog-identity-admission.md. Not admitted by this manifest."
+    },
+    "freezeScope": "data/conditions/ and data/knowledge-base/ writes during Phase 1. It is not a ceiling on the admission queue and it is not a release denominator.",
+    "queueExpandableWithoutLimit": true
+  },
+  "baselineContract": {
+    "establishedOn": "2026-12-15",
+    "establishedInPullRequest": 747,
+    "historicalBaseline": {
+      "commit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+      "identities": 819,
+      "knowledgeBaseFiles": 819,
+      "suggestionEdges": 875,
+      "immutable": true,
+      "note": "Exactly 819 SCF identities. This is a closed record of what the catalog was when Step 1 closed. No discovery pass, admission or later release may re-count, restate or replace it; every later figure is derived from it."
+    },
+    "regulatoryDiscoveryQueue": {
+      "expandable": true,
+      "capacityCeiling": null,
+      "primaryExpansionDriver": "Phase 1 Step 4C two-way 38 CFR Part 4 reconciliation",
+      "expansionDirections": [
+        "Part 4 to catalog: a 38 CFR Part 4 diagnostic section with no SCF identity carrying it.",
+        "catalog to Part 4: a catalog ratingSchedule citation that resolves to no Part 4 section, or to a section that does not cover the named condition."
+      ],
+      "specification": "docs/phase1-new-diagnosis-admission-queue-v1.md",
+      "queueArtifact": "docs/phase1-admission-queue-v1.json",
+      "note": "Step 4C may queue any number of candidates across as many passes as it runs. Queue growth never moves the historical baseline, because a queue entry is a discovery record rather than a catalog row."
+    },
+    "approvedAdmissions": {
+      "exclusivePath": "scripts/catalog-identity-admission.ts",
+      "recordedIn": "a versioned release scope manifest",
+      "releaseScopeManifestsAtThisBaseline": 0,
+      "approvedAtThisBaseline": 0,
+      "note": "An identity is approved exclusively through the admission CLI, which follows docs/catalog-identity-admission.md, and every approved identity is recorded in the current release scope manifest version. A manifest opens at version 1 with the first approval; each later approved scope change issues a successor version and every earlier version stays published unchanged. Nothing is admitted by editing this manifest or any frozen ledger pin."
+    },
+    "releaseInventoryAndRegulatoryDenominators": {
+      "computedDynamically": true,
+      "inputSet": "all approved release identities",
+      "derivation": "approved release identities = historical baseline identities + identities admitted through scripts/catalog-identity-admission.ts - identities the owner removed from the release scope",
+      "historicalBaselineNeverUsedAsReleaseDenominator": true,
+      "note": "819, 875 and 250 are baseline pins for this commit. A final release inventory, a 38 CFR Part 4 coverage denominator, and every percentage built on them are computed at report time from approved release identities and are never transcribed as constants."
+    },
+    "campaignScopeManifestPolicy": {
+      "membershipPinned": true,
+      "publishedVersionsAreImmutable": true,
+      "stepTwoCampaignManifest": "version 1, published on branch fix/phase1-step2-expanded-evidence-workflow in pull request 749; not present at this baseline commit",
+      "successorRule": "When approved Step 4C admissions genuinely change pathway membership, issue a controlled successor campaign manifest version (v2, then further versions) with the reason for the change recorded in it, and leave the published earlier version byte-for-byte untouched.",
+      "neverJustifiesSuccessorVersion": [
+        "re-running a discovery pass",
+        "re-hashing manifest inputs",
+        "renaming labels or rewording notes"
+      ]
+    },
+    "tigerDevEditionRoles": [
+      {
+        "edition": "b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21",
+        "role": "PRESERVED_HISTORICAL_REFERENCE",
+        "conditions": 819,
+        "publishedMappings": 140,
+        "disposition": "Retained append-only alongside every later edition, on both DEV services. No queue operation may delete it."
+      },
+      {
+        "edition": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+        "role": "APPROVED_ENGINEERING_BASELINE",
+        "conditions": 819,
+        "publishedMappings": 250,
+        "disposition": "The seeded, record-for-record verified engineering baseline for the 08bb2dcc catalog. Queue and admission activity never re-seeds it."
+      },
+      {
+        "edition": null,
+        "role": "FUTURE_RELEASE_EDITION",
+        "status": "NOT_YET_GENERATED",
+        "generatedAfter": "Phase 1 Step 9 reconciliation, from the final approved release scope only",
+        "disposition": "Not reserved and not predicted here. Produced from whatever the catalog and knowledge base are at the commit that closes Phase 1, and inserted append-only alongside the two editions above."
+      }
+    ],
+    "historicalManifestsPreserved": {
+      "existingManifestsAndLedgersUntouched": true,
+      "documentsAmendedInThisPass": [
+        "docs/phase1-new-diagnosis-admission-queue-v1.md",
+        "docs/phase1-admission-queue-v1.json",
+        "docs/phase1-step1-baseline-manifest.json"
+      ],
+      "note": "Every pre-existing manifest, ledger and batch record under docs/ is byte-identical to its state at 08bb2dcc. This block is append-only: no historical value recorded anywhere in this manifest was edited, and all four Step 1 artifacts added at ade891d2 remain."
+    }
+  },
+  "resolvedBlockers": [
+    { "id": "B1", "resolution": "The 70 Batch-14 paths are preserved on wip/citation-verification-batch-14 at a50e79f0, and the baseline was regenerated from a clean 08bb2dcc checkout." },
+    { "id": "B2", "resolution": "client-corpus.json and embedded-data.generated.{json,ts} were rebuilt from clean 08bb2dcc with Node 24; all three SHA-256 digests changed and publishedMappings now asserts 250." },
+    { "id": "B3", "resolution": "seed tm27sgdhai was confirmed append-only, then run. verify lntiisvfhb passed on both the direct and pooled paths for snapshot b28559f0, with zero record-level mismatches and b24de5cf retained." }
+  ],
+  "deferredBlockers": [
+    { "id": "B4", "scope": "Phase 1 Step 2", "detail": "expanded_evidence_campaign.py:78 constant 227 is stale; the actual value at this baseline is 337." },
+    { "id": "B5", "scope": "Phase 1 Step 2", "detail": "expanded-evidence-coverage.mjs:51 and :32 carry the same stale assumption." },
+    { "id": "B6", "scope": "later decision", "detail": "scf_clinical_review_dev.runs holds dcd66813... while CI emits 5ec694f5...; eight scripts hardcode the older run id. Explicitly not touched in this pass." },
+    { "id": "B7", "scope": "closes automatically", "detail": "Issue 740 remains open until the expanded-evidence workflow passes." },
+    { "id": "B8", "scope": "Phase 1 Steps 3 and 4", "detail": "The two distinct 324 cohorts must never be merged." },
+    { "id": "B9", "scope": "Phase 1 Step 4", "detail": "No terminology fields exist and every Zod schema is .strict(); adding fields re-baselines digests, run ids and the Tiger snapshot." }
+  ],
+  "constraintsHonoured": {
+    "modifiedAnyOfThe819KbConditionFiles": false,
+    "editedCatalogOrKbZodSchemas": false,
+    "touchedThe8SourceLedgerScripts": false,
+    "modifiedWorkflows": false,
+    "modifiedManifestsOtherThanNewlyAdded": false,
+    "destructiveTigerDevOperation": false,
+    "devWriteFlagUsed": false,
+    "secretsOrPhiReproduced": false
+  },
+  "toolVersions": {
+    "nodeUsedForRegeneration": "v24.16.0",
+    "nodeAlsoPresent": "v22.23.2",
+    "npm": "11.13.0",
+    "python3": "3.9.6",
+    "gh": "2.97.0",
+    "tigerCli": "0.30.0",
+    "psql": "PostgreSQL 18.6 at /opt/homebrew/opt/libpq/bin/psql",
+    "note": "package.json engines pins node 22.x, but docs/tiger-cloud-catalog-tests.md specifies Node 24 for the Tiger lab. Node 24 was used for regeneration and for the seed/verify runs, as instructed."
+  },
+  "relatedDocuments": [
+    "docs/phase1-step1-3-diagnostic-2026-12-15.md",
+    "docs/phase1-new-diagnosis-admission-queue-v1.md",
+    "docs/phase1-admission-queue-v1.json",
+    "docs/catalog-identity-admission.md",
+    "docs/tiger-cloud-catalog-tests.md",
+    "docs/tiger-vercel-preview.md",
+    "docs/mapping-coverage-ledger.json"
+  ]
+}
