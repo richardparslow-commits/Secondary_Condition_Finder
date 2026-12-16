@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { createHash } from "node:crypto";
 import { sha, validate } from "../scripts/automation/tiger-evidence-dev.mjs";
+const PMID=/(?:PMID[:\s]*|pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{4,9})/gi;
 import { SCOPE, loadScopeManifest, tallyCoverage } from "../scripts/automation/expanded-evidence-coverage.mjs";
 
 const LEDGER="/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
@@ -43,23 +45,41 @@ function ledgerFromCommittedData(mutate,runId=ACTIVE_LEDGER) {
       const pmids=new Set();
       for (const r of refs) for (const m of String(`${r.citation??""} ${r.sourceUrl??""}`).matchAll(PMID)) pmids.add(m[1]);
       if ([...pmids].some(p=>!active.has(p))) findings.push({rule:"SOURCE_REGISTRY_REVIEW"});
-      pathways.push({
+      const citationPmids=[...pmids].sort();
+      const citationCount=refs.length;
+      const declaredVerified=refs.filter(r=>r.verified===true).length;
+      const clinicalDeclaredVerified=clinical.filter(r=>r.verified===true).length;
+      const p=({
         sourceId:mapping.id,targetId:item.conditionId,rank:item.rank,publicationState,
         nexusClassification:item.nexusClaim?.nexusClassification??"",
         vaNexusProbabilityAlignment:String(item.evidentiaryProfile?.vaNexusProbabilityAlignment??"NOT_ASSERTED"),
-        findings,
-        // The attributes a DEV row stores, derived exactly the way
-        // expanded_evidence_campaign.py derives them, so these tests exercise the
-        // real carry-forward projection instead of a stub.
-        reviewRules:[...new Set(findings.map(f=>f.rule))].sort(),
-        citationPmids:[...pmids].sort(),
+        citationCount,declaredVerified,clinicalRefCount:clinical.length,clinicalDeclaredVerified,
         pmidCount:pmids.size,
+        findings,
+        reviewState:"HUMAN_CLINICAL_REVIEW_REQUIRED",
+        clinicalApproval:"NOT_GRANTED",
+        citationPmids,
       });
+      // Compute contentSha256 matching the production ledger projection (all fields except contentSha256 itself)
+      const {contentSha256,...forDigest}=p;
+      p.contentSha256=sha(forDigest);
+      pathways.push(p);
     }
   }
   if (mutate) mutate(pathways);
+  // Compute corpus-level digests
+  const createFileSha=(file)=>createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  const kbFiles=fs.readdirSync("data/knowledge-base").filter(n=>n.endsWith(".json")).sort();
+  const kbDigest=sha(kbFiles.map(n=>["data/knowledge-base/"+n,
+    createFileSha(path.join("data/knowledge-base",n))]));
+  const condFiles=fs.readdirSync("data/conditions").filter(n=>n.endsWith(".json")).sort();
+  const catalogDigest=sha(condFiles.map(n=>["data/conditions/"+n,
+    createFileSha(path.join("data/conditions",n))]));
+  const sourcesDigest=createFileSha("data/evidence/master-sources.json");
   return {conditionCount:819,pathwayCount:pathways.length,clinicalApproval:"NOT_GRANTED",
-    runId,pathways};
+    runId,pathways,
+    knowledgeBaseDigest:kbDigest,catalogDigest,sourcesDigest,sourceRegistryDigest:sourcesDigest,
+    sourceReferenceCount:1704};
 }
 /**
  * Row shape returned by the DEV coverage query.
@@ -68,11 +88,23 @@ function ledgerFromCommittedData(mutate,runId=ACTIVE_LEDGER) {
  * active revision must match the ledger exactly, while a row from an older
  * revision may differ only by a monotonic DRAFT -> PUBLISHED promotion.
  * `inserted_at` (ISO-8601) orders observations for recency: newest wins.
+ *
+ * Production-shaped: `review_rules` derived from `findings` (matching
+ * `expanded_evidence_campaign.py`), optional `content_hash`/`content_sha256`,
+ * and discovery fields omitted (they are campaign-collected, not authored).
  */
-function row(p,publicationState=p.publicationState,sourceLedgerId=ACTIVE_LEDGER,insertedAt=null) {
+function row(p,publicationState=p.publicationState,sourceLedgerId=ACTIVE_LEDGER,insertedAt=null,overrides={}) {
+  const reviewRules=[...new Set((p.findings??[]).map(f=>f.rule))].sort();
+  const citedPmids=overrides.citedPmids??p.citationPmids??[];
   return {source_ledger_id:sourceLedgerId,source_id:p.sourceId,target_id:p.targetId,
     publication_state:publicationState,nexus_classification:p.nexusClassification,
-    review_rules:p.reviewRules??[],cited_pmids:p.citationPmids??[],
+    review_rules:reviewRules,cited_pmids:citedPmids,
+    discovery_pmids:[],discovery_status:"NO_TEXT_MATCH",review_state:"HUMAN_REVIEW_REQUIRED",
+    content_hash:sha({source_id:p.sourceId,target_id:p.targetId,
+      publication_state:publicationState,nexus_classification:p.nexusClassification,
+      cited_pmids:citedPmids,review_rules:reviewRules,
+      discovery_pmids:[],discovery_status:"NO_TEXT_MATCH",review_state:"HUMAN_REVIEW_REQUIRED"}),
+    content_sha256:p.contentSha256??null,
     ...(insertedAt?{inserted_at:insertedAt}:{})};
 }
 /** A remainder pathway that stays in the remainder when promoted. */
@@ -180,14 +212,17 @@ test("remaining coverage distinguishes research collection from clinical verific
   assert.equal(empty.clinicalApprovals,0);
   assert.equal(empty.totalResearchPending,875);
   const p=ledger.pathways[0];
-  const row={source_id:p.sourceId,target_id:p.targetId,
-    publication_state:p.publicationState,nexus_classification:p.nexusClassification};
-  const one=tallyCoverage(ledger,[row]);
+  // Use the production-shaped row helper so review_rules/cited_pmids match the ledger.
+  // Pass the real ledger's runId so the row is recognized as same-ledger.
+  // Supply KB-derived citation PMIDs for this specific pathway (abdominal-hernia|depressive-disorder).
+  // PMID 30407234 is the known citation for this pathway in the committed KB.
+  const r=row(p,p.publicationState,ledger.runId,null,{citedPmids:["30407234"]});
+  const one=tallyCoverage(ledger,[r]);
   assert.equal(one.totalUniqueResearchCovered,1);
   assert.equal(one.totalResearchPending,874);
   assert.equal(one.clinicalApprovals,0);
-  assert.throws(()=>tallyCoverage(ledger,[row,row]),/Duplicate/);
-  assert.throws(()=>tallyCoverage(ledger,[{...row,source_id:"invented"}]));
+  assert.throws(()=>tallyCoverage(ledger,[r,r]),/Duplicate/);
+  assert.throws(()=>tallyCoverage(ledger,[{...r,source_id:"invented"}]));
 });
 
 test("scope is documented and workflow uses a protected DEV-only environment",()=>{

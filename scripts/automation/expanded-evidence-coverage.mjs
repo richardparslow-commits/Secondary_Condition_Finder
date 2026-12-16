@@ -6,7 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
-import { parseDevConnection, sha } from "./tiger-evidence-dev.mjs";
+import { createHash } from "node:crypto";
+import { parseDevConnection, sha, canonical } from "./tiger-evidence-dev.mjs";
 
 const SCHEMA="scf_autonomous_evidence_dev";
 const BASE="/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
@@ -22,6 +23,21 @@ const MAX_INLINE_PATHWAYS=25;
 /** `runs.source_ledger_id` is a 64-hex ledger digest; the report keys on its first 8 chars. */
 const LEDGER_ID_PATTERN=/^[a-f0-9]{64}$/;
 const LEDGER_KEY_LENGTH=8;
+/** The exact citation-identifier regex the ledger and both research campaigns use. */
+const PMID_PATTERN=/(?:PMID[:\s]*|pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{4,9})/gi;
+/** The authored-evidence basis both the stored row and the current ledger projection carry. */
+const evidenceFingerprint=(sourceId,targetId,nexus,rules,pmids)=>{
+  if(!Array.isArray(pmids)) return null;
+  return sha({sourceId,targetId,nexusClassification:nexus,
+    reviewRules:[...new Set(rules??[])].sort(),citedPmids:[...new Set(pmids.map(String))].sort()});
+};
+/** A digest over the authored ledger projection with publication state removed. */
+const authoredContentDigest=(projection)=>{
+  if(!projection||typeof projection!=="object") return null;
+  const {publicationState,contentSha256,...rest}=projection;
+  return sha(rest);
+};
+const fileSha=(file)=>createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
 /** Format a membership drift error the same way the Python campaign does. */
 function membershipError(label,expected,actual) {
@@ -80,38 +96,92 @@ export function ledgerKey(sourceLedgerId) {
  * `content_hash`) is excluded for the same reason in reverse: it is collected by
  * the campaign rather than authored, so it moves without the pathway changing.
  */
+/**
+ * The evidence fields Tiger DEV actually stores per pathway review row
+ * (`scf_autonomous_evidence_dev.pathway_reviews`, written by
+ * `tiger-evidence-dev.mjs rows()/compare()`):
+ *
+ * - `publication_state`    DRAFT | PUBLISHED, CHECK-constrained
+ * - `nexus_classification` ASSOCIATION_ONLY | DIRECT_CAUSATION | AGGRAVATION
+ * - `review_rules`         the authored review rules that fired, JSONB array
+ * - `cited_pmids`          the ACTUAL citation identifiers (sorted PMID array),
+ *                          not a count
+ * - `discovery_pmids`, `discovery_status`  campaign-collected, not authored
+ * - `review_state`         pinned to HUMAN_REVIEW_REQUIRED by a CHECK constraint
+ * - `content_hash`         sha256 over the stored row INCLUDING the discovery
+ *                          fields, so it is NOT a digest of authored evidence
+ *
+ * There is no causal-mechanism column and no authored `content_sha256` column,
+ * so the stored authored-claim projection is the review-rule set plus the
+ * identifier set plus the nexus classification. Both sides come from the same
+ * authored corpus, so the rules line up exactly: `expanded_evidence_campaign.py`
+ * builds `review_rules` as `sorted({f["rule"] for f in pathway.findings})` and
+ * `cited_pmids` from the pathway's `sourceReferences`.
+ *
+ * `content_hash` is recomputed over the row's own columns when present so an
+ * altered DEV row fails closed instead of being classified.
+ */
 function storedProjection(row) {
+  const hasDiscovery=Array.isArray(row.discovery_pmids)&&typeof row.discovery_status==="string"&&
+    typeof row.review_state==="string";
+  let contentHashIntegrity="NOT_STORED";
+  if(typeof row.content_hash==="string"){
+    contentHashIntegrity=hasDiscovery&&sha({
+      source_id:row.source_id,target_id:row.target_id,
+      publication_state:row.publication_state,nexus_classification:row.nexus_classification,
+      cited_pmids:row.cited_pmids,review_rules:row.review_rules,
+      discovery_pmids:row.discovery_pmids,discovery_status:row.discovery_status,
+      review_state:row.review_state,
+    })===row.content_hash?"VERIFIED":"MISMATCH";
+  }
+  const pmids=Array.isArray(row.cited_pmids)?[...new Set(row.cited_pmids.map(String))].sort():null;
   return {
     publicationState:row.publication_state??null,
     nexusClassification:row.nexus_classification??null,
     reviewRules:[...new Set(row.review_rules??[])].sort(),
-    /** Actual sorted citation identifiers. Equal counts prove nothing about these. */
-    citedPmids:Array.isArray(row.cited_pmids)
-      ?[...new Set(row.cited_pmids.map(String))].sort():null,
-    /**
-     * A stored digest is comparable only if it digests the SAME authored basis
-     * the ledger's `contentSha256` digests. The DEV `content_hash` does not
-     * (it includes campaign-collected discovery fields), so it is never used.
-     */
-    evidenceContentDigest:typeof row.content_sha256==="string"?row.content_sha256:null,
+    citedPmids:pmids,
+    contentHashIntegrity,
+    hasStoredDigest:typeof row.content_sha256==="string",
+    authoredEvidenceDigest:evidenceFingerprint(row.source_id,row.target_id,
+      row.nexus_classification,row.review_rules,pmids),
   };
 }
-function ledgerProjection(pathway) {
-  /**
-   * Citation identifiers only when the ledger record itself carries them
-   * (`citationPmids`/`citedPmids`). The committed ledger record exposes only a
-   * `pmidCount` plus a whole-record `contentSha256`, so a count-only record
-   * cannot prove WHICH citations research was collected against and fails
-   * closed instead of trusting equal counts.
-   */
-  const identifiers=pathway.citationPmids??pathway.citedPmids??null;
+/** Reconstruct the ledger-projection shape (camelCase) a staged row digests. */
+function storedLedgerProjection(row) {
+  if(typeof row.content_sha256!=="string") return null;
   return {
+    sourceId:row.source_id,targetId:row.target_id,rank:row.rank,
+    publicationState:row.publication_state,nexusClassification:row.nexus_classification,
+    vaNexusProbabilityAlignment:row.probability,citationCount:row.citation_count,
+    declaredVerified:row.declared_verified,clinicalRefCount:row.clinical_ref_count,
+    clinicalDeclaredVerified:row.clinical_declared_verified,pmidCount:row.pmid_count,
+    findings:row.findings,reviewState:row.review_state,clinicalApproval:row.clinical_approval,
+    contentSha256:row.content_sha256,
+  };
+}
+/** The current-side ledger projection, with identifiers and claim digest supplied from the KB. */
+function ledgerProjection(pathway, authored) {
+  const identifiers=Array.isArray(authored?.citationPmids)?authored.citationPmids:null;
+  const projection={
+    sourceId:pathway.sourceId,targetId:pathway.targetId,rank:pathway.rank,
     publicationState:pathway.publicationState??null,
     nexusClassification:pathway.nexusClassification??null,
-    reviewRules:[...new Set((pathway.findings??[]).map(f=>f.rule))].sort(),
-    citedPmids:Array.isArray(identifiers)
-      ?[...new Set(identifiers.map(String))].sort():null,
-    evidenceContentDigest:typeof pathway.contentSha256==="string"?pathway.contentSha256:null,
+    vaNexusProbabilityAlignment:pathway.vaNexusProbabilityAlignment,
+    citationCount:pathway.citationCount,declaredVerified:pathway.declaredVerified,
+    clinicalRefCount:pathway.clinicalRefCount,clinicalDeclaredVerified:pathway.clinicalDeclaredVerified,
+    pmidCount:pathway.pmidCount,findings:pathway.findings,reviewState:pathway.reviewState,
+    clinicalApproval:pathway.clinicalApproval,
+  };
+  return {
+    publicationState:projection.publicationState,
+    nexusClassification:projection.nexusClassification,
+    reviewRules:[...new Set((pathway.findings??[]).map((f)=>f.rule))].sort(),
+    citedPmids:identifiers,
+    authoredClaimDigest:authored?.claimDigest??null,
+    contentSha256:typeof pathway.contentSha256==="string"?pathway.contentSha256:null,
+    projection,
+    authoredEvidenceDigest:evidenceFingerprint(pathway.sourceId,pathway.targetId,
+      projection.nexusClassification,projection.reviewRules,identifiers),
   };
 }
 /**
@@ -120,12 +190,20 @@ function ledgerProjection(pathway) {
  * - REVIEW_RULES: the stored rules differ from the ledger's current findings.
  * - CITATION_IDENTIFIERS: both sides carry identifiers and they differ. Equal
  *   counts with different identifiers are a refresh, never a carry-forward.
- * - EVIDENCE_CONTENT_DIGEST: both sides carry a digest of the same authored
- *   basis and the digests differ.
- * - HISTORICAL_EQUIVALENCE_UNVERIFIABLE: a stored field exists whose content
- *   cannot be proven equivalent from what history kept - identifier-bearing
- *   rows against a count-only ledger record, or a ledger digest with no
- *   comparable stored digest. Fail closed rather than guess equivalence.
+ * - EVIDENCE_CONTENT_DIGEST: both sides carry a comparable authored digest
+ *   (a `content_sha256` on the row plus the ledger's `contentSha256`) and the
+ *   publication-state-stripped digests differ. The DEV
+ *   `pathway_reviews.content_hash` is deliberately NOT used: it digests the
+ *   row including campaign-collected discovery fields, and the staged
+ *   `scf_clinical_review_dev.pathways.content_sha256` — while joinable on
+ *   `scf_autonomous_evidence_dev.runs.source_ledger_id = runs.run_id` and
+ *   verifiably derived from the ledger projection — INCLUDES
+ *   `publication_state` in its digest basis and is not readable by the
+ *   least-privilege `scf_evidence_ci_writer` role this report runs as, so it
+ *   can never be the comparison basis here.
+ * - HISTORICAL_EQUIVALENCE_UNVERIFIABLE: one side carries identifiers and the
+ *   other carries none, or a stored digest exists with no comparable current
+ *   basis. Fail closed rather than guess equivalence.
  *
  * Nexus classification never reaches here (it hard-fails first), and
  * publication state is decided by the status logic because the tolerated
@@ -133,19 +211,27 @@ function ledgerProjection(pathway) {
  */
 const EQUIVALENCE_REASON_CODES=["REVIEW_RULES","CITATION_IDENTIFIERS",
   "EVIDENCE_CONTENT_DIGEST","HISTORICAL_EQUIVALENCE_UNVERIFIABLE"];
-function equivalenceReasons(stored,current) {
+function equivalenceReasons(stored,current,storedLedger) {
   const reasons=[];
-  if(stored.reviewRules.join("\u0000")!==current.reviewRules.join("\u0000"))
+  if(canonical(stored.reviewRules)!==canonical(current.reviewRules))
     reasons.push("REVIEW_RULES");
-  if(stored.citedPmids===null||current.citedPmids===null)
-    reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
-  else if(stored.citedPmids.join("\u0000")!==current.citedPmids.join("\u0000"))
+  if(stored.citedPmids===null||current.citedPmids===null){
+    // Only unverifiable when one side genuinely lacks identifiers while the
+    // other has them; two empty sets are equal and comparable.
+    if(!(stored.citedPmids===null&&current.citedPmids===null))
+      reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+  } else if(canonical(stored.citedPmids)!==canonical(current.citedPmids)){
     reasons.push("CITATION_IDENTIFIERS");
-  if(current.evidenceContentDigest!==null&&stored.evidenceContentDigest===null)
-    reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
-  else if(stored.evidenceContentDigest!==null&&current.evidenceContentDigest!==null&&
-    stored.evidenceContentDigest!==current.evidenceContentDigest)
-    reasons.push("EVIDENCE_CONTENT_DIGEST");
+  }
+  // Comparable evidence digests only where actually available on both sides.
+  if(stored.hasStoredDigest){
+    const storedDigest=storedLedger?authoredContentDigest(storedLedger):null;
+    if(storedDigest===null||current.contentSha256===null){
+      reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+    } else if(storedDigest!==authoredContentDigest(current.projection)){
+      reasons.push("EVIDENCE_CONTENT_DIGEST");
+    }
+  }
   return [...new Set(reasons)];
 }
 /**
@@ -231,7 +317,82 @@ export function loadScopeManifest(file=MANIFEST) {
 
 export const SCOPE=loadScopeManifest();
 
-export function tallyCoverage(ledger, stored, scope=SCOPE) {
+/**
+ * Current-side authored evidence, derived from the canonical committed KB.
+ *
+ * SCF-P1-RESEARCH-001: the committed clinical-review ledger carries only a
+ * `pmidCount` per pathway (never the identifiers), and the DEV
+ * `pathway_reviews` table carries the ACTUAL `cited_pmids`. Comparing a count
+ * against identifiers used to fail every historical pathway closed as
+ * HISTORICAL_EQUIVALENCE_UNVERIFIABLE, so the five-way classification was
+ * driven by a missing field instead of by data. This resolver supplies the
+ * normalized current-side identifier set (and an authored claim/mechanism
+ * fingerprint) from the same canonical, non-recursive
+ * `data/knowledge-base/*.json` corpus the ledger was built from, so both sides
+ * of the comparison carry identifiers and the digest gate is enforceable
+ * without mutating the ledger's own `runId` digest contract.
+ *
+ * `graph/` is deliberately excluded: `data/knowledge-base` holds 819 authored
+ * mapping files plus a `graph/` directory, and the ledger/`public_content()`
+ * projection reads only the non-recursive `*.json` files.
+ */
+export function loadAuthoredEvidence(repo=REPO) {
+  const kbDir=path.join(repo,"data","knowledge-base");
+  const files=fs.readdirSync(kbDir).filter((n)=>n.endsWith(".json")).sort();
+  const authored=new Map();
+  for(const name of files){
+    const node=JSON.parse(fs.readFileSync(path.join(kbDir,name),"utf8").replace(/^\uFEFF/,""));
+    for(const s of node.suggestions??[]){
+      const id=node.id+"|"+s.conditionId;
+      if(authored.has(id)) throw new Error(`Duplicate authored pathway identity: ${id}`);
+      const refs=s.sourceReferences??[];
+      const pmids=new Set();
+      for(const r of refs){
+        for(const m of String(`${r.citation??""} ${r.sourceUrl??""}`).matchAll(PMID_PATTERN)) pmids.add(m[1]);
+      }
+      const claimDigest=sha({
+        rationale:String(s.rationale??""),
+        nexusClaim:s.nexusClaim??null,
+        causalMechanism:s.causalMechanism??null,
+        evidentiaryProfile:s.evidentiaryProfile??null,
+        evidenceGaps:s.evidenceGaps??null,
+        sourceReferences:refs.map((r)=>({
+          citation:String(r.citation??""),sourceUrl:String(r.sourceUrl??""),
+          note:String(r.note??""),sourceLocator:String(r.sourceLocator??""),
+          verificationScope:String(r.verificationScope??""),
+          authorityCategory:String(r.authorityCategory??""),
+          verified:r.verified===true,
+        })),
+      });
+      authored.set(id,{sourceId:node.id,targetId:s.conditionId,
+        citationPmids:[...pmids].sort(),citationCount:refs.length,claimDigest});
+    }
+  }
+  const kbDigest=sha(files.map((n)=>["data/knowledge-base/"+n,fileSha(path.join(kbDir,n))]));
+  return {authored,files,kbDigest};
+}
+
+/**
+ * Fail closed unless the ledger is literally the digest of the committed KB.
+ * A stale /tmp ledger (or a KB edit after the ledger was built) must not be
+ * classified against the wrong current-side identifiers.
+ */
+export function assertLedgerDerivesFromAuthored(ledger,derived=loadAuthoredEvidence()) {
+  assert.equal(derived.authored.size,ledger.pathways.length,
+    `Committed knowledge base (${derived.authored.size} pathways) does not match the ledger pathway count (${ledger.pathways.length}) — rebuild the ledger at the current commit`);
+  assert.equal(ledger.knowledgeBaseDigest,derived.kbDigest,
+    "Coverage ledger is not the digest of the committed knowledge base; rebuild the ledger before classifying");
+  for(const p of ledger.pathways){
+    const a=derived.authored.get(p.sourceId+"|"+p.targetId);
+    assert.ok(a,`Ledger pathway ${p.sourceId}->${p.targetId} is absent from the committed knowledge base`);
+    assert.equal(a.citationCount,p.citationCount,
+      `Ledger/KB citation-count drift for ${p.sourceId}->${p.targetId}`);
+    assert.equal(a.citationPmids.length,p.pmidCount,
+      `Ledger/KB PMID-count drift for ${p.sourceId}->${p.targetId}`);
+  }
+}
+
+export function tallyCoverage(ledger, stored, scope=SCOPE, authoredEvidence=loadAuthoredEvidence()) {
   const doc=scope.doc;
   assert.equal(ledger.conditionCount,doc.catalogIdentities,
     `Ledger conditionCount ${ledger.conditionCount} differs from the committed catalogIdentities ${doc.catalogIdentities}`);
@@ -242,6 +403,7 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     `Campaign scope membership drift: ledger carries ${ledger.pathways.length} pathways, the committed manifest pins ${doc.totalPathways}`);
   const known=new Map(ledger.pathways.map(p=>[p.sourceId+"|"+p.targetId,p]));
   assert.equal(known.size,doc.totalPathways,"Duplicate pathway in the committed source ledger");
+  assertLedgerDerivesFromAuthored(ledger,authoredEvidence);
 
   // Membership parity against the committed manifest. The current Git ledger has
   // to contain exactly the pinned identities in all three scopes; identity is the
@@ -314,6 +476,11 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     assert.equal(row.nexus_classification,original.nexusClassification,
       `Nexus classification changed for ${id}, which would silently re-scope the campaign`);
 
+    const projection=storedProjection(row);
+    assert.notEqual(projection.contentHashIntegrity,"MISMATCH",
+      `Stored DEV row for ${id} does not match its own content_hash; the DEV observation `+
+      `was altered after ingestion, so it cannot be classified`);
+
     // A row that does not name its revision is attributed to the active one, so
     // the strict same-snapshot rule stays the default rather than the exception.
     let ledgerId=activeLedgerId;
@@ -336,6 +503,15 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
         `revision this report compares against, yet the ledger itself says ${current}. `+
         `Rows from the active revision must agree with it exactly; only a monotonic `+
         `DRAFT -> PUBLISHED promotion across DISTINCT ledger revisions is tolerated.`);
+      assert.equal(canonical(projection.reviewRules),canonical([...new Set((original.findings??[]).map(f=>f.rule))].sort()),
+        `Same-ledger review-rule divergence for ${id}: the DEV row written against `+
+        `source_ledger_id ${ledgerId} records rules that differ from the current ledger findings. `+
+        `Rows from the active revision must agree exactly.`);
+      const currentIdentifiers=authoredEvidence.authored.get(id)?.citationPmids??null;
+      assert.equal(canonical(projection.citedPmids),canonical(currentIdentifiers),
+        `Same-ledger citation-identifier divergence for ${id}: the DEV row written against `+
+        `source_ledger_id ${ledgerId} records PMIDs that differ from the current KB. `+
+        `Rows from the active revision must agree exactly.`);
     } else if(observed!==current) {
       // Append-only history across ledger revisions. A promotion is the campaign
       // working. A revert withdraws published research and is a human decision,
@@ -360,9 +536,8 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     // Collect every observation for the final equivalence check.
     let reviews=observedReviews.get(id);
     if(!reviews) { reviews=[]; observedReviews.set(id,reviews); }
-    reviews.push({row,ledgerId,sameLedger,projection:storedProjection(row)});
+    reviews.push({row,ledgerId,sameLedger,projection});
   }
-  // ── CORRECTION 3: carry-forward eligibility, decided per pathway ───────────
   // ── CORRECTION 3: carry-forward eligibility, decided per pathway ───────────
   // A pathway may be observed under several ledger revisions. It is eligible to
   // carry its research forward only when the MOST RECENT VALID REVIEW (by
@@ -382,7 +557,7 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
   const pathwayResearchEquivalenceStatus=new Map();
   for(const id of [...observedReviews.keys()].sort()) {
     const reviews=observedReviews.get(id);
-    const current=ledgerProjection(known.get(id));
+    const current=ledgerProjection(known.get(id),authoredEvidence.authored.get(id));
     const separator=id.indexOf("|");
     const sourceId=id.slice(0,separator);
     const targetId=id.slice(separator+1);
@@ -391,11 +566,12 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     let best=reviews[0];
     for(const r of reviews.slice(1)) if(observationIsNewer(r,best)) best=r;
 
-    const reasons=equivalenceReasons(best.projection,current);
+    const reasons=equivalenceReasons(best.projection,current,storedLedgerProjection(best.row));
     let status;
     if(reasons.length===0) {
       // The most recent review matches on all comparable authored fields.
       if(best.sameLedger) {
+        // Same-ledger rows have already passed strict integrity checks above.
         status="CURRENT_LEDGER_RESEARCHED";
       } else if(best.row.publication_state!==current.publicationState) {
         status="PUBLICATION_STATUS_ONLY_CHANGE";
@@ -409,7 +585,16 @@ export function tallyCoverage(ledger, stored, scope=SCOPE) {
     researchEquivalenceStatusCounts[status]++;
     pathwayResearchEquivalenceStatus.set(id,{sourceId,targetId,status,
       reasons:[...reasons].sort(),driftedLedgers:[...new Set(reviews.map(r=>r.ledgerId))].sort().map(ledgerKey),
-      newestLedgerId:best.ledgerId,newestLedgerIdPrefix:ledgerKey(best.ledgerId)});
+      newestLedgerId:best.ledgerId,newestLedgerIdPrefix:ledgerKey(best.ledgerId),
+      // Enriched fields for the artifact; bounded in the inline summary.
+      publicationState:{observed:best.row.publication_state,current:current.publicationState},
+      nexusClassification:{observed:best.projection.nexusClassification,current:current.nexusClassification},
+      reviewRules:{observed:best.projection.reviewRules,current:current.reviewRules},
+      citedPmids:{observed:best.projection.citedPmids,current:current.citedPmids},
+      authoredEvidenceDigest:{observed:best.projection.authoredEvidenceDigest,current:current.authoredEvidenceDigest},
+      currentClaimDigest:current.authoredClaimDigest,
+      clinicalReviewStatus:CLINICAL_REVIEW_STATUS,clinicalApproval:"NOT_GRANTED",automatedMedicalApprovals:0,
+    });
   }
   // Pathways in the manifest but never observed at all.
   const allManifestIds=new Set([...scope.initialIds,...scope.remainderIds]);
@@ -567,7 +752,8 @@ export async function run(out=OUTPUT) {
     // duplicate pathway. Still read-only and still bounded by the statement timeout.
     const query=`SELECT DISTINCT ON (r.source_ledger_id,p.source_id,p.target_id)
         r.source_ledger_id,r.inserted_at,p.source_id,p.target_id,p.publication_state,
-        p.nexus_classification,p.review_rules,p.cited_pmids
+        p.nexus_classification,p.review_rules,p.cited_pmids,p.discovery_pmids,p.discovery_status,
+        p.review_state,p.content_hash
       FROM ${SCHEMA}.pathway_reviews p JOIN ${SCHEMA}.runs r ON r.run_id=p.run_id
       ORDER BY r.source_ledger_id,p.source_id,p.target_id,r.inserted_at DESC,p.run_id DESC`;
     const times=[];
