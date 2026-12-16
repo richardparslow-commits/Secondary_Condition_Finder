@@ -5,7 +5,9 @@ import path from "node:path";
 import os from "node:os";
 import { createHash } from "node:crypto";
 import { sha, validate } from "../scripts/automation/tiger-evidence-dev.mjs";
-import { SCOPE, loadScopeManifest, loadAuthoredEvidence, tallyCoverage } from "../scripts/automation/expanded-evidence-coverage.mjs";
+import { SCOPE, loadScopeManifest, loadAuthoredEvidence, tallyCoverage,
+  createHistoricalBasisResolver, reconcileHistoricalBases, EQUIVALENCE_REASON_CODES,
+  HISTORICAL_CLAIMS, gitHistoryDepth, loadCommitRevision } from "../scripts/automation/expanded-evidence-coverage.mjs";
 
 const LEDGER="/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
 const MANIFEST="scripts/automation/manifests/expanded-evidence-campaign-v1.json";
@@ -356,7 +358,14 @@ test("the report separates all five ledger-scoped measures instead of pooling th
   assert.equal(coverage.researchEquivalenceStatus.truncated,true);
   assert.equal(coverage.researchEquivalenceDetailAll.length,875);
   assert.deepEqual(coverage.changedReasonCounts,
-    {REVIEW_RULES:0,CITATION_IDENTIFIERS:0,EVIDENCE_CONTENT_DIGEST:0,HISTORICAL_EQUIVALENCE_UNVERIFIABLE:0});
+    {REVIEW_RULES:0,CITATION_IDENTIFIERS:0,MEDICAL_CLAIM:0,MEDICAL_MECHANISM:0,
+     EVIDENCE_CONTENT_DIGEST:0,HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT:0,
+     HISTORICAL_EQUIVALENCE_UNVERIFIABLE:0});
+  // The contract carries every EQUIVALENCE_REASON_CODES code, reported even at zero, so a renamed
+  // or dropped code fails here instead of vanishing from the artifact. The medical-attribution
+  // codes and the manifest-vs-reconstruction conflict code are each driven to a nonzero count in
+  // their own regression tests (Task 3.1, Task 3.2, Task 4.5) rather than assumed from this one.
+  assert.deepEqual(Object.keys(coverage.changedReasonCounts).sort(),[...EQUIVALENCE_REASON_CODES].sort());
   assert.equal(coverage.promotedSinceObservation,0);
 
   // (4) approval status is its own measure, not a coverage side-effect.
@@ -785,4 +794,489 @@ test("unchanged identifiers cannot conceal a changed medical fingerprint",()=>{
   const result=tallyCoverage(ledger,[row(p,p.publicationState,HISTORICAL_LEDGER)],SCOPE,evidence);
   assert.equal(result.changedReasonCounts.EVIDENCE_CONTENT_DIGEST,1);
   assert.equal(result.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+});
+
+/* ─── Task 3: explicit regression tests for historical-equivalence edge cases ─── */
+
+/** Helper: build a FAITHFUL injected historical basis for a given ledgerId. */
+function injectedHistoricalBasis(ledgerId,faithfulAuthored) {
+  const map=new Map();
+  const authoredCopy=new Map([...faithfulAuthored.entries()].map(([id,entry])=>[id,{...entry}]));
+  // proofMethod must be a valid HISTORICAL_PROOF_METHODS value; GIT_RECONSTRUCTED is the
+  // appropriate one for an injected reconstruction that is not the pinned manifest.
+  map.set(ledgerId,{status:"PROVEN",proofMethod:"GIT_RECONSTRUCTED",reason:null,
+    sourceCommits:["c4eb0542"],authored:authoredCopy,gitHistory:"FULL"});
+  return map;
+}
+
+/** Helper: a fresh copy of the authored evidence from KB for current-side mutation. */
+function authoredCopyForCurrent() {
+  const evidence=loadAuthoredEvidence();
+  const copy=new Map();
+  for(const [id,entry] of evidence.authored.entries()) {
+    copy.set(id,{...entry,
+      claimTextDigest:entry.claimTextDigest,mechanismDigest:entry.mechanismDigest});
+  }
+  return {authored:copy,kbDigest:evidence.kbDigest,files:evidence.files};
+}
+
+test("Task 3.1: identical PMID sets with changed medical claim -> RESEARCH_REFRESH_REQUIRED",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  // Faithful historical basis (agrees with pinned manifest). Drift is on the CURRENT side.
+  const faithfulAuthored=loadAuthoredEvidence().authored;
+  const currentEvidence=authoredCopyForCurrent();
+  currentEvidence.authored.get(key).claimTextDigest=sha("changed claim text");
+  currentEvidence.authored.get(key).claimDigest=sha({...JSON.parse(JSON.stringify(
+    currentEvidence.authored.get(key))),claimTextDigest:currentEvidence.authored.get(key).claimTextDigest});
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,faithfulAuthored);
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,HISTORICAL_LEDGER)],
+    SCOPE,currentEvidence,historicalBasis);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("MEDICAL_CLAIM"),`expected MEDICAL_CLAIM in ${r.reasons}`);
+  assert.equal(cov.changedReasonCounts.MEDICAL_CLAIM,1);
+  assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.2: identical PMID sets with changed mechanism -> RESEARCH_REFRESH_REQUIRED",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const faithfulAuthored=loadAuthoredEvidence().authored;
+  const currentEvidence=authoredCopyForCurrent();
+  currentEvidence.authored.get(key).mechanismDigest=sha("changed mechanism");
+  currentEvidence.authored.get(key).claimDigest=sha({claimTextDigest:currentEvidence.authored.get(key).claimTextDigest,
+    mechanismDigest:currentEvidence.authored.get(key).mechanismDigest});
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,faithfulAuthored);
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,HISTORICAL_LEDGER)],
+    SCOPE,currentEvidence,historicalBasis);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("MEDICAL_MECHANISM"),`expected MEDICAL_MECHANISM in ${r.reasons}`);
+  assert.equal(cov.changedReasonCounts.MEDICAL_MECHANISM,1);
+  assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.3: missing historical evidence digest -> fails closed (HISTORICAL_EQUIVALENCE_UNVERIFIABLE)",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const NO_BASIS_LEDGER="b00b1e5b"+"0".repeat(56);
+  const historical=[row(target,target.publicationState,NO_BASIS_LEDGER)];
+  const cov=tallyCoverage(ledger,historical);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("HISTORICAL_EQUIVALENCE_UNVERIFIABLE"));
+  assert.equal(r.observations.historicalProof.provenanceStatus,"UNVERIFIABLE");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.4: missing/unreachable historical source revision -> fails closed (HISTORICAL_EQUIVALENCE_UNVERIFIABLE)",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const FAKE_LEDGER="c0ffee01"+"0".repeat(56);
+  // A well-formed (valid hex) but nonexistent commit: the resolver records it and attempts
+  // re-derivation, which must fail closed. `tallyCoverage` expects the resolver ITSELF as the
+  // dependency (ledgerId -> basis), so `createHistoricalBasisResolver` is passed directly rather
+  // than wrapped in a lambda that would inject the resolver function as if it were a basis.
+  const historical=[{...row(target,target.publicationState,FAKE_LEDGER),
+    source_commit:"deadbeefcafebabe"}];
+  const basisResolver=createHistoricalBasisResolver(historical,{allowGitReconstruction:true});
+  const cov=tallyCoverage(ledger,historical,SCOPE,loadAuthoredEvidence(),basisResolver);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("HISTORICAL_EQUIVALENCE_UNVERIFIABLE"));
+  const proof=r.observations.historicalProof;
+  assert.equal(proof.provenanceStatus,"UNVERIFIABLE");
+  assert.equal(proof.proofMethod,null,
+    "an unreachable revision must never be reported as proven by manifest fallback");
+  // A full checkout can prove the recorded commit does not exist (SOURCE_COMMIT_UNREACHABLE); a
+  // shallow checkout refuses re-derivation outright and names that as the reason. Both fail
+  // closed for a revision the pinned manifest does not cover.
+  assert.equal(proof.reason,basisResolver.gitHistory==="FULL"
+    ?"SOURCE_COMMIT_UNREACHABLE":"GIT_HISTORY_"+basisResolver.gitHistory);
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.5: successfully reconstructed & provenance-validated historical evidence -> CARRY_FORWARD_ELIGIBLE",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const RECONSTRUCTED_LEDGER="d0d0d0d0"+"0".repeat(56);
+  const historicalBasis=injectedHistoricalBasis(RECONSTRUCTED_LEDGER,loadAuthoredEvidence().authored);
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,RECONSTRUCTED_LEDGER)],
+    SCOPE,loadAuthoredEvidence(),historicalBasis);
+  assert.equal(cov.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,1);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.equal(r.status,"CARRY_FORWARD_ELIGIBLE");
+  assert.equal(r.observations.historicalProof.provenanceStatus,"PROVEN");
+  assert.equal(r.observations.historicalProof.proofMethod,"GIT_RECONSTRUCTED");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.6: reconstructed historical evidence with actual content drift -> RESEARCH_REFRESH_REQUIRED",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const RECONSTRUCTED_LEDGER="e1e1e1e1"+"0".repeat(56);
+  const faithfulAuthored=loadAuthoredEvidence().authored;
+  const currentEvidence=authoredCopyForCurrent();
+  currentEvidence.authored.get(key).claimTextDigest=sha("historical claim different");
+  currentEvidence.authored.get(key).claimDigest=sha({...JSON.parse(JSON.stringify(
+    currentEvidence.authored.get(key))),claimTextDigest:currentEvidence.authored.get(key).claimTextDigest});
+  const historicalBasis=injectedHistoricalBasis(RECONSTRUCTED_LEDGER,faithfulAuthored);
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,RECONSTRUCTED_LEDGER)],
+    SCOPE,currentEvidence,historicalBasis);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("MEDICAL_CLAIM"),`expected MEDICAL_CLAIM in ${r.reasons}`);
+  assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.7: genuine empty citation sets versus unavailable identifiers",()=>{
+  const ledger=ledgerFromCommittedData();
+  const empty=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length===0);
+  assert.ok(empty,"need a remainder pathway with zero PMIDs");
+  const key=empty.sourceId+"|"+empty.targetId;
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,loadAuthoredEvidence().authored);
+  const cov=tallyCoverage(ledger,[row(empty,empty.publicationState,HISTORICAL_LEDGER)],
+    SCOPE,loadAuthoredEvidence(),historicalBasis);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(!r.reasons.includes("HISTORICAL_EQUIVALENCE_UNVERIFIABLE"),
+    `empty citation sets should be comparable, got ${r.reasons}`);
+  assert.equal(r.status,"CARRY_FORWARD_ELIGIBLE");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.8: cross-ledger publication-only promotion (independently proven equivalent evidence) -> PUBLICATION_STATUS_ONLY_CHANGE",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>p.publicationState==="PUBLISHED"
+    &&SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId));
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,loadAuthoredEvidence().authored);
+  const cov=tallyCoverage(ledger,[row(target,"DRAFT",HISTORICAL_LEDGER)],
+    SCOPE,loadAuthoredEvidence(),historicalBasis);
+  assert.equal(cov.researchEquivalenceStatus.counts.PUBLICATION_STATUS_ONLY_CHANGE,1);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,0);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.equal(r.status,"PUBLICATION_STATUS_ONLY_CHANGE");
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 3.9: same-ledger integrity mismatch -> hard FAIL",()=>{
+  const ledger=ledgerFromCommittedData();
+  const drafted=ledger.pathways.find(p=>p.publicationState==="DRAFT");
+  const mismatched=ledgerFromCommittedData(pathways=>{
+    for(const p of pathways) if(p.sourceId===drafted.sourceId&&p.targetId===drafted.targetId)
+      p.publicationState="PUBLISHED";
+  });
+  assert.throws(()=>tallyCoverage(mismatched,
+    [row(drafted,"DRAFT",ACTIVE_LEDGER)]),
+    /Same-ledger publication_state divergence/);
+});
+
+test("Task 3.10: historical research never implies clinical approval (CLINICAL_REVIEW_REQUIRED orthogonal across all 5 states)",()=>{
+  const ledger=ledgerFromCommittedData();
+  const faithfulAuthored=loadAuthoredEvidence().authored;
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,faithfulAuthored);
+  const activeTarget=ledger.pathways.find(p=>SCOPE.initialIds.has(p.sourceId+"|"+p.targetId));
+  const activeRow=row(activeTarget,activeTarget.publicationState,ACTIVE_LEDGER);
+  const carryTarget=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId));
+  const carryRow=row(carryTarget,carryTarget.publicationState,HISTORICAL_LEDGER);
+  const pubTarget=ledger.pathways.find(p=>p.publicationState==="PUBLISHED"
+    &&SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.sourceId+"|"+p.targetId!==carryTarget.sourceId+"|"+carryTarget.targetId);
+  const pubRow=row(pubTarget,"DRAFT",HISTORICAL_LEDGER);
+  const FAKE_LEDGER="f00df00d"+"0".repeat(56);
+  const refreshTarget=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0
+    &&p.sourceId+"|"+p.targetId!==carryTarget.sourceId+"|"+carryTarget.targetId
+    &&p.sourceId+"|"+p.targetId!==pubTarget.sourceId+"|"+pubTarget.targetId);
+  const refreshRow=row(refreshTarget,refreshTarget.publicationState,FAKE_LEDGER);
+  const allRows=[activeRow,carryRow,pubRow,refreshRow];
+  const cov=tallyCoverage(ledger,allRows,SCOPE,loadAuthoredEvidence(),historicalBasis);
+  const statesPresent=new Set(cov.researchEquivalenceDetailAll.map(p=>p.status));
+  assert.ok(statesPresent.has("CURRENT_LEDGER_RESEARCHED"));
+  assert.ok(statesPresent.has("CARRY_FORWARD_ELIGIBLE"));
+  assert.ok(statesPresent.has("PUBLICATION_STATUS_ONLY_CHANGE"));
+  assert.ok(statesPresent.has("RESEARCH_REFRESH_REQUIRED"));
+  assert.ok(statesPresent.has("RESEARCH_MISSING"));
+  for(const p of cov.researchEquivalenceDetailAll) {
+    assert.equal(p.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+    assert.equal(p.clinicalApproval,"NOT_GRANTED");
+    assert.equal(p.automatedMedicalApprovals,0);
+  }
+  assert.equal(cov.clinicalReviewStatus.status,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(cov.qualifiedClinicalApprovalStatus.status,"NOT_GRANTED");
+});
+
+test("Task 3.11: clinical safeguard invariant across zero, partial, complete and mixed observations",()=>{
+  const ledger=ledgerFromCommittedData();
+  const zero=tallyCoverage(ledger,[],SCOPE,loadAuthoredEvidence());
+  assert.equal(zero.researchEquivalenceStatus.counts.RESEARCH_MISSING,875);
+  for(const p of zero.researchEquivalenceDetailAll) {
+    assert.equal(p.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+    assert.equal(p.clinicalApproval,"NOT_GRANTED");
+    assert.equal(p.automatedMedicalApprovals,0);
+  }
+  const initial=ledger.pathways.filter(p=>SCOPE.initialIds.has(p.sourceId+"|"+p.targetId));
+  const activeRows=initial.map(p=>row(p,p.publicationState,ACTIVE_LEDGER));
+  const partial=tallyCoverage(ledger,activeRows,SCOPE,loadAuthoredEvidence());
+  assert.equal(partial.researchEquivalenceStatus.counts.CURRENT_LEDGER_RESEARCHED,48);
+  assert.equal(partial.researchEquivalenceStatus.counts.RESEARCH_MISSING,827);
+  for(const p of partial.researchEquivalenceDetailAll) {
+    assert.equal(p.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+    assert.equal(p.clinicalApproval,"NOT_GRANTED");
+    assert.equal(p.automatedMedicalApprovals,0);
+  }
+  const historicalRows=ledger.pathways.map(p=>row(p,p.publicationState,HISTORICAL_LEDGER));
+  const faithfulAuthored=loadAuthoredEvidence().authored;
+  const historicalBasis=injectedHistoricalBasis(HISTORICAL_LEDGER,faithfulAuthored);
+  const complete=tallyCoverage(ledger,[...historicalRows,...activeRows],SCOPE,loadAuthoredEvidence(),historicalBasis);
+  assert.equal(complete.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,827);
+  assert.equal(complete.researchEquivalenceStatus.counts.CURRENT_LEDGER_RESEARCHED,48);
+  for(const p of complete.researchEquivalenceDetailAll) {
+    assert.equal(p.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+    assert.equal(p.clinicalApproval,"NOT_GRANTED");
+    assert.equal(p.automatedMedicalApprovals,0);
+  }
+  assert.equal(complete.clinicalSafeguardIntegrity.detailRecords,875);
+  assert.equal(complete.clinicalSafeguardIntegrity.recordsMissingClinicalSafeguardFields,0);
+  assert.equal(zero.clinicalSafeguardIntegrity.detailRecords,875);
+  assert.equal(zero.clinicalSafeguardIntegrity.recordsMissingClinicalSafeguardFields,0);
+});
+/* ─── Task 4: no fallback may conceal a failed, contradicted or impossible reconstruction ─── */
+
+test("Task 4.1: shallow or unavailable Git history -> checksum-verified pinned manifest stands alone, never claimed as GIT_AGREED",()=>{
+  assert.equal(HISTORICAL_CLAIMS.runId,HISTORICAL_LEDGER);
+  assert.equal(HISTORICAL_CLAIMS.sourceCommit,"4c08c23c1464971ac2e1c79e00e01a8428ab102a");
+  assert.equal(HISTORICAL_CLAIMS.claims.size,875);
+  for(const gitReason of ["GIT_HISTORY_SHALLOW","GIT_HISTORY_UNAVAILABLE"]) {
+    const basis=reconcileHistoricalBases(HISTORICAL_LEDGER,
+      {status:"UNVERIFIABLE",authored:null,reason:gitReason},HISTORICAL_CLAIMS,
+      {gitHistory:gitReason.slice(12),sourceCommits:[HISTORICAL_CLAIMS.sourceCommit]});
+    assert.equal(basis.status,"PROVEN",`${gitReason} must let the verified manifest carry equivalence`);
+    assert.equal(basis.proofMethod,"PINNED_MANIFEST_VERIFIED",
+      "a blocked Git attempt must never upgrade the manifest to PINNED_MANIFEST_AND_GIT_AGREED");
+    assert.equal(basis.gitAttemptBlocked,gitReason);
+    assert.equal(basis.reconstructionVerified,false,
+      "a blocked Git attempt must never be counted as a verified reconstruction");
+  }
+});
+
+test("Task 4.2: every attempted-reconstruction failure fails closed even beside a valid pinned manifest",()=>{
+  for(const reason of ["HISTORICAL_PROVENANCE_BUILD_FAILED","LEDGER_DIGEST_NOT_REPRODUCIBLE",
+    "HISTORICAL_KB_DIGEST_MISMATCH","SOURCE_COMMIT_RECONSTRUCTION_CONFLICT",
+    "SOURCE_COMMIT_UNREACHABLE"]) {
+    const basis=reconcileHistoricalBases(HISTORICAL_LEDGER,
+      {status:"UNVERIFIABLE",authored:null,reason},HISTORICAL_CLAIMS,
+      {gitHistory:"FULL",sourceCommits:[HISTORICAL_CLAIMS.sourceCommit]});
+    assert.equal(basis.status,"UNVERIFIABLE",`${reason} must fail closed`);
+    assert.equal(basis.reason,reason,`${reason} must be preserved, never replaced`);
+    assert.equal(basis.proofMethod,null,`${reason} must never fall back to the pinned manifest`);
+  }
+});
+
+test("Task 4.3: provenance BUILD failure (tooling exit != 0 / missing ledger output) fails closed end-to-end",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const rows=[{...row(target,target.publicationState,HISTORICAL_LEDGER),
+    source_commit:HISTORICAL_CLAIMS.sourceCommit}];
+  const resolver=createHistoricalBasisResolver(rows,{allowGitReconstruction:true,
+    revisionLoader:()=>({ok:false,reason:"HISTORICAL_PROVENANCE_BUILD_FAILED"})});
+  const cov=tallyCoverage(ledger,rows,SCOPE,loadAuthoredEvidence(),resolver);
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  if(resolver.gitHistory==="FULL") {
+    assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
+    assert.equal(r.observations.historicalProof.provenanceStatus,"UNVERIFIABLE");
+    assert.equal(r.observations.historicalProof.reason,"HISTORICAL_PROVENANCE_BUILD_FAILED");
+    assert.equal(cov.historicalProvenance.unverifiableReasons.HISTORICAL_PROVENANCE_BUILD_FAILED,1);
+    assert.equal(cov.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,0,
+      "a failed reconstruction must never be papered over by falling back to the pinned manifest");
+  } else {
+    // A shallow checkout legitimately does not attempt reconstruction at all; the checksum-
+    // verified manifest alone carries the pathway, and the report names the block explicitly.
+    assert.equal(r.status,"CARRY_FORWARD_ELIGIBLE");
+    assert.equal(r.observations.historicalProof.provenanceStatus,"PROVEN");
+    assert.equal(r.observations.historicalProof.proofMethod,"PINNED_MANIFEST_VERIFIED");
+    assert.equal(r.observations.historicalProof.gitAttemptBlocked,"GIT_HISTORY_"+resolver.gitHistory);
+  }
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 4.4: reconstruction that fails to reproduce the recorded ledger digest fails closed (no manifest fallback)",()=>{
+  const rows=[{source_ledger_id:HISTORICAL_LEDGER,source_commit:HISTORICAL_CLAIMS.sourceCommit}];
+  const resolver=createHistoricalBasisResolver(rows,{allowGitReconstruction:true,
+    revisionLoader:()=>({ok:true,commit:HISTORICAL_CLAIMS.sourceCommit,
+      runId:"f".repeat(64),knowledgeBaseDigest:HISTORICAL_CLAIMS.knowledgeBaseDigest,
+      kbDigest:HISTORICAL_CLAIMS.knowledgeBaseDigest,pathwayCount:875,conditionCount:819,
+      authored:new Map(),authoredFingerprint:"0".repeat(64)})});
+  const basis=resolver(HISTORICAL_LEDGER);
+  if(resolver.gitHistory==="FULL") {
+    assert.equal(basis.status,"UNVERIFIABLE",
+      "a rebuild that produces a different source_ledger_id is a digest failure, not a research result");
+    assert.equal(basis.reason,"LEDGER_DIGEST_NOT_REPRODUCIBLE");
+    assert.equal(basis.proofMethod,null);
+  } else {
+    assert.equal(basis.status,"PROVEN");
+    assert.equal(basis.proofMethod,"PINNED_MANIFEST_VERIFIED");
+    assert.equal(basis.gitAttemptBlocked,"GIT_HISTORY_"+resolver.gitHistory);
+  }
+});
+
+test("Task 4.5: historical claim fingerprint conflict between pinned manifest and reconstruction fails closed (HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT)",()=>{
+  const ledger=ledgerFromCommittedData();
+  const target=ledger.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
+    &&p.citationPmids.length>0);
+  assert.ok(target);
+  const key=target.sourceId+"|"+target.targetId;
+  const conflictAuthored=new Map([...loadAuthoredEvidence().authored.entries()].map(([id,e])=>[id,{...e}]));
+  conflictAuthored.get(key).claimDigest=sha("a historical fingerprint the pinned manifest does not carry");
+  const map=new Map();
+  map.set(HISTORICAL_LEDGER,{status:"PROVEN",proofMethod:"GIT_RECONSTRUCTED",reason:null,
+    sourceCommits:[HISTORICAL_CLAIMS.sourceCommit],authored:conflictAuthored,gitHistory:"FULL"});
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,HISTORICAL_LEDGER)],
+    SCOPE,loadAuthoredEvidence(),map);
+  assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
+  assert.equal(cov.researchEquivalenceStatus.counts.CARRY_FORWARD_ELIGIBLE,0,
+    "manifest/reconstruction disagreement must never be averaged into a carry-forward");
+  const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
+  assert.ok(r);
+  assert.ok(r.reasons.includes("HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT"),
+    `expected conflict reason in ${r.reasons}`);
+  assert.equal(r.observations.historicalProof.provenanceStatus,"UNVERIFIABLE");
+  assert.equal(r.observations.historicalProof.reason,"HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT");
+  assert.equal(cov.changedReasonCounts.HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT,1);
+  assert.equal(cov.historicalProvenance.unverifiableReasons.HISTORICAL_MANIFEST_RECONSTRUCTION_CONFLICT,1);
+  assert.equal(cov.historicalProvenance.conflicts.length,1);
+  assert.ok(cov.historicalProvenance.conflicts[0].conflicts.some((c)=>c.startsWith("claimFingerprint:")));
+  assert.equal(r.clinicalReviewStatus,"CLINICAL_REVIEW_REQUIRED");
+  assert.equal(r.clinicalApproval,"NOT_GRANTED");
+  assert.equal(r.automatedMedicalApprovals,0);
+});
+
+test("Task 4.6: no recorded source commit and no pinned manifest fails closed (NO_SOURCE_COMMIT_RECORDED)",()=>{
+  const NO_BASIS_LEDGER="b00b1e5b"+"0".repeat(56);
+  const resolver=createHistoricalBasisResolver([{source_ledger_id:NO_BASIS_LEDGER}],
+    {allowGitReconstruction:true});
+  const basis=resolver(NO_BASIS_LEDGER);
+  assert.equal(basis.status,"UNVERIFIABLE");
+  assert.equal(basis.reason,"NO_SOURCE_COMMIT_RECORDED");
+  assert.equal(basis.pinnedManifestVerified,false);
+  assert.equal(basis.proofMethod,null);
+});
+
+/* ─── Task 3 (integration): the real historical corpus, reconstructed for real ─── */
+
+const HISTORICAL_COMMIT="4c08c23c1464971ac2e1c79e00e01a8428ab102a";
+/** A stable digest over every file below a directory (ABSENT when the directory does not exist). */
+function digestTree(root) {
+  if(!fs.existsSync(root)) return "ABSENT";
+  const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)
+    .flatMap((e)=>e.isDirectory()?walk(path.join(dir,e.name)):
+      [path.relative(root,path.join(dir,e.name))+" "+
+        createHash("sha256").update(fs.readFileSync(path.join(dir,e.name))).digest("hex")]);
+  return sha(walk(root));
+}
+
+test("Task 3.12: real reconstruction of 4c08c23c reproduces ledger dcd66813, the historical KB digest, and all 875 pinned claim fingerprints — isolated from the current ledger and staging artifacts",()=>{
+  const depth=gitHistoryDepth();
+  if(depth==="FULL") {
+    const liveArtifacts=()=>({ledger:digestTree("/tmp/scf-clinical-review-batch1"),
+      staging:digestTree("/tmp/scf-mondo-20261006")});
+    const before=liveArtifacts();
+    const built=loadCommitRevision(HISTORICAL_COMMIT);
+    assert.ok(built.ok,`historical reconstruction failed closed: ${built.reason}`);
+    assert.equal(built.commit,HISTORICAL_COMMIT);
+    assert.equal(built.runId,HISTORICAL_LEDGER,
+      "the current tooling must reproduce the historical ledger digest from the historical data alone");
+    assert.equal(built.knowledgeBaseDigest,HISTORICAL_CLAIMS.knowledgeBaseDigest,
+      "the reconstructed ledger's KB digest must equal the pinned historical KB digest");
+    assert.equal(built.kbDigest,HISTORICAL_CLAIMS.knowledgeBaseDigest,
+      "the independently re-derived historical KB digest must equal the pinned one");
+    assert.equal(built.pathwayCount,875);
+    assert.equal(built.authored.size,875);
+    assert.deepEqual([...built.authored.keys()].sort(),[...SCOPE.allIds].sort(),
+      "reconstructed pathway membership must equal the committed campaign scope identities exactly");
+    for(const [id,fingerprint] of HISTORICAL_CLAIMS.claims)
+      assert.equal(built.authored.get(id).claimDigest,fingerprint,
+        `historical claim fingerprint disagrees with the pinned manifest for ${id}`);
+    const basis=reconcileHistoricalBases(HISTORICAL_LEDGER,built,HISTORICAL_CLAIMS,
+      {gitHistory:"FULL",sourceCommits:[HISTORICAL_COMMIT]});
+    assert.equal(basis.status,"PROVEN");
+    assert.equal(basis.proofMethod,"PINNED_MANIFEST_AND_GIT_AGREED");
+    assert.equal(basis.conflicts.length,0,
+      "the reconstructed corpus must agree with the pinned historical manifest on all 875 fingerprints");
+    assert.deepEqual(liveArtifacts(),before,
+      "historical reconstruction modified the live current ledger or current ontology staging artifacts");
+    assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((n)=>n.startsWith("scf-historical-revision-")),[],
+      "isolated reconstruction temporary directories must be cleaned up");
+  } else {
+    // Hosted CI (actions/checkout default fetch-depth: 1) must stay deterministic: full Git
+    // re-derivation is not attempted, SHALLOW is detected cleanly, and the checksum-verified
+    // pinned manifest carries the historical gate instead of breaking it.
+    assert.equal(depth,"SHALLOW");
+    const resolver=createHistoricalBasisResolver(
+      [{source_ledger_id:HISTORICAL_LEDGER,source_commit:HISTORICAL_COMMIT}],
+      {allowGitReconstruction:true});
+    assert.equal(resolver.gitHistory,"SHALLOW");
+    const basis=resolver(HISTORICAL_LEDGER);
+    assert.equal(basis.status,"PROVEN");
+    assert.equal(basis.proofMethod,"PINNED_MANIFEST_VERIFIED");
+    assert.equal(basis.gitAttemptBlocked,"GIT_HISTORY_SHALLOW");
+    assert.equal(basis.kbDigest,HISTORICAL_CLAIMS.knowledgeBaseDigest);
+    assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((n)=>n.startsWith("scf-historical-revision-")),[],
+      "no reconstruction temporary directory may exist when Git history is shallow");
+  }
 });
