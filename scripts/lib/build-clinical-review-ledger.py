@@ -8,14 +8,18 @@ changes authored rankings or marks citations verified.
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-STAGING = Path("/tmp/scf-mondo-20261006/staged")
-OUT = Path("/tmp/scf-clinical-review-batch1")
+# Isolated historical reconstructions pass SCF_MONDO_STAGING_DIR / SCF_CLINICAL_REVIEW_OUT so
+# they stage and emit only inside their own temporary tree; the default behavior when the
+# overrides are absent is unchanged.
+STAGING = Path(os.environ.get("SCF_MONDO_STAGING_DIR", "/tmp/scf-mondo-20261006/staged"))
+OUT = Path(os.environ.get("SCF_CLINICAL_REVIEW_OUT", "/tmp/scf-clinical-review-batch1"))
 ONTOLOGY_SHA = "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7"
 VERSION = 1
 VALID_NEXUS = {"ASSOCIATION_ONLY", "DIRECT_CAUSATION", "AGGRAVATION"}
