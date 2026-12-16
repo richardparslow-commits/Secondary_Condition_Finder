@@ -5,8 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import { createHash } from "node:crypto";
 import { sha, validate } from "../scripts/automation/tiger-evidence-dev.mjs";
-const PMID=/(?:PMID[:\s]*|pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{4,9})/gi;
-import { SCOPE, loadScopeManifest, tallyCoverage } from "../scripts/automation/expanded-evidence-coverage.mjs";
+import { SCOPE, loadScopeManifest, loadAuthoredEvidence, tallyCoverage } from "../scripts/automation/expanded-evidence-coverage.mjs";
 
 const LEDGER="/tmp/scf-clinical-review-batch1/clinical-review-ledger.json";
 const MANIFEST="scripts/automation/manifests/expanded-evidence-campaign-v1.json";
@@ -17,7 +16,7 @@ const CITATION_DEBT=["SOURCE_REGISTRY_REVIEW","CLINICAL_REFERENCE_STATUS_REVIEW"
  * historical `dcd66813` at 875/875 against active `5ec694f5` at 48/875.
  */
 const ACTIVE_LEDGER="5ec694f5"+"0".repeat(56);
-const HISTORICAL_LEDGER="dcd66813"+"0".repeat(56);
+const HISTORICAL_LEDGER="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
 
 /**
  * Rebuild the runtime ledger shape from committed `data/` alone.
@@ -61,8 +60,7 @@ function ledgerFromCommittedData(mutate,runId=ACTIVE_LEDGER) {
         citationPmids,
       });
       // Compute contentSha256 matching the production ledger projection (all fields except contentSha256 itself)
-      const {contentSha256,...forDigest}=p;
-      p.contentSha256=sha(forDigest);
+      p.contentSha256=sha(p);
       pathways.push(p);
     }
   }
@@ -104,7 +102,7 @@ function row(p,publicationState=p.publicationState,sourceLedgerId=ACTIVE_LEDGER,
       publication_state:publicationState,nexus_classification:p.nexusClassification,
       cited_pmids:citedPmids,review_rules:reviewRules,
       discovery_pmids:[],discovery_status:"NO_TEXT_MATCH",review_state:"HUMAN_REVIEW_REQUIRED"}),
-    content_sha256:p.contentSha256??null,
+
     ...(insertedAt?{inserted_at:insertedAt}:{})};
 }
 /** A remainder pathway that stays in the remainder when promoted. */
@@ -376,18 +374,14 @@ test("the report separates all five ledger-scoped measures instead of pooling th
 test("citation and claim drift moves a pathway out of carry-forward eligibility",()=>{
   const baseline=ledgerFromCommittedData();
   const target=baseline.pathways.find(p=>SCOPE.remainderIds.has(p.sourceId+"|"+p.targetId)
-    &&p.citationPmids.length>0&&p.reviewRules.length>0);
+    &&p.citationPmids.length>0&&p.findings.length>0);
   assert.ok(target,"expected a remainder pathway with a cited PMID and a review rule");
   const key=target.sourceId+"|"+target.targetId;
   const historical=[row(target,target.publicationState,HISTORICAL_LEDGER)];
 
-  // Citations changed: one more PMID is cited now than the DEV row recorded.
-  const moreCitations=ledgerFromCommittedData(pathways=>{
-    for (const p of pathways) {
-      if (p.sourceId+"|"+p.targetId===key) { p.pmidCount+=1; p.citationPmids.push("99999999"); }
-    }
-  });
-  const citations=tallyCoverage(moreCitations,historical);
+  // Vary the stored observation without corrupting the current ledger.
+  const citations=tallyCoverage(baseline,[row(target,target.publicationState,HISTORICAL_LEDGER,
+    null,{citedPmids:[...target.citationPmids,"99999999"]})]);
   assert.equal(citations.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
   const refresh=citations.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
   assert.ok(refresh);
@@ -708,25 +702,17 @@ test("(a) same citation count with DIFFERENT citation IDs -> RESEARCH_REFRESH_RE
     &&p.citationPmids.length>0);
   assert.ok(target,"need a remainder pathway with at least one cited PMID");
   const key=target.sourceId+"|"+target.targetId;
-  const historical=[row(target,target.publicationState,HISTORICAL_LEDGER)];
-
-  // Same COUNT (1), but the ledger ONLY has a count (pmidCount), not identifiers.
-  // DEV row has actual identifiers. This is the real scenario: identifiers vs count-only.
-  const diffIds=ledgerFromCommittedData(pathways=>{
-    for (const p of pathways) {
-      if (p.sourceId+"|"+p.targetId===key) { 
-        p.pmidCount=1;  // count matches
-        // But DO NOT set citationPmids - the ledger never stores identifiers, only the count
-        delete p.citationPmids;
-      }
-    }
-  });
-  const cov=tallyCoverage(diffIds,historical);
+  const changed=[...target.citationPmids];
+  changed[0]="99999999";
+  const cov=tallyCoverage(ledger,[row(target,target.publicationState,HISTORICAL_LEDGER,
+    null,{citedPmids:changed})]);
+  const unavailable=tallyCoverage(ledger,[row(target,target.publicationState,"a".repeat(64))]);
+  assert.deepEqual(unavailable.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key).reasons,
+    ["HISTORICAL_EQUIVALENCE_UNVERIFIABLE"]);
   assert.equal(cov.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
   const r=cov.researchEquivalenceDetailAll.find(p=>p.sourceId+"|"+p.targetId===key);
   assert.ok(r);
-  // Stored has identifiers, ledger has null -> HISTORICAL_EQUIVALENCE_UNVERIFIABLE
-  assert.deepEqual(r.reasons.sort(),["HISTORICAL_EQUIVALENCE_UNVERIFIABLE"]);
+  assert.deepEqual(r.reasons.sort(),["CITATION_IDENTIFIERS"]);
   assert.equal(r.status,"RESEARCH_REFRESH_REQUIRED");
   // clinicalReviewStatus remains CLINICAL_REVIEW_REQUIRED
   assert.equal(cov.clinicalReviewStatus.status,"CLINICAL_REVIEW_REQUIRED");
@@ -741,7 +727,7 @@ test("(b) older discrepant observation superseded by newer valid review -> resol
 
   // Historical observation from OLDER ledger with WRONG citations
   const olderLedger="aabbccdd"+"0".repeat(56);
-  const older=[row(target,target.publicationState,olderLedger,"2026-01-01T00:00:00Z")];
+  const older=[row(target,target.publicationState,olderLedger,"2026-01-01T00:00:00Z",{citedPmids:["99999999"]})];
 
   // Current ledger has correct citations; DEV has a NEWER row from active ledger that matches
   const matchingActive=row(target,target.publicationState,ACTIVE_LEDGER,"2026-12-01T00:00:00Z");
@@ -789,4 +775,14 @@ test("(f) clinicalReviewStatus remains CLINICAL_REVIEW_REQUIRED across all resea
   for(const s of states) {
     assert.ok(validStatuses.includes(s));
   }
+});
+
+test("unchanged identifiers cannot conceal a changed medical fingerprint",()=>{
+  const ledger=ledgerFromCommittedData();
+  const p=ledger.pathways[0];
+  const evidence=loadAuthoredEvidence();
+  evidence.authored.get(p.sourceId+"|"+p.targetId).claimDigest=sha("changed mechanism");
+  const result=tallyCoverage(ledger,[row(p,p.publicationState,HISTORICAL_LEDGER)],SCOPE,evidence);
+  assert.equal(result.changedReasonCounts.EVIDENCE_CONTENT_DIGEST,1);
+  assert.equal(result.researchEquivalenceStatus.counts.RESEARCH_REFRESH_REQUIRED,1);
 });

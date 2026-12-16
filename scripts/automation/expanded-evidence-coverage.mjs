@@ -34,7 +34,9 @@ const evidenceFingerprint=(sourceId,targetId,nexus,rules,pmids)=>{
 /** A digest over the authored ledger projection with publication state removed. */
 const authoredContentDigest=(projection)=>{
   if(!projection||typeof projection!=="object") return null;
-  const {publicationState,contentSha256,...rest}=projection;
+  const rest={...projection};
+  delete rest.publicationState;
+  delete rest.contentSha256;
   return sha(rest);
 };
 const fileSha=(file)=>createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -209,17 +211,12 @@ function ledgerProjection(pathway, authored) {
  * publication state is decided by the status logic because the tolerated
  * cross-ledger DRAFT -> PUBLISHED promotion is its own classification.
  */
-const EQUIVALENCE_REASON_CODES=["REVIEW_RULES","CITATION_IDENTIFIERS",
-  "EVIDENCE_CONTENT_DIGEST","HISTORICAL_EQUIVALENCE_UNVERIFIABLE"];
 function equivalenceReasons(stored,current,storedLedger) {
   const reasons=[];
   if(canonical(stored.reviewRules)!==canonical(current.reviewRules))
     reasons.push("REVIEW_RULES");
   if(stored.citedPmids===null||current.citedPmids===null){
-    // Only unverifiable when one side genuinely lacks identifiers while the
-    // other has them; two empty sets are equal and comparable.
-    if(!(stored.citedPmids===null&&current.citedPmids===null))
-      reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+    reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
   } else if(canonical(stored.citedPmids)!==canonical(current.citedPmids)){
     reasons.push("CITATION_IDENTIFIERS");
   }
@@ -392,6 +389,13 @@ export function assertLedgerDerivesFromAuthored(ledger,derived=loadAuthoredEvide
   }
 }
 
+// Rebuilt from Git using the pinned ontology and build-clinical-review-ledger.py.
+// Verify the entire snapshot before trusting any per-pathway claim fingerprint.
+const history=JSON.parse(fs.readFileSync(path.join(path.dirname(MANIFEST),
+  "historical-claims-dcd66813.json"),"utf8"));
+assert.equal(sha(history),"04b5e7e9136d8ba6d9c47bd38bf4ac5c79f3ffa3e7a28ffc90e6d2b7f640b3b1",
+  "Historical claim snapshot integrity failure");
+
 export function tallyCoverage(ledger, stored, scope=SCOPE, authoredEvidence=loadAuthoredEvidence()) {
   const doc=scope.doc;
   assert.equal(ledger.conditionCount,doc.catalogIdentities,
@@ -403,12 +407,12 @@ export function tallyCoverage(ledger, stored, scope=SCOPE, authoredEvidence=load
     `Campaign scope membership drift: ledger carries ${ledger.pathways.length} pathways, the committed manifest pins ${doc.totalPathways}`);
   const known=new Map(ledger.pathways.map(p=>[p.sourceId+"|"+p.targetId,p]));
   assert.equal(known.size,doc.totalPathways,"Duplicate pathway in the committed source ledger");
-  assertLedgerDerivesFromAuthored(ledger,authoredEvidence);
 
   // Membership parity against the committed manifest. The current Git ledger has
   // to contain exactly the pinned identities in all three scopes; identity is the
   // invariant, publication status is not.
   assertSameMembership("the full authored pathway inventory",scope.allIds,new Set(known.keys()));
+  assertLedgerDerivesFromAuthored(ledger,authoredEvidence);
   const initial=new Set(ledger.pathways.filter(p=>
     ["DIRECT_CAUSATION","AGGRAVATION"].includes(p.nexusClassification) ||
     (p.publicationState==="PUBLISHED" &&
@@ -567,6 +571,15 @@ export function tallyCoverage(ledger, stored, scope=SCOPE, authoredEvidence=load
     for(const r of reviews.slice(1)) if(observationIsNewer(r,best)) best=r;
 
     const reasons=equivalenceReasons(best.projection,current,storedLedgerProjection(best.row));
+    const historicalClaimDigest=best.ledgerId===history.runId?history.claims[id]??null:null;
+    if(!best.sameLedger){
+      if(!historicalClaimDigest||!current.authoredClaimDigest){
+        if(!reasons.includes("HISTORICAL_EQUIVALENCE_UNVERIFIABLE"))
+          reasons.push("HISTORICAL_EQUIVALENCE_UNVERIFIABLE");
+      } else if(historicalClaimDigest!==current.authoredClaimDigest&&!reasons.includes("EVIDENCE_CONTENT_DIGEST")){
+        reasons.push("EVIDENCE_CONTENT_DIGEST");
+      }
+    }
     let status;
     if(reasons.length===0) {
       // The most recent review matches on all comparable authored fields.
@@ -592,7 +605,7 @@ export function tallyCoverage(ledger, stored, scope=SCOPE, authoredEvidence=load
       reviewRules:{observed:best.projection.reviewRules,current:current.reviewRules},
       citedPmids:{observed:best.projection.citedPmids,current:current.citedPmids},
       authoredEvidenceDigest:{observed:best.projection.authoredEvidenceDigest,current:current.authoredEvidenceDigest},
-      currentClaimDigest:current.authoredClaimDigest,
+      historicalClaimDigest,currentClaimDigest:current.authoredClaimDigest,
       clinicalReviewStatus:CLINICAL_REVIEW_STATUS,clinicalApproval:"NOT_GRANTED",automatedMedicalApprovals:0,
     });
   }
