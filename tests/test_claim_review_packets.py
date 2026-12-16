@@ -37,19 +37,28 @@ class ClaimReviewPackTests(unittest.TestCase):
     def test_export_references_all_existing_claims_without_authorizing_them(self):
         if not mod.BASE.exists():
             self.skipTest("Pinned clinical mapping ledger not staged in CI")
+        # Inventory expectations are derived from the staged ledger, not frozen as
+        # literals. This test used to pin `published == 248`, which was correct at
+        # the campaign's 2026-11-09 baseline; six verified promotion batches later
+        # the true value is 358 and the literal had silently gone stale. That is
+        # the same defect class that broke the expanded-evidence campaign in the
+        # workflow step immediately before this one.
+        ledger = json.loads(mod.BASE.read_text(encoding="utf8"))
+        pathways = ledger["pathwayCount"]
+        published = sum(p["publicationState"] == "PUBLISHED" for p in ledger["pathways"])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             manifest = mod.build(root)
-            self.assertEqual(manifest["packets"], 875)
-            self.assertEqual(manifest["sourceReferences"], 1704)
-            self.assertEqual(manifest["published"], 248)
+            self.assertEqual(manifest["packets"], pathways)
+            self.assertEqual(manifest["sourceReferences"], ledger["sourceReferenceCount"])
+            self.assertEqual(manifest["published"], published)
             self.assertEqual(manifest["publishedHighPriority"], 21)
             self.assertEqual(manifest["qualifiedReviewCompleted"], 0)
             self.assertEqual(manifest["productionChanges"], 0)
-            self.assertEqual(mod.verify(root)["pathways"], 875)
+            self.assertEqual(mod.verify(root)["pathways"], pathways)
             packets = [json.loads(s) for s in
                        (root / "review-packets.jsonl").read_text().splitlines()]
-            self.assertEqual(len(packets), 875)
+            self.assertEqual(len(packets), pathways)
             self.assertTrue(all(p["claimSpecificEvidenceAssessment"] == "NOT_ASSESSED"
                                 for p in packets))
             self.assertTrue(all(p["individualVaNexusAssessment"] == "NOT_ASSESSED"
@@ -60,7 +69,7 @@ class ClaimReviewPackTests(unittest.TestCase):
                 for p in packets for r in p["references"]))
             with (root / "reviewer-decisions-EMPTY.csv").open(newline="") as f:
                 decisions = list(csv.DictReader(f))
-            self.assertEqual(len(decisions), 875)
+            self.assertEqual(len(decisions), pathways)
             self.assertTrue(all(not r["reviewDisposition"] for r in decisions))
 
     def test_artifact_tamper_detection(self):
