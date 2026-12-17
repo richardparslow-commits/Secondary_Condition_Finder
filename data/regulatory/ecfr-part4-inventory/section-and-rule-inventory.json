@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "artifact": "ecfr-part4-section-and-rule-inventory",
   "editionDate": "2026-12-11",
   "sourceXmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
-  "extractorVersion": "1.0.0",
+  "extractorVersion": "2.0.0",
   "counts": {
     "sections": 99,
     "subpartA": 27,
@@ -14,6 +14,26 @@
     "appendices": 3,
     "notes": 317,
     "specialRuleOccurrences": 46
+  },
+  "coverage": {
+    "notesCaptured": 317,
+    "specialRuleOccurrencesCaptured": 46,
+    "sectionsWithSpecialRulesCaptured": 28,
+    "coverageClass": "PRELIMINARY_DISCOVERY_NOT_COMPLETE_EXTRACTION",
+    "claim": "These are the notes and rule mentions the extractor recognized in the pinned edition, not the number of notes or rating rules Part 4 contains. Nothing here may be read as complete rule coverage.",
+    "method": [
+      "A note is a section paragraph or rating-table row whose text begins with \"Note\" or \"Note (n)\".",
+      "A rule occurrence is one match of one named general-evaluation keyword signal in a section's plain text; a section is counted once per signal it matches.",
+      "Notes are deduplicated by origin plus a 160-character text prefix, and each stored note text is truncated to 600 characters."
+    ],
+    "knownLimitations": [
+      "Signals are keyword patterns. A general rule written without any recorded phrase is not found, so the occurrence count is a floor rather than a census.",
+      "Deduplication on a 160-character prefix can collapse two different notes that share an opening, and can retain two copies of one note that differ only in their tail.",
+      "Truncation to 600 characters means a stored note proves a note exists; it is not a transcription of it.",
+      "Only DIV8 section bodies are walked. Notes inside Appendices A, B and C and inside reserved ranges are not collected at all.",
+      "Section headings are not searched for rules, so a rule stated only in a heading is missed."
+    ],
+    "reviewStatus": "REGULATORY_REVIEW_REQUIRED"
   },
   "sections": [
     {

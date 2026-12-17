@@ -36,12 +36,25 @@
     "pinRationale": "Every row of scf_ecfr_title38_dev.latest_section_status carries title_up_to_date_as_of = 2026-12-11, so Step 4A is reconciled against that edition rather than whichever edition is current today. The versioner serves an explicitly dated edition, so the pin is reproducible."
   },
   "cachePath": "tmp/ecfr-cache/part4-2026-12-11.xml",
-  "cachePolicy": "Raw edition XML (1,058,489 bytes) is machine-local and gitignored. This manifest pins its SHA-256 so the inventory can be verified without committing multi-megabyte regulatory XML.",
+  "cachePolicy": "The committed compressed fixture under data/regulatory/ecfr-part4-inventory/source/ is the offline source of the inventory, so a clean checkout can rebuild every Step 4A artifact. tmp/ecfr-cache holds only the raw working copy from the original retrieval and stays gitignored.",
   "xmlBytes": 1058489,
   "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+  "localFixture": {
+    "path": "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz",
+    "compression": "gzip",
+    "gzBytes": 150340,
+    "gzSha256": "1277ea454130149969d577a1ae5f60d0788a9068dc3bfa47b6af5a24363d428e",
+    "xmlBytes": 1058489,
+    "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+    "verification": "loadPinnedPart4Xml() decompresses the fixture in memory and checks both the byte count and the SHA-256 before any parsing; a mismatch fails closed",
+    "offlinePolicy": "The inventory build and its tests never reach the network. A future edition is provisioned deliberately with scripts/regulatory/fetch-ecfr-part4-source.mjs --edition=YYYY-MM-DD --allow-network, which is never imported by the builder or run by CI."
+  },
   "verification": {
     "expectedSectionCount": 99,
-    "expectedRemovedSectionIds": ["4.110", "4.111"],
+    "expectedRemovedSectionIds": [
+      "4.110",
+      "4.111"
+    ],
     "expectedEditionDateSource": "scf_ecfr_title38_dev.latest_section_status.title_up_to_date_as_of",
     "tigerDevPinFile": "data/regulatory/ecfr-part4-inventory/tiger-dev-inventory-pin.json"
   }

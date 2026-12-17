@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "artifact": "ecfr-part4-manifest",
   "edition": {
     "title": 38,
@@ -21,9 +21,24 @@
   "source": {
     "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
     "xmlBytes": 1058489,
+    "provisioning": {
+      "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+      "xmlBytes": 1058489,
+      "provisioning": {
+        "kind": "committed-compressed-fixture",
+        "path": "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz",
+        "compression": "gzip",
+        "gzBytes": 150340,
+        "gzSha256": "1277ea454130149969d577a1ae5f60d0788a9068dc3bfa47b6af5a24363d428e",
+        "verification": "decompressed in memory and matched against the pinned SHA-256 before any parsing"
+      },
+      "networkFetchPolicy": "no network access during a build or a test; a new edition is provisioned explicitly with scripts/regulatory/fetch-ecfr-part4-source.mjs",
+      "retrievedAtUtc": "2026-12-16T18:25:50Z",
+      "retrievalNote": "The eCFR versioner returns HTTP 503 under load for a part-level full-text request; attempts 1 and 2 were rejected (503) and the pinned edition was retrieved on attempt 3 after 70-second backoff. No publisher other than eCFR was used."
+    },
     "retrievedAtUtc": "2026-12-16T18:25:50Z",
     "retrievalNote": "The eCFR versioner returns HTTP 503 under load for a part-level full-text request; attempts 1 and 2 were rejected (503) and the pinned edition was retrieved on attempt 3 after 70-second backoff. No publisher other than eCFR was used.",
-    "cachePath": "tmp/ecfr-cache/part4-2026-12-11.xml"
+    "workingCopy": "tmp/ecfr-cache/part4-2026-12-11.xml"
   },
   "tigerDevPin": {
     "editionDate": "2026-12-11",
@@ -49,14 +64,19 @@
     }
   },
   "extractor": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "script": "scripts/regulatory/build-part4-inventory.mjs"
   },
   "counts": {
     "editionDate": "2026-12-11",
-    "extractorVersion": "1.0.0",
+    "extractorVersion": "2.0.0",
+    "identities": {
+      "universe": 761,
+      "diagnosticCodes": 760,
+      "nonCodeArtifacts": 1
+    },
     "codes": {
-      "total": 759,
+      "total": 760,
       "appendixBIndex": 752,
       "appendixCCorroboration": 736,
       "appendixAamendmentRows": 530,
@@ -64,18 +84,24 @@
       "tableOnlyExtraction": 691,
       "citedInProseOrNotes": 167,
       "tigerDevLexicalDistinct": 142,
-      "reconciledCandidates": 759,
+      "identityUniverse": 761,
       "proseOnlySurfaced": 2,
       "active": 716,
-      "removed": 17,
+      "removed": 18,
       "transitional": 14,
       "conflicting": 12
     },
     "sources": {
       "table": 691,
-      "prose_or_note": 38,
+      "prose_or_note": 39,
       "appendix_b_only": 29,
       "tiger_only": 1
+    },
+    "effectiveDates": {
+      "evidencedFromPinnedAppendixA": 172,
+      "unresolvedNoCodeLevelDate": 576,
+      "unresolvedConflictingAuthorities": 12,
+      "total": 760
     },
     "sections": {
       "total": 99,
@@ -708,11 +734,70 @@
       "contentSha256": "00661d8320aaaa30ac5e805b234b1fcffe7f98fdef9fd238a351bb815d4c0d71"
     }
   ],
-  "integrity": {
-    "sectionChecksumDivergences": 0,
+  "inventoryAccountingCompleteness": {
+    "canonicalIdentityTotal": 761,
+    "diagnosticCodeIdentities": 760,
+    "nonCodeArtifactIdentities": 1,
+    "dispositionedIdentityTotal": 761,
+    "diagnosticCodeRecordTotal": 760,
     "duplicateCodeKeys": 0,
-    "unaccountedCandidates": 1,
-    "unreviewedExclusions": 0
+    "missingCandidates": 0,
+    "unexplainedExtraIdentities": 0,
+    "diagnosticIdentitiesWithoutCodeRecord": [],
+    "bucketsPartitionTheIdentitySet": true,
+    "unresolvedIdentities": [],
+    "crossArtifactTotals": {
+      "manifestCodeRecords": 760,
+      "diagnosticCodesArtifactRecords": 760,
+      "reconciliationDispositions": 761,
+      "reconciliationCanonicalIdentities": 761
+    }
+  },
+  "regulatoryVerificationCompleteness": {
+    "reviewStatus": "REGULATORY_REVIEW_REQUIRED",
+    "regulatoryApproval": "NOT_GRANTED",
+    "qualifiedReviewerRecorded": false,
+    "effectiveDates": {
+      "evidencedFromPinnedAppendixA": 172,
+      "unresolvedNoCodeLevelDate": 576,
+      "unresolvedConflictingAuthorities": 12,
+      "total": 760,
+      "note": "Evidenced means a named pinned authority states the date. It does not mean the date has been confirmed as legally effective: only the GovInfo official legal edition can support that, and no reviewer has signed off."
+    },
+    "approvedExclusions": 0,
+    "pendingExclusions": 45,
+    "exclusionsByCategory": {
+      "removed_index_row": 12,
+      "transitional_no_operative_row": 13,
+      "duplicate_index_title": 9,
+      "dangling_cross_reference": 2,
+      "conflicting_authorities": 3,
+      "removed_schedule_entry": 5,
+      "non_code_numbering_artifact": 1
+    },
+    "pendingRegulatoryDecisions": 761,
+    "pendingRegulatoryDecisionsBasis": "Every identity in the canonical set carries reviewStatus REGULATORY_REVIEW_REQUIRED and regulatoryApproval NOT_GRANTED. Step 4A records no decision for any of them.",
+    "removedSectionIdentities": 2
+  },
+  "extractionCoverage": {
+    "notesCaptured": 317,
+    "specialRuleOccurrencesCaptured": 46,
+    "sectionsWithSpecialRulesCaptured": 28,
+    "coverageClass": "PRELIMINARY_DISCOVERY_NOT_COMPLETE_EXTRACTION",
+    "claim": "These are the notes and rule mentions the extractor recognized in the pinned edition, not the number of notes or rating rules Part 4 contains. Nothing here may be read as complete rule coverage.",
+    "method": [
+      "A note is a section paragraph or rating-table row whose text begins with \"Note\" or \"Note (n)\".",
+      "A rule occurrence is one match of one named general-evaluation keyword signal in a section's plain text; a section is counted once per signal it matches.",
+      "Notes are deduplicated by origin plus a 160-character text prefix, and each stored note text is truncated to 600 characters."
+    ],
+    "knownLimitations": [
+      "Signals are keyword patterns. A general rule written without any recorded phrase is not found, so the occurrence count is a floor rather than a census.",
+      "Deduplication on a 160-character prefix can collapse two different notes that share an opening, and can retain two copies of one note that differ only in their tail.",
+      "Truncation to 600 characters means a stored note proves a note exists; it is not a transcription of it.",
+      "Only DIV8 section bodies are walked. Notes inside Appendices A, B and C and inside reserved ranges are not collected at all.",
+      "Section headings are not searched for rules, so a rule stated only in a heading is missed."
+    ],
+    "reviewStatus": "REGULATORY_REVIEW_REQUIRED"
   },
   "regulatoryApproval": "NOT_GRANTED",
   "reviewStatus": "REGULATORY_REVIEW_REQUIRED"
