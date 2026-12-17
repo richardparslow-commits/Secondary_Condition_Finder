@@ -283,6 +283,9 @@ jobs:
           # any artifact unless all 37 reconciliation checks pass, and this suite
           # pins those figures plus the committed artifacts' byte equality.
           node --test tests/master-condition-queue.test.mjs 2>&1 | tee ci-master-condition-queue.log
+          # Phase 1 Step 4A regulatory inventory: validates the Part 4 inventory,
+          # Q3 five-layer validator, Q5 five-metric engine, and 312 vs 311 reconciliation.
+          node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
