@@ -2,13 +2,13 @@
 
 Status: **BLOCKED_PENDING_QUALIFIED_REVIEW_AND_GRAPHIC_SOURCE_RECONCILIATION**.
 
-Research leads only; no clinical or regulatory disposition is approved. This is not a complete legal-edition reconciliation, and the official source links have not been provisioned as checksum-pinned documents. The 2025 annual CFR evidence is historical relative to the 2026-12-11 XML edition.
+Research leads only; no clinical or regulatory disposition is approved. This is not a complete legal-edition reconciliation, and most official source links have not been provisioned as checksum-pinned documents. The pinned 2025 annual CFR PDF is historical relative to the 2026-12-11 XML edition.
 
 - Pinned XML SHA-256: `dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57`
 - Diagnostic inventory SHA-256: `1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0`
 - Exclusion ledger SHA-256: `7b22332ef3549891f41d724118e216a4121a2ef3a959f115a514e2a0d68bbc8c`
 - Pending exclusion records: **45**; approved: **0**.
-- Graphic references located: **9**; image bytes independently pinned and reviewed in this packet: **0**.
+- Graphic references located: **9**; exact pinned-edition image bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.
 
 ## Completeness blocker: graphical schedule content
 
@@ -27,6 +27,28 @@ The XML contains references, not embedded graphic bytes. The text-parser parity 
 | 4.77 | `/graphics/ec04no91.006.gif` | Pending source-byte acquisition and review |
 | 4.85 | `/graphics/er11my99.005.gif` | Pending source-byte acquisition and review |
 | 4.85 | `/graphics/er11my99.006.gif` | Pending source-byte acquisition and review |
+
+### Historical official graphic evidence (not current-edition proof)
+
+[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired. Do not infer unchanged legal content from matching identifiers.
+
+- PDF SHA-256: `5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2` (1480578 bytes).
+- Decoded RGB pixel hashes are reproducible derivative evidence, not original GIF hashes. The PDF remains the source artifact.
+- DC 6100 appears explicitly in Table VII, printed page 460. Reopen the proposed exclusion for qualified reconciliation; this is not a current-edition classification.
+
+| XML graphic | Annual CFR printed page | Visual research lead |
+| --- | --- | --- |
+| `/graphics/ec04no91.001.gif` | 429 | Plate I — upper-extremity range of motion: Measurement reference: joint movement and normal angles. |
+| `/graphics/ec04no91.002.gif` | 430 | Plate II — lower-extremity range of motion: Measurement reference: ankle, knee and hip movement. |
+| `/graphics/ec04no91.004.gif` | 435 | Plate III — bones of right hand: Anatomical reference for finger amputation and hand evaluation. |
+| `/graphics/ec04no91.003.gif` | 437 | Plate IV — bones of right foot: Anatomical reference for foot amputation evaluation. |
+| `/graphics/er27au03.003.gif` | 443 | Plate V — cervical and thoracolumbar spine range of motion: Measurement reference: spinal flexion, extension, lateral flexion and rotation. |
+| `/graphics/ec04no91.005.gif` | 451 | Figure 1 — visual field chart: Visual-field measurement and example; inspect rules for concentric contraction. |
+| `/graphics/ec04no91.006.gif` | 453 | Figure 2 — Goldmann perimeter chart: Visual acuity/diplopia chart with rating legend; reconcile § 4.77/4.78 context. |
+| `/graphics/er11my99.005.gif` | 459 | Tables VI and VIA — hearing impairment numeric designations: Numeric designation lookup tables and applicability footnote; reconcile §§ 4.85–4.86. |
+| `/graphics/er11my99.006.gif` | 460 | Table VII — hearing impairment percentage evaluation: Explicit diagnostic code 6100 and rating matrix; special monthly compensation footnote; reconcile § 3.350. |
+
+Reproduce offline byte and scope verification with `python3 scripts/regulatory/verify-step4a-graphic-evidence.py`. With the recorded pypdf version and Pillow installed, add `--extract` to reproduce decoded pixel hashes and footer locators.
 
 Before Step 4A acceptance: acquire each figure from official source, pin edition/URL/byte length/SHA-256, inspect human-readable content and extract any diagnostic code, rating table, note or rule. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.
 

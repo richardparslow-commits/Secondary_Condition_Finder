@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -90,18 +91,19 @@ def build(root):
     require(len(graphics) == len(set(graphics)), "duplicate graphic references")
     inventory_bytes = read(root, "diagnostic-codes.json")
     inventory = {r["code"]: r for r in json.loads(inventory_bytes)["codes"]}
+    historical = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-graphic-evidence.py"))["verify"](root)
     lines = [
         "# Step 4A source-review packet — pending exclusions and graphic coverage",
         "",
         "Status: **BLOCKED_PENDING_QUALIFIED_REVIEW_AND_GRAPHIC_SOURCE_RECONCILIATION**.",
         "",
-        "Research leads only; no clinical or regulatory disposition is approved. This is not a complete legal-edition reconciliation, and the official source links have not been provisioned as checksum-pinned documents. The 2025 annual CFR evidence is historical relative to the 2026-12-11 XML edition.",
+        "Research leads only; no clinical or regulatory disposition is approved. This is not a complete legal-edition reconciliation, and most official source links have not been provisioned as checksum-pinned documents. The pinned 2025 annual CFR PDF is historical relative to the 2026-12-11 XML edition.",
         "",
         f"- Pinned XML SHA-256: `{digest(xml)}`",
         f"- Diagnostic inventory SHA-256: `{digest(inventory_bytes)}`",
         f"- Exclusion ledger SHA-256: `{digest(exclusions_bytes)}`",
         f"- Pending exclusion records: **{len(ids)}**; approved: **0**.",
-        f"- Graphic references located: **{len(graphics)}**; image bytes independently pinned and reviewed in this packet: **0**.",
+        f"- Graphic references located: **{len(graphics)}**; exact pinned-edition image bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.",
         "",
         "## Completeness blocker: graphical schedule content",
         "",
@@ -115,6 +117,23 @@ def build(root):
     for section, graphic in graphics:
         lines.append(f"| {section} | `{graphic}` | Pending source-byte acquisition and review |")
     lines += [
+        "",
+        "### Historical official graphic evidence (not current-edition proof)",
+        "",
+        "[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired. Do not infer unchanged legal content from matching identifiers.",
+        "",
+        f"- PDF SHA-256: `{historical['source']['sha256']}` ({historical['source']['byteLength']} bytes).",
+        "- Decoded RGB pixel hashes are reproducible derivative evidence, not original GIF hashes. The PDF remains the source artifact.",
+        "- DC 6100 appears explicitly in Table VII, printed page 460. Reopen the proposed exclusion for qualified reconciliation; this is not a current-edition classification.",
+        "",
+        "| XML graphic | Annual CFR printed page | Visual research lead |",
+        "| --- | --- | --- |",
+    ]
+    for row in historical["graphics"]:
+        lines.append(f"| `{row['graphicReference']}` | {row['printedPage']} | {row['visualLabel']}: {row['reviewImpact']} |")
+    lines += [
+        "",
+        "Reproduce offline byte and scope verification with `python3 scripts/regulatory/verify-step4a-graphic-evidence.py`. With the recorded pypdf version and Pillow installed, add `--extract` to reproduce decoded pixel hashes and footer locators.",
         "",
         "Before Step 4A acceptance: acquire each figure from official source, pin edition/URL/byte length/SHA-256, inspect human-readable content and extract any diagnostic code, rating table, note or rule. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.",
         "",
