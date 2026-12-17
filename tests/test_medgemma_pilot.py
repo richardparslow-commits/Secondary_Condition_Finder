@@ -67,6 +67,25 @@ class PilotTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     pilot.classify(ITEM)
 
+    def test_malformed_chat_response_holds(self):
+        envelope = {"model": pilot.MODEL, "done": True, "done_reason": "stop"}
+        malformed = [None, [], "unexpected", 42, True, envelope,
+                     *[dict(envelope, message=message)
+                       for message in (None, [], "unexpected", 42, True, {})],
+                     *[reply(content) for content in (None, {}, [], 42, True)]]
+        for payload in malformed:
+            with self.subTest(payload=payload):
+                with patch.object(pilot, "local_api", side_effect=[TAGS, payload]) as api:
+                    code, result = self.run_cli("--case", "2", "--run-local")
+                    self.assertEqual(code, 1)
+                    self.assertEqual(result["status"], "HOLD_MANUAL_REVIEW")
+                    self.assertNotIn("candidateLabel", result)
+                    self.assertNotIn("verbatimQuote", result)
+                    self.assertEqual(api.call_count, 2)
+                with patch.object(pilot, "local_api", side_effect=[TAGS, payload]):
+                    with self.assertRaisesRegex(ValueError, "Incomplete or unexpected local response"):
+                        pilot.classify(ITEM)
+
     def test_truncated(self):
         with patch.object(pilot, "local_api", side_effect=[TAGS, reply(json.dumps(VALID), "length")]):
             with self.assertRaises(ValueError):

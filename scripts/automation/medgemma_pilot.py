@@ -66,8 +66,10 @@ def classify(item):
             "format": SCHEMA, "messages": [{"role": "system", "content": PROMPT},
                                          {"role": "user", "content": packets.compact(item)}]}
     reply = local_api("/api/chat", body)
-    if (reply.get("model") != MODEL or reply.get("done") is not True or
-            reply.get("done_reason") != "stop" or reply["message"].get("tool_calls")):
+    if (not isinstance(reply, dict) or not isinstance(reply.get("message"), dict)
+            or reply.get("model") != MODEL or reply.get("done") is not True
+            or reply.get("done_reason") != "stop" or reply["message"].get("tool_calls")
+            or not isinstance(reply["message"].get("content"), str)):
         raise ValueError("Incomplete or unexpected local response")
     result = json.loads(reply["message"]["content"], object_pairs_hook=unique_keys)
     if (not isinstance(result, dict) or set(result) != {"label", "quote"}
