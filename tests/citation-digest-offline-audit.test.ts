@@ -43,14 +43,14 @@ function approveFixtureRegister(directory: string) {
 }
 
 describe("offline citations:audit digest enforcement (#518)", () => {
-  it("fails the real CLI when approved volatility evidence lacks per-sample URLs", () => {
+  it("passes the real CLI with the archived per-sample volatility evidence", () => {
     const { status, report } = runAudit();
-    expect(status).toBe(1);
+    expect(status).toBe(0);
     expect(report.verified).toBe(398);
-    expect(report.verifiedDigestExemptCount).toBe(0);
+    expect(report.verifiedDigestExemptCount).toBe(394);
     expect(report.verifiedDigestExemptionPendingCount).toBe(0);
-    expect(report.verifiedUndigestedActionableCount).toBe(398);
-    expect(report.hardFindings.some((finding) => finding.includes("one sample URL per sample"))).toBe(true);
+    expect(report.verifiedUndigestedActionableCount).toBe(4);
+    expect(report.hardFindings).toEqual([]);
   });
 
   it("passes only with approved fixture exemptions and the remaining four legacy digests outstanding", () => {

@@ -1,21 +1,22 @@
 # Citation decay #518 — local continuation and review handoff
 
-## Current disposition — 2026-12-15
+## Current disposition — 2026-12-17
 
 The register records three exemption approvals by Richard Parslow (Owner/Veteran)
 dated 2026-12-06. These are exemption decisions only, not citation verification,
 digest capture, publication, or a decision on the separate P0 policy worksheet.
-The [current disposition snapshot](citation-decay-518-dispositions-2026-12-15.json)
-binds the recorded entries and audit inputs; it is not an additional approval.
+The [current offline reconciliation snapshot](citation-decay-518-dispositions-2026-12-17.json)
+binds the existing register, archived transport evidence, SOP, and audit inputs;
+it records no additional approval.
 
-The validator rejects the PubMed entry because its six hashes are not associated
-with individual sample URLs. The entire register therefore fails closed: zero
-active exemptions, zero pending matches, and 398 actionable undigested uses,
-including the four Cornell uses; drift coverage remains 0%. The 394 potential
-pattern matches are not active exemptions. Supply independently supported
-per-sample URL associations or remeasure; do not infer them from array order.
-The policy and Cornell worksheets remain unsigned. No new source checks or
-digests were recorded in preparing the snapshot.
+The PubMed entry now carries the exact per-request URL, status, body length, and
+hash associations from the archived 2026-11-09 observations. No association was
+inferred from the former array order, and no new network request was performed.
+The offline audit passes with 394 uses covered by the already-recorded approvals
+and four actionable Cornell references at the existing limit of four. Drift
+coverage remains 0%; the four Cornell uses still need new verification-time
+digests or supported withdrawal. The 2026-12-15 snapshot below remains the
+historical record of the invalid register and its fail-closed result.
 
 ## Historical continuation — 2026-10-11
 
@@ -55,11 +56,12 @@ from the issue, which made its all-zero decay metrics misleading.
   preserving the probe's exit status. Fixture execution tests exercise both the
   summary and tracking-issue command without contacting/mutating GitHub.
 
-## Historical data posture — intentionally not green
+## Historical data posture at the 2026-12-15 snapshot — intentionally not green
 
 The three register entries carried from Cline remain
-`pending-qualified-human`; their measurements have **not** been independently
-re-collected in this continuation and are not treated as accepted policy.
+`pending-qualified-human` in the historical October packet. By the 2026-12-15
+snapshot, the register had recorded approvals, but the malformed PubMed evidence
+prevented every exemption from activating.
 
 | Population | References |
 | --- | ---: |
@@ -71,10 +73,12 @@ re-collected in this continuation and are not treated as accepted policy.
 | Total undigested actionable debt until approval | 398 |
 | Proposed actionable-debt ratchet | 4 |
 
-The proposed change from a 383 total-undigested pin to a 4 actionable-undigested
-pin is a **denominator/policy change**, not retirement of 394 digests or improved
-coverage. Both audits deliberately fail until that policy is approved; raising
-the old ceiling or silently applying pending exemptions would hide the problem.
+At that snapshot, the change from a 383 total-undigested pin to a 4
+actionable-undigested pin was a **denominator/policy change**, not retirement of
+394 digests or improved coverage. The offline audit failed because the register
+was structurally invalid and therefore granted no exemptions. The separate P0
+policy question remains outside this data reconciliation. This is the historical
+2026-12-15 state, not the current audit result.
 
 ## Historical qualified-human work list
 
@@ -107,7 +111,9 @@ separate ratchet-policy question. No approvals or new source checks are recorded
 
 The executable tests include temporary-corpus CLI runs proving that:
 
-- the actual pending register fails (exit 1, 398 debt / 394 pending);
+- the register recorded at the 2026-12-15 snapshot failed closed (398 debt);
+- the current register passes with the archived per-request URL/hash evidence
+  (394 existing approved exemptions and four actionable uses);
 - synthetic approved exemptions **only in a disposable test copy** reduce debt
   to four and pass the offline audit;
 - one added actionable verified source raises debt to five and fails;
@@ -116,15 +122,9 @@ The executable tests include temporary-corpus CLI runs proving that:
 - the workflow writes structural reasons on a probe failure under `bash -e` and
   produces the tracking issue body with a fake `gh`, never a real write.
 
-Checks on the final edited code: 124 focused citation/workflow tests, typecheck,
-touched-file ESLint, 153 documentation tests, KB validation, and PHI audit
-(254 files / zero violations) passed. The full suite returned exit 1:
-2,903 passed / 11 failed. Nine failures invoke the now-failing citation CLI and
-remain blocked by the explicit human approval gate; their assertions were not
-weakened. Two failures identified that adding the register changed the pending
-catalog-admission data fingerprint. The existing pending review was regenerated
-through `prepareAdmission`, retaining its unchanged proposal, pending outcome,
-and no candidate/publication/verification approval; its 12-test suite then passed.
+At the 2026-12-15 snapshot, nine test failures invoked the fail-closed citation
+CLI; the current reconciliation resolves those failures using archived
+per-request evidence rather than weakening the validator or test assertions.
 
 The full 1,487-URL `citations:decay` network scan was not run in this continuation;
 HTTP behavior was tested against a real loopback fixture server. No independent
@@ -155,5 +155,6 @@ register is measured over HTTPS, and a mixed-scheme regex must not extend that
 exemption to an unmeasured HTTP source. The review-input snapshot hash was
 refreshed for this matcher change; its worksheets remain unsigned.
 
-Qualified-human review remains mandatory; this integration is not approval and
-must not be used to bypass the failing citation audit.
+Qualified-human review remains mandatory for new or changed approval decisions.
+The 2026-12-17 reconciliation does not change the recorded decisions or bypass
+the four-use digest-debt ratchet.

@@ -12,7 +12,7 @@ import { resetKbGraphCache } from "@/lib/kb/graph";
 
 const ROOT = process.cwd();
 const PROPOSAL = "docs/catalog-admissions/chronic-pain-proposal-v1.json";
-const CURRENT_REVIEW = "docs/catalog-admissions/chronic-pain-review-2026-12-15";
+const CURRENT_REVIEW = "docs/catalog-admissions/chronic-pain-review-2026-12-17";
 const SCRIPT = path.join(ROOT, "scripts/catalog-identity-admission.ts");
 const temporary: string[] = [];
 let baseline: ReturnType<typeof inspectAdmission>;

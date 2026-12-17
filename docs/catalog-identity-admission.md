@@ -12,8 +12,9 @@ The six REL-01 archived files and their manifest hashes remain unchanged. The
 prior decision not to re-root to `unexplained-chronic-pain` remains in force.
 
 - [Pending proposal](catalog-admissions/chronic-pain-proposal-v1.json)
-- [Current pending decision](catalog-admissions/chronic-pain-review-2026-10-10/owner-decision.json)
-- [Current preflight record](catalog-admissions/chronic-pain-review-2026-10-10/admission-report.json)
+- [Current pending decision](catalog-admissions/chronic-pain-review-2026-12-17/owner-decision.json)
+- [Current preflight record](catalog-admissions/chronic-pain-review-2026-12-17/admission-report.json)
+- [Historical pending review](catalog-admissions/chronic-pain-review-2026-12-15/admission-report.json) (preserved; stale after the citation-evidence reconciliation)
 - [Historical pending review](catalog-admissions/chronic-pain-review-v2/admission-report.json) (preserved, not reusable against the current baseline)
 - [CLI and strict schemas](../scripts/catalog-identity-admission.ts)
 - [End-to-end regression tests](../tests/catalog-identity-admission.test.ts)
@@ -27,6 +28,16 @@ the live catalog remains 819, and no candidate `data/` directory was created.
 The historical v2 record is unchanged; its stale baseline binding is correctly
 refused. This refresh does not admit `chronic-pain`, restore an archive, publish
 a mapping or verify a citation.
+
+### Input refresh — 2026-12-17
+
+The citation-exemption register was reconciled with its existing per-request
+transport evidence, changing a hashed data input. The admission CLI generated a
+fresh pending review at
+`catalog-admissions/chronic-pain-review-2026-12-17/`; the prior 2026-12-15
+record remains historical. This refresh retains the same proposal and pending
+outcome, creates no candidate data, and grants no identity, restoration,
+publication, or citation-verification approval.
 
 ## 1. Propose a distinct identity
 

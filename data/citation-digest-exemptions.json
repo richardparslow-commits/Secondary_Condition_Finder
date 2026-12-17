@@ -39,10 +39,14 @@
       "summary": "PubMed record pages are served to automated clients as an HTTP 203 JavaScript challenge interstitial whose challengeId is regenerated per request, so the body is never byte-stable and carries no article content to hash.",
       "sopBasis": "docs/citation-verification-sop.md, 'Content digests and tiered staleness': dynamic pages whose body changes per fetch must not receive a digest; omit it rather than record a value that will false-positive.",
       "assessment": {
-        "assessedOn": "2026-10-10",
-        "method": "Three sequential GETs per sample URL, 2s apart, redirect-followed, response bodies hashed with SHA-256 and compared. Repeated under the audit probe User-Agent, a desktop browser User-Agent and no User-Agent header; all three client shapes received the identical 5590-byte 203 interstitial.",
+        "assessedOn": "2026-11-09",
+        "method": "Three sequential GETs per sample URL, 2s apart, redirect-followed, using the citation-decay-audit User-Agent. Each request URL, timestamp, status, body length, and SHA-256 is recorded in docs/citation-decay-518-evidence-2026-11-09.json.",
         "sampleUrls": [
           "https://pubmed.ncbi.nlm.nih.gov/30407234/",
+          "https://pubmed.ncbi.nlm.nih.gov/30407234/",
+          "https://pubmed.ncbi.nlm.nih.gov/30407234/",
+          "https://pubmed.ncbi.nlm.nih.gov/32552169/",
+          "https://pubmed.ncbi.nlm.nih.gov/32552169/",
           "https://pubmed.ncbi.nlm.nih.gov/32552169/"
         ],
         "sampleCount": 6,
@@ -65,16 +69,16 @@
           5590
         ],
         "bodySha256": [
-          "6643015dfdb1fe43ba6ae7418ef429e0ce6760d2633fa05e07b24bf54f49d93a",
-          "c8dcc4a03505713bb2491c1cba0a30f4464c5e223a2ee705eb36832aa4517d2e",
-          "9fa104e75db8d3858f1fb41b24e3916e8383c7cb3cdee8fa51716cc5bf0bb0cb",
-          "cbba69e94f945ec5b551a766ecb88384c01d0ca904a33e828ca8db5e891efba2",
-          "ffd73354af373aa1ac136d8c5ec0257ddf51249c5d94dff198cd11d0114cc61f",
-          "2e462827867abee45db37330bd4a201baab998e338e2a33a8b98f46c5206a734"
+          "d5935a136d7e62e8ac4d79d0d428ff9b52c674cb51dcd5a1dc5b54020ce11f3b",
+          "758b48643d61eec1cd0a687bab64c6ac930b3fd4c25642fd533eaabc2c5dccf1",
+          "aea7105286d8a414f59bf2fce341f865c79c041bfb7455b1850966fcbcb98398",
+          "135537afd449ec29d9807ab7a6be064e774bda636ef56521eaf51f9fc81fc1ff",
+          "7654ad87cbe192ed804c0a387f2e6f593cbf33f3032a2853972c3282ce143603",
+          "68f1a03a10092e0ec7e064c451d926cf9100cafb05a8309927f7a38d3ab6eb31"
         ],
         "observedVaryingToken": "const challengeId = \"<22-character per-request random>\";",
         "articleContentPresent": false,
-        "notes": "The interstitial's <title> is the bare hostname 'pubmed.ncbi.nlm.nih.gov', not the article title, and no abstract markup is present. HTTP 203 is by definition non-authoritative (RFC 9110: the payload was modified from the origin server's 200 response by a transforming proxy), so this body is not the source a verifier read. Corroborated independently by docs/liver-cancer-sarcopenia-citation-verification-2026-disposition.md, which records that PubMed HTML was bot-walled on 2026-10-03 and that metadata and abstracts were read through NCBI E-utilities instead."
+        "notes": "The archived 2026-11-09 observations bind three repeated requests to each exact URL and record a changing challengeId with HTTP 203 responses. This is transport evidence only; it is not evidence that the interstitial is article content or a citation verification."
       },
       "digestibleAlternative": {
         "urlTemplate": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={pmid}&retmode=xml",

@@ -152,25 +152,25 @@ describe("the committed register against the real corpus", () => {
   }));
   const result = buildReport(files, new Map(), "2026-12-06", loaded);
 
-  it("rejects the unassociated PubMed samples without waiving any debt", () => {
+  it("loads the PubMed exemption with its recorded per-request sample associations", () => {
     expect(loaded.present).toBe(true);
-    expect(loaded.problems.join("\n")).toMatch(/one sample URL per sample/);
-    expect(loaded.compiled).toEqual([]);
+    expect(loaded.problems).toEqual([]);
+    expect(loaded.compiled).toHaveLength(3);
     expect(loaded.entries).toHaveLength(3);
   });
 
-  it("keeps all 398 as debt while the register is invalid", () => {
+  it("splits 394 approved exemptions from the four actionable verified references", () => {
     expect(result.verifiedReferenceCount).toBe(398);
     expect(result.verifiedWithDigestCount).toBe(0);
-    expect(result.verifiedDigestExemptCount).toBe(0);
+    expect(result.verifiedDigestExemptCount).toBe(394);
     expect(result.verifiedDigestExemptionPendingCount).toBe(0);
-    expect(result.verifiedUndigestedActionableCount).toBe(398);
+    expect(result.verifiedUndigestedActionableCount).toBe(4);
   });
 
-  it("fails structurally when the register is invalid", () => {
+  it("passes structurally when the actionable debt is at the ratchet", () => {
     expect(MAX_UNDIGESTED_VERIFIED_REFS).toBe(4);
-    expect(result.status).toBe("FAIL");
-    expect(result.structuralFlags.some((f: { reason: string }) => f.reason.includes("one sample URL per sample"))).toBe(true);
+    expect(result.status).toBe("PASS");
+    expect(result.structuralFlags).toEqual([]);
   });
 
   it("retains the four Cornell CFR references in the worklist", () => {
@@ -188,8 +188,9 @@ describe("the committed register against the real corpus", () => {
     expect(result.contentDriftCount).toBe(0);
   });
 
-  it("keeps measured-volatile sources in the worklist despite approval", () => {
-    expect(result.actionableUndigested.some((r: { sourceUrl: string }) => r.sourceUrl.startsWith(VOLATILE_URL))).toBe(true);
+  it("excludes approved volatile sources from the actionable worklist", () => {
+    expect(result.actionableUndigested.some((r: { sourceUrl: string }) => r.sourceUrl.startsWith(VOLATILE_URL))).toBe(false);
+    expect(result.actionableUndigested).toHaveLength(4);
   });
 });
 

@@ -2,7 +2,7 @@
 
 **PREPARED — UNREVIEWED. No approvals or new source-verification decisions recorded.**
 
-**Historical snapshot:** The register subsequently recorded approvals on 2026-12-06. This packet and its snapshot predate those decisions and do not bind the current register or code; do not sign this stale packet. The [current disposition snapshot](citation-decay-518-dispositions-2026-12-15.json) binds the recorded decisions and current inputs without creating a new approval. The E1 hash list does not associate each sample with a URL, so the strengthened validator rejects E1 until that evidence is supplied. The invalid register grants no exemptions, including E2 and E3, and fails the audits. No approval or source-verification state is changed by this update.
+**Historical snapshot:** The register subsequently recorded approvals on 2026-12-06. This packet and its snapshot predate those decisions and do not bind the current register or code; do not sign this stale packet. The [2026-12-15 disposition snapshot](citation-decay-518-dispositions-2026-12-15.json) records the then-current invalid register and fail-closed audit result. The later [2026-12-17 offline reconciliation](citation-decay-518-dispositions-2026-12-17.json) binds the exact per-request URL/hash associations already captured in the archived 2026-11-09 evidence. No live reassessment, approval, or source-verification state was changed in that reconciliation.
 
 Prepared: **2026-11-08** · E2 corrected: **2026-11-09** · Packet ID: `citation-decay-518-review-2026-10-11`.
 Issue: [Citation decay detected — re-verification required #518](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/518).

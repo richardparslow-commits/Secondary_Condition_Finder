@@ -4,7 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import snapshot from "../docs/citation-decay-518-review-inputs.json";
-import currentSnapshot from "../docs/citation-decay-518-dispositions-2026-12-15.json";
+import recordedSnapshot from "../docs/citation-decay-518-dispositions-2026-12-15.json";
+import currentSnapshot from "../docs/citation-decay-518-dispositions-2026-12-17.json";
+import transportEvidence from "../docs/citation-decay-518-evidence-2026-11-09.json";
 import { buildReport } from "../scripts/audit-citation-decay";
 import { findDigestExemption, loadDigestExemptions } from "../scripts/lib/citation-digest-exemptions";
 
@@ -44,27 +46,27 @@ function matchInventory(id: string) {
 }
 
 describe("#518 historical packet and current dispositions", () => {
-  it("binds current audit/policy inputs and all top-level corpus bytes to the disposition snapshot", () => {
+  it("binds the current audit inputs and all top-level corpus bytes to the disposition snapshot", () => {
     for (const input of currentSnapshot.inputFiles) {
       expect(sha256(readFileSync(input.path)), `Review input changed: ${input.path}; regenerate the disposition snapshot`).toBe(input.sha256);
     }
     const corpusFiles = files.map(({ file }) => ({ path: `data/knowledge-base/${file}`, sha256: sha256(readFileSync(`data/knowledge-base/${file}`)) }));
-    expect(corpusFiles).toHaveLength(currentSnapshot.corpusBinding.fileCount);
-    expect(sha256(JSON.stringify(corpusFiles))).toBe(currentSnapshot.corpusBinding.sha256);
+    expect(corpusFiles).toHaveLength(recordedSnapshot.corpusBinding.fileCount);
+    expect(sha256(JSON.stringify(corpusFiles))).toBe(recordedSnapshot.corpusBinding.sha256);
   });
 
   it("preserves the unsigned historical proposals and binds recorded dispositions and potential uses separately", () => {
     expect(snapshot.exemptions).toHaveLength(3);
-    expect(currentSnapshot.exemptions).toEqual(loaded.entries);
-    expect(currentSnapshot.potentialReferenceUses).toEqual([392, 1, 1]);
+    expect(loaded.entries).toHaveLength(3);
+    expect(recordedSnapshot.potentialReferenceUses).toEqual([392, 1, 1]);
     for (const [index, entry] of snapshot.exemptions.entries()) {
       const inventory = matchInventory(entry.proposal.id);
-      expect(currentSnapshot.inventories[index].affectedReferences).toEqual(inventory);
-      expect(currentSnapshot.inventories[index].uniqueSourceUrls).toBe(new Set(inventory.map(row => row.sourceUrl)).size);
+      expect(recordedSnapshot.inventories[index].affectedReferences).toEqual(inventory);
+      expect(recordedSnapshot.inventories[index].uniqueSourceUrls).toBe(new Set(inventory.map(row => row.sourceUrl)).size);
       expect(entry.verifiedReferenceUses).toBe(entry.affectedReferences.length);
       expect(entry.proposal.review).toMatchObject({ status: "pending-qualified-human", reviewer: null, reviewedOn: null });
-      expect(currentSnapshot.potentialReferenceUses[index]).toBe(inventory.length);
-      expect(currentSnapshot.exemptions[index].review).toMatchObject({ status: "approved", reviewedOn: "2026-12-06" });
+      expect(recordedSnapshot.potentialReferenceUses[index]).toBe(inventory.length);
+      expect(loaded.entries[index].review).toMatchObject({ status: "approved", reviewedOn: "2026-12-06" });
       expect(packet).toContain(entry.proposal.id);
       expect(packet).toContain(entry.proposal.urlPattern);
       for (const url of entry.proposal.assessment.sampleUrls) expect(packet).toContain(url);
@@ -94,11 +96,9 @@ describe("#518 historical packet and current dispositions", () => {
     }
   });
 
-  it("reports the current fail-closed baseline without implying any network probe or new verification", () => {
+  it("reports the current audit baseline without implying any network probe or new verification", () => {
     const report = buildReport(files, new Map(), currentSnapshot.evaluatedOn, loaded);
     expect(currentSnapshot.registerProblems).toEqual(loaded.problems);
-    expect(loaded.problems.join("\n")).toContain("one sample URL per sample");
-    expect(loaded.compiled).toEqual([]);
     expect(currentSnapshot.baseline).toEqual({
       liveReferences: report.liveReferences, verifiedReferences: report.verifiedReferenceCount,
       verifiedWithDigest: report.verifiedWithDigestCount, approvedExemptReferences: report.verifiedDigestExemptCount,
@@ -109,10 +109,41 @@ describe("#518 historical packet and current dispositions", () => {
       offlineStructuralStatus: report.status, networkProbesPerformed: 0,
     });
     expect(currentSnapshot.liveNetworkReassessmentPerformed).toBe(false);
+    expect(recordedSnapshot.baseline).toMatchObject({
+      approvedExemptReferences: 0,
+      actionableUndigestedReferences: 398,
+      offlineStructuralStatus: "FAIL",
+      networkProbesPerformed: 0,
+    });
+    expect(recordedSnapshot.registerProblems.join("\n")).toContain("one sample URL per sample");
     expect(snapshot.status).toBe("PREPARED_UNREVIEWED");
     expect(snapshot.qualifiedHumanDecisionsRecorded).toBe(false);
-    expect(report.status).toBe("FAIL");
-    expect(report.verifiedDigestExemptCount).toBe(0);
+    expect(report.status).toBe("PASS");
+    expect(report.verifiedDigestExemptCount).toBe(394);
+    expect(report.verifiedUndigestedActionableCount).toBe(4);
+  });
+
+  it("preserves the exact per-request PubMed URLs, status, size, and hashes from archived evidence", () => {
+    const samples = transportEvidence.targets
+      .filter(target => target.exemptionId === "pubmed-article-html-bot-challenge")
+      .flatMap(target => target.samples.map(sample => ({
+        requestedUrl: sample.requestedUrl,
+        status: sample.status,
+        bodyBytes: sample.bodyBytes,
+        bodySha256: sample.bodySha256,
+      })));
+    const assessment = loaded.entries.find((entry: { id?: string }) => entry.id === "pubmed-article-html-bot-challenge")?.assessment as {
+      assessedOn: string;
+      sampleUrls: string[];
+      httpStatuses: number[];
+      bodyBytes: number[];
+      bodySha256: string[];
+    } | undefined;
+    expect(assessment?.assessedOn).toBe("2026-11-09");
+    expect(assessment?.sampleUrls).toEqual(samples.map(sample => sample.requestedUrl));
+    expect(assessment?.httpStatuses).toEqual(samples.map(sample => sample.status));
+    expect(assessment?.bodyBytes).toEqual(samples.map(sample => sample.bodyBytes));
+    expect(assessment?.bodySha256).toEqual(samples.map(sample => sample.bodySha256.replace(/^sha256-/, "")));
   });
 
   it("provides seven unsigned worksheets and the separate policy decision with evidence limits", () => {
@@ -140,5 +171,6 @@ describe("#518 historical packet and current dispositions", () => {
     const handoff = readFileSync("docs/citation-decay-518-handoff.md", "utf8");
     expect(handoff).toContain("citation-decay-518-review-packet.md");
     expect(handoff).toContain("citation-decay-518-review-inputs.json");
+    expect(handoff).toContain("citation-decay-518-dispositions-2026-12-17.json");
   });
 });
