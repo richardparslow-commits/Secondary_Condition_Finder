@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "20af615f7c52537d9f5413de70dffdb25474e9b35a9417c06ead35039e698cdd",
+    "baselineSha256": "7d27ffac58bdc084e7957f037ecb636f0156482aa854443069162671f57e4ce7",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3526,6 +3526,10 @@
     {
       "path": "data/regulatory/ecfr-part4-inventory/tiger-dev-inventory-pin.json",
       "sha256": "2ed56f5c542d0eaba9331b9008e5dbca75f0d3b0a9d777e682da49f347513750"
+    },
+    {
+      "path": "data/regulatory/reconciliation/step4b-review-preparation-v1.json",
+      "sha256": "8ffe2d31fc9aa014294eb0f18c20372aa722bc5bd9c3c439cc418f98dff81407"
     },
     {
       "path": "data/regulatory-actions/2900-AR32.json",
