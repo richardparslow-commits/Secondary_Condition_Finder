@@ -28,6 +28,20 @@ The historical v2 record is unchanged; its stale baseline binding is correctly
 refused. This refresh does not admit `chronic-pain`, restore an archive, publish
 a mapping or verify a citation.
 
+### Baseline refresh — 2026-12-17 (Step 4A regulatory inventory)
+
+The Phase 1 Step 4A regulatory asset inventory added the committed
+`data/regulatory/ecfr-part4-inventory/` artifacts (manifest, diagnostic-codes,
+section-and-rule-inventory, reconciliation-anomalies, source-provenance, and the
+pinned Part 4 compressed fixture). Because the admission baseline is the digest
+of the **entire `data/` tree**, the full-data hash changed. Following the
+2026-10-10 refresh precedent, the CLI regenerated a **new pending review** against
+the reconciled inputs — no approval file, no owner, outcome still `pending`.
+The proposal is byte-identical, the live catalog remains 819 identities and 819
+matching KB files, and no candidate `data/` directory was created. This refresh
+does not admit `chronic-pain`, restore an archive, publish a mapping or verify a
+citation; the pending decision still awaits the owner.
+
 ## 1. Propose a distinct identity
 
 Use a versioned JSON proposal under `docs/`. Format version 1 requires:

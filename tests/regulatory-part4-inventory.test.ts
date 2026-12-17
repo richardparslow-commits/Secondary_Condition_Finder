@@ -9,7 +9,6 @@ import { gzipSync } from "node:zlib";
 import {
   EFFECTIVE_DATE_VERIFICATION_STATUSES,
   EXCLUSION_CATEGORIES,
-  EXTRACTOR_VERSION,
   PINNED_EDITION_DATE,
   assembleArtifacts,
   buildPart4Inventory,
@@ -40,7 +39,16 @@ const provenance = JSON.parse(readFileSync(PROV_PATH, "utf8"));
 const loaded = loadPinnedPart4Xml({ repoRoot: ROOT, provenance });
 const source = sourceManifestBlock(loaded, provenance);
 
-const build = () => buildPart4Inventory({ xml: loaded.xml, tigerPin, provenance, source } as any);
+/**
+ * `build-part4-inventory.mjs` is plain JS with no type declarations, so TypeScript
+ * infers its optional `source` key as `null | undefined` from the JS default
+ * parameter. Every call in this suite supplies the manifest block that
+ * `sourceManifestBlock()` returns, so the input is widened once here — never with
+ * an `any`, and never by weakening the builder.
+ */
+type BuilderInput = Parameters<typeof buildPart4Inventory>[0];
+
+const build = () => buildPart4Inventory({ xml: loaded.xml, tigerPin, provenance, source } as unknown as BuilderInput);
 const result = build();
 const summary = summarize(result);
 const anomalies = buildReconciliation(result, summary);
@@ -62,7 +70,7 @@ test("the pinned edition is provisioned offline: a build never reaches the netwo
       tigerPin,
       provenance,
       source: sourceManifestBlock(offline, provenance),
-    } as any);
+    } as unknown as BuilderInput);
     assert.equal(offlineResult.codes.length, 760);
   } finally {
     globalThis.fetch = originalFetch;

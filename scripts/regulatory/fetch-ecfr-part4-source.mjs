@@ -42,7 +42,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import {
-  INVENTORY_DIR,
   SOURCE_DIR,
   SOURCE_PROVENANCE_PATH,
   fixturePathForEdition,

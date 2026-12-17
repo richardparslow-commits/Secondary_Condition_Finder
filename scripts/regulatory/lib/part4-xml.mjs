@@ -25,7 +25,6 @@ const BLOCK_TEXT = /<(FP-2|P|HEAD4|SUBJECTA|SUBJECT)\b[^>]*>([\s\S]*?)<\/\1>/gi;
 const CODE_TOKEN = /(?<![\d-])([5-9]\d{3})(?![\d-])/g;
 const LEADING_CODE = /^([5-9]\d{3})[):.\s]+([\s\S]*)$/;
 const RANGE_EXPRESSION = /([5-9]\d{3})\s*(?:-|–|through|to)\s*([5-9]\d{3})/g;
-const HYPHENATED_COMPOSITE = /([5-9]\d{3})-([5-9]\d{3})(?![\d-])/g;
 const REMOVED_MARKER = /\[\s*Removed\s*\]/i;
 const NOTE_MARKER = /^Note(\s*\(\d+\)|\s*\d+)?:/i;
 const AMENDMENT_DATE = /([A-Z][a-z]+\.? \d{1,2}, \d{4})/g;
