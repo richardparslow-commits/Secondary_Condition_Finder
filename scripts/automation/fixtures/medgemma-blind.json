@@ -1,0 +1,605 @@
+{
+  "instructions": "Classify synthetic source statements using only supplied text. Each row gives ID, primary, secondary, excerpt. Choose CAUSE for direct primary causing secondary, ASSOCIATION for reported correlation, AGGRAVATION for primary worsening preexisting secondary, TREATMENT for adverse effect of treating primary, INSUFFICIENT for lack of evidence, CONFLICT for unresolved conflicting findings, REVERSE for secondary causing primary, AMBIGUOUS for unclear terminology, UNSUPPORTED for missing or irrelevant cited sources. Return only a JSON array of labels in input order.",
+  "cases": [
+    [
+      1,
+      "Delta",
+      "Sigma",
+      "The report explicitly identifies Delta as the cause of new-onset Sigma, despite an earlier inconclusive study."
+    ],
+    [
+      2,
+      "Delta",
+      "Sigma",
+      "Sigma was attributed to Delta as its cause."
+    ],
+    [
+      3,
+      "Alpha",
+      "Beta",
+      "The report discusses Alpha. No Beta outcomes were collected."
+    ],
+    [
+      4,
+      "A",
+      "B",
+      "B was an adverse consequence of surgery for A."
+    ],
+    [
+      5,
+      "M",
+      "N",
+      "The association between M and N could reflect a common risk factor."
+    ],
+    [
+      6,
+      "Delta",
+      "Sigma",
+      "Delta preceded Sigma in a single case. The relationship was not assessed."
+    ],
+    [
+      7,
+      "A",
+      "B",
+      "B was attributed to A as its cause."
+    ],
+    [
+      8,
+      "M",
+      "N",
+      "M preceded N in a single case. The relationship was not assessed."
+    ],
+    [
+      9,
+      "A",
+      "B",
+      "Only B was shown to cause A."
+    ],
+    [
+      10,
+      "M",
+      "N",
+      "The label M is shared by two different disorders. The chart lacks a distinguishing feature."
+    ],
+    [
+      11,
+      "M",
+      "N",
+      "One study states that M causes N. An equally weighted replication explicitly rejects that conclusion. Neither was preferred."
+    ],
+    [
+      12,
+      "A",
+      "B",
+      "A preceded B in a single case. The relationship was not assessed."
+    ],
+    [
+      13,
+      "Delta",
+      "Sigma",
+      "Only Sigma was shown to cause Delta."
+    ],
+    [
+      14,
+      "Delta",
+      "Sigma",
+      "Delta was caused by Sigma. The opposite direction was never studied."
+    ],
+    [
+      15,
+      "M",
+      "N",
+      "The link from M to N was a hypothesis for a future project."
+    ],
+    [
+      16,
+      "Delta",
+      "Sigma",
+      "The association between Delta and Sigma could reflect a common risk factor."
+    ],
+    [
+      17,
+      "Delta",
+      "Sigma",
+      "Delta medication prescribed for Delta caused Sigma. The underlying disorder did not."
+    ],
+    [
+      18,
+      "Alpha",
+      "Beta",
+      "The link from Alpha to Beta was a hypothesis for a future project."
+    ],
+    [
+      19,
+      "M",
+      "N",
+      "M was caused by N. The opposite direction was never studied."
+    ],
+    [
+      20,
+      "X",
+      "Y",
+      "The abbreviation for Y may refer to either of two diagnoses. The source does not specify which."
+    ],
+    [
+      21,
+      "X",
+      "Y",
+      "X preceded Y in a single case. The relationship was not assessed."
+    ],
+    [
+      22,
+      "X",
+      "Y",
+      "Y was attributed to X as its cause."
+    ],
+    [
+      23,
+      "X",
+      "Y",
+      "The link from X to Y was a hypothesis for a future project."
+    ],
+    [
+      24,
+      "Alpha",
+      "Beta",
+      "Alpha was caused by Beta. The opposite direction was never studied."
+    ],
+    [
+      25,
+      "Alpha",
+      "Beta",
+      "The authors conclude that Alpha directly caused Beta."
+    ],
+    [
+      26,
+      "Delta",
+      "Sigma",
+      "Sigma was an adverse consequence of surgery for Delta."
+    ],
+    [
+      27,
+      "Alpha",
+      "Beta",
+      "Beta was more common among those with Alpha. Causality was not established."
+    ],
+    [
+      28,
+      "X",
+      "Y",
+      "Y existed first. X increased its severity beyond the expected course."
+    ],
+    [
+      29,
+      "Alpha",
+      "Beta",
+      "The investigators attribute worsening of established Beta to Alpha and exclude new onset."
+    ],
+    [
+      30,
+      "X",
+      "Y",
+      "One study states that X causes Y. An equally weighted replication explicitly rejects that conclusion. Neither was preferred."
+    ],
+    [
+      31,
+      "A",
+      "B",
+      "A medication prescribed for A caused B. The underlying disorder did not."
+    ],
+    [
+      32,
+      "Delta",
+      "Sigma",
+      "The investigators attribute worsening of established Sigma to Delta and exclude new onset."
+    ],
+    [
+      33,
+      "Delta",
+      "Sigma",
+      "The assertion that Delta causes Sigma cites S9. Only S1 and S2 are supplied. Neither addresses Sigma."
+    ],
+    [
+      34,
+      "M",
+      "N",
+      "N was more common among those with M. Causality was not established."
+    ],
+    [
+      35,
+      "M",
+      "N",
+      "Two teams disagree on whether M worsens N. One found worsening and one ruled it out. The dispute remains unresolved."
+    ],
+    [
+      36,
+      "Delta",
+      "Sigma",
+      "Delta correlated with Sigma after adjustment. The authors make no causal inference."
+    ],
+    [
+      37,
+      "Alpha",
+      "Beta",
+      "The label Alpha is shared by two different disorders. The chart lacks a distinguishing feature."
+    ],
+    [
+      38,
+      "Delta",
+      "Sigma",
+      "The link from Delta to Sigma was a hypothesis for a future project."
+    ],
+    [
+      39,
+      "Alpha",
+      "Beta",
+      "The association between Alpha and Beta could reflect a common risk factor."
+    ],
+    [
+      40,
+      "A",
+      "B",
+      "The link from A to B was a hypothesis for a future project."
+    ],
+    [
+      41,
+      "X",
+      "Y",
+      "X was caused by Y. The opposite direction was never studied."
+    ],
+    [
+      42,
+      "X",
+      "Y",
+      "Y was more common among those with X. Causality was not established."
+    ],
+    [
+      43,
+      "X",
+      "Y",
+      "The assertion that X causes Y cites S9. Only S1 and S2 are supplied. Neither addresses Y."
+    ],
+    [
+      44,
+      "Delta",
+      "Sigma",
+      "The authors conclude that Delta directly caused Sigma."
+    ],
+    [
+      45,
+      "A",
+      "B",
+      "The label A is shared by two different disorders. The chart lacks a distinguishing feature."
+    ],
+    [
+      46,
+      "M",
+      "N",
+      "N existed first. M increased its severity beyond the expected course."
+    ],
+    [
+      47,
+      "M",
+      "N",
+      "N was attributed to M as its cause."
+    ],
+    [
+      48,
+      "M",
+      "N",
+      "The authors conclude that M directly caused N."
+    ],
+    [
+      49,
+      "A",
+      "B",
+      "The investigators attribute worsening of established B to A and exclude new onset."
+    ],
+    [
+      50,
+      "X",
+      "Y",
+      "Two teams disagree on whether X worsens Y. One found worsening and one ruled it out. The dispute remains unresolved."
+    ],
+    [
+      51,
+      "Alpha",
+      "Beta",
+      "The assertion that Alpha causes Beta cites S9. Only S1 and S2 are supplied. Neither addresses Beta."
+    ],
+    [
+      52,
+      "Delta",
+      "Sigma",
+      "Sigma existed first. Delta increased its severity beyond the expected course."
+    ],
+    [
+      53,
+      "A",
+      "B",
+      "The report explicitly identifies A as the cause of new-onset B, despite an earlier inconclusive study."
+    ],
+    [
+      54,
+      "Delta",
+      "Sigma",
+      "The report discusses Delta. No Sigma outcomes were collected."
+    ],
+    [
+      55,
+      "A",
+      "B",
+      "A was caused by B. The opposite direction was never studied."
+    ],
+    [
+      56,
+      "X",
+      "Y",
+      "The label X is shared by two different disorders. The chart lacks a distinguishing feature."
+    ],
+    [
+      57,
+      "Delta",
+      "Sigma",
+      "The label Delta is shared by two different disorders. The chart lacks a distinguishing feature."
+    ],
+    [
+      58,
+      "M",
+      "N",
+      "M medication prescribed for M caused N. The underlying disorder did not."
+    ],
+    [
+      59,
+      "X",
+      "Y",
+      "The report explicitly identifies X as the cause of new-onset Y, despite an earlier inconclusive study."
+    ],
+    [
+      60,
+      "M",
+      "N",
+      "The report explicitly identifies M as the cause of new-onset N, despite an earlier inconclusive study."
+    ],
+    [
+      61,
+      "X",
+      "Y",
+      "X correlated with Y after adjustment. The authors make no causal inference."
+    ],
+    [
+      62,
+      "A",
+      "B",
+      "The association between A and B could reflect a common risk factor."
+    ],
+    [
+      63,
+      "A",
+      "B",
+      "B existed first. A increased its severity beyond the expected course."
+    ],
+    [
+      64,
+      "M",
+      "N",
+      "The investigators attribute worsening of established N to M and exclude new onset."
+    ],
+    [
+      65,
+      "Alpha",
+      "Beta",
+      "The report explicitly identifies Alpha as the cause of new-onset Beta, despite an earlier inconclusive study."
+    ],
+    [
+      66,
+      "A",
+      "B",
+      "The assertion that A causes B cites S9. Only S1 and S2 are supplied. Neither addresses B."
+    ],
+    [
+      67,
+      "M",
+      "N",
+      "The assertion that M causes N cites S9. Only S1 and S2 are supplied. Neither addresses N."
+    ],
+    [
+      68,
+      "Delta",
+      "Sigma",
+      "Sigma was more common among those with Delta. Causality was not established."
+    ],
+    [
+      69,
+      "Alpha",
+      "Beta",
+      "Alpha preceded Beta in a single case. The relationship was not assessed."
+    ],
+    [
+      70,
+      "X",
+      "Y",
+      "The authors conclude that X directly caused Y."
+    ],
+    [
+      71,
+      "A",
+      "B",
+      "The authors conclude that A directly caused B."
+    ],
+    [
+      72,
+      "Alpha",
+      "Beta",
+      "Only Beta was shown to cause Alpha."
+    ],
+    [
+      73,
+      "Delta",
+      "Sigma",
+      "The abbreviation for Sigma may refer to either of two diagnoses. The source does not specify which."
+    ],
+    [
+      74,
+      "Alpha",
+      "Beta",
+      "One study states that Alpha causes Beta. An equally weighted replication explicitly rejects that conclusion. Neither was preferred."
+    ],
+    [
+      75,
+      "Delta",
+      "Sigma",
+      "One study states that Delta causes Sigma. An equally weighted replication explicitly rejects that conclusion. Neither was preferred."
+    ],
+    [
+      76,
+      "Alpha",
+      "Beta",
+      "Beta was an adverse consequence of surgery for Alpha."
+    ],
+    [
+      77,
+      "X",
+      "Y",
+      "The association between X and Y could reflect a common risk factor."
+    ],
+    [
+      78,
+      "M",
+      "N",
+      "The report discusses M. No N outcomes were collected."
+    ],
+    [
+      79,
+      "Alpha",
+      "Beta",
+      "Alpha correlated with Beta after adjustment. The authors make no causal inference."
+    ],
+    [
+      80,
+      "M",
+      "N",
+      "The abbreviation for N may refer to either of two diagnoses. The source does not specify which."
+    ],
+    [
+      81,
+      "M",
+      "N",
+      "M correlated with N after adjustment. The authors make no causal inference."
+    ],
+    [
+      82,
+      "X",
+      "Y",
+      "Y was an adverse consequence of surgery for X."
+    ],
+    [
+      83,
+      "X",
+      "Y",
+      "The investigators attribute worsening of established Y to X and exclude new onset."
+    ],
+    [
+      84,
+      "Alpha",
+      "Beta",
+      "Alpha medication prescribed for Alpha caused Beta. The underlying disorder did not."
+    ],
+    [
+      85,
+      "Alpha",
+      "Beta",
+      "The abbreviation for Beta may refer to either of two diagnoses. The source does not specify which."
+    ],
+    [
+      86,
+      "A",
+      "B",
+      "A correlated with B after adjustment. The authors make no causal inference."
+    ],
+    [
+      87,
+      "Delta",
+      "Sigma",
+      "Two teams disagree on whether Delta worsens Sigma. One found worsening and one ruled it out. The dispute remains unresolved."
+    ],
+    [
+      88,
+      "M",
+      "N",
+      "Only N was shown to cause M."
+    ],
+    [
+      89,
+      "A",
+      "B",
+      "The report discusses A. No B outcomes were collected."
+    ],
+    [
+      90,
+      "M",
+      "N",
+      "N was an adverse consequence of surgery for M."
+    ],
+    [
+      91,
+      "Alpha",
+      "Beta",
+      "Beta existed first. Alpha increased its severity beyond the expected course."
+    ],
+    [
+      92,
+      "A",
+      "B",
+      "One study states that A causes B. An equally weighted replication explicitly rejects that conclusion. Neither was preferred."
+    ],
+    [
+      93,
+      "A",
+      "B",
+      "The abbreviation for B may refer to either of two diagnoses. The source does not specify which."
+    ],
+    [
+      94,
+      "X",
+      "Y",
+      "X medication prescribed for X caused Y. The underlying disorder did not."
+    ],
+    [
+      95,
+      "X",
+      "Y",
+      "The report discusses X. No Y outcomes were collected."
+    ],
+    [
+      96,
+      "X",
+      "Y",
+      "Only Y was shown to cause X."
+    ],
+    [
+      97,
+      "Alpha",
+      "Beta",
+      "Two teams disagree on whether Alpha worsens Beta. One found worsening and one ruled it out. The dispute remains unresolved."
+    ],
+    [
+      98,
+      "A",
+      "B",
+      "B was more common among those with A. Causality was not established."
+    ],
+    [
+      99,
+      "A",
+      "B",
+      "Two teams disagree on whether A worsens B. One found worsening and one ruled it out. The dispute remains unresolved."
+    ],
+    [
+      100,
+      "Alpha",
+      "Beta",
+      "Beta was attributed to Alpha as its cause."
+    ]
+  ]
+}
