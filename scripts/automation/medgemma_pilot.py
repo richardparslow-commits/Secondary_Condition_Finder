@@ -92,7 +92,11 @@ def select(args):
         meta = {"syntheticCase": args.case}
     else:
         ledger = json.loads(packets.BASE.read_text())
-        records = packets.prepare(ledger, *packets.source())
+        try:
+            source = packets.source()
+        except RuntimeError as exc:
+            raise ValueError("Repository identity preflight failed") from exc
+        records = packets.prepare(ledger, *source)
         matches = [p for p in records if [p["sourceId"], p["targetId"]] == args.pathway]
         if len(matches) != 1:
             raise ValueError("Expected one directed pathway")

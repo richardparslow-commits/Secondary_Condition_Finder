@@ -120,6 +120,28 @@ class PilotTest(unittest.TestCase):
             self.assertEqual(self.run_cli("--pathway", "a", "b", "--run-local")[0], 0)
             classify.assert_called_once_with(ITEM)
 
+    def test_pathway_preflight_runtime_error_holds(self):
+        for message in ("Duplicate condition identity: private-detail",
+                        "Duplicate KB identity",
+                        "Condition/KB identity drift: fail closed"):
+            for flags in ((), ("--run-local",)):
+                with self.subTest(message=message, flags=flags), \
+                        patch.object(Path, "read_text", return_value='{"runId":"test"}'), \
+                        patch.object(pilot.packets, "source", side_effect=RuntimeError(message)) as source, \
+                        patch.object(pilot.packets, "prepare") as prepare, \
+                        patch.object(pilot, "local_api") as api, \
+                        contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    code, result = self.run_cli("--pathway", "a", "b", *flags)
+                    self.assertEqual(code, 1)
+                    self.assertEqual(result["status"], "HOLD_MANUAL_REVIEW")
+                    self.assertNotIn(message, json.dumps(result))
+                    self.assertNotIn("candidateLabel", result)
+                    self.assertNotIn("verbatimQuote", result)
+                    self.assertEqual(stderr.getvalue(), "")
+                    source.assert_called_once_with()
+                    prepare.assert_not_called()
+                    api.assert_not_called()
+
     def test_oversize(self):
         with patch.object(pilot, "local_api") as api, self.assertRaises(ValueError):
             pilot.classify(dict(ITEM, excerpt="a" * 2001))
