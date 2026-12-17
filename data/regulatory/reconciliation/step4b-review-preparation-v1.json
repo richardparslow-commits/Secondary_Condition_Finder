@@ -12,8 +12,8 @@
   "sourceXmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
   "historicalScfBaselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
   "inputs": {
-    "data/regulatory/ecfr-part4-inventory/diagnostic-codes.json": "6c9b584132e6e7c7aff962190726be265c1fdaad4a93d49bcd2d95fa5514051e",
-    "data/regulatory/ecfr-part4-inventory/reconciliation-anomalies.json": "7b3fbe48a6eaa5e85c76a0555d80d2954e46b7320887d20aad66da881ba75303",
+    "data/regulatory/ecfr-part4-inventory/diagnostic-codes.json": "1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0",
+    "data/regulatory/ecfr-part4-inventory/reconciliation-anomalies.json": "7b22332ef3549891f41d724118e216a4121a2ef3a959f115a514e2a0d68bbc8c",
     "data/regulatory/ecfr-part4-inventory/source-provenance.json": "3419d19599b54ef25e694e4958252684dfc30c78ab5c90998e02a38b961b3a76",
     "docs/master-condition-queue.json": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
     "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz": "1277ea454130149969d577a1ae5f60d0788a9068dc3bfa47b6af5a24363d428e",

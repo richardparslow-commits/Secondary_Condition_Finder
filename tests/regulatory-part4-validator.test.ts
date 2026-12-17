@@ -72,6 +72,15 @@ describe("Step 4A regulatory artifacts", () => {
     expect(validatePart4ArtifactSet(bad).ok).toBe(false);
   });
 
+  it("rejects an Appendix A event date mislabeled as a publication date", () => {
+    const code = diagnosticCodes.codes.find((entry) => entry.code === "5018");
+    expect(code).toBeDefined();
+    expect(code?.effectiveEndDate).toBe("2021-02-07");
+    expect(diagnosticCodeRecordSchema.safeParse({ ...code, amendmentPublicationDate: "2021-02-07" }).success).toBe(false);
+    const good = diagnosticCodeRecordSchema.safeParse(code);
+    expect(good.success).toBe(true);
+  });
+
   it("keeps historical reference metrics independent of approval", () => {
     const metrics = computeFiveMetrics("3.310", join(ROOT, "data", "knowledge-base"));
     expect(metrics.rawOccurrences.authoritativeCount).toBe(HISTORICAL_TIGER_DEV_KB_REFERENCE_COUNT);

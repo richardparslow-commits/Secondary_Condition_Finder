@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "7d27ffac58bdc084e7957f037ecb636f0156482aa854443069162671f57e4ce7",
+    "baselineSha256": "cc1dcee4c093d54b31a76a1fcc4e1ac8d88380db4e05ac3084a469f97e25c499",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3501,19 +3501,19 @@
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/diagnostic-codes.json",
-      "sha256": "6c9b584132e6e7c7aff962190726be265c1fdaad4a93d49bcd2d95fa5514051e"
+      "sha256": "1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0"
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/manifest.json",
-      "sha256": "8829365b99173e857f4085138feb1c721e7e87cb92d1e6d6e6581ade67b0b11f"
+      "sha256": "ec60962c9f79337ec48177d2edc2f2c2056a7ebe8ad743466a1b6ef00e1a0063"
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/reconciliation-anomalies.json",
-      "sha256": "7b3fbe48a6eaa5e85c76a0555d80d2954e46b7320887d20aad66da881ba75303"
+      "sha256": "7b22332ef3549891f41d724118e216a4121a2ef3a959f115a514e2a0d68bbc8c"
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/section-and-rule-inventory.json",
-      "sha256": "105f2d5f5ea2e6da74aeebd2fdf441677829b85c0fdbc117e0950b4e64385245"
+      "sha256": "e82fa6d0fe2a31915ca3a6d88616bb2115f8a0ea0a419d63adbf6d6d025e4928"
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz",
@@ -3529,7 +3529,7 @@
     },
     {
       "path": "data/regulatory/reconciliation/step4b-review-preparation-v1.json",
-      "sha256": "8ffe2d31fc9aa014294eb0f18c20372aa722bc5bd9c3c439cc418f98dff81407"
+      "sha256": "c742e445d62ae3dd86a938c56be639287214bfbb4785a73ac8b7ca130c3d16e0"
     },
     {
       "path": "data/regulatory-actions/2900-AR32.json",

@@ -138,7 +138,8 @@ export const amendmentDateEvidenceSchema = z
 export const effectiveDateRecordSchema = z
   .object({
     sourceEditionDate: isoDate,
-    amendmentPublicationDate: isoDate.nullable(),
+    // Step 4A contains no independently verified Federal Register publication evidence.
+    amendmentPublicationDate: z.literal(null),
     effectiveStartDate: isoDate.nullable(),
     effectiveEndDate: isoDate.nullable(),
     applicabilityDate: isoDate.nullable(),
@@ -211,7 +212,8 @@ export const diagnosticCodeRecordSchema = z
     appendixANotes: z.array(text),
     appendixARemovedNotes: z.array(text),
     sourceEditionDate: isoDate,
-    amendmentPublicationDate: isoDate.nullable(),
+    // Step 4A contains no independently verified Federal Register publication evidence.
+    amendmentPublicationDate: z.literal(null),
     effectiveStartDate: isoDate.nullable(),
     effectiveEndDate: isoDate.nullable(),
     applicabilityDate: z.literal(null),

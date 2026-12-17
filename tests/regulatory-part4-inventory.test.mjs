@@ -202,6 +202,7 @@ test("REG-003: effective-date model - no invented dates, all fields present", ()
     }
     assert.equal(entry.sourceEditionDate, "2026-12-11");
     assert.equal(entry.applicabilityDate, null);
+    assert.equal(entry.amendmentPublicationDate, null, "Appendix A event dates are not publication dates");
   }
   // Conflicting codes have no effective dates
   for (const entry of codes.filter((c) => c.status === "conflicting")) {
