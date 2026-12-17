@@ -3,7 +3,7 @@
   "artifact": "ecfr-part4-section-and-rule-inventory",
   "editionDate": "2026-12-11",
   "sourceXmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
-  "extractorVersion": "2.0.0",
+  "extractorVersion": "2.0.1",
   "counts": {
     "sections": 99,
     "subpartA": 27,

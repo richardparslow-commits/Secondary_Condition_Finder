@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "artifact": "ecfr-part4-reconciliation-anomalies",
   "editionDate": "2026-12-11",
-  "extractorVersion": "2.0.0",
+  "extractorVersion": "2.0.1",
   "identityAccounting": {
     "canonicalIdentityTotal": 761,
     "diagnosticCodeIdentities": 760,
@@ -9945,7 +9945,7 @@
   "unresolvedIdentities": [],
   "summary": {
     "editionDate": "2026-12-11",
-    "extractorVersion": "2.0.0",
+    "extractorVersion": "2.0.1",
     "identities": {
       "universe": 761,
       "diagnosticCodes": 760,

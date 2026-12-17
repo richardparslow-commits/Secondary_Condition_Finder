@@ -65,7 +65,7 @@ import {
   tablesIn,
 } from "./lib/part4-xml.mjs";
 
-export const EXTRACTOR_VERSION = "2.0.0";
+export const EXTRACTOR_VERSION = "2.0.1";
 export const PINNED_EDITION_DATE = "2026-12-11";
 export const PART = 4;
 
@@ -524,7 +524,10 @@ export function buildPart4Inventory({ xml, tigerPin, provenance, source = null }
     const amendmentDateEvidence = [...codeAmendmentEvents, ...sectionAmendmentEvidence]
       .sort((a, b) => a.date.localeCompare(b.date) || a.scope.localeCompare(b.scope) || a.label.localeCompare(b.label));
 
-    const amendmentPublicationDate = codeAmendmentEvents.length ? codeAmendmentEvents.at(-1).date : null;
+    // Appendix A records dated amendment/effective events, not the date a
+    // Federal Register document was published. Preserve those events below.
+    // Step 4A has no code-specific Federal Register publication-date authority.
+    const amendmentPublicationDate = null;
     let effectiveStartDate = null;
     let effectiveEndDate = null;
     if (status !== "conflicting" && codeAmendmentEvents.length) {
@@ -1190,7 +1193,7 @@ export function assembleArtifacts(result, tigerPin, provenance, summary, anomali
         section: SECTION_AMENDMENT_AUTHORITY,
       },
       counts: summary.effectiveDates,
-      applicabilityDatePolicy: "applicabilityDate is always null in Step 4A: which criterion applies to which claim period is a reviewer decision, and Step 4A records none. A null with an unresolved verification status is the honest state, not a gap to fill.",
+      applicabilityDatePolicy: "applicabilityDate is always null in Step 4A: which criterion applies to which claim period is a reviewer decision, and Step 4A records none. amendmentPublicationDate also stays null: Appendix A events and section amendment dates are not Federal Register publication dates.",
       note: "Every date is nullable and carries the authority it came from. The removed `effectiveDate` field was `amendmentDates.at(-1) ?? PINNED_EDITION_DATE`, which presented a section-scoped amendment date or the edition date as a code's legally effective date.",
     },
     counts: {
