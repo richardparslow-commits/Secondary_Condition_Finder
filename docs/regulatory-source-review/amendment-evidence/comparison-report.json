@@ -1,0 +1,54 @@
+{
+  "sectionCount": 101,
+  "changedSections": [
+    "4.10"
+  ],
+  "graphicSectionMatches": [
+    {
+      "section": "4.71",
+      "serializedElementSha256": "efbcd30a98f232b1cdc41ebbb07c8a8300f8602e9159bac364b79817e0f32b67",
+      "graphicReferences": [
+        "/graphics/ec04no91.001.gif",
+        "/graphics/ec04no91.002.gif"
+      ]
+    },
+    {
+      "section": "4.71a",
+      "serializedElementSha256": "7ef731bf360d77981908516347c3e4a95f9040e794b4634003d90cba3b00f3b9",
+      "graphicReferences": [
+        "/graphics/ec04no91.004.gif",
+        "/graphics/ec04no91.003.gif",
+        "/graphics/er27au03.003.gif"
+      ]
+    },
+    {
+      "section": "4.76a",
+      "serializedElementSha256": "7c2265918271ba39a15d15616a9380c7b472b7fecc155a92ab3d043f24afc758",
+      "graphicReferences": [
+        "/graphics/ec04no91.005.gif"
+      ]
+    },
+    {
+      "section": "4.77",
+      "serializedElementSha256": "6c6860bf985b93ccd0ddd3d79c71ba4f2275c7530a91ab807663db299f6f3e7a",
+      "graphicReferences": [
+        "/graphics/ec04no91.006.gif"
+      ]
+    },
+    {
+      "section": "4.85",
+      "serializedElementSha256": "eb9fae57980c69b4bad174780a45ec60f6d2ebd7edda71181df23fd6a84cb19e",
+      "graphicReferences": [
+        "/graphics/er11my99.005.gif",
+        "/graphics/er11my99.006.gif"
+      ]
+    }
+  ],
+  "historicalGraphicMatches": 9,
+  "indexedPart4VersionEvents": 2,
+  "indexedGraphicSectionCorrectionsInWindow": 0,
+  "indexedFederalRegisterDocuments": 5,
+  "exactPinnedEditionGraphicBytesVerified": 0,
+  "qualifiedApprovals": 0,
+  "coverageGate": "BLOCKED"
+}

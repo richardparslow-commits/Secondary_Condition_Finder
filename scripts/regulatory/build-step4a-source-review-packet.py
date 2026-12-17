@@ -131,7 +131,19 @@ def build(root):
     ]
     for row in historical["graphics"]:
         lines.append(f"| `{row['graphicReference']}` | {row['printedPage']} | {row['visualLabel']}: {row['reviewImpact']} |")
+    amendment = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-amendment-evidence.py"))["verify"](root)
     lines += [
+        "",
+        "### Intervening amendment reconciliation (engineering evidence)",
+        "",
+        "[Source manifest](regulatory-source-review/amendment-evidence/source-manifest.json) and [comparison report](regulatory-source-review/amendment-evidence/comparison-report.json) pin the July 1, 2025 eCFR Part 4 XML, version and correction indexes, Federal Register search response and all five linked GovInfo documents. The December 11, 2026 XML is the existing pinned source.",
+        "",
+        f"- All {amendment['sectionCount']} XML section/range identifiers match between editions. The only changed serialized section element is § 4.10, whose operative text matches after the February 27, 2026 rescission (91 FR 9712); its source citation changed.",
+        "- All five graphic-bearing sections have identical serialized XML elements and the same nine graphic references. The Part 4 version index lists only the two § 4.10 events in the interval; the correction index lists no intervening corrections to the five sections.",
+        "- The Federal Register Part 4 query returned five records across one page: three proposals (§§ 4.118, 4.116, 4.104) and two rules (§ 4.10 interim rule and rescission). GovInfo amendatory text was checked for each. Proposals are not treated as enacted amendments.",
+        "- These mutually supporting sources are strong edition-equivalence evidence for the regulatory text and graphic reference identifiers. Indexed results are not proof against every possible unindexed action; unchanged references do not establish byte identity or exclude image replacement. Exact GIF verification remains zero, and qualified regulatory review is pending. Do not promote DC 6100 or close the gate solely from this engineering comparison.",
+        "",
+        "Reproduce with `python3 scripts/regulatory/verify-step4a-amendment-evidence.py --check`.",
         "",
         "Reproduce offline byte and scope verification with `python3 scripts/regulatory/verify-step4a-graphic-evidence.py`. With the recorded pypdf version and Pillow installed, add `--extract` to reproduce decoded pixel hashes and footer locators.",
         "",

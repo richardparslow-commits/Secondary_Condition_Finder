@@ -48,6 +48,17 @@ The XML contains references, not embedded graphic bytes. The text-parser parity 
 | `/graphics/er11my99.005.gif` | 459 | Tables VI and VIA — hearing impairment numeric designations: Numeric designation lookup tables and applicability footnote; reconcile §§ 4.85–4.86. |
 | `/graphics/er11my99.006.gif` | 460 | Table VII — hearing impairment percentage evaluation: Explicit diagnostic code 6100 and rating matrix; special monthly compensation footnote; reconcile § 3.350. |
 
+### Intervening amendment reconciliation (engineering evidence)
+
+[Source manifest](regulatory-source-review/amendment-evidence/source-manifest.json) and [comparison report](regulatory-source-review/amendment-evidence/comparison-report.json) pin the July 1, 2025 eCFR Part 4 XML, version and correction indexes, Federal Register search response and all five linked GovInfo documents. The December 11, 2026 XML is the existing pinned source.
+
+- All 101 XML section/range identifiers match between editions. The only changed serialized section element is § 4.10, whose operative text matches after the February 27, 2026 rescission (91 FR 9712); its source citation changed.
+- All five graphic-bearing sections have identical serialized XML elements and the same nine graphic references. The Part 4 version index lists only the two § 4.10 events in the interval; the correction index lists no intervening corrections to the five sections.
+- The Federal Register Part 4 query returned five records across one page: three proposals (§§ 4.118, 4.116, 4.104) and two rules (§ 4.10 interim rule and rescission). GovInfo amendatory text was checked for each. Proposals are not treated as enacted amendments.
+- These mutually supporting sources are strong edition-equivalence evidence for the regulatory text and graphic reference identifiers. Indexed results are not proof against every possible unindexed action; unchanged references do not establish byte identity or exclude image replacement. Exact GIF verification remains zero, and qualified regulatory review is pending. Do not promote DC 6100 or close the gate solely from this engineering comparison.
+
+Reproduce with `python3 scripts/regulatory/verify-step4a-amendment-evidence.py --check`.
+
 Reproduce offline byte and scope verification with `python3 scripts/regulatory/verify-step4a-graphic-evidence.py`. With the recorded pypdf version and Pillow installed, add `--extract` to reproduce decoded pixel hashes and footer locators.
 
 Before Step 4A acceptance: acquire each figure from official source, pin edition/URL/byte length/SHA-256, inspect human-readable content and extract any diagnostic code, rating table, note or rule. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.
