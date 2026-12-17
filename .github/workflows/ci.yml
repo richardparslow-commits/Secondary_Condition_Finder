@@ -290,6 +290,9 @@ jobs:
           # XML identities and fail if either direction or the pending holds drift.
           python3 -m unittest discover -s tests -p 'test_step4b_review_preparation.py'
           python3 scripts/regulatory/build-step4b-review-queue.py --check
+          # Research leads must cover every pending exclusion and graphic reference.
+          python3 -m unittest discover -s tests -p 'test_step4a_source_review_packet.py'
+          python3 scripts/regulatory/build-step4a-source-review-packet.py --check
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
