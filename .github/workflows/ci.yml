@@ -286,6 +286,10 @@ jobs:
           # Phase 1 Step 4A regulatory inventory: validates the Part 4 inventory,
           # Q3 five-layer validator, Q5 five-metric engine, and 312 vs 311 reconciliation.
           node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
+          # Step 4B preparation is candidate-only; independently validate the pinned
+          # XML identities and fail if either direction or the pending holds drift.
+          python3 -m unittest discover -s tests -p 'test_step4b_review_preparation.py'
+          python3 scripts/regulatory/build-step4b-review-queue.py --check
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
