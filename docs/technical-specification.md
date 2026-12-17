@@ -31,7 +31,7 @@ The application has no per-user workflow-history database and does not persist w
 
 ### Client-Side Document Processing
 
-- **PDF.js (pdfjs-dist 6.3.289)**: PDF text extraction and rendering; no server transmission
+- **PDF.js (pdfjs-dist 6.4.299)**: PDF text extraction and rendering; no server transmission
 - **Tesseract.js 6.0.1**: OCR for scanned PDFs; runs entirely in the browser using WebAssembly
 - **@tesseract.js-data/eng 1.0.0**: English OCR language data
 - **Mammoth 1.12.2**: DOCX archive parsing and text extraction

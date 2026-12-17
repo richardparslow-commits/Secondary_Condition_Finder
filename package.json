@@ -150,7 +150,7 @@
     "langsmith": "0.10.3",
     "mammoth": "1.12.2",
     "next": "16.5.0",
-    "pdfjs-dist": "6.3.289",
+    "pdfjs-dist": "6.4.299",
     "pg": "8.23.1",
     "proper-lockfile": "4.1.2",
     "react": "19.2.8",
@@ -172,7 +172,6 @@
     "ws": ">=8.23.0",
     "fast-xml-parser": ">=5.12.1",
     "terser": ">=5.51.3",
-    "vite": "8.3.7",
     "disk": {
       "undici": "8.12.3"
     },

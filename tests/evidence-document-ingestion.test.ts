@@ -26,7 +26,12 @@ describe("Priority 1B direct browser-local document ingestion", () => {
       dependencies: Record<string, string>;
       scripts: Record<string, string>;
     };
-    expect(pkg.dependencies["pdfjs-dist"]).toBe("6.3.289");
+    expect(pkg.dependencies["pdfjs-dist"]).toBe("6.4.299");
+    const lock = JSON.parse(fs.readFileSync(path.join(process.cwd(), "package-lock.json"), "utf8")) as {
+      packages: Record<string, { version?: string; dependencies?: Record<string, string> }>;
+    };
+    expect(lock.packages[""].dependencies?.["pdfjs-dist"]).toBe(pkg.dependencies["pdfjs-dist"]);
+    expect(lock.packages["node_modules/pdfjs-dist"].version).toBe(pkg.dependencies["pdfjs-dist"]);
     expect(pkg.dependencies.mammoth).toBe("1.12.2");
     // The install step now also builds the public client corpus that the
     // browser-local workflow steps fetch; both scripts are required artifacts.
@@ -40,9 +45,9 @@ describe("Priority 1B direct browser-local document ingestion", () => {
     expect(workerScript).toContain("node_modules");
     expect(workerScript).toContain("pdf.worker.min.mjs");
     expect(workerScript).not.toContain("require(");
-    // The legacy worker build ships the Uint8Array.prototype.toHex polyfill the
-    // modern worker requires (Chrome 140+ only); serving the modern worker
-    // breaks every PDF load on older browsers with "n.toHex is not a function".
+    // The audited 6.3.289 modern worker failed on older browsers with
+    // "n.toHex is not a function". Preserve the legacy worker selection;
+    // re-verify scanned-PDF OCR when upgrading the parser.
     expect(workerScript).toContain("\"legacy\"");
   });
 });
