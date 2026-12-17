@@ -13,8 +13,8 @@ function copyIfExists(source, destination, label) {
 // PDF.js text-layer worker.
 //
 // The LEGACY worker build is served deliberately, while the application keeps
-// importing the modern `pdfjs-dist` main build (same 6.3.x protocol; the main
-// build never calls the new typed-array helpers itself). The modern worker
+// importing the modern `pdfjs-dist` main build. Both builds come from the same
+// exact pinned package. In the audited 6.3.289 release, the modern worker
 // fingerprints documents with `Uint8Array.prototype.toHex`, which only exists
 // in very recent engines (Chrome 140+, Firefox 133+, Safari 18.4+): on older
 // browsers every PDF load fails inside the worker with
