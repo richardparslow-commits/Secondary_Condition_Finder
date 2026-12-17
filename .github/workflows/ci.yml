@@ -281,6 +281,16 @@ jobs:
           # any artifact unless all 37 reconciliation checks pass, and this suite
           # pins those figures plus the committed artifacts' byte equality.
           node --test tests/master-condition-queue.test.mjs 2>&1 | tee ci-master-condition-queue.log
+          # Phase 1 Step 4A 38 CFR Part 4 inventory gate: rebuilds the inventory
+          # from the pinned December 11, 2026 fixture held in this repo, proves the
+          # committed artifacts are byte-identical to regeneration, and refuses to
+          # build on every fail-closed provisioning failure (wrong edition, digest,
+          # length or truncated XML). It runs under `node --test` with no network
+          # access. The Q3 five-layer validator, the Q5 five-metric engine that
+          # reproduces both the 312 and 311 figures, and the strict artifact schemas
+          # are TypeScript and run in tests/regulatory-part4-validator.test.ts and
+          # tests/regulatory-part4-inventory.test.ts through `npm test` below.
+          node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

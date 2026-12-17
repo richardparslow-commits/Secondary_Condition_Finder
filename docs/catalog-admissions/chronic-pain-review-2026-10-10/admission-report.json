@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "54867337490bafc1a341bb2e57801cd860ab30d1aeee738db87aae61deb329f6",
+    "baselineSha256": "20af615f7c52537d9f5413de70dffdb25474e9b35a9417c06ead35039e698cdd",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3498,6 +3498,34 @@
     {
       "path": "data/presumptives/burn-pits.json",
       "sha256": "1c8fe0fd205a993de2dbcaf0f4c6719998fdc39044c2b618bafbf9849463e54c"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/diagnostic-codes.json",
+      "sha256": "6c9b584132e6e7c7aff962190726be265c1fdaad4a93d49bcd2d95fa5514051e"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/manifest.json",
+      "sha256": "8829365b99173e857f4085138feb1c721e7e87cb92d1e6d6e6581ade67b0b11f"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/reconciliation-anomalies.json",
+      "sha256": "7b3fbe48a6eaa5e85c76a0555d80d2954e46b7320887d20aad66da881ba75303"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/section-and-rule-inventory.json",
+      "sha256": "105f2d5f5ea2e6da74aeebd2fdf441677829b85c0fdbc117e0950b4e64385245"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz",
+      "sha256": "1277ea454130149969d577a1ae5f60d0788a9068dc3bfa47b6af5a24363d428e"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/source-provenance.json",
+      "sha256": "3419d19599b54ef25e694e4958252684dfc30c78ab5c90998e02a38b961b3a76"
+    },
+    {
+      "path": "data/regulatory/ecfr-part4-inventory/tiger-dev-inventory-pin.json",
+      "sha256": "2ed56f5c542d0eaba9331b9008e5dbca75f0d3b0a9d777e682da49f347513750"
     },
     {
       "path": "data/regulatory-actions/2900-AR32.json",

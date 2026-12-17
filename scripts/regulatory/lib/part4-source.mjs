@@ -39,8 +39,6 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-import { sha256 } from "../../lib/ecfr-title38-collect.mjs";
-
 export const INVENTORY_DIR = join("data", "regulatory", "ecfr-part4-inventory");
 export const SOURCE_DIR = join(INVENTORY_DIR, "source");
 export const SOURCE_PROVENANCE_PATH = join(INVENTORY_DIR, "source-provenance.json");

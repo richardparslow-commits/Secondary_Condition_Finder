@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { it } from "vitest";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
@@ -9,7 +9,6 @@ import { gzipSync } from "node:zlib";
 import {
   EFFECTIVE_DATE_VERIFICATION_STATUSES,
   EXCLUSION_CATEGORIES,
-  EXTRACTOR_VERSION,
   PINNED_EDITION_DATE,
   assembleArtifacts,
   buildPart4Inventory,
@@ -28,6 +27,14 @@ import { parseXmlSections } from "../scripts/lib/ecfr-title38-collect.mjs";
  * suite with no cache directory and no network (SCF-P1-REG-006). The counts are
  * pinned here, and the committed artifacts are compared byte-for-byte against a
  * regeneration, so editing an artifact without editing the builder fails.
+ *
+ * Harness: this file is collected by Vitest (`npm test`, and the `npm test` step
+ * of `.github/workflows/ci.yml`), so it uses Vitest's `it()` — assertions are
+ * plain `node:assert/strict`, which Vitest reports unchanged. The dependency-free
+ * mirror that CI runs under `node --test` before any test framework is involved is
+ * `tests/regulatory-part4-inventory.test.mjs`; a `node:test`-based file cannot be
+ * collected by Vitest (it reports "No test suite found in file" and fails), so the
+ * two files must not be merged into one runner.
  */
 
 const ROOT = process.cwd();
@@ -40,7 +47,16 @@ const provenance = JSON.parse(readFileSync(PROV_PATH, "utf8"));
 const loaded = loadPinnedPart4Xml({ repoRoot: ROOT, provenance });
 const source = sourceManifestBlock(loaded, provenance);
 
-const build = () => buildPart4Inventory({ xml: loaded.xml, tigerPin, provenance, source } as any);
+/**
+ * `build-part4-inventory.mjs` is plain JS with no type declarations, so TypeScript
+ * infers its optional `source` key as `null | undefined` from the JS default
+ * parameter. Every call in this suite supplies the manifest block that
+ * `sourceManifestBlock()` returns, so the input is widened once here — never with
+ * an `any`, and never by weakening the builder.
+ */
+type BuilderInput = Parameters<typeof buildPart4Inventory>[0];
+
+const build = () => buildPart4Inventory({ xml: loaded.xml, tigerPin, provenance, source } as unknown as BuilderInput);
 const result = build();
 const summary = summarize(result);
 const anomalies = buildReconciliation(result, summary);
@@ -50,7 +66,7 @@ const codeByIdentity = new Map(codes.map((entry: { code: string }) => [entry.cod
 
 const serialize = (value: object): string => `${JSON.stringify(value, null, 2)}\n`;
 
-test("the pinned edition is provisioned offline: a build never reaches the network", () => {
+it("the pinned edition is provisioned offline: a build never reaches the network", () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = () => {
     throw new Error("test guard: a Step 4A build attempted a network call");
@@ -62,20 +78,20 @@ test("the pinned edition is provisioned offline: a build never reaches the netwo
       tigerPin,
       provenance,
       source: sourceManifestBlock(offline, provenance),
-    } as any);
+    } as unknown as BuilderInput);
     assert.equal(offlineResult.codes.length, 760);
   } finally {
     globalThis.fetch = originalFetch;
   }
 });
 
-test("buildPart4Inventory is deterministic on repeated runs", () => {
+it("buildPart4Inventory is deterministic on repeated runs", () => {
   assert.deepEqual(build(), build(), "Re-running the builder over the same pinned inputs must produce identical output");
   assert.deepEqual(summarize(result), summary);
   assert.deepEqual(buildReconciliation(result, summary), anomalies);
 });
 
-test("the compressed fixture decompresses to the pinned digest and edition", () => {
+it("the compressed fixture decompresses to the pinned digest and edition", () => {
   assert.equal(loaded.fixturePath, fixturePathForEdition(PINNED_EDITION_DATE));
   assert.equal(loaded.editionDate, PINNED_EDITION_DATE);
   assert.equal(loaded.xmlBytes, 1_058_489);
@@ -87,13 +103,13 @@ test("the compressed fixture decompresses to the pinned digest and edition", () 
   assert.deepEqual([...readFileSync(join(ROOT, loaded.fixturePath)).subarray(0, 2)], [0x1f, 0x8b]);
 });
 
-test("section checksums match the pinned Tiger DEV inventory", () => {
+it("section checksums match the pinned Tiger DEV inventory", () => {
   assert.equal(anomalies.checksumFindings.filter((finding: { finding: string }) => finding.finding === "CHECKSUM_DIVERGED").length, 0);
   assert.equal(anomalies.checksumFindings.filter((finding: { finding: string }) => finding.finding === "MISSING_FROM_TIGER_PIN").length, 0);
   assert.equal(anomalies.checksumFindings.length, 0);
 });
 
-test("parsePart4Spans keeps checksum parity with the collector", () => {
+it("parsePart4Spans keeps checksum parity with the collector", () => {
   const blocks = parsePart4Spans(loaded.xml);
   const sections = blocks.filter((block) => typeof block.id === "string" && /^4\.\d+[a-z]?$/.test(block.id)) as Array<{ id: string; contentSha256: string }>;
   const collectorMap = parseXmlSections(loaded.xml, 4);
@@ -104,7 +120,7 @@ test("parsePart4Spans keeps checksum parity with the collector", () => {
   }
 });
 
-test("sections and appendices: 99 sections (97 active + 2 removed), 27 Subpart A, 72 Subpart B, 3 appendices", () => {
+it("sections and appendices: 99 sections (97 active + 2 removed), 27 Subpart A, 72 Subpart B, 3 appendices", () => {
   assert.equal(summary.sections.total, 99);
   assert.equal(summary.sections.subparts.A, 27);
   assert.equal(summary.sections.subparts.B, 72);
@@ -116,7 +132,7 @@ test("sections and appendices: 99 sections (97 active + 2 removed), 27 Subpart A
   assert.equal(anomalies.removedSections.map((entry) => entry.sectionId).join(","), "4.110,4.111");
 });
 
-test("canonical identity accounting: one set, exact set difference, nothing unaccounted (REG-001)", () => {
+it("canonical identity accounting: one set, exact set difference, nothing unaccounted (REG-001)", () => {
   const accounting = anomalies.identityAccounting;
   assert.equal(accounting.canonicalIdentityTotal, 761);
   assert.equal(accounting.diagnosticCodeIdentities, 760);
@@ -143,7 +159,7 @@ test("canonical identity accounting: one set, exact set difference, nothing unac
   assert.equal(anomalies.buckets.operativeEvaluatedTotal, 729);
 });
 
-test("manifest.json, diagnostic-codes.json and reconciliation-anomalies.json agree exactly", () => {
+it("manifest.json, diagnostic-codes.json and reconciliation-anomalies.json agree exactly", () => {
   assert.equal(artifacts.manifest.counts.codes.total, codes.length);
   assert.equal(artifacts.diagnosticCodesArtifact.counts.total, codes.length);
   assert.equal(anomalies.identityAccounting.diagnosticCodeRecordTotal, codes.length);
@@ -159,7 +175,7 @@ test("manifest.json, diagnostic-codes.json and reconciliation-anomalies.json agr
   assert.equal(artifacts.sectionArtifact.coverage.notesCaptured, summary.sections.notes);
 });
 
-test("the committed artifacts are byte-identical to a regeneration from the pinned source", () => {
+it("the committed artifacts are byte-identical to a regeneration from the pinned source", () => {
   const regenerated = generateArtifacts({ xml: loaded.xml, tigerPin, provenance, source });
   const pairs: Array<[string, Record<string, unknown>]> = [
     ["manifest.json", regenerated.manifest as Record<string, unknown>],
@@ -173,7 +189,7 @@ test("the committed artifacts are byte-identical to a regeneration from the pinn
   }
 });
 
-test("status totals and the named dispositions (REG-001 provenance)", () => {
+it("status totals and the named dispositions (REG-001 provenance)", () => {
   assert.equal(artifacts.diagnosticCodesArtifact.counts.active, 716);
   assert.equal(artifacts.diagnosticCodesArtifact.counts.removed, 18);
   assert.equal(artifacts.diagnosticCodesArtifact.counts.transitional, 14);
@@ -225,7 +241,7 @@ test("status totals and the named dispositions (REG-001 provenance)", () => {
   assert.equal(code9208.effectiveEndDate, null);
 });
 
-test("effective-date model: independent nullable fields, no invented effective date (REG-003)", () => {
+it("effective-date model: independent nullable fields, no invented effective date (REG-003)", () => {
   const modelFields = [
     "sourceEditionDate", "amendmentPublicationDate", "effectiveStartDate",
     "effectiveEndDate", "applicabilityDate", "effectiveDateAuthority",
@@ -276,7 +292,7 @@ test("effective-date model: independent nullable fields, no invented effective d
   );
 });
 
-test("exclusion records: every excluded identity is explicit, unapproved and reopenable (REG-002)", () => {
+it("exclusion records: every excluded identity is explicit, unapproved and reopenable (REG-002)", () => {
   const records = anomalies.exclusionRecords;
   const excludedCodes = codes.filter((entry: { status: string; code: string }) => entry.status !== "active").map((entry: { code: string }) => entry.code);
 
@@ -339,7 +355,7 @@ test("exclusion records: every excluded identity is explicit, unapproved and reo
   assert.deepEqual(danglingRecord.secondaryExclusionCategories, ["removed_by_appendix_a"]);
 });
 
-test("notes and rules are recorded as preliminary discovery, never as complete extraction", () => {
+it("notes and rules are recorded as preliminary discovery, never as complete extraction", () => {
   const coverage = artifacts.manifest.extractionCoverage;
   assert.equal(coverage.notesCaptured, 317);
   assert.equal(coverage.specialRuleOccurrencesCaptured, 46);
@@ -354,7 +370,7 @@ test("notes and rules are recorded as preliminary discovery, never as complete e
   assert.equal(artifacts.sectionArtifact.coverage.coverageClass, coverage.coverageClass);
 });
 
-test("fail-closed source provisioning: every failure mode refuses to build (REG-006)", () => {
+it("fail-closed source provisioning: every failure mode refuses to build (REG-006)", () => {
   /* An unpinned edition is never fetched, never substituted and never guessed. */
   assert.throws(() => loadPinnedPart4Xml({ repoRoot: ROOT, provenance, editionDate: "2027-01-01" }), /unexpected edition/);
   assert.throws(() => loadPinnedPart4Xml({ repoRoot: ROOT, provenance: { ...provenance, xmlSha256: "0".repeat(64) } }), /source digest mismatch/);
@@ -424,7 +440,7 @@ test("fail-closed source provisioning: every failure mode refuses to build (REG-
   }), /checksum\(s\) diverge|absent from the pinned edition XML/);
 });
 
-test("the fetch tool is not wired into the builder: pinning is a human operation", () => {
+it("the fetch tool is not wired into the builder: pinning is a human operation", () => {
   const builderSource = readFileSync(join(ROOT, "scripts", "regulatory", "build-part4-inventory.mjs"), "utf8");
   assert.ok(!builderSource.includes("fetch-ecfr-part4-source.mjs"), "the builder must never invoke the download script");
   const fetchScript = readFileSync(join(ROOT, "scripts", "regulatory", "fetch-ecfr-part4-source.mjs"), "utf8");
