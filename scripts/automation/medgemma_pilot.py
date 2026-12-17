@@ -120,6 +120,11 @@ def main():
     try:
         meta, item = select(args)
         report.update(meta)
+        if set(item) != {"primary", "secondary", "excerpt"} or not all(
+                isinstance(v, str) and v.strip() for v in item.values()):
+            raise ValueError("Invalid input")
+        if len(packets.compact(item).encode()) > 2000:
+            raise ValueError("Input too long for pilot; review manually")
         report["status"] = "DRY_RUN"
         if args.run_local:
             report.update(classify(item))
