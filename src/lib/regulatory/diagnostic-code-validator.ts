@@ -151,6 +151,11 @@ export interface ValidationResult {
 const NON_CODE_SENTINELS = new Set(["", "N/A", "NA", "NONE", "NULL", "TBD", "UNKNOWN", "UNSPECIFIED"]);
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function isCalendarDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 const STANDARD_CODE = /^[5-9]\d{3}$/;
 /** A hyphenated expression: two or three 4-digit segments, e.g. "5013-5024" or "5240-5243-6131". */
 const HYPHENATED_EXPRESSION = /^([5-9]\d{3})(?:-([5-9]\d{3})){1,2}$/;
@@ -403,7 +408,7 @@ export function validateLayer3(candidate: DiagnosticCodeCandidate, inventory: Pi
   const records = members.map((member) => inventory.byCode.get(member)).filter((record): record is PinnedCodeRecord => Boolean(record));
   const asOf = candidate.asOfDate ?? inventory.editionDate;
 
-  if (!ISO_DATE.test(String(asOf))) {
+  if (!isCalendarDate(String(asOf))) {
     return {
       layer,
       outcome: "INSUFFICIENT_INFORMATION",
@@ -502,9 +507,9 @@ export function validateLayer4(candidate: DiagnosticCodeCandidate, inventory: Pi
 /**
  * Layer 5 — provenance and required qualified reviewer approval.
  * Every member code must carry a source locator and a 64-hex source checksum.
- * A candidate is promoted to VALID only when a qualified reviewer recorded a
- * dated APPROVED decision, or when the pinned inventory itself carries approval
- * that is no longer awaiting review. An unapproved candidate is never VALID.
+ * The Step 4A inventory is not an approval registry. Caller assertions and
+ * inventory flags cannot authorize mappings. A later independently reviewed
+ * register must bind identity, code, edition, source checksum and case facts.
  */
 export function validateLayer5(candidate: DiagnosticCodeCandidate, inventory: PinnedPart4Inventory): LayerResult {
   const layer = Q3_LAYER_CODES.LAYER_5_PROVENANCE_AND_REVIEWER_APPROVAL;
@@ -527,7 +532,7 @@ export function validateLayer5(candidate: DiagnosticCodeCandidate, inventory: Pi
 
   const approval = candidate.reviewerApproval;
   if (approval && approval.decision === "APPROVED") {
-    if (!approval.reviewer || String(approval.reviewer).trim().length === 0 || !ISO_DATE.test(String(approval.reviewDate))) {
+    if (!approval.reviewer || String(approval.reviewer).trim().length === 0 || !isCalendarDate(String(approval.reviewDate))) {
       return {
         layer,
         outcome: "REVIEW_REQUIRED",
@@ -535,24 +540,13 @@ export function validateLayer5(candidate: DiagnosticCodeCandidate, inventory: Pi
         detail: "An APPROVED decision was supplied without a named reviewer and an ISO review date; an unattributable approval is not approval.",
       };
     }
-    return {
-      layer,
-      outcome: "VALID",
-      reasonCodes: [],
-      detail: `Approved by qualified reviewer "${approval.reviewer}" on ${approval.reviewDate}; provenance pinned to ${records[0].sourceLocator}.`,
-    };
-  }
-
-  const preApproved = records.filter((record) => record.regulatoryApproval === "APPROVED" && record.reviewStatus !== "REGULATORY_REVIEW_REQUIRED");
-  if (preApproved.length === records.length) {
-    return { layer, outcome: "VALID", reasonCodes: [], detail: `Every member code already carries a recorded regulatory approval in the pinned inventory (${preApproved.length}).` };
   }
 
   return {
     layer,
     outcome: "REVIEW_REQUIRED",
     reasonCodes: [Q3_REASON_CODES.LAYER5_NO_QUALIFIED_REVIEWER_APPROVAL],
-    detail: `No qualified reviewer approval is recorded; ${records.length - preApproved.length} of ${records.length} member code(s) are still REGULATORY_REVIEW_REQUIRED / NOT_GRANTED.`,
+    detail: "Step 4A has no trusted qualified-reviewer approval register. Caller assertions and inventory flags cannot establish approval.",
   };
 }
 

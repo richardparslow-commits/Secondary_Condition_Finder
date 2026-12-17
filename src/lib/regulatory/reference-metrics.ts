@@ -402,17 +402,14 @@ export function computeGraphReferences(
 
 /**
  * Metric 5: verified regulatory references.
- * A reference counts only when it carries a Step 4A regulatory approval record —
- * never a citation-verification flag — naming the reviewer, the decision and the
- * pinned authority it was reviewed against.
+ * Step 4A has no trusted regulatory approval register. Reject purported approvals;
+ * citation-verification flags and self-asserted review metadata cannot count.
  */
 export function computeVerifiedRegulatoryReferences(
   files: string[],
   targetSection: string,
   structured: StructuredCitationResult,
 ): VerifiedRegulatoryReferenceResult {
-  const identities = new Set<string>();
-  let count = 0;
   for (const file of files) {
     const data = JSON.parse(canonicalJsonText(file)) as Record<string, unknown>;
     const blocks: Array<Record<string, unknown>> = [];
@@ -430,17 +427,14 @@ export function computeVerifiedRegulatoryReferences(
       const approval = block.regulatoryVerification;
       if (!approval || typeof approval !== "object") continue;
       const record = approval as Record<string, unknown>;
-      if (record.decision !== "APPROVED") continue;
-      if (typeof record.reviewer !== "string" || record.reviewer.trim().length === 0) continue;
-      if (typeof record.reviewDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(record.reviewDate)) continue;
-      if (typeof record.authoritySha256 !== "string" || !/^[0-9a-f]{64}$/.test(record.authoritySha256)) continue;
-      count += 1;
-      identities.add(identityKey(file, data));
+      if (record.decision === "APPROVED") {
+        throw new Error("Untrusted regulatory approval in " + file + ": Step 4A has no qualified-reviewer approval register");
+      }
     }
   }
   return {
-    count,
-    identities: [...identities].sort(),
+    count: 0,
+    identities: [],
     requires: [
       "a structured citation field (sourceReferences[].citation, sourceReferences[].sourceLocator or ratingSchedule[].citation)",
       "regulatoryVerification.decision === \"APPROVED\"",

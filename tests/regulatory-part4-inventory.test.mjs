@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildPart4Inventory, summarize, buildReconciliation, assembleArtifacts, generateArtifacts } from "../scripts/regulatory/build-part4-inventory.mjs";
 import { parsePart4Spans } from "../scripts/regulatory/lib/part4-xml.mjs";
@@ -429,7 +430,14 @@ test("Q3 Layer 5: provenance is mandatory and nothing is VALID without a qualifi
   const approved = validateDiagnosticCode({ code: "5000", reviewerApproval: { reviewer: "Qualified Reviewer", reviewDate: "2026-12-11", decision: "APPROVED" } }, inventory);
   assert.notEqual(approved.overall, "VALID", "approval does not manufacture an evidenced effective date");
   assert.equal(approved.layers[2].outcome, "INSUFFICIENT_INFORMATION");
-  assert.equal(approved.layers[4].outcome, "VALID");
+  assert.equal(approved.layers[4].outcome, "REVIEW_REQUIRED");
+  const active = codes.find((entry) => entry.status === "active" && validateLayer3({ code: entry.code }, inventory).outcome === "VALID");
+  assert.ok(active);
+  const forged = buildPinnedInventory([{ ...active, regulatoryApproval: "APPROVED", reviewStatus: "APPROVED" }]);
+  const asserted = validateDiagnosticCode({ code: active.code, reviewerApproval: { reviewer: "Invented", reviewDate: "2026-12-11", decision: "APPROVED" } }, forged);
+  assert.equal(asserted.overall, "REVIEW_REQUIRED");
+  assert.equal(asserted.approved, false);
+  assert.equal(validateLayer3({code: active.code, asOfDate: "2026-02-30"}, inventory).outcome, "INSUFFICIENT_INFORMATION");
 
   // Missing provenance is fatal.
   const noChecksum = buildPinnedInventory([{ ...inventory.byCode.get("5000"), sourceChecksum: "not-a-digest" }]);
@@ -470,6 +478,7 @@ const {
   assertCoverageIsolation,
   buildPopulations,
   computeFiveMetrics,
+  computeVerifiedRegulatoryReferences,
   identityKey,
 } = await import("../src/lib/regulatory/reference-metrics.ts");
 
@@ -615,3 +624,12 @@ test("Q5 coverage isolation: prose and graph volume cannot inflate identity or v
 
 
 
+
+test("Q5 rejects self-asserted regulatory approval even with a valid-looking hash", () => {
+  const dir = mkdtempSync(join(tmpdir(), "scf-reg-approval-"));
+  try {
+    const file = join(dir, "example.json");
+    writeFileSync(file, JSON.stringify({sourceReferences: [{citation: "38 CFR 3.310", regulatoryVerification: {decision: "APPROVED", reviewer: "Invented Reviewer", reviewDate: "2026-12-11", authoritySha256: "a".repeat(64)}}]}));
+    assert.throws(() => computeVerifiedRegulatoryReferences([file], "3.310", q5.structuredCitations), /Untrusted regulatory approval/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});

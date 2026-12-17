@@ -12,9 +12,6 @@ import {
   type Part4ArtifactSetInput,
 } from "../src/lib/regulatory/schemas";
 import {
-  PINNED_PART4_EDITION_DATE,
-  Q3_LAYER_CODES,
-  Q3_REASON_CODES,
   buildPinnedInventory,
   validateDiagnosticCode,
   type PinnedCodeRecord,
@@ -59,4 +56,33 @@ const artifactSet = (): Part4ArtifactSetInput => ({
   reconciliation,
   sourceProvenance,
 });
-// @@SCHEMAS@@
+describe("Step 4A regulatory artifacts", () => {
+  it("validates the complete committed artifact set", () => {
+    const result = validatePart4ArtifactSet(artifactSet());
+    expect(result.ok, formatPart4ValidationIssues(result)).toBe(true);
+  });
+
+  it("fails strict validation for forged review or missing provenance", () => {
+    const code = diagnosticCodes.codes[0];
+    expect(diagnosticCodeRecordSchema.safeParse({ ...code, sourceChecksum: "invalid" }).success).toBe(false);
+    expect(effectiveDateRecordSchema.safeParse({}).success).toBe(false);
+    expect(exclusionRecordSchema.safeParse({}).success).toBe(false);
+    const bad = structuredClone(artifactSet());
+    (bad.manifest as Record<string, unknown>).edition = { date: "invalid" };
+    expect(validatePart4ArtifactSet(bad).ok).toBe(false);
+  });
+
+  it("keeps historical reference metrics independent of approval", () => {
+    const metrics = computeFiveMetrics("3.310", join(ROOT, "data", "knowledge-base"));
+    expect(metrics.rawOccurrences.authoritativeCount).toBe(HISTORICAL_TIGER_DEV_KB_REFERENCE_COUNT);
+    expect(metrics.rawOccurrences.rawFileText.recursive).toBe(HISTORICAL_RECOMPUTED_RAW_COUNT);
+    expect(metrics.verifiedRegulatoryReferences.count).toBe(0);
+  });
+
+  it("allows no approved mappings from the inventory", () => {
+    const inventory = buildPinnedInventory(diagnosticCodes.codes);
+    for (const record of diagnosticCodes.codes) {
+      expect(validateDiagnosticCode({ code: record.code }, inventory).approved).toBe(false);
+    }
+  });
+});
