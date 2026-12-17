@@ -1,0 +1,928 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEW_ONLY_NOT_RUNTIME_NOT_COVERAGE",
+  "pinnedEdition": "2026-12-11",
+  "historicalOfficialSource": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-part4.pdf",
+    "edition": "2025-07-01",
+    "path": "docs/regulatory-source-review/CFR-2025-title38-vol1-part4.pdf",
+    "sha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+    "byteLength": 1480578,
+    "pdfPageCount": 138,
+    "acquisitionDate": "2026-12-17",
+    "extractor": "pypdf 6.21.4"
+  },
+  "corroboratingRule": {
+    "path": "docs/regulatory-source-review/FR-1999-05-11-99-11768.pdf",
+    "url": "https://www.govinfo.gov/content/pkg/FR-1999-05-11/pdf/99-11768.pdf",
+    "sha256": "b6df8f5385bc5785e584266e3cc3137e4b53d2d793e2132de324336f0ecfb9fd",
+    "byteLength": 251177,
+    "publicationDate": "1999-05-11",
+    "printedPages": [
+      25208,
+      25209
+    ],
+    "pdfPages": [
+      7,
+      8
+    ],
+    "comparison": "AI visual transcription cross-check against both official editions; not independent qualified review."
+  },
+  "diagnosticInventorySha256": "1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0",
+  "diagnosticCodeReconciliation": {
+    "code": "6100",
+    "existingStatus": "transitional",
+    "proposedReview": "DISPUTED_REFERENCE_ONLY_EXCLUSION",
+    "observedOperativeTable": "38 CFR 4.85 Table VII",
+    "historicalOfficialLocators": [
+      "2025 CFR printed page 460",
+      "64 FR 25209"
+    ],
+    "requiredAction": "Qualified reviewer must reconcile eligibility and edition; existing inventory unchanged.",
+    "regulatoryApproval": "NOT_GRANTED",
+    "coverageEligible": false
+  },
+  "summary": {
+    "graphicCandidateRecords": 9,
+    "hearingTableCells": 158,
+    "hearingTableBlankCells": 55,
+    "exactPinnedEditionGraphicBytesVerified": 0,
+    "qualifiedApprovals": 0,
+    "coverageGate": "BLOCKED"
+  },
+  "graphics": [
+    {
+      "graphicReference": "/graphics/ec04no91.001.gif",
+      "section": "4.71",
+      "printedPage": 429,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "9016e91b31fae21659aa703fb0efa50d816af0d187dbabcd6a6461d8fcfecc9e",
+      "kind": "range_of_motion",
+      "observations": {
+        "unit": "degrees",
+        "zeroReference": "see § 4.71 measurement position and exceptions",
+        "depictedMovements": [
+          [
+            "shoulder_forward_elevation_flexion",
+            180
+          ],
+          [
+            "shoulder_abduction",
+            180
+          ],
+          [
+            "shoulder_external_rotation",
+            90
+          ],
+          [
+            "shoulder_internal_rotation",
+            90
+          ],
+          [
+            "elbow_flexion",
+            145
+          ],
+          [
+            "forearm_pronation",
+            80
+          ],
+          [
+            "forearm_supination",
+            85
+          ],
+          [
+            "wrist_dorsiflexion_extension",
+            70
+          ],
+          [
+            "wrist_palmar_flexion",
+            80
+          ],
+          [
+            "wrist_ulnar_deviation",
+            45
+          ],
+          [
+            "wrist_radial_deviation",
+            20
+          ]
+        ],
+        "relatedSections": [
+          "4.71",
+          "4.71a"
+        ]
+      },
+      "holdReason": "Confirm measurement positions and angle labels with reviewer; no rating thresholds inferred.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/ec04no91.002.gif",
+      "section": "4.71",
+      "printedPage": 430,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "6232a2ae2a3c360147bbb9f0a5ce80ad3c215f7a197626dd87674ca9f902d566",
+      "kind": "range_of_motion",
+      "observations": {
+        "unit": "degrees",
+        "depictedMovements": [
+          [
+            "ankle_dorsiflexion",
+            20
+          ],
+          [
+            "ankle_plantar_flexion",
+            45
+          ],
+          [
+            "knee_flexion",
+            140
+          ],
+          [
+            "knee_extension_neutral",
+            0
+          ],
+          [
+            "hip_flexion",
+            125
+          ],
+          [
+            "hip_abduction",
+            45
+          ]
+        ],
+        "relatedSections": [
+          "4.71",
+          "4.71a"
+        ]
+      },
+      "holdReason": "Confirm zero references and anatomical landmarks; no rating thresholds inferred.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/ec04no91.004.gif",
+      "section": "4.71a",
+      "printedPage": 435,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "9ee856cac5004b5b0f2653f8ccfd68ff5a1aba71f22a665f340bfd7d2eced3ab",
+      "kind": "anatomical_reference",
+      "observations": {
+        "orientation": "right hand, volar surface",
+        "labels": [
+          "carpals",
+          "lunate",
+          "triangular",
+          "pisiform",
+          "hamate",
+          "capitate",
+          "navicular",
+          "greater multangular",
+          "lesser multangular",
+          "metacarpals",
+          "sesamoid bones",
+          "phalanges",
+          "thumb",
+          "index finger",
+          "middle finger",
+          "ring finger",
+          "little finger",
+          "proximal interphalangeal (PIP) joint",
+          "distal interphalangeal (DIP) joint"
+        ],
+        "relatedSections": [
+          "4.71",
+          "4.71a"
+        ]
+      },
+      "holdReason": "Validate anatomical label interpretations, amputation criteria and modern terminology separately.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/ec04no91.003.gif",
+      "section": "4.71a",
+      "printedPage": 437,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "365240a5d46e079ec88736182b0f9e3da78d2fe4a84537b717102f8e3c1df94c",
+      "kind": "anatomical_reference",
+      "observations": {
+        "orientation": "right foot, dorsal surface",
+        "labels": [
+          "tarsals",
+          "calcaneus",
+          "talus",
+          "cuboid",
+          "navicular",
+          "3rd cuneiform",
+          "2nd cuneiform",
+          "1st cuneiform",
+          "metatarsals",
+          "1st body",
+          "2nd body",
+          "3rd body",
+          "4th body",
+          "5th body",
+          "head",
+          "phalanges",
+          "base",
+          "body"
+        ],
+        "relatedSections": [
+          "4.71a"
+        ]
+      },
+      "holdReason": "Validate limb/level and adjacent schedule criteria; diagram is not an independent rating rule.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/er27au03.003.gif",
+      "section": "4.71a",
+      "printedPage": 443,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "6ef717396b1daa182ed64686541d47ad1c6037affab8cf9317d0eb2c7c67cd53",
+      "kind": "range_of_motion",
+      "observations": {
+        "unit": "degrees",
+        "depictedMovements": [
+          [
+            "cervical_flexion",
+            45
+          ],
+          [
+            "cervical_extension",
+            45
+          ],
+          [
+            "cervical_lateral_flexion_left",
+            45
+          ],
+          [
+            "cervical_lateral_flexion_right",
+            45
+          ],
+          [
+            "cervical_rotation_left",
+            80
+          ],
+          [
+            "cervical_rotation_right",
+            80
+          ],
+          [
+            "thoracolumbar_flexion",
+            90
+          ],
+          [
+            "thoracolumbar_extension",
+            30
+          ],
+          [
+            "thoracolumbar_lateral_flexion_left",
+            30
+          ],
+          [
+            "thoracolumbar_lateral_flexion_right",
+            30
+          ],
+          [
+            "thoracolumbar_rotation_left",
+            30
+          ],
+          [
+            "thoracolumbar_rotation_right",
+            30
+          ]
+        ],
+        "relatedSections": [
+          "4.71a"
+        ]
+      },
+      "holdReason": "Confirm normal angles, measurement orientation and associated General Rating Formula instructions.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/ec04no91.005.gif",
+      "section": "4.76a",
+      "printedPage": 451,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "50442d03a51562d236049e27af58171e2efaa68b5e6467c1bb66b63bcbc5b54f",
+      "kind": "visual_field_chart",
+      "observations": {
+        "rightEyeExample": "normal field",
+        "leftEyeExample": "abnormal contraction",
+        "principalMeridians": [
+          "temporally",
+          "down temporally",
+          "down",
+          "down nasally",
+          "nasally",
+          "up nasally",
+          "up",
+          "up temporally"
+        ],
+        "normalDegreesFromAdjacentTableIII": [
+          85,
+          85,
+          65,
+          50,
+          60,
+          55,
+          45,
+          55
+        ],
+        "illustratedLossDegreesFromAdjacentExample": [
+          55,
+          55,
+          45,
+          30,
+          40,
+          35,
+          25,
+          35
+        ],
+        "normalTotalDegrees": 500,
+        "exampleLossTotalDegrees": 320,
+        "exampleRemainingDegrees": 180,
+        "exampleAverageContractionDegrees": 22.5,
+        "relatedSections": [
+          "4.76a",
+          "4.77"
+        ],
+        "chartGeometryExtracted": false
+      },
+      "holdReason": "Chart contours and all meridian coordinates are not digitized; confirm geometry and adjacent text.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/ec04no91.006.gif",
+      "section": "4.77",
+      "printedPage": 453,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "bc2796db472f91dc57f2baec661aebef0039517767b9ddf274932fc6601426e9",
+      "kind": "goldmann_perimeter_chart",
+      "observations": {
+        "legendVisualAcuity": [
+          "5/200",
+          "15/200",
+          "20/200",
+          "20/100",
+          "20/70",
+          "20/40"
+        ],
+        "relatedSections": [
+          "4.77",
+          "4.78",
+          "4.79"
+        ],
+        "relatedTextDiagnosticCodes": [
+          "6090"
+        ],
+        "chartGeometryExtracted": false,
+        "locatorNote": "XML places Figure 2 in § 4.77; § 4.78 expressly refers to it for muscle function."
+      },
+      "holdReason": "Confirm quadrant, degree-range boundaries, legend interpretation and § 4.78/6090 interactions; no polygon or lookup inferred.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/er11my99.005.gif",
+      "section": "4.85",
+      "printedPage": 459,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "e31706fca7f3e8834522a1f8fe2cbacd7b7a8cc9c081fcfb7f37e00404c1079d",
+      "kind": "hearing_designation_tables",
+      "observations": {
+        "tables": [
+          {
+            "id": "VI",
+            "rowAxis": "speech discrimination percent",
+            "columnAxis": "puretone threshold average dB",
+            "rowBands": [
+              [
+                92,
+                100
+              ],
+              [
+                84,
+                90
+              ],
+              [
+                76,
+                82
+              ],
+              [
+                68,
+                74
+              ],
+              [
+                60,
+                66
+              ],
+              [
+                52,
+                58
+              ],
+              [
+                44,
+                50
+              ],
+              [
+                36,
+                42
+              ],
+              [
+                0,
+                34
+              ]
+            ],
+            "columnBands": [
+              [
+                0,
+                41
+              ],
+              [
+                42,
+                49
+              ],
+              [
+                50,
+                57
+              ],
+              [
+                58,
+                65
+              ],
+              [
+                66,
+                73
+              ],
+              [
+                74,
+                81
+              ],
+              [
+                82,
+                89
+              ],
+              [
+                90,
+                97
+              ],
+              [
+                98,
+                null
+              ]
+            ],
+            "cells": [
+              [
+                "I",
+                "I",
+                "I",
+                "II",
+                "II",
+                "II",
+                "III",
+                "III",
+                "IV"
+              ],
+              [
+                "II",
+                "II",
+                "II",
+                "III",
+                "III",
+                "III",
+                "IV",
+                "IV",
+                "IV"
+              ],
+              [
+                "III",
+                "III",
+                "IV",
+                "IV",
+                "IV",
+                "V",
+                "V",
+                "V",
+                "V"
+              ],
+              [
+                "IV",
+                "IV",
+                "V",
+                "V",
+                "VI",
+                "VI",
+                "VII",
+                "VII",
+                "VII"
+              ],
+              [
+                "V",
+                "V",
+                "VI",
+                "VI",
+                "VII",
+                "VII",
+                "VIII",
+                "VIII",
+                "VIII"
+              ],
+              [
+                "VI",
+                "VI",
+                "VII",
+                "VII",
+                "VIII",
+                "VIII",
+                "VIII",
+                "VIII",
+                "IX"
+              ],
+              [
+                "VII",
+                "VII",
+                "VIII",
+                "VIII",
+                "VIII",
+                "IX",
+                "IX",
+                "IX",
+                "X"
+              ],
+              [
+                "VIII",
+                "VIII",
+                "VIII",
+                "IX",
+                "IX",
+                "IX",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "IX",
+                "X",
+                "XI",
+                "XI",
+                "XI",
+                "XI",
+                "XI",
+                "XI",
+                "XI"
+              ]
+            ],
+            "unprintedValues": "Do not interpolate odd speech percentages or round inputs without a reviewed policy."
+          },
+          {
+            "id": "VIA",
+            "columnAxis": "puretone threshold average dB",
+            "columnBands": [
+              [
+                0,
+                41
+              ],
+              [
+                42,
+                48
+              ],
+              [
+                49,
+                55
+              ],
+              [
+                56,
+                62
+              ],
+              [
+                63,
+                69
+              ],
+              [
+                70,
+                76
+              ],
+              [
+                77,
+                83
+              ],
+              [
+                84,
+                90
+              ],
+              [
+                91,
+                97
+              ],
+              [
+                98,
+                104
+              ],
+              [
+                105,
+                null
+              ]
+            ],
+            "cells": [
+              "I",
+              "II",
+              "III",
+              "IV",
+              "V",
+              "VI",
+              "VII",
+              "VIII",
+              "IX",
+              "X",
+              "XI"
+            ],
+            "footnote": "Use restricted to circumstances specified in §§ 4.85 and 4.86."
+          }
+        ],
+        "relatedSections": [
+          "4.85",
+          "4.86"
+        ],
+        "originalRulePrintedPage": 25208
+      },
+      "holdReason": "158 total hearing cells across three tables are candidate transcriptions; verify all and applicability, rounding and exceptional patterns.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    },
+    {
+      "graphicReference": "/graphics/er11my99.006.gif",
+      "section": "4.85",
+      "printedPage": 460,
+      "historicalEdition": "2025-07-01",
+      "sourcePdfSha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+      "decodedRgbPixelSha256": "46e617c85752d5466042cfd884514175496be39d358018a48fc95684ea316f56",
+      "kind": "hearing_percentage_table",
+      "observations": {
+        "table": {
+          "id": "VII",
+          "diagnosticCode": "6100",
+          "rowAxis": "better ear",
+          "columnAxis": "poorer ear",
+          "rowLevels": [
+            "XI",
+            "X",
+            "IX",
+            "VIII",
+            "VII",
+            "VI",
+            "V",
+            "IV",
+            "III",
+            "II",
+            "I"
+          ],
+          "columnLevels": [
+            "XI",
+            "X",
+            "IX",
+            "VIII",
+            "VII",
+            "VI",
+            "V",
+            "IV",
+            "III",
+            "II",
+            "I"
+          ],
+          "cells": [
+            [
+              100,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              90,
+              80,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              80,
+              70,
+              60,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              70,
+              60,
+              50,
+              50,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              60,
+              60,
+              50,
+              40,
+              40,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              50,
+              50,
+              40,
+              40,
+              30,
+              30,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              40,
+              40,
+              40,
+              30,
+              30,
+              20,
+              20,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              30,
+              30,
+              30,
+              20,
+              20,
+              20,
+              10,
+              10,
+              null,
+              null,
+              null
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              10,
+              10,
+              10,
+              0,
+              null,
+              null
+            ],
+            [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              0,
+              0,
+              0,
+              null
+            ],
+            [
+              10,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "footnoteCells": [
+            {
+              "row": "XI",
+              "column": "XI",
+              "marker": "*",
+              "meaning": "Review special monthly compensation under § 3.350; not automatic entitlement."
+            }
+          ]
+        },
+        "originalRulePrintedPage": 25209,
+        "relatedSections": [
+          "4.85",
+          "4.86",
+          "4.87",
+          "3.350",
+          "3.383"
+        ]
+      },
+      "holdReason": "Confirm DC 6100 operative status and all table cells; separate entitlement and applicable prerequisites remain unapproved.",
+      "reviewDecision": "PENDING",
+      "regulatoryApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "reviewer": null,
+      "reviewDate": null,
+      "runtimeEligible": false,
+      "coverageEligible": false,
+      "exactPinnedEditionGraphicBytesVerified": false
+    }
+  ]
+}

@@ -17,9 +17,11 @@ class SourceReviewPacketTests(unittest.TestCase):
         self.assertEqual(report.encode(), (ROOT / M.OUT).read_bytes())
         self.assertIn("GRAPHIC_SOURCE_RECONCILIATION", report)
         self.assertIn("Pending exclusion records: **45**; approved: **0**", report)
-        self.assertIn("Graphic references located: **9**; image bytes independently pinned and reviewed in this packet: **0**", report)
+        self.assertIn("Graphic references located: **9**; exact pinned-edition image bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**", report)
         self.assertIn("| 6100 | dangling_cross_reference", report)
         self.assertIn("Do not approve its proposed exclusion", report)
+        self.assertIn("all 158 populated hearing table cells", report)
+        self.assertIn("No runtime or coverage eligibility is granted", report)
 
     def test_no_unaccounted_exclusion_allowed(self):
         altered = dict(M.GROUPS)
