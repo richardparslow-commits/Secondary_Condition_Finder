@@ -1,0 +1,1500 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-adjudication-packet",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": "4.3"
+  },
+  "generator": "scripts/terminology/build-adjudication-packets.mjs",
+  "packetId": "p2-icd10cm-ambiguous-02",
+  "tier": "P2-icd10cm-ambiguous",
+  "tierPacketIndex": 2,
+  "tierPacketTotal": 2,
+  "recordCount": 19,
+  "publishedCount": 0,
+  "inputDigests": {
+    "crosswalkManifest": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826",
+    "crosswalkRegistry": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "crosswalkSourceProvenance": "28ab7f4cd83dc76db97d0f12e1baade447d2eda3f220660c76b9747587cbffa9",
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f"
+  },
+  "items": [
+    {
+      "scf_id": "hydrocephalus",
+      "preferred_name": "Hydrocephalus",
+      "aliases": [
+        "hydrocephalus residuals"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0001150",
+            "rule": "LABEL",
+            "matchedTerm": "hydrocephalus",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G91",
+            "rawOrderCode": "G91",
+            "orderNumber": "07103",
+            "longDescription": "Hydrocephalus",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Hydrocephalus",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G91.9",
+            "rawOrderCode": "G919",
+            "orderNumber": "07110",
+            "longDescription": "Hydrocephalus, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Hydrocephalus",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "muscular-dystrophy",
+      "preferred_name": "Muscular dystrophy",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0020121",
+            "rule": "LABEL",
+            "matchedTerm": "muscular dystrophy",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G71.0",
+            "rawOrderCode": "G710",
+            "orderNumber": "06946",
+            "longDescription": "Muscular dystrophy",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Muscular dystrophy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G71.00",
+            "rawOrderCode": "G7100",
+            "orderNumber": "06947",
+            "longDescription": "Muscular dystrophy, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Muscular dystrophy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "spina-bifida",
+      "preferred_name": "Spina bifida",
+      "aliases": [
+        "spina bifida residuals"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0008449",
+            "rule": "LABEL",
+            "matchedTerm": "spina bifida",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "Q05",
+            "rawOrderCode": "Q05",
+            "orderNumber": "29579",
+            "longDescription": "Spina bifida",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Spina bifida",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "Q05.9",
+            "rawOrderCode": "Q059",
+            "orderNumber": "29589",
+            "longDescription": "Spina bifida, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Spina bifida",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "impetigo",
+      "preferred_name": "Impetigo",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004592",
+            "rule": "LABEL",
+            "matchedTerm": "impetigo",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "code": "L01",
+            "rawOrderCode": "L01",
+            "orderNumber": "14949",
+            "longDescription": "Impetigo",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Impetigo",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L01.0",
+            "rawOrderCode": "L010",
+            "orderNumber": "14950",
+            "longDescription": "Impetigo",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Impetigo",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L01.00",
+            "rawOrderCode": "L0100",
+            "orderNumber": "14951",
+            "longDescription": "Impetigo, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Impetigo",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "lichen-planopilaris",
+      "preferred_name": "Lichen planopilaris",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0018879",
+            "rule": "LABEL",
+            "matchedTerm": "lichen planopilaris",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L66.1",
+            "rawOrderCode": "L661",
+            "orderNumber": "15416",
+            "longDescription": "Lichen planopilaris",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Lichen planopilaris",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L66.10",
+            "rawOrderCode": "L6610",
+            "orderNumber": "15417",
+            "longDescription": "Lichen planopilaris, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Lichen planopilaris",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "lichen-planus",
+      "preferred_name": "Lichen planus",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006572",
+            "rule": "LABEL",
+            "matchedTerm": "lichen planus",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L43",
+            "rawOrderCode": "L43",
+            "orderNumber": "15304",
+            "longDescription": "Lichen planus",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Lichen planus",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L43.9",
+            "rawOrderCode": "L439",
+            "orderNumber": "15310",
+            "longDescription": "Lichen planus, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Lichen planus",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "rosacea",
+      "preferred_name": "Rosacea",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006604",
+            "rule": "LABEL",
+            "matchedTerm": "rosacea",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L71",
+            "rawOrderCode": "L71",
+            "orderNumber": "15449",
+            "longDescription": "Rosacea",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Rosacea",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L71.9",
+            "rawOrderCode": "L719",
+            "orderNumber": "15453",
+            "longDescription": "Rosacea, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Rosacea",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "seborrheic-dermatitis",
+      "preferred_name": "Seborrheic dermatitis",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006608",
+            "rule": "LABEL",
+            "matchedTerm": "seborrheic dermatitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L21",
+            "rawOrderCode": "L21",
+            "orderNumber": "15200",
+            "longDescription": "Seborrheic dermatitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Seborrheic dermatitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L21.9",
+            "rawOrderCode": "L219",
+            "orderNumber": "15204",
+            "longDescription": "Seborrheic dermatitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Seborrheic dermatitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "acquired-syndactyly",
+      "preferred_name": "Acquired syndactyly",
+      "aliases": [
+        "syndactyly"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_CONGENITAL_Q_CODE_WITH_ACQUIRED_LABEL",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0021002",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "syndactyly",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "Q70",
+            "rawOrderCode": "Q70",
+            "orderNumber": "30199",
+            "longDescription": "Syndactyly",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "syndactyly",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "Q70.9",
+            "rawOrderCode": "Q709",
+            "orderNumber": "30221",
+            "longDescription": "Syndactyly, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "syndactyly",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "vulvodynia-vestibulitis",
+      "preferred_name": "Vulvodynia / Vestibulitis",
+      "aliases": [
+        "vestibulitis",
+        "vulvar vestibulitis",
+        "vulvodynia"
+      ],
+      "body_system": "Genitourinary & Gynecological Systems",
+      "catalog_file": "genitourinary-expansion-wave-5.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0021722",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "vulvodynia",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "code": "N94.81",
+            "rawOrderCode": "N9481",
+            "orderNumber": "25826",
+            "longDescription": "Vulvodynia",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "vulvodynia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N94.810",
+            "rawOrderCode": "N94810",
+            "orderNumber": "25827",
+            "longDescription": "Vulvar vestibulitis",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "vulvar vestibulitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N94.819",
+            "rawOrderCode": "N94819",
+            "orderNumber": "25829",
+            "longDescription": "Vulvodynia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "vulvodynia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "myositis",
+      "preferred_name": "Myositis",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "M60",
+            "rawOrderCode": "M60",
+            "orderNumber": "20130",
+            "longDescription": "Myositis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Myositis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "M60.9",
+            "rawOrderCode": "M609",
+            "orderNumber": "20274",
+            "longDescription": "Myositis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Myositis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "post-traumatic-headache",
+      "preferred_name": "Post-Traumatic Headache",
+      "aliases": [
+        "posttraumatic headache",
+        "post-traumatic headache",
+        "PTH",
+        "headache attributed to traumatic injury to the head"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G44.3",
+            "rawOrderCode": "G443",
+            "orderNumber": "06676",
+            "longDescription": "Post-traumatic headache",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Post-Traumatic Headache",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G44.30",
+            "rawOrderCode": "G4430",
+            "orderNumber": "06677",
+            "longDescription": "Post-traumatic headache, unspecified",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Post-Traumatic Headache",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "tension-type-headache",
+      "preferred_name": "Tension-Type Headache",
+      "aliases": [
+        "tension headache",
+        "tension-type headaches"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G44.2",
+            "rawOrderCode": "G442",
+            "orderNumber": "06666",
+            "longDescription": "Tension-type headache",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Tension-Type Headache",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G44.20",
+            "rawOrderCode": "G4420",
+            "orderNumber": "06667",
+            "longDescription": "Tension-type headache, unspecified",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Tension-Type Headache",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "traumatic-subarachnoid-hemorrhage",
+      "preferred_name": "Traumatic Subarachnoid Hemorrhage",
+      "aliases": [
+        "TSAH"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "S06.6",
+            "rawOrderCode": "S066",
+            "orderNumber": "33880",
+            "longDescription": "Traumatic subarachnoid hemorrhage",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Traumatic Subarachnoid Hemorrhage",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "S06.6X",
+            "rawOrderCode": "S066X",
+            "orderNumber": "33881",
+            "longDescription": "Traumatic subarachnoid hemorrhage",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Traumatic Subarachnoid Hemorrhage",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "urticaria",
+      "preferred_name": "Urticaria (Hives)",
+      "aliases": [
+        "hives",
+        "urticaria"
+      ],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005492",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "urticaria",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L50",
+            "rawOrderCode": "L50",
+            "orderNumber": "15331",
+            "longDescription": "Urticaria",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "urticaria",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L50.9",
+            "rawOrderCode": "L509",
+            "orderNumber": "15340",
+            "longDescription": "Urticaria, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "urticaria",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "strongyloidiasis",
+      "preferred_name": "Strongyloidiasis",
+      "aliases": [
+        "strongyloides infection"
+      ],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005974",
+            "rule": "LABEL",
+            "matchedTerm": "strongyloidiasis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "B78",
+            "rawOrderCode": "B78",
+            "orderNumber": "01184",
+            "longDescription": "Strongyloidiasis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Strongyloidiasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "B78.9",
+            "rawOrderCode": "B789",
+            "orderNumber": "01188",
+            "longDescription": "Strongyloidiasis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Strongyloidiasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "osteomyelitis",
+      "preferred_name": "Osteomyelitis",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005246",
+            "rule": "LABEL",
+            "matchedTerm": "osteomyelitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "M86",
+            "rawOrderCode": "M86",
+            "orderNumber": "23425",
+            "longDescription": "Osteomyelitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Osteomyelitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "M86.9",
+            "rawOrderCode": "M869",
+            "orderNumber": "23686",
+            "longDescription": "Osteomyelitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Osteomyelitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "scoliosis",
+      "preferred_name": "Scoliosis",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005392",
+            "rule": "LABEL",
+            "matchedTerm": "scoliosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "M41",
+            "rawOrderCode": "M41",
+            "orderNumber": "19503",
+            "longDescription": "Scoliosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Scoliosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "M41.9",
+            "rawOrderCode": "M419",
+            "orderNumber": "19567",
+            "longDescription": "Scoliosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Scoliosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "erythema-multiforme",
+      "preferred_name": "Erythema multiforme",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006545",
+            "rule": "LABEL",
+            "matchedTerm": "erythema multiforme",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L51",
+            "rawOrderCode": "L51",
+            "orderNumber": "15341",
+            "longDescription": "Erythema multiforme",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Erythema multiforme",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L51.9",
+            "rawOrderCode": "L519",
+            "orderNumber": "15347",
+            "longDescription": "Erythema multiforme, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Erythema multiforme",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    }
+  ],
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false,
+  "recordedReviewerDecisions": 0
+}
