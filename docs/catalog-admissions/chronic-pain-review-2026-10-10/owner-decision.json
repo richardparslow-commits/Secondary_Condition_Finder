@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "proposalId": "chronic-pain-admission-v1",
   "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-  "baselineSha256": "cc1dcee4c093d54b31a76a1fcc4e1ac8d88380db4e05ac3084a469f97e25c499",
+  "baselineSha256": "7d4398663cd52df3a4460c49ea9e81b0a2a5d6d2bf033e6310baef011e6f4233",
   "outcome": "pending",
   "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
 }

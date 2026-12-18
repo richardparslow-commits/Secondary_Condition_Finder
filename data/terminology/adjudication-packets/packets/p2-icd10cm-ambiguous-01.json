@@ -1,0 +1,3933 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-adjudication-packet",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": "4.3"
+  },
+  "generator": "scripts/terminology/build-adjudication-packets.mjs",
+  "packetId": "p2-icd10cm-ambiguous-01",
+  "tier": "P2-icd10cm-ambiguous",
+  "tierPacketIndex": 1,
+  "tierPacketTotal": 2,
+  "recordCount": 50,
+  "publishedCount": 35,
+  "inputDigests": {
+    "crosswalkManifest": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826",
+    "crosswalkRegistry": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "crosswalkSourceProvenance": "28ab7f4cd83dc76db97d0f12e1baade447d2eda3f220660c76b9747587cbffa9",
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f"
+  },
+  "items": [
+    {
+      "scf_id": "dysphagia",
+      "preferred_name": "Dysphagia",
+      "aliases": [],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive-expansion-wave-5.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "R13.1",
+            "rawOrderCode": "R131",
+            "orderNumber": "30786",
+            "longDescription": "Dysphagia",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Dysphagia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "R13.10",
+            "rawOrderCode": "R1310",
+            "orderNumber": "30787",
+            "longDescription": "Dysphagia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Dysphagia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "gallbladder-disease",
+      "preferred_name": "Cholecystitis / Gallbladder Disease",
+      "aliases": [
+        "cholecystitis",
+        "gallbladder disease"
+      ],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0002155",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "cholecystitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "K81",
+            "rawOrderCode": "K81",
+            "orderNumber": "14797",
+            "longDescription": "Cholecystitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "cholecystitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "K81.9",
+            "rawOrderCode": "K819",
+            "orderNumber": "14801",
+            "longDescription": "Cholecystitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "cholecystitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "insomnia",
+      "preferred_name": "Chronic insomnia",
+      "aliases": [
+        "chronic sleep impairment",
+        "insomnia"
+      ],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0013600",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "insomnia",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G47.0",
+            "rawOrderCode": "G470",
+            "orderNumber": "06721",
+            "longDescription": "Insomnia",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "insomnia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G47.00",
+            "rawOrderCode": "G4700",
+            "orderNumber": "06722",
+            "longDescription": "Insomnia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "insomnia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "atopic-dermatitis-eczema",
+      "preferred_name": "Atopic Dermatitis (Eczema)",
+      "aliases": [
+        "atopic eczema",
+        "atopic dermatitis"
+      ],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004980",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "atopic eczema",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L20",
+            "rawOrderCode": "L20",
+            "orderNumber": "15191",
+            "longDescription": "Atopic dermatitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "atopic dermatitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L20.9",
+            "rawOrderCode": "L209",
+            "orderNumber": "15199",
+            "longDescription": "Atopic dermatitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "atopic dermatitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "atrial-septal-defect",
+      "preferred_name": "Atrial septal defect",
+      "aliases": [
+        "asd"
+      ],
+      "body_system": "Cardiovascular System",
+      "catalog_file": "cardiovascular-expansion-wave-3.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006664",
+            "rule": "LABEL",
+            "matchedTerm": "atrial septal defect",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "Q21.1",
+            "rawOrderCode": "Q211",
+            "orderNumber": "29690",
+            "longDescription": "Atrial septal defect",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Atrial septal defect",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "Q21.10",
+            "rawOrderCode": "Q2110",
+            "orderNumber": "29691",
+            "longDescription": "Atrial septal defect, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Atrial septal defect",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "cardiomyopathy",
+      "preferred_name": "Cardiomyopathy",
+      "aliases": [],
+      "body_system": "Cardiovascular System",
+      "catalog_file": "cardiovascular-expansion-wave-3.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004994",
+            "rule": "LABEL",
+            "matchedTerm": "cardiomyopathy",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "I42",
+            "rawOrderCode": "I42",
+            "orderNumber": "11827",
+            "longDescription": "Cardiomyopathy",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Cardiomyopathy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "I42.9",
+            "rawOrderCode": "I429",
+            "orderNumber": "11842",
+            "longDescription": "Cardiomyopathy, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Cardiomyopathy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "short-bowel-syndrome",
+      "preferred_name": "Short Bowel Syndrome",
+      "aliases": [
+        "short gut syndrome"
+      ],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive-expansion-wave-5.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0015183",
+            "rule": "LABEL",
+            "matchedTerm": "short bowel syndrome",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "K90.82",
+            "rawOrderCode": "K9082",
+            "orderNumber": "14869",
+            "longDescription": "Short bowel syndrome",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Short Bowel Syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "K90.829",
+            "rawOrderCode": "K90829",
+            "orderNumber": "14872",
+            "longDescription": "Short bowel syndrome, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Short Bowel Syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "cushings-syndrome",
+      "preferred_name": "Cushing's Syndrome",
+      "aliases": [],
+      "body_system": "Endocrine",
+      "catalog_file": "endocrine.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0018912",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "cushing's syndrome",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "E24",
+            "rawOrderCode": "E24",
+            "orderNumber": "04584",
+            "longDescription": "Cushing's syndrome",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Cushing's Syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "E24.9",
+            "rawOrderCode": "E249",
+            "orderNumber": "04591",
+            "longDescription": "Cushing's syndrome, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Cushing's Syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "hypoparathyroidism",
+      "preferred_name": "Hypoparathyroidism",
+      "aliases": [],
+      "body_system": "Endocrine",
+      "catalog_file": "endocrine.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0001220",
+            "rule": "LABEL",
+            "matchedTerm": "hypoparathyroidism",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "E20",
+            "rawOrderCode": "E20",
+            "orderNumber": "04552",
+            "longDescription": "Hypoparathyroidism",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Hypoparathyroidism",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "E20.9",
+            "rawOrderCode": "E209",
+            "orderNumber": "04563",
+            "longDescription": "Hypoparathyroidism, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Hypoparathyroidism",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "thyroiditis",
+      "preferred_name": "Thyroiditis",
+      "aliases": [],
+      "body_system": "Endocrine",
+      "catalog_file": "endocrine-expansion-wave-3.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004126",
+            "rule": "LABEL",
+            "matchedTerm": "thyroiditis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "E06",
+            "rawOrderCode": "E06",
+            "orderNumber": "03942",
+            "longDescription": "Thyroiditis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Thyroiditis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "E06.9",
+            "rawOrderCode": "E069",
+            "orderNumber": "03949",
+            "longDescription": "Thyroiditis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Thyroiditis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "endometriosis",
+      "preferred_name": "Endometriosis",
+      "aliases": [],
+      "body_system": "Genitourinary & Gynecological Systems",
+      "catalog_file": "genitourinary-and-gynecological.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005133",
+            "rule": "LABEL",
+            "matchedTerm": "endometriosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "N80",
+            "rawOrderCode": "N80",
+            "orderNumber": "25474",
+            "longDescription": "Endometriosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Endometriosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N80.9",
+            "rawOrderCode": "N809",
+            "orderNumber": "25651",
+            "longDescription": "Endometriosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Endometriosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "urethral-stricture",
+      "preferred_name": "Urethral Stricture",
+      "aliases": [],
+      "body_system": "Genitourinary & Gynecological Systems",
+      "catalog_file": "genitourinary-expansion-wave-5.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0002127",
+            "rule": "LABEL",
+            "matchedTerm": "urethral stricture",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "N35",
+            "rawOrderCode": "N35",
+            "orderNumber": "25127",
+            "longDescription": "Urethral stricture",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Urethral Stricture",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N35.9",
+            "rawOrderCode": "N359",
+            "orderNumber": "25157",
+            "longDescription": "Urethral stricture, unspecified",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Urethral Stricture",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "anemia",
+      "preferred_name": "Anemia (Iron Deficiency, Sickle Cell, Aplastic)",
+      "aliases": [
+        "anemia",
+        "aplastic",
+        "iron deficiency",
+        "sickle cell"
+      ],
+      "body_system": "Hemic, Lymphatic & Immune Systems",
+      "catalog_file": "hemic-lymphatic-immune.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0002280",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "anemia",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "D64.9",
+            "rawOrderCode": "D649",
+            "orderNumber": "03646",
+            "longDescription": "Anemia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "anemia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "E61.1",
+            "rawOrderCode": "E611",
+            "orderNumber": "04732",
+            "longDescription": "Iron deficiency",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "iron deficiency",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "myelodysplastic-syndrome",
+      "preferred_name": "Myelodysplastic Syndromes",
+      "aliases": [
+        "myelodysplastic syndrome"
+      ],
+      "body_system": "Hemic, Lymphatic & Immune Systems",
+      "catalog_file": "hemic-lymphatic-expansion-wave-6.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0018881",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "myelodysplastic syndromes",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "D46",
+            "rawOrderCode": "D46",
+            "orderNumber": "03421",
+            "longDescription": "Myelodysplastic syndromes",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Myelodysplastic Syndromes",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "D46.9",
+            "rawOrderCode": "D469",
+            "orderNumber": "03433",
+            "longDescription": "Myelodysplastic syndrome, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "myelodysplastic syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "systemic-lupus-erythematosus",
+      "preferred_name": "Systemic Lupus Erythematosus (SLE)",
+      "aliases": [
+        "systemic lupus erythematosus"
+      ],
+      "body_system": "Hemic, Lymphatic & Immune Systems",
+      "catalog_file": "hemic-lymphatic-immune.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0007915",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "systemic lupus erythematosus",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "M32",
+            "rawOrderCode": "M32",
+            "orderNumber": "19384",
+            "longDescription": "Systemic lupus erythematosus (SLE)",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Systemic Lupus Erythematosus (SLE)",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "M32.9",
+            "rawOrderCode": "M329",
+            "orderNumber": "19395",
+            "longDescription": "Systemic lupus erythematosus, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "systemic lupus erythematosus",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "actinomycosis",
+      "preferred_name": "Actinomycosis",
+      "aliases": [
+        "pulmonary actinomycosis"
+      ],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005631",
+            "rule": "LABEL",
+            "matchedTerm": "actinomycosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "code": "A42",
+            "rawOrderCode": "A42",
+            "orderNumber": "00317",
+            "longDescription": "Actinomycosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Actinomycosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A42.0",
+            "rawOrderCode": "A420",
+            "orderNumber": "00318",
+            "longDescription": "Pulmonary actinomycosis",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "pulmonary actinomycosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A42.9",
+            "rawOrderCode": "A429",
+            "orderNumber": "00326",
+            "longDescription": "Actinomycosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Actinomycosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "brucellosis",
+      "preferred_name": "Brucellosis",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-and-tropical.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005683",
+            "rule": "LABEL",
+            "matchedTerm": "brucellosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "A23",
+            "rawOrderCode": "A23",
+            "orderNumber": "00179",
+            "longDescription": "Brucellosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Brucellosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A23.9",
+            "rawOrderCode": "A239",
+            "orderNumber": "00185",
+            "longDescription": "Brucellosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Brucellosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "lyme-disease",
+      "preferred_name": "Lyme Disease",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-and-tropical.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0019632",
+            "rule": "LABEL",
+            "matchedTerm": "lyme disease",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "A69.2",
+            "rawOrderCode": "A692",
+            "orderNumber": "00551",
+            "longDescription": "Lyme disease",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Lyme Disease",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A69.20",
+            "rawOrderCode": "A6920",
+            "orderNumber": "00552",
+            "longDescription": "Lyme disease, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Lyme Disease",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "nocardiosis",
+      "preferred_name": "Nocardiosis",
+      "aliases": [
+        "pulmonary nocardiosis"
+      ],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0017776",
+            "rule": "LABEL",
+            "matchedTerm": "nocardiosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 3,
+        "candidates": [
+          {
+            "code": "A43",
+            "rawOrderCode": "A43",
+            "orderNumber": "00327",
+            "longDescription": "Nocardiosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Nocardiosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A43.0",
+            "rawOrderCode": "A430",
+            "orderNumber": "00328",
+            "longDescription": "Pulmonary nocardiosis",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "pulmonary nocardiosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A43.9",
+            "rawOrderCode": "A439",
+            "orderNumber": "00331",
+            "longDescription": "Nocardiosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Nocardiosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "typhoid-fever",
+      "preferred_name": "Typhoid Fever",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-and-tropical.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005619",
+            "rule": "LABEL",
+            "matchedTerm": "typhoid fever",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "A01.0",
+            "rawOrderCode": "A010",
+            "orderNumber": "00006",
+            "longDescription": "Typhoid fever",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Typhoid Fever",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "A01.00",
+            "rawOrderCode": "A0100",
+            "orderNumber": "00007",
+            "longDescription": "Typhoid fever, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Typhoid Fever",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "agoraphobia",
+      "preferred_name": "Agoraphobia",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0003709",
+            "rule": "LABEL",
+            "matchedTerm": "agoraphobia",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F40.0",
+            "rawOrderCode": "F400",
+            "orderNumber": "05975",
+            "longDescription": "Agoraphobia",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Agoraphobia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F40.00",
+            "rawOrderCode": "F4000",
+            "orderNumber": "05976",
+            "longDescription": "Agoraphobia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Agoraphobia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "anorexia-nervosa",
+      "preferred_name": "Anorexia Nervosa",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005351",
+            "rule": "LABEL",
+            "matchedTerm": "anorexia nervosa",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F50.0",
+            "rawOrderCode": "F500",
+            "orderNumber": "06067",
+            "longDescription": "Anorexia nervosa",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Anorexia Nervosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F50.00",
+            "rawOrderCode": "F5000",
+            "orderNumber": "06068",
+            "longDescription": "Anorexia nervosa, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Anorexia Nervosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "binge-eating-disorder",
+      "preferred_name": "Binge Eating Disorder",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005582",
+            "rule": "LABEL",
+            "matchedTerm": "binge eating disorder",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F50.81",
+            "rawOrderCode": "F5081",
+            "orderNumber": "06091",
+            "longDescription": "Binge eating disorder",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Binge Eating Disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F50.819",
+            "rawOrderCode": "F50819",
+            "orderNumber": "06097",
+            "longDescription": "Binge eating disorder, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Binge Eating Disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "ptsd",
+      "preferred_name": "Post-Traumatic Stress Disorder (PTSD)",
+      "aliases": [
+        "post-traumatic stress disorder",
+        "post traumatic stress disorder",
+        "ptsd"
+      ],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005146",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "post-traumatic stress disorder",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F43.1",
+            "rawOrderCode": "F431",
+            "orderNumber": "06020",
+            "longDescription": "Post-traumatic stress disorder (PTSD)",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Post-Traumatic Stress Disorder (PTSD)",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F43.10",
+            "rawOrderCode": "F4310",
+            "orderNumber": "06021",
+            "longDescription": "Post-traumatic stress disorder, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "post-traumatic stress disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "schizophrenia",
+      "preferred_name": "Schizophrenia",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005090",
+            "rule": "LABEL",
+            "matchedTerm": "schizophrenia",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F20",
+            "rawOrderCode": "F20",
+            "orderNumber": "05877",
+            "longDescription": "Schizophrenia",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Schizophrenia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F20.9",
+            "rawOrderCode": "F209",
+            "orderNumber": "05886",
+            "longDescription": "Schizophrenia, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Schizophrenia",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "gout",
+      "preferred_name": "Gout",
+      "aliases": [
+        "gouty arthritis"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005393",
+            "rule": "LABEL",
+            "matchedTerm": "gout",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "M10",
+            "rawOrderCode": "M10",
+            "orderNumber": "17507",
+            "longDescription": "Gout",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Gout",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "M10.9",
+            "rawOrderCode": "M109",
+            "orderNumber": "17668",
+            "longDescription": "Gout, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Gout",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "alzheimer-s-disease",
+      "preferred_name": "Alzheimer's disease",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004975",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "alzheimer's disease",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G30",
+            "rawOrderCode": "G30",
+            "orderNumber": "06412",
+            "longDescription": "Alzheimer's disease",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Alzheimer's disease",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G30.9",
+            "rawOrderCode": "G309",
+            "orderNumber": "06416",
+            "longDescription": "Alzheimer's disease, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Alzheimer's disease",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "cerebral-palsy",
+      "preferred_name": "cerebral palsy",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006497",
+            "rule": "LABEL",
+            "matchedTerm": "cerebral palsy",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G80",
+            "rawOrderCode": "G80",
+            "orderNumber": "06996",
+            "longDescription": "Cerebral palsy",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "cerebral palsy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G80.9",
+            "rawOrderCode": "G809",
+            "orderNumber": "07003",
+            "longDescription": "Cerebral palsy, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "cerebral palsy",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "multiple-sclerosis",
+      "preferred_name": "Multiple Sclerosis",
+      "aliases": [
+        "MS"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-1.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005301",
+            "rule": "LABEL",
+            "matchedTerm": "multiple sclerosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "G35",
+            "rawOrderCode": "G35",
+            "orderNumber": "06439",
+            "longDescription": "Multiple sclerosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Multiple Sclerosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "G35.D",
+            "rawOrderCode": "G35D",
+            "orderNumber": "06449",
+            "longDescription": "Multiple sclerosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Multiple Sclerosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "chronic-sinusitis",
+      "preferred_name": "Chronic Sinusitis",
+      "aliases": [],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006031",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "chronic sinusitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "J32",
+            "rawOrderCode": "J32",
+            "orderNumber": "13506",
+            "longDescription": "Chronic sinusitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Chronic Sinusitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "J32.9",
+            "rawOrderCode": "J329",
+            "orderNumber": "13513",
+            "longDescription": "Chronic sinusitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Chronic Sinusitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "emphysema",
+      "preferred_name": "Emphysema",
+      "aliases": [],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004849",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "emphysema",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "J43",
+            "rawOrderCode": "J43",
+            "orderNumber": "13583",
+            "longDescription": "Emphysema",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Emphysema",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "J43.9",
+            "rawOrderCode": "J439",
+            "orderNumber": "13588",
+            "longDescription": "Emphysema, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Emphysema",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "sarcoidosis",
+      "preferred_name": "Sarcoidosis",
+      "aliases": [],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0019338",
+            "rule": "LABEL",
+            "matchedTerm": "sarcoidosis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "D86",
+            "rawOrderCode": "D86",
+            "orderNumber": "03850",
+            "longDescription": "Sarcoidosis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Sarcoidosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "D86.9",
+            "rawOrderCode": "D869",
+            "orderNumber": "03864",
+            "longDescription": "Sarcoidosis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Sarcoidosis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "acne",
+      "preferred_name": "Acne Vulgaris / Acne Conglobata",
+      "aliases": [
+        "acne conglobata",
+        "acne vulgaris"
+      ],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0011438",
+            "rule": "ALIAS_EXACT_SYNONYM",
+            "matchedTerm": "acne vulgaris",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L70.0",
+            "rawOrderCode": "L700",
+            "orderNumber": "15441",
+            "longDescription": "Acne vulgaris",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "acne vulgaris",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L70.1",
+            "rawOrderCode": "L701",
+            "orderNumber": "15442",
+            "longDescription": "Acne conglobata",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "acne conglobata",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "alopecia-areata",
+      "preferred_name": "Alopecia Areata",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005340",
+            "rule": "LABEL",
+            "matchedTerm": "alopecia areata",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L63",
+            "rawOrderCode": "L63",
+            "orderNumber": "15398",
+            "longDescription": "Alopecia areata",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Alopecia Areata",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L63.9",
+            "rawOrderCode": "L639",
+            "orderNumber": "15403",
+            "longDescription": "Alopecia areata, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Alopecia Areata",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "psoriasis",
+      "preferred_name": "Psoriasis",
+      "aliases": [],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin.json",
+      "relationship_cohort": "published",
+      "publication_status": "PUBLISHED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "PUBLISHED_CONDITION_PRIORITY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005083",
+            "rule": "LABEL",
+            "matchedTerm": "psoriasis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L40",
+            "rawOrderCode": "L40",
+            "orderNumber": "15280",
+            "longDescription": "Psoriasis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Psoriasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L40.9",
+            "rawOrderCode": "L409",
+            "orderNumber": "15294",
+            "longDescription": "Psoriasis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Psoriasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "irritable-bowel-syndrome",
+      "preferred_name": "Irritable Bowel Syndrome (IBS)",
+      "aliases": [
+        "irritable bowel syndrome",
+        "IBS"
+      ],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005052",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "irritable bowel syndrome",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "K58",
+            "rawOrderCode": "K58",
+            "orderNumber": "14522",
+            "longDescription": "Irritable bowel syndrome",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "irritable bowel syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "K58.9",
+            "rawOrderCode": "K589",
+            "orderNumber": "14527",
+            "longDescription": "Irritable bowel syndrome, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "irritable bowel syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "ocd",
+      "preferred_name": "Obsessive-Compulsive Disorder (OCD)",
+      "aliases": [
+        "obsessive-compulsive disorder"
+      ],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0008114",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "obsessive-compulsive disorder",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F42",
+            "rawOrderCode": "F42",
+            "orderNumber": "06012",
+            "longDescription": "Obsessive-compulsive disorder",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "obsessive-compulsive disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F42.9",
+            "rawOrderCode": "F429",
+            "orderNumber": "06017",
+            "longDescription": "Obsessive-compulsive disorder, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "obsessive-compulsive disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "bronchitis",
+      "preferred_name": "Bronchitis",
+      "aliases": [
+        "acute bronchitis"
+      ],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory-expansion-wave-4.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0003781",
+            "rule": "LABEL",
+            "matchedTerm": "bronchitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "J20",
+            "rawOrderCode": "J20",
+            "orderNumber": "13476",
+            "longDescription": "Acute bronchitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "acute bronchitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "J20.9",
+            "rawOrderCode": "J209",
+            "orderNumber": "13486",
+            "longDescription": "Acute bronchitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "acute bronchitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "nasal-valve-collapse",
+      "preferred_name": "Nasal valve collapse",
+      "aliases": [],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory-expansion-wave-4.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "CROSS_SYSTEM_MATCH_ASYMMETRY",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "J34.82",
+            "rawOrderCode": "J3482",
+            "orderNumber": "13526",
+            "longDescription": "Nasal valve collapse",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Nasal valve collapse",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "J34.829",
+            "rawOrderCode": "J34829",
+            "orderNumber": "13535",
+            "longDescription": "Nasal valve collapse, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Nasal valve collapse",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "epidermolysis-bullosa-acquired",
+      "preferred_name": "Epidermolysis Bullosa (Acquired)",
+      "aliases": [
+        "acquired epidermolysis bullosa"
+      ],
+      "body_system": "Skin Conditions",
+      "catalog_file": "skin-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_ALIAS_ONLY_MATCH",
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0018747",
+            "rule": "ALIAS_LABEL",
+            "matchedTerm": "acquired epidermolysis bullosa",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "L12.3",
+            "rawOrderCode": "L123",
+            "orderNumber": "15179",
+            "longDescription": "Acquired epidermolysis bullosa",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_ALIAS",
+            "matchedTerm": "acquired epidermolysis bullosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "L12.30",
+            "rawOrderCode": "L1230",
+            "orderNumber": "15180",
+            "longDescription": "Acquired epidermolysis bullosa, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_ALIAS_UNSPECIFIED",
+            "matchedTerm": "acquired epidermolysis bullosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "hypotension",
+      "preferred_name": "Hypotension",
+      "aliases": [],
+      "body_system": "Cardiovascular System",
+      "catalog_file": "cardiovascular-expansion-wave-3.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005468",
+            "rule": "EXACT_SYNONYM",
+            "matchedTerm": "hypotension",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "I95",
+            "rawOrderCode": "I95",
+            "orderNumber": "13281",
+            "longDescription": "Hypotension",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Hypotension",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "I95.9",
+            "rawOrderCode": "I959",
+            "orderNumber": "13289",
+            "longDescription": "Hypotension, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Hypotension",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "kaposi-s-sarcoma",
+      "preferred_name": "Kaposi's sarcoma",
+      "aliases": [
+        "vascular",
+        "kaposi sarcoma",
+        "kaposis sarcoma"
+      ],
+      "body_system": "Cardiovascular System",
+      "catalog_file": "hemic-lymphatic-expansion-wave-6.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005055",
+            "rule": "LABEL",
+            "matchedTerm": "kaposi's sarcoma",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "C46",
+            "rawOrderCode": "C46",
+            "orderNumber": "01759",
+            "longDescription": "Kaposi's sarcoma",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Kaposi's sarcoma",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "C46.9",
+            "rawOrderCode": "C469",
+            "orderNumber": "01770",
+            "longDescription": "Kaposi's sarcoma, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Kaposi's sarcoma",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "esophagitis",
+      "preferred_name": "Esophagitis",
+      "aliases": [],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive-expansion-wave-5.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0001409",
+            "rule": "LABEL",
+            "matchedTerm": "esophagitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "K20",
+            "rawOrderCode": "K20",
+            "orderNumber": "14082",
+            "longDescription": "Esophagitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Esophagitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "K20.9",
+            "rawOrderCode": "K209",
+            "orderNumber": "14087",
+            "longDescription": "Esophagitis, unspecified",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Esophagitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "microscopic-colitis",
+      "preferred_name": "Microscopic colitis",
+      "aliases": [],
+      "body_system": "Digestive System",
+      "catalog_file": "digestive-expansion-wave-5.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0000702",
+            "rule": "LABEL",
+            "matchedTerm": "microscopic colitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "K52.83",
+            "rawOrderCode": "K5283",
+            "orderNumber": "14423",
+            "longDescription": "Microscopic colitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Microscopic colitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "K52.839",
+            "rawOrderCode": "K52839",
+            "orderNumber": "14427",
+            "longDescription": "Microscopic colitis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Microscopic colitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "carcinoid-syndrome",
+      "preferred_name": "Carcinoid syndrome",
+      "aliases": [],
+      "body_system": "Endocrine",
+      "catalog_file": "endocrine-expansion-wave-3.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0100347",
+            "rule": "LABEL",
+            "matchedTerm": "carcinoid syndrome",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "E34.0",
+            "rawOrderCode": "E340",
+            "orderNumber": "04654",
+            "longDescription": "Carcinoid syndrome",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Carcinoid syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "E34.00",
+            "rawOrderCode": "E3400",
+            "orderNumber": "04655",
+            "longDescription": "Carcinoid syndrome, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Carcinoid syndrome",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "cystitis",
+      "preferred_name": "Cystitis",
+      "aliases": [],
+      "body_system": "Genitourinary & Gynecological Systems",
+      "catalog_file": "genitourinary-expansion-wave-5.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_ONLY",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0006032",
+            "rule": "LABEL",
+            "matchedTerm": "cystitis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "N30",
+            "rawOrderCode": "N30",
+            "orderNumber": "25084",
+            "longDescription": "Cystitis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Cystitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N30.9",
+            "rawOrderCode": "N309",
+            "orderNumber": "25103",
+            "longDescription": "Cystitis, unspecified",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Cystitis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "female-infertility",
+      "preferred_name": "Female infertility",
+      "aliases": [
+        "infertility, female"
+      ],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0021124",
+            "rule": "LABEL",
+            "matchedTerm": "female infertility",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "N97",
+            "rawOrderCode": "N97",
+            "orderNumber": "25839",
+            "longDescription": "Female infertility",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Female infertility",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "N97.9",
+            "rawOrderCode": "N979",
+            "orderNumber": "25844",
+            "longDescription": "Female infertility, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Female infertility",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "leishmaniasis",
+      "preferred_name": "Leishmaniasis",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-and-tropical.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0011989",
+            "rule": "LABEL",
+            "matchedTerm": "leishmaniasis",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "B55",
+            "rawOrderCode": "B55",
+            "orderNumber": "01048",
+            "longDescription": "Leishmaniasis",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Leishmaniasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "B55.9",
+            "rawOrderCode": "B559",
+            "orderNumber": "01052",
+            "longDescription": "Leishmaniasis, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Leishmaniasis",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "bipolar-disorder",
+      "preferred_name": "Bipolar Disorder",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0004985",
+            "rule": "LABEL",
+            "matchedTerm": "bipolar disorder",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F31",
+            "rawOrderCode": "F31",
+            "orderNumber": "05909",
+            "longDescription": "Bipolar disorder",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Bipolar Disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F31.9",
+            "rawOrderCode": "F319",
+            "orderNumber": "05942",
+            "longDescription": "Bipolar disorder, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Bipolar Disorder",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "bulimia-nervosa",
+      "preferred_name": "Bulimia Nervosa",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders.json",
+      "relationship_cohort": "draft",
+      "publication_status": "DRAFT",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P2-icd10cm-ambiguous",
+      "riskFlags": [
+        "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+        "ICD10CM_HEADER_AND_BILLABLE_MIX",
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+        "candidateCount": 1,
+        "candidates": [
+          {
+            "conceptId": "MONDO:0005452",
+            "rule": "LABEL",
+            "matchedTerm": "bulimia nervosa",
+            "mappingPrecision": "LEXICAL_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "icd10cm": {
+        "auditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
+        "candidateCount": 2,
+        "candidates": [
+          {
+            "code": "F50.2",
+            "rawOrderCode": "F502",
+            "orderNumber": "06083",
+            "longDescription": "Bulimia nervosa",
+            "isHeader": true,
+            "billable": false,
+            "rule": "EXACT_PREFERRED_NAME",
+            "matchedTerm": "Bulimia Nervosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          },
+          {
+            "code": "F50.20",
+            "rawOrderCode": "F5020",
+            "orderNumber": "06084",
+            "longDescription": "Bulimia nervosa, unspecified",
+            "isHeader": false,
+            "billable": true,
+            "rule": "EXACT_PREFERRED_NAME_UNSPECIFIED",
+            "matchedTerm": "Bulimia Nervosa",
+            "mappingPrecision": "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+          }
+        ]
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    }
+  ],
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false,
+  "recordedReviewerDecisions": 0
+}
