@@ -286,6 +286,12 @@ jobs:
           # Phase 1 Step 4A regulatory inventory: validates the Part 4 inventory,
           # Q3 five-layer validator, Q5 five-metric engine, and 312 vs 311 reconciliation.
           node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
+          # Phase 1 Step 4 clinical-terminology crosswalk: the builder fails closed
+          # on any pinned-digest or reconciliation drift, and --check re-derives the
+          # committed crosswalk artifacts byte-for-byte with zero writes. The suite
+          # pins the 819/444/51/324/565 figures, determinism and the no-write rule.
+          node scripts/terminology/build-terminology-crosswalk.mjs --check 2>&1 | tee ci-terminology-crosswalk-check.log
+          node --test tests/terminology-crosswalk.test.mjs 2>&1 | tee ci-terminology-crosswalk.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

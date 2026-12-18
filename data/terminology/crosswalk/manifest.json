@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-crosswalk-manifest",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": 4
+  },
+  "generator": "scripts/terminology/build-terminology-crosswalk.mjs",
+  "reproducibility": {
+    "networkAccess": "NONE",
+    "clockRead": false,
+    "environmentRead": false,
+    "thirdPartyImports": 0,
+    "serialization": "JSON.stringify(value, null, 2) plus one trailing newline",
+    "ordering": "byte-wise (C locale) by each artifact's natural key",
+    "note": "A clean checkout regenerates every byte listed here from the committed inputs, with no network call and no installed dependency."
+  },
+  "inputs": {
+    "masterConditionQueue": {
+      "path": "docs/master-condition-queue.json",
+      "sha256": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+      "rowCount": 819
+    },
+    "mondoFixtureManifest": {
+      "path": "scripts/automation/fixtures/mondo-v2026-10-06/manifest.json",
+      "sha256": "5ac1437f9786be90ce93937708bc33f52ce75b0c2728d8f25c4d032c1d93a416"
+    },
+    "mondoAppAudits": {
+      "path": "scripts/automation/fixtures/mondo-v2026-10-06/app_audits.csv",
+      "sha256": "c19ee92c68b985dec8e3dc91eaf29abecb78745a212d6c1080aaed51547731e6",
+      "rows": 819
+    },
+    "mondoAppCandidates": {
+      "path": "scripts/automation/fixtures/mondo-v2026-10-06/app_candidates.csv",
+      "sha256": "60abb80c7db9ddad6f1d220b433f47d9dbfe31c05e106fdfefa67d80baadc27e",
+      "rows": 565
+    }
+  },
+  "inputDigests": {
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "masterConditionQueueCsv": "89e909fbde3e452ee01f54d9ac50feb4d1184c68fbb163ea0fa5b8739e0371d4",
+    "mondoFixtureManifest": "5ac1437f9786be90ce93937708bc33f52ce75b0c2728d8f25c4d032c1d93a416",
+    "mondoAppAudits": "c19ee92c68b985dec8e3dc91eaf29abecb78745a212d6c1080aaed51547731e6",
+    "mondoAppCandidates": "60abb80c7db9ddad6f1d220b433f47d9dbfe31c05e106fdfefa67d80baadc27e",
+    "mondoSource": "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b",
+    "mondoSnapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7"
+  },
+  "artifacts": {
+    "crosswalk-registry.json": {
+      "sha256": "a5dad479c82802e8547911099cbfc8471f71e1fc062079f06e24391fca83cff4",
+      "bytes": 1242026,
+      "entries": 819
+    },
+    "reconciliation-report.json": {
+      "sha256": "1ba22ce25d71ef049447c108d13051e178b01b059b9f25511824a3dcfd46ec66",
+      "bytes": 4786,
+      "entries": 21
+    },
+    "source-provenance.json": {
+      "sha256": "4563a5a4e8b4a3fd556a17c75983025e8679bff2d2ddc3389107613b6afdf998",
+      "bytes": 3880,
+      "entries": 3
+    }
+  },
+  "outputDigests": {
+    "crosswalk-registry.json": "a5dad479c82802e8547911099cbfc8471f71e1fc062079f06e24391fca83cff4",
+    "reconciliation-report.json": "1ba22ce25d71ef049447c108d13051e178b01b059b9f25511824a3dcfd46ec66",
+    "source-provenance.json": "4563a5a4e8b4a3fd556a17c75983025e8679bff2d2ddc3389107613b6afdf998"
+  },
+  "counts": {
+    "totalIdentities": 819,
+    "quarantinedPointers": 3,
+    "activeCatalogIdentities": 816,
+    "mondoAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+      "NO_EXACT_ONTOLOGY_MATCH": 324,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444
+    },
+    "mondoCandidateLinks": 565,
+    "mondoDistinctConceptIds": 561,
+    "icd10cmCandidateLinks": 0,
+    "snomedCtUsCandidateLinks": 0,
+    "grantedTerminologyOrClinicalApprovals": 0,
+    "recordedReviewerDecisions": 0,
+    "runtimeEligibleRecords": 0,
+    "terminologyAuthorities": 3,
+    "pinnedTerminologyAuthorities": 1,
+    "pendingTerminologyAuthorities": 2,
+    "reconciliationChecks": 21
+  },
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false
+}
