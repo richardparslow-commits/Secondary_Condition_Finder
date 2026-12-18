@@ -12,8 +12,9 @@ The six REL-01 archived files and their manifest hashes remain unchanged. The
 prior decision not to re-root to `unexplained-chronic-pain` remains in force.
 
 - [Pending proposal](catalog-admissions/chronic-pain-proposal-v1.json)
-- [Current pending decision](catalog-admissions/chronic-pain-review-2026-12-17/owner-decision.json)
-- [Current preflight record](catalog-admissions/chronic-pain-review-2026-12-17/admission-report.json)
+- [Current pending decision](catalog-admissions/chronic-pain-review-merged-baseline/owner-decision.json)
+- [Current preflight record](catalog-admissions/chronic-pain-review-merged-baseline/admission-report.json)
+- [Historical pending review](catalog-admissions/chronic-pain-review-2026-12-17/admission-report.json) (preserved; stale after base integration)
 - [Historical pending review](catalog-admissions/chronic-pain-review-2026-12-15/admission-report.json) (preserved; stale after the citation-evidence reconciliation)
 - [Historical pending review](catalog-admissions/chronic-pain-review-v2/admission-report.json) (preserved, not reusable against the current baseline)
 - [CLI and strict schemas](../scripts/catalog-identity-admission.ts)
@@ -38,6 +39,25 @@ fresh pending review at
 record remains historical. This refresh retains the same proposal and pending
 outcome, creates no candidate data, and grants no identity, restoration,
 publication, or citation-verification approval.
+
+### Baseline refresh — 2026-12-17 (Step 4A regulatory inventory)
+
+The Phase 1 Step 4A regulatory asset inventory added the committed
+`data/regulatory/ecfr-part4-inventory/` artifacts (manifest, diagnostic-codes,
+section-and-rule-inventory, reconciliation-anomalies, source-provenance, and the
+pinned Part 4 compressed fixture). Because the admission baseline is the digest
+of the **entire `data/` tree**, the full-data hash changed. Following the
+2026-10-10 refresh precedent, the CLI regenerated a **new pending review** against
+the reconciled inputs — no approval file, no owner, outcome still `pending`.
+The proposal is byte-identical, the live catalog remains 819 identities and 819
+matching KB files, and no candidate `data/` directory was created. This refresh
+does not admit `chronic-pain`, restore an archive, publish a mapping or verify a
+citation; the pending decision still awaits the owner.
+
+The merged baseline combines the citation-evidence reconciliation with the
+regulatory inventory and other current `data/` inputs. The CLI generated a new
+pending review for that combined snapshot; neither earlier review is reused as
+an approval.
 
 ## 1. Propose a distinct identity
 

@@ -9,13 +9,16 @@ No HTTP, patient data, medical adjudication or database write takes place.
 import csv
 import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "scripts/automation/fixtures/mondo-v2026-10-06"
-DEST = Path("/tmp/scf-mondo-20261006/staged")
+# Isolated historical reconstructions pass SCF_MONDO_STAGING_DIR so they never write into the
+# shared staging directory; the default behavior when the override is absent is unchanged.
+DEST = Path(os.environ.get("SCF_MONDO_STAGING_DIR", "/tmp/scf-mondo-20261006/staged"))
 PINNED_ONTOLOGY = "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7"
 PINNED_RELEASE = "v2026-10-06"
 PINNED_SOURCE_SHA = "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b"

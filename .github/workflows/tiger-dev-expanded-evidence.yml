@@ -114,7 +114,7 @@ jobs:
           fi
           if [[ -f /tmp/scf-autonomous-expanded-evidence/coverage.json ]]; then
             echo '' >> "$GITHUB_STEP_SUMMARY"
-            echo '## Cumulative distinct-pathway research coverage' >> "$GITHUB_STEP_SUMMARY"
+            echo '## Research coverage by source ledger (historical and current kept separate)' >> "$GITHUB_STEP_SUMMARY"
             cat /tmp/scf-autonomous-expanded-evidence/coverage.json >> "$GITHUB_STEP_SUMMARY"
           fi
           echo '' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,266 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-crosswalk-reconciliation-report",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": 4
+  },
+  "counts": {
+    "totalIdentities": 819,
+    "quarantinedPointers": 3,
+    "activeCatalogIdentities": 816,
+    "mondoAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+      "NO_EXACT_ONTOLOGY_MATCH": 324,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444
+    },
+    "mondoCandidateLinks": 565,
+    "mondoDistinctConceptIds": 561,
+    "icd10cmAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+      "NO_EXACT_ICD10CM_MATCH": 529,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+    },
+    "icd10cmCandidateLinks": 379,
+    "icd10cmDistinctCodes": 379,
+    "icd10cmHeaderCandidateLinks": 156,
+    "icd10cmBillableCandidateLinks": 223,
+    "snomedCtUsCandidateLinks": 0,
+    "grantedTerminologyOrClinicalApprovals": 0,
+    "recordedReviewerDecisions": 0,
+    "runtimeEligibleRecords": 0
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "claim": "one crosswalk record per catalog identity",
+      "expected": 819,
+      "actual": 819,
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "claim": "scf_id values are unique",
+      "expected": 819,
+      "actual": 819,
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "claim": "records are sorted by scf_id in byte order",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "claim": "record identities equal the Step 3 queue identities exactly",
+      "expected": {
+        "missing": [],
+        "extra": []
+      },
+      "actual": {
+        "missing": [],
+        "extra": []
+      },
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "claim": "quarantined pointer identities are carried, not dropped",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "claim": "active catalog identities are the total minus the quarantined pointers",
+      "expected": 816,
+      "actual": 816,
+      "pass": true
+    },
+    {
+      "id": "A7",
+      "claim": "every quarantined pointer names a different existing identity",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A8",
+      "claim": "no quarantined pointer carries a MONDO candidate link",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A9",
+      "claim": "MONDO audit cohorts are 444 unique / 51 ambiguous / 324 no-exact",
+      "expected": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+        "NO_EXACT_ONTOLOGY_MATCH": 324,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444
+      },
+      "actual": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+        "NO_EXACT_ONTOLOGY_MATCH": 324,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444
+      },
+      "pass": true
+    },
+    {
+      "id": "A10",
+      "claim": "the three MONDO cohorts partition the whole registry",
+      "expected": 819,
+      "actual": 819,
+      "pass": true
+    },
+    {
+      "id": "A11",
+      "claim": "MONDO candidate links equal the pinned app_candidates.csv figure",
+      "expected": 565,
+      "actual": 565,
+      "pass": true
+    },
+    {
+      "id": "A12",
+      "claim": "MONDO candidate links equal the row count of the digest-pinned candidates CSV",
+      "expected": 565,
+      "actual": 565,
+      "pass": true
+    },
+    {
+      "id": "A13",
+      "claim": "MONDO candidate links equal the queue's own candidate_count sum",
+      "expected": 565,
+      "actual": 565,
+      "pass": true
+    },
+    {
+      "id": "A14",
+      "claim": "distinct MONDO concepts behind the candidate links",
+      "expected": 561,
+      "actual": 561,
+      "pass": true
+    },
+    {
+      "id": "A15",
+      "claim": "every MONDO candidate id matches the MONDO CURIE format",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A16",
+      "claim": "ICD-10-CM cohorts partition the whole registry",
+      "expected": 819,
+      "actual": 819,
+      "pass": true
+    },
+    {
+      "id": "A17",
+      "claim": "ICD-10-CM cohort counts are 207 unique / 83 ambiguous / 529 no-exact",
+      "expected": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+        "NO_EXACT_ICD10CM_MATCH": 529,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+      },
+      "actual": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+        "NO_EXACT_ICD10CM_MATCH": 529,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+      },
+      "pass": true
+    },
+    {
+      "id": "A18",
+      "claim": "ICD-10-CM candidate links match the pinned FY 2027 lexical matching figure",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A19",
+      "claim": "ICD-10-CM candidate links equal the sum of per-record candidate counts",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A20",
+      "claim": "distinct ICD-10-CM codes behind the candidate links",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A21",
+      "claim": "ICD-10-CM header candidate links",
+      "expected": 156,
+      "actual": 156,
+      "pass": true
+    },
+    {
+      "id": "A22",
+      "claim": "ICD-10-CM billable candidate links",
+      "expected": 223,
+      "actual": 223,
+      "pass": true
+    },
+    {
+      "id": "A23",
+      "claim": "every emitted ICD-10-CM code exists in the pinned FY 2027 order table",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A24",
+      "claim": "every ICD-10-CM candidate keeps isHeader and billable mutually exclusive",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A25",
+      "claim": "zero SNOMED CT US candidates while the licensed ingestion is pending",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A26",
+      "claim": "zero granted terminology or clinical approvals",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A27",
+      "claim": "zero reviewer decisions recorded without a governed reviewer",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A28",
+      "claim": "zero runtime-eligible records",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A29",
+      "claim": "no PHI or FHIR Patient reference anywhere in the registry",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    }
+  ],
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false
+}

@@ -267,6 +267,40 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_candidate_publication_preflight.py' 2>&1 | tee ci-candidate-metadata.log
           node --test tests/candidate-review-tiger-dev.test.mjs 2>&1 | tee ci-candidate-dev.log
           node --test tests/reviewer-intake-dev.test.mjs 2>&1 | tee ci-qualified-review-intake.log
+          # Expanded-evidence campaign scope gate. These two suites also run in
+          # tiger-dev-expanded-evidence.yml, but only on a schedule against main.
+          # Running them here makes campaign scope membership a pull-request gate:
+          # a PR that adds, removes or renames a pathway must ship a new
+          # campaignVersion of scripts/automation/manifests/expanded-evidence-campaign-v1.json
+          # in the same reviewed diff, instead of silently breaking the scheduled
+          # campaign. Promotion PRs that only change publication status keep passing,
+          # because those tallies are reported dynamically rather than gated.
+          # Offline mocks only. CI never installs or contacts Ollama.
+          python3 -m unittest discover -s tests -p 'test_medgemma_pilot.py'
+          python3 -m unittest discover -s tests -p 'test_expanded_evidence_campaign.py' 2>&1 | tee ci-expanded-evidence-campaign.log
+          node --test tests/expanded-evidence-campaign.test.mjs 2>&1 | tee ci-expanded-evidence-coverage.log
+          # Phase 1 Step 3 master condition queue: the generator refuses to write
+          # any artifact unless all 37 reconciliation checks pass, and this suite
+          # pins those figures plus the committed artifacts' byte equality.
+          node --test tests/master-condition-queue.test.mjs 2>&1 | tee ci-master-condition-queue.log
+          # Phase 1 Step 4A regulatory inventory: validates the Part 4 inventory,
+          # Q3 five-layer validator, Q5 five-metric engine, and 312 vs 311 reconciliation.
+          node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
+          # Phase 1 Step 4 clinical-terminology crosswalk: the builder fails closed
+          # on any pinned-digest or reconciliation drift, and --check re-derives the
+          # committed crosswalk artifacts byte-for-byte with zero writes. The suite
+          # pins the 819/444/51/324/565 figures, determinism and the no-write rule.
+          node scripts/terminology/build-terminology-crosswalk.mjs --check 2>&1 | tee ci-terminology-crosswalk-check.log
+          node --test tests/terminology-crosswalk.test.mjs 2>&1 | tee ci-terminology-crosswalk.log
+          # Phase 1 Step 4.3 terminology adjudication packets: the builder cuts the
+          # Step 4 crosswalk into six mutually exclusive review tiers, fails closed on
+          # any pinned-digest or reconciliation drift, and --check re-derives every
+          # committed packet, worksheet, index and manifest byte-for-byte with zero
+          # writes. The suite pins the 819/3/14/69/37/427/269/83/51/0 figures,
+          # determinism, the congenital Q-code trap and the no-write rule. The
+          # validator suite is part of npm test below.
+          node scripts/terminology/build-adjudication-packets.mjs --check 2>&1 | tee ci-terminology-adjudication-packets-check.log
+          node --test tests/terminology-adjudication-packets.test.mjs 2>&1 | tee ci-terminology-adjudication-packets.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

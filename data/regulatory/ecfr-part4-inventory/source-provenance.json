@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "artifact": "ecfr-part4-source-provenance",
+  "editionDate": "2026-12-11",
+  "publisher": "ecfr",
+  "legalEditionStatus": "authoritative-unofficial",
+  "publisherNote": "eCFR is authoritative and current but is not the official legal edition of the CFR. Only a govinfo source may claim official-legal-edition status (src/lib/regulatory/authenticity.ts).",
+  "requestedAtUtc": "2026-12-16T18:22:00Z",
+  "retrievedAtUtc": "2026-12-16T18:25:50Z",
+  "retrievalNote": "The eCFR versioner returns HTTP 503 under load for a part-level full-text request; attempts 1 and 2 were rejected (503) and the pinned edition was retrieved on attempt 3 after 70-second backoff. No publisher other than eCFR was used.",
+  "sourceUrl": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-38.xml?subtitle=B&chapter=I&part=4",
+  "equivalentUrls": [
+    "https://www.ecfr.gov/api/versioner/v1/full/2026-12-11/title-38.xml?chapter=I&part=4",
+    "https://www.ecfr.gov/current/title-38/chapter-I/part-4"
+  ],
+  "supportingEndpoints": {
+    "structure": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-11/title-38.json",
+      "sha256": "bcb008a27021d07d867bc707f82053f82a358134f087ae2a76800e273bbc4a08",
+      "bytes": 976069,
+      "usedFor": "Confirming the Part 4 block inventory: 101 DIV8 sections (97 single-section identifiers plus 4 reserved ranges), 15 subject groups, 2 subparts and 3 appendices in the 2026-12-11 edition."
+    },
+    "versions": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-38.json?part=4",
+      "sha256": "87ce4036a69c6fede0245d5d8a09f4bbeeda82efb89d056831e918e2c3d04707",
+      "bytes": 79876,
+      "usedFor": "Cross-check only: 311 Part 4 content versions over 106 identifiers, of which 2 (4.110, 4.111) are marked removed. Amendment dates used by the inventory come from the pinned Tiger DEV rows, not from this live call."
+    },
+    "titles": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+    "corrections": "https://www.ecfr.gov/api/admin/v1/corrections/title/38.json"
+  },
+  "currencyAtRetrieval": {
+    "title38UpToDateAsOfLive": "2026-12-14",
+    "title38LatestAmendedOn": "2026-08-27",
+    "pinnedEditionDate": "2026-12-11",
+    "pinRationale": "Every row of scf_ecfr_title38_dev.latest_section_status carries title_up_to_date_as_of = 2026-12-11, so Step 4A is reconciled against that edition rather than whichever edition is current today. The versioner serves an explicitly dated edition, so the pin is reproducible."
+  },
+  "cachePath": "tmp/ecfr-cache/part4-2026-12-11.xml",
+  "cachePolicy": "The committed compressed fixture under data/regulatory/ecfr-part4-inventory/source/ is the offline source of the inventory, so a clean checkout can rebuild every Step 4A artifact. tmp/ecfr-cache holds only the raw working copy from the original retrieval and stays gitignored.",
+  "xmlBytes": 1058489,
+  "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+  "localFixture": {
+    "path": "data/regulatory/ecfr-part4-inventory/source/part4-2026-12-11.xml.gz",
+    "compression": "gzip",
+    "gzBytes": 150340,
+    "gzSha256": "1277ea454130149969d577a1ae5f60d0788a9068dc3bfa47b6af5a24363d428e",
+    "xmlBytes": 1058489,
+    "xmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+    "verification": "loadPinnedPart4Xml() decompresses the fixture in memory and checks both the byte count and the SHA-256 before any parsing; a mismatch fails closed",
+    "offlinePolicy": "The inventory build and its tests never reach the network. A future edition is provisioned deliberately with scripts/regulatory/fetch-ecfr-part4-source.mjs --edition=YYYY-MM-DD --allow-network, which is never imported by the builder or run by CI."
+  },
+  "verification": {
+    "expectedSectionCount": 99,
+    "expectedRemovedSectionIds": [
+      "4.110",
+      "4.111"
+    ],
+    "expectedEditionDateSource": "scf_ecfr_title38_dev.latest_section_status.title_up_to_date_as_of",
+    "tigerDevPinFile": "data/regulatory/ecfr-part4-inventory/tiger-dev-inventory-pin.json"
+  }
+}

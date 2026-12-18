@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "terminology": "ICD10CM",
+  "title": "ICD-10-CM (Clinical Modification of the WHO ICD-10)",
+  "authority": "CMS / CDC NCHS",
+  "license": "US_PUBLIC_DOMAIN",
+  "redistributionPolicy": "PERMITTED_PUBLIC_DOMAIN",
+  "release": "FY2027-2026-10-01",
+  "fiscalYear": 2027,
+  "effectiveDate": "2026-10-01",
+  "effectiveThrough": "2027-09-30",
+  "sourceUrl": "https://ftp.cdc.gov/pub/health_statistics/nchs/publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip",
+  "sourceZipName": "icd10cm-code-descriptions-2027.zip",
+  "sourceZipBytes": 2192779,
+  "sourceZipSha256": "93e3ad6004badf470c55bfe679b748ae88fd9b2b421851e409eec382c7713b9a",
+  "orderMemberInZip": "icd10cm-code-descriptions-2027/icd10cm-order-2027.txt",
+  "committedFile": "scripts/automation/fixtures/icd10cm-fy2027/icd10cm-order-2027.txt.gz",
+  "gzipSha256": "5ccfc462cd90465c4f295c7dab77ae9fbde03ec8f0d3a05d645b34aeb57c1421",
+  "gzipBytes": 1409056,
+  "uncompressedSha256": "38981fb2c1226e2b92393cef7d921d2293494dd184b5ad039dde08e4b364265f",
+  "uncompressedBytes": 14724229,
+  "counts": {
+    "totalRows": 98403,
+    "headerRows": 23524,
+    "billableRows": 74879
+  },
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false
+}
