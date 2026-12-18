@@ -28,7 +28,19 @@ import { z } from "zod";
 export const CROSSWALK_FORMAT_VERSION = 1;
 
 export const MONDO_CURIE_PATTERN = /^MONDO:\d{7}$/;
-export const ICD10CM_CODE_PATTERN = /^[A-TV-Z][0-9][0-9AB](?:\.[0-9A-TV-Z]{1,4})?$/;
+/**
+ * ICD-10-CM canonical (dotted) code format for the official FY 2027 table:
+ *   - first character A-Z (includes the 5 U-chapter rows: U07, U07.0, U07.1,
+ *     U09, U09.9 — provisional codes);
+ *   - second character `[0-9A]` (includes the 28 FY 2027 `QA0*` rows whose
+ *     second character is the letter A);
+ *   - third character `[0-9AB]` (the `O9A` obstetric sub-chapter uses A/B here);
+ *   - optional `.[0-9A-TV-Z]{1,4}` subcategory, capped at four characters.
+ * The regex is a validation gate, never a generator. Verified to accept all
+ * 98,403 official FY 2027 rows (dotted) and to reject "INVALID", "123",
+ * "E11.99999", "QA.1" and "E11.U".
+ */
+export const ICD10CM_CODE_PATTERN = /^[A-Z][0-9A][0-9AB](?:\.[0-9A-TV-Z]{1,4})?$/;
 export const SNOMED_SCTID_PATTERN = /^[1-9][0-9]{5,17}$/;
 
 /**
@@ -84,14 +96,29 @@ export const mondoAuditStatusSchema = z.enum([
   "AMBIGUOUS_LEXICAL_CANDIDATES",
   "NO_EXACT_ONTOLOGY_MATCH",
 ]);
+export const icd10cmAuditStatusSchema = z.enum([
+  "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
+  "AMBIGUOUS_LEXICAL_CANDIDATES",
+  "NO_EXACT_ICD10CM_MATCH",
+]);
 export const mondoMatchRuleSchema = z.enum(["LABEL", "EXACT_SYNONYM", "ALIAS_LABEL", "ALIAS_EXACT_SYNONYM"]);
+export const icd10cmMatchRuleSchema = z.enum([
+  "EXACT_PREFERRED_NAME",
+  "EXACT_PREFERRED_NAME_UNSPECIFIED",
+  "EXACT_ALIAS",
+  "EXACT_ALIAS_UNSPECIFIED",
+]);
 export const mondoMappingPrecisionSchema = z.enum([
   "LEXICAL_CANDIDATE_UNREVIEWED",
   "AMBIGUOUS_CANDIDATE_UNREVIEWED",
   "QUARANTINED_POINTER",
 ]);
 export const mondoSourceStatusSchema = z.enum(["PINNED_OFFLINE_AUDIT_SUBSET", "PENDING_OFFICIAL_SOURCE_PIN"]);
-export const icd10cmSourceStatusSchema = z.enum(["PENDING_OFFICIAL_SOURCE_PIN", "PINNED_OFFICIAL_SOURCE"]);
+export const icd10cmSourceStatusSchema = z.enum([
+  "PENDING_OFFICIAL_SOURCE_PIN",
+  "PINNED_OFFICIAL_SOURCE",
+  "PINNED_OFFLINE_OFFICIAL_TABLE",
+]);
 export const snomedSourceStatusSchema = z.enum(["PENDING_LICENSED_SOURCE_INGESTION", "PINNED_LICENSED_SOURCE"]);
 export const terminologyNameSchema = z.enum(["MONDO", "ICD10CM", "SNOMED_CT_US"]);
 export const terminologyLicenseSchema = z.enum(["CC-BY-4.0", "US_PUBLIC_DOMAIN", "UMLS_SNOMED_AFFILIATE"]);
@@ -136,13 +163,6 @@ export const mondoSystemBlockSchema = z
         message: `candidateCount ${block.candidateCount} does not match the ${block.candidates.length} candidate(s) present.`,
       });
     }
-    if (block.sourceStatus === "PENDING_OFFICIAL_SOURCE_PIN" && block.candidates.length > 0) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["candidates"],
-        message: "A MONDO block may not carry candidates while its source pin is pending.",
-      });
-    }
     const count = block.candidates.length;
     if (block.auditStatus === "NO_EXACT_ONTOLOGY_MATCH" && count !== 0) {
       ctx.addIssue({ code: "custom", path: ["auditStatus"], message: `NO_EXACT_ONTOLOGY_MATCH cannot carry ${count} candidate(s).` });
@@ -177,11 +197,49 @@ export const mondoSystemBlockSchema = z
  * enforces; the shape is deliberately a plain code list, so a guessed code is
  * rejected on format first and on provenance second.
  */
+/**
+ * An ICD-10-CM candidate is one official FY 2027 order-table row that exactly
+ * matched a catalog name under one of the four conservative rules. It is a
+ * string match pending terminology review, not a diagnosis and not an approval.
+ * `isHeader` and `billable` are mutually exclusive by construction of the order
+ * file (flag 0 vs flag 1).
+ */
+export const icd10cmCandidateSchema = z
+  .object({
+    code: icd10cmCodeSchema,
+    rawOrderCode: z.string().regex(/^[A-Z][0-9A-Z]{2,6}$/, "Must be the undotted FY 2027 order-file code."),
+    orderNumber: z.string().regex(/^\d{5}$/, "Must be the five-digit FY 2027 order-file row number."),
+    longDescription: text,
+    isHeader: z.boolean(),
+    billable: z.boolean(),
+    rule: icd10cmMatchRuleSchema,
+    matchedTerm: text,
+    mappingPrecision: mondoMappingPrecisionSchema,
+  })
+  .strict()
+  .superRefine((candidate, ctx) => {
+    if (candidate.isHeader === candidate.billable) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["isHeader"],
+        message: "An ICD-10-CM candidate must be either a header row or a billable row, never both.",
+      });
+    }
+    if (candidate.mappingPrecision === "QUARANTINED_POINTER") {
+      ctx.addIssue({
+        code: "custom",
+        path: ["mappingPrecision"],
+        message: "QUARANTINED_POINTER precision is reserved and currently unused by any emitted candidate.",
+      });
+    }
+  });
+
 export const icd10cmSystemBlockSchema = z
   .object({
-    sourceStatus: icd10cmSourceStatusSchema,
+    auditStatus: icd10cmAuditStatusSchema,
     candidateCount: nonNegativeInt,
-    candidates: z.array(icd10cmCodeSchema),
+    candidates: z.array(icd10cmCandidateSchema),
+    sourceStatus: icd10cmSourceStatusSchema,
     reviewStatus: terminologyReviewStatusSchema,
     terminologyApproval: terminologyApprovalSchema,
   })
@@ -193,6 +251,35 @@ export const icd10cmSystemBlockSchema = z
         path: ["candidateCount"],
         message: `candidateCount ${block.candidateCount} does not match the ${block.candidates.length} candidate(s) present.`,
       });
+    }
+    const count = block.candidates.length;
+    if (block.auditStatus === "NO_EXACT_ICD10CM_MATCH" && count !== 0) {
+      ctx.addIssue({ code: "custom", path: ["auditStatus"], message: `NO_EXACT_ICD10CM_MATCH cannot carry ${count} candidate(s).` });
+    }
+    if (block.auditStatus === "UNIQUE_LEXICAL_CANDIDATE_REVIEW" && count !== 1) {
+      ctx.addIssue({ code: "custom", path: ["auditStatus"], message: `UNIQUE_LEXICAL_CANDIDATE_REVIEW requires exactly one candidate, not ${count}.` });
+    }
+    if (block.auditStatus === "AMBIGUOUS_LEXICAL_CANDIDATES" && count < 2) {
+      ctx.addIssue({ code: "custom", path: ["auditStatus"], message: `AMBIGUOUS_LEXICAL_CANDIDATES requires at least two candidates, not ${count}.` });
+    }
+    const expectedPrecision = block.auditStatus === "AMBIGUOUS_LEXICAL_CANDIDATES"
+      ? "AMBIGUOUS_CANDIDATE_UNREVIEWED"
+      : "LEXICAL_CANDIDATE_UNREVIEWED";
+    block.candidates.forEach((candidate, index) => {
+      if (candidate.mappingPrecision !== expectedPrecision) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["candidates", index, "mappingPrecision"],
+          message: `A ${block.auditStatus} candidate must be ${expectedPrecision}.`,
+        });
+      }
+    });
+    if (count !== new Set(block.candidates.map((candidate) => candidate.code)).size) {
+      ctx.addIssue({ code: "custom", path: ["candidates"], message: "An ICD-10-CM block carries the same code more than once." });
+    }
+    const sorted = block.candidates.map((candidate) => candidate.code).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    if (JSON.stringify(block.candidates.map((candidate) => candidate.code)) !== JSON.stringify(sorted)) {
+      ctx.addIssue({ code: "custom", path: ["candidates"], message: "ICD-10-CM candidates must be sorted by code in byte order." });
     }
   });
 
@@ -297,6 +384,7 @@ const committedFileSchema = z
 
 export const authoritySourceStatusSchema = z.enum([
   "PINNED_OFFLINE_AUDIT_SUBSET",
+  "PINNED_OFFLINE_OFFICIAL_TABLE",
   "PENDING_OFFICIAL_SOURCE_PIN",
   "PENDING_LICENSED_SOURCE_INGESTION",
 ]);
@@ -312,9 +400,25 @@ export const terminologyAuthoritySchema = z
     sourceStatus: authoritySourceStatusSchema,
     pinnedRelease: text.nullable(),
     version: text.optional(),
+    release: text.optional(),
+    fiscalYear: nonNegativeInt.optional(),
+    effectiveDate: isoDate.optional(),
+    effectiveThrough: isoDate.optional(),
     sourceUrl: text.optional(),
+    sourceZipName: text.optional(),
+    sourceZipBytes: nonNegativeInt.optional(),
     sourceSha256: hex64.nullable(),
+    gzipSha256: hex64.optional(),
+    uncompressedSha256: hex64.optional(),
     snapshot: hex64.optional(),
+    counts: z
+      .object({
+        totalRows: nonNegativeInt,
+        headerRows: nonNegativeInt,
+        billableRows: nonNegativeInt,
+      })
+      .strict()
+      .optional(),
     committedFiles: z.array(committedFileSchema),
     candidateCount: nonNegativeInt,
     note: text,
@@ -350,8 +454,21 @@ export const terminologyAuthoritySchema = z
         ctx.addIssue({ code: "custom", path: ["committedFiles"], message: "A pinned MONDO subset must list the committed files that carry it." });
       }
     }
-    if (entry.terminology === "ICD10CM" && (entry.license !== "US_PUBLIC_DOMAIN" || entry.redistributionPolicy !== "PERMITTED_PUBLIC_DOMAIN")) {
-      ctx.addIssue({ code: "custom", path: ["license"], message: "ICD-10-CM must be recorded as U.S. public-domain content." });
+    if (entry.terminology === "ICD10CM") {
+      if (entry.license !== "US_PUBLIC_DOMAIN" || entry.redistributionPolicy !== "PERMITTED_PUBLIC_DOMAIN") {
+        ctx.addIssue({ code: "custom", path: ["license"], message: "ICD-10-CM must be recorded as U.S. public-domain content." });
+      }
+      if (entry.sourceStatus === "PINNED_OFFLINE_OFFICIAL_TABLE") {
+        if (entry.release === undefined || entry.effectiveDate === undefined || entry.effectiveThrough === undefined) {
+          ctx.addIssue({ code: "custom", path: ["release"], message: "A pinned ICD-10-CM authority must state its release and its effective window." });
+        }
+        if (entry.committedFiles.length === 0) {
+          ctx.addIssue({ code: "custom", path: ["committedFiles"], message: "A pinned ICD-10-CM authority must list the committed fixture files that carry it." });
+        }
+        if (entry.gzipSha256 === undefined || entry.uncompressedSha256 === undefined) {
+          ctx.addIssue({ code: "custom", path: ["gzipSha256"], message: "A pinned ICD-10-CM authority must pin both the gzip and uncompressed digests." });
+        }
+      }
     }
     if (entry.terminology === "SNOMED_CT_US") {
       if (entry.license !== "UMLS_SNOMED_AFFILIATE") {
@@ -416,7 +533,17 @@ export const crosswalkCountsSchema = z
       .strict(),
     mondoCandidateLinks: nonNegativeInt,
     mondoDistinctConceptIds: nonNegativeInt,
+    icd10cmAuditStatus: z
+      .object({
+        UNIQUE_LEXICAL_CANDIDATE_REVIEW: nonNegativeInt,
+        AMBIGUOUS_LEXICAL_CANDIDATES: nonNegativeInt,
+        NO_EXACT_ICD10CM_MATCH: nonNegativeInt,
+      })
+      .strict(),
     icd10cmCandidateLinks: nonNegativeInt,
+    icd10cmDistinctCodes: nonNegativeInt,
+    icd10cmHeaderCandidateLinks: nonNegativeInt,
+    icd10cmBillableCandidateLinks: nonNegativeInt,
     snomedCtUsCandidateLinks: nonNegativeInt,
     grantedTerminologyOrClinicalApprovals: nonNegativeInt,
     recordedReviewerDecisions: nonNegativeInt,
@@ -476,6 +603,10 @@ export const crosswalkReconciliationReportSchema = z
     if (cohorts.UNIQUE_LEXICAL_CANDIDATE_REVIEW + cohorts.AMBIGUOUS_LEXICAL_CANDIDATES + cohorts.NO_EXACT_ONTOLOGY_MATCH !== report.counts.totalIdentities) {
       ctx.addIssue({ code: "custom", path: ["counts", "mondoAuditStatus"], message: "The MONDO cohorts do not partition the identity total." });
     }
+    const icd10cmCohorts = report.counts.icd10cmAuditStatus;
+    if (icd10cmCohorts.UNIQUE_LEXICAL_CANDIDATE_REVIEW + icd10cmCohorts.AMBIGUOUS_LEXICAL_CANDIDATES + icd10cmCohorts.NO_EXACT_ICD10CM_MATCH !== report.counts.totalIdentities) {
+      ctx.addIssue({ code: "custom", path: ["counts", "icd10cmAuditStatus"], message: "The ICD-10-CM cohorts do not partition the identity total." });
+    }
     if (report.counts.totalIdentities - report.counts.quarantinedPointers !== report.counts.activeCatalogIdentities) {
       ctx.addIssue({ code: "custom", path: ["counts", "activeCatalogIdentities"], message: "Active identities must be the total minus the quarantined pointers." });
     }
@@ -510,6 +641,9 @@ export const crosswalkInputDigestsSchema = z
     mondoAppCandidates: hex64,
     mondoSource: hex64,
     mondoSnapshot: hex64,
+    icd10cmFixtureManifest: hex64,
+    icd10cmGzip: hex64,
+    icd10cmUncompressed: hex64,
   })
   .strict();
 
@@ -555,6 +689,8 @@ export const crosswalkManifestSchema = z
         mondoFixtureManifest: pinnedInputFileSchema,
         mondoAppAudits: pinnedInputFileSchema.extend({ rows: nonNegativeInt }).strict(),
         mondoAppCandidates: pinnedInputFileSchema.extend({ rows: nonNegativeInt }).strict(),
+        icd10cmFixtureManifest: pinnedInputFileSchema,
+        icd10cmOrderGzip: pinnedInputFileSchema.extend({ rows: nonNegativeInt }).strict(),
       })
       .strict(),
     inputDigests: crosswalkInputDigestsSchema,
@@ -590,8 +726,10 @@ export const crosswalkManifestSchema = z
     }
     if (manifest.inputDigests.mondoAppAudits !== manifest.inputs.mondoAppAudits.sha256
       || manifest.inputDigests.mondoAppCandidates !== manifest.inputs.mondoAppCandidates.sha256
-      || manifest.inputDigests.masterConditionQueue !== manifest.inputs.masterConditionQueue.sha256) {
-      ctx.addIssue({ code: "custom", path: ["inputDigests"], message: "The manifest's two input digest blocks must name the same pinned files." });
+      || manifest.inputDigests.masterConditionQueue !== manifest.inputs.masterConditionQueue.sha256
+      || manifest.inputDigests.icd10cmFixtureManifest !== manifest.inputs.icd10cmFixtureManifest.sha256
+      || manifest.inputDigests.icd10cmGzip !== manifest.inputs.icd10cmOrderGzip.sha256) {
+      ctx.addIssue({ code: "custom", path: ["inputDigests"], message: "The manifest's input digest blocks must name the same pinned files." });
     }
   });
 

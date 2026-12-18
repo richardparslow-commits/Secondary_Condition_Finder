@@ -246,25 +246,25 @@ export function validateSourcePins(
   const counts = { MONDO: 0, ICD10CM: 0, SNOMED_CT_US: 0 };
   for (const record of registry.records) {
     const blocks = [
-      { terminology: "MONDO" as const, status: record.systems.mondo.sourceStatus, candidates: record.systems.mondo.candidates.map((candidate) => candidate.conceptId) },
-      { terminology: "ICD10CM" as const, status: record.systems.icd10cm.sourceStatus, candidates: record.systems.icd10cm.candidates },
-      { terminology: "SNOMED_CT_US" as const, status: record.systems.snomedCtUs.sourceStatus, candidates: record.systems.snomedCtUs.candidates },
+      { terminology: "MONDO" as const, status: record.systems.mondo.sourceStatus, codes: record.systems.mondo.candidates.map((candidate) => candidate.conceptId) },
+      { terminology: "ICD10CM" as const, status: record.systems.icd10cm.sourceStatus, codes: record.systems.icd10cm.candidates.map((candidate) => candidate.code) },
+      { terminology: "SNOMED_CT_US" as const, status: record.systems.snomedCtUs.sourceStatus, codes: record.systems.snomedCtUs.candidates },
     ];
     for (const block of blocks) {
-      counts[block.terminology] += block.candidates.length;
+      counts[block.terminology] += block.codes.length;
       const entry = authority.get(block.terminology) as TerminologyAuthority;
       if (block.status !== entry.sourceStatus) {
         issues.push(issue("crosswalk-registry.json", `records.${record.scf_id}.systems.${block.terminology}.sourceStatus`,
           CROSSWALK_REASON_CODES.AUTHORITY_STATE_INCONSISTENT,
           `${block.terminology} is ${entry.sourceStatus} in source-provenance.json but ${block.status} on record ${record.scf_id}.`));
       }
-      if (block.candidates.length === 0) continue;
+      if (block.codes.length === 0) continue;
       if (entry.sourceStatus.startsWith("PENDING_")) {
         issues.push(issue("crosswalk-registry.json", `records.${record.scf_id}.systems.${block.terminology}.candidates`,
           CROSSWALK_REASON_CODES.CANDIDATE_WITHOUT_PINNED_SOURCE,
-          `${block.terminology} carries ${block.candidates.length} candidate(s) on ${record.scf_id} while its source is ${entry.sourceStatus}. Only a checksum-pinned official release may emit a candidate code (SCF-P1-TERM-001).`));
+          `${block.terminology} carries ${block.codes.length} candidate(s) on ${record.scf_id} while its source is ${entry.sourceStatus}. Only a checksum-pinned official release may emit a candidate code (SCF-P1-TERM-001).`));
       }
-      for (const code of block.candidates) {
+      for (const code of block.codes) {
         const pattern = block.terminology === "MONDO" ? MONDO_CURIE_PATTERN
           : block.terminology === "ICD10CM" ? ICD10CM_CODE_PATTERN : SNOMED_SCTID_PATTERN;
         if (!pattern.test(code)) {
@@ -286,6 +286,56 @@ export function validateSourcePins(
       issues.push(issue("source-provenance.json", `authorities.${terminology}.candidateCount`,
         CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
         `${terminology} publishes ${entry.candidateCount} candidate(s) but the registry contains ${counts[terminology]}.`));
+    }
+  }
+  return issues;
+}
+
+/* ─── ICD-10-CM pinned-block consistency (code grounding) ────────────────── */
+
+export function validateIcd10cmConsistency(registry: CrosswalkRegistry): CrosswalkArtifactValidationIssue[] {
+  const issues: CrosswalkArtifactValidationIssue[] = [];
+  for (const record of registry.records) {
+    const block = record.systems.icd10cm;
+    const path = `records.${record.scf_id}.systems.icd10cm`;
+    if (block.candidateCount !== block.candidates.length) {
+      issues.push(issue("crosswalk-registry.json", `${path}.candidateCount`,
+        CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
+        `Record ${record.scf_id} publishes ${block.candidateCount} ICD-10-CM candidate(s) but carries ${block.candidates.length}.`));
+    }
+    const expectedStatus = block.candidates.length === 0
+      ? "NO_EXACT_ICD10CM_MATCH"
+      : block.candidates.length === 1
+        ? "UNIQUE_LEXICAL_CANDIDATE_REVIEW"
+        : "AMBIGUOUS_LEXICAL_CANDIDATES";
+    if (block.auditStatus !== expectedStatus) {
+      issues.push(issue("crosswalk-registry.json", `${path}.auditStatus`,
+        CROSSWALK_REASON_CODES.AUTHORITY_STATE_INCONSISTENT,
+        `Record ${record.scf_id} is audited as ${block.auditStatus} but carries ${block.candidates.length} candidate(s).`));
+    }
+    if (block.terminologyApproval !== "NOT_GRANTED") {
+      issues.push(issue("crosswalk-registry.json", `${path}.terminologyApproval`,
+        CROSSWALK_REASON_CODES.APPROVAL_NOT_PERMITTED,
+        `Record ${record.scf_id} carries a granted ICD-10-CM approval. Step 4 grants nothing (SCF-P1-TERM-002).`));
+    }
+    const codes = block.candidates.map((candidate) => candidate.code);
+    if (new Set(codes).size !== codes.length) {
+      issues.push(issue("crosswalk-registry.json", `${path}.candidates`,
+        CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
+        `Record ${record.scf_id} carries the same ICD-10-CM code more than once.`));
+    }
+    const sorted = [...codes].sort(byteCompare);
+    if (JSON.stringify(codes) !== JSON.stringify(sorted)) {
+      issues.push(issue("crosswalk-registry.json", `${path}.candidates`,
+        CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
+        `Record ${record.scf_id} ICD-10-CM candidates must be sorted by code in byte order.`));
+    }
+    for (const candidate of block.candidates) {
+      if (candidate.isHeader === candidate.billable) {
+        issues.push(issue("crosswalk-registry.json", `${path}.candidates`,
+          CROSSWALK_REASON_CODES.AUTHORITY_STATE_INCONSISTENT,
+          `Record ${record.scf_id} candidate ${candidate.code} is not exactly one of header/billable.`));
+      }
     }
   }
   return issues;
@@ -486,7 +536,9 @@ export function validateCrosswalkArtifactSet(input: CrosswalkArtifactSetInput): 
   }
   for (const key of [
     "totalIdentities", "quarantinedPointers", "activeCatalogIdentities", "mondoCandidateLinks",
-    "mondoDistinctConceptIds", "icd10cmCandidateLinks", "snomedCtUsCandidateLinks",
+    "mondoDistinctConceptIds", "icd10cmCandidateLinks", "icd10cmDistinctCodes",
+    "icd10cmHeaderCandidateLinks", "icd10cmBillableCandidateLinks",
+    "snomedCtUsCandidateLinks",
     "grantedTerminologyOrClinicalApprovals", "recordedReviewerDecisions", "runtimeEligibleRecords",
   ] as const) {
     if (manifest.counts[key] !== reconciliation.counts[key]) {
@@ -494,13 +546,24 @@ export function validateCrosswalkArtifactSet(input: CrosswalkArtifactSetInput): 
         `The manifest reports ${manifest.counts[key]} but the reconciliation report reports ${reconciliation.counts[key]}.`));
     }
   }
+  if (JSON.stringify(manifest.counts.icd10cmAuditStatus) !== JSON.stringify(reconciliation.counts.icd10cmAuditStatus)) {
+    layer1Issues.push(issue("manifest.json", "counts.icd10cmAuditStatus", CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
+      "The manifest and the reconciliation report disagree about the ICD-10-CM cohorts."));
+  }
+  if (JSON.stringify(manifest.counts.mondoAuditStatus) !== JSON.stringify(reconciliation.counts.mondoAuditStatus)) {
+    layer1Issues.push(issue("manifest.json", "counts.mondoAuditStatus", CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
+      "The manifest and the reconciliation report disagree about the MONDO cohorts."));
+  }
 
   const layer2Issues = validateIdentityParity(registry, input.masterConditionQueue);
   if (input.masterConditionQueue.rowCount !== undefined && input.masterConditionQueue.rowCount !== CROSSWALK_QUEUE_ROW_COUNT) {
     layer2Issues.push(issue("crosswalk-registry.json", "records", CROSSWALK_REASON_CODES.ARTIFACT_COUNT_MISMATCH,
       `The queue rowCount must be ${CROSSWALK_QUEUE_ROW_COUNT}, not ${input.masterConditionQueue.rowCount}.`));
   }
-  const layer3Issues = validateSourcePins(registry, provenance);
+  const layer3Issues = [
+    ...validateSourcePins(registry, provenance),
+    ...validateIcd10cmConsistency(registry),
+  ];
   const layer4Issues = validateApprovalAndRuntimeGate(registry, manifest, reconciliation, reviewers);
   const layer5Issues = validatePhiGuard(textByName);
   const layer6Issues = validateQuarantineIsolation(registry, input.masterConditionQueue);

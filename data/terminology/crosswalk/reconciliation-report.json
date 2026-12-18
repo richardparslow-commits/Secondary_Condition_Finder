@@ -17,7 +17,15 @@
     },
     "mondoCandidateLinks": 565,
     "mondoDistinctConceptIds": 561,
-    "icd10cmCandidateLinks": 0,
+    "icd10cmAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+      "NO_EXACT_ICD10CM_MATCH": 529,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+    },
+    "icd10cmCandidateLinks": 379,
+    "icd10cmDistinctCodes": 379,
+    "icd10cmHeaderCandidateLinks": 156,
+    "icd10cmBillableCandidateLinks": 223,
     "snomedCtUsCandidateLinks": 0,
     "grantedTerminologyOrClinicalApprovals": 0,
     "recordedReviewerDecisions": 0,
@@ -145,41 +153,105 @@
     },
     {
       "id": "A16",
-      "claim": "zero ICD-10-CM candidates while the ICD-10-CM source pin is pending",
+      "claim": "ICD-10-CM cohorts partition the whole registry",
+      "expected": 819,
+      "actual": 819,
+      "pass": true
+    },
+    {
+      "id": "A17",
+      "claim": "ICD-10-CM cohort counts are 207 unique / 83 ambiguous / 529 no-exact",
+      "expected": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+        "NO_EXACT_ICD10CM_MATCH": 529,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+      },
+      "actual": {
+        "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+        "NO_EXACT_ICD10CM_MATCH": 529,
+        "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+      },
+      "pass": true
+    },
+    {
+      "id": "A18",
+      "claim": "ICD-10-CM candidate links match the pinned FY 2027 lexical matching figure",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A19",
+      "claim": "ICD-10-CM candidate links equal the sum of per-record candidate counts",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A20",
+      "claim": "distinct ICD-10-CM codes behind the candidate links",
+      "expected": 379,
+      "actual": 379,
+      "pass": true
+    },
+    {
+      "id": "A21",
+      "claim": "ICD-10-CM header candidate links",
+      "expected": 156,
+      "actual": 156,
+      "pass": true
+    },
+    {
+      "id": "A22",
+      "claim": "ICD-10-CM billable candidate links",
+      "expected": 223,
+      "actual": 223,
+      "pass": true
+    },
+    {
+      "id": "A23",
+      "claim": "every emitted ICD-10-CM code exists in the pinned FY 2027 order table",
       "expected": 0,
       "actual": 0,
       "pass": true
     },
     {
-      "id": "A17",
+      "id": "A24",
+      "claim": "every ICD-10-CM candidate keeps isHeader and billable mutually exclusive",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "A25",
       "claim": "zero SNOMED CT US candidates while the licensed ingestion is pending",
       "expected": 0,
       "actual": 0,
       "pass": true
     },
     {
-      "id": "A18",
+      "id": "A26",
       "claim": "zero granted terminology or clinical approvals",
       "expected": 0,
       "actual": 0,
       "pass": true
     },
     {
-      "id": "A19",
+      "id": "A27",
       "claim": "zero reviewer decisions recorded without a governed reviewer",
       "expected": 0,
       "actual": 0,
       "pass": true
     },
     {
-      "id": "A20",
+      "id": "A28",
       "claim": "zero runtime-eligible records",
       "expected": 0,
       "actual": 0,
       "pass": true
     },
     {
-      "id": "A21",
+      "id": "A29",
       "claim": "no PHI or FHIR Patient reference anywhere in the registry",
       "expected": 0,
       "actual": 0,
