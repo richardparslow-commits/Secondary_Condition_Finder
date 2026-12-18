@@ -32,6 +32,116 @@ function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// NCBI esummary intermittently answers HTTP 500 even for a valid PMID. Only
+// the transient failure classes are retried, the retry count and the backoff
+// are both bounded, and the whole thing fails closed once the attempts are
+// spent: a persistent NCBI outage must surface as a verification failure,
+// never as a skipped check. Permanent client errors (400, 401, 403, 404) and
+// a non-JSON body on an HTTP 200 fail fast on the first attempt.
+const ESUMMARY_MAX_RETRIES = 3; // 4 attempts in total
+const ESUMMARY_RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+const ESUMMARY_BACKOFF_MS = [500, 1500, 3000]; // bounded exponential, after attempts 1-3
+const RETRY_AFTER_CAP_MS = 5000;
+
+type FetchImpl = (url: string, init?: RequestInit) => Promise<Response>;
+type SleepImpl = (ms: number) => Promise<void>;
+
+class NcbiEsummaryFetchError extends Error {
+  readonly attempts: number;
+  readonly status: number | null;
+
+  constructor(message: string, attempts: number, status: number | null) {
+    super(message);
+    this.name = 'NcbiEsummaryFetchError';
+    this.attempts = attempts;
+    this.status = status;
+  }
+}
+
+// `Retry-After` is seconds (or an HTTP date) per RFC 9110. Both forms are
+// clamped so a hostile or malformed header cannot push the suite past its
+// timeout; an unreadable value returns null and the caller falls back to the
+// bounded exponential backoff.
+function parseRetryAfterMs(raw: string | null, capMs: number): number | null {
+  if (raw === null) return null;
+  const trimmed = raw.trim();
+  if (trimmed === '') return null;
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds)) {
+    if (seconds <= 0) return 0;
+    return Math.min(seconds * 1000, capMs);
+  }
+  const httpDate = Date.parse(trimmed);
+  if (Number.isNaN(httpDate)) return null;
+  return Math.max(0, Math.min(httpDate - Date.now(), capMs));
+}
+
+interface EsummaryFetchOptions {
+  fetchImpl?: FetchImpl;
+  sleep?: SleepImpl;
+  timeoutMs?: number;
+}
+
+interface EsummaryFetchResult {
+  response: Response;
+  attempts: number;
+}
+
+async function fetchEsummaryWithBoundedRetry(
+  url: string,
+  options: EsummaryFetchOptions = {}
+): Promise<EsummaryFetchResult> {
+  const fetchImpl: FetchImpl = options.fetchImpl ?? fetch;
+  const sleep: SleepImpl = options.sleep ?? delay;
+  const timeoutMs = options.timeoutMs ?? 30_000;
+  const totalAttempts = ESUMMARY_MAX_RETRIES + 1;
+  let lastStatus: number | null = null;
+  let lastFailure = 'unknown failure';
+
+  for (let attempt = 1; attempt <= totalAttempts; attempt++) {
+    const backoffMs = ESUMMARY_BACKOFF_MS[Math.min(attempt - 1, ESUMMARY_BACKOFF_MS.length - 1)];
+    let response: Response;
+    try {
+      response = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
+    } catch (e) {
+      // Anything fetch itself throws is a transient network or timeout error.
+      lastStatus = null;
+      lastFailure = `fetch threw ${e instanceof Error ? e.message : String(e)}`;
+      if (attempt < totalAttempts) {
+        await sleep(backoffMs);
+        continue;
+      }
+      throw new NcbiEsummaryFetchError(
+        `esummary failed after ${attempt} attempts — ${lastFailure}`,
+        attempt,
+        null
+      );
+    }
+    if (response.ok) return { response, attempts: attempt };
+    lastStatus = response.status;
+    lastFailure = `HTTP ${response.status}`;
+    if (!ESUMMARY_RETRYABLE_STATUSES.has(response.status)) {
+      throw new NcbiEsummaryFetchError(
+        `esummary HTTP ${response.status} (permanent client error, not retried) after ${attempt} attempt(s)`,
+        attempt,
+        response.status
+      );
+    }
+    if (attempt < totalAttempts) {
+      const retryAfterMs = parseRetryAfterMs(response.headers.get('retry-after'), RETRY_AFTER_CAP_MS);
+      await sleep(retryAfterMs ?? backoffMs);
+    }
+  }
+
+  // Unreachable: every iteration either returns, throws, or continues, and the
+  // final iteration does not continue. Kept so exhaustion is always an error.
+  throw new NcbiEsummaryFetchError(
+    `esummary failed after ${totalAttempts} attempts — ${lastFailure}`,
+    totalAttempts,
+    lastStatus
+  );
+}
+
 function validatePacketShape(row: unknown, index: number): string[] {
   const errors: string[] = [];
   const obj = row as Record<string, unknown> | null;
@@ -144,20 +254,13 @@ function validatePacketShape(row: unknown, index: number): string[] {
 async function verifyPmidTitle(pmid: string, expectedTitle: string, label: string): Promise<string[]> {
   const errors: string[] = [];
   const esummaryUrl = `${EUTILS_ESUMMARY}?db=pubmed&id=${pmid}&retmode=json`;
-  let esummaryResp: Response | undefined;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      esummaryResp = await fetch(esummaryUrl, { signal: AbortSignal.timeout(30_000) });
-    } catch (e) {
-      if (attempt < 2) { await delay(2000 * (attempt + 1)); continue; }
-      return [`${label} (PMID ${pmid}): fetch failed — ${e instanceof Error ? e.message : String(e)}`];
-    }
-    if (esummaryResp.ok) break;
-    if (esummaryResp.status === 429 && attempt < 2) { await delay(4000 * (attempt + 1)); continue; }
-    return [`${label} (PMID ${pmid}): esummary HTTP ${esummaryResp.status}`];
-  }
-  if (!esummaryResp) {
-    return [`${label} (PMID ${pmid}): esummary retry loop returned no response`];
+  let esummaryResp: Response;
+  try {
+    esummaryResp = (await fetchEsummaryWithBoundedRetry(esummaryUrl)).response;
+  } catch (e) {
+    // Fail closed: the helper's message already carries the final HTTP status
+    // (or the thrown network error) and the number of attempts spent.
+    return [`${label} (PMID ${pmid}): esummary ${e instanceof Error ? e.message : String(e)}`];
   }
   let esummaryJson: unknown;
   try {
@@ -293,4 +396,119 @@ describe('nexus-expansion artifact validation', () => {
       }
     });
   }
+});
+
+describe('NCBI esummary bounded retry helper', () => {
+  const probeUrl = `${EUTILS_ESUMMARY}?db=pubmed&id=12345678&retmode=json`;
+
+  // Offline stand-in for fetch: replays a scripted response sequence and
+  // records every URL requested, so the retry policy is asserted with no
+  // network. The final entry repeats, so exhaustion never runs out of script.
+  function scriptedFetch(responses: Array<Response | Error>): { fetchImpl: FetchImpl; urls: string[] } {
+    const urls: string[] = [];
+    let index = 0;
+    const fetchImpl: FetchImpl = async url => {
+      urls.push(url);
+      const next = responses[Math.min(index, responses.length - 1)];
+      index += 1;
+      if (next instanceof Error) throw next;
+      return next;
+    };
+    return { fetchImpl, urls };
+  }
+
+  function http(status: number, body = '', headers: Record<string, string> = {}): Response {
+    return new Response(body, { status, headers });
+  }
+
+  // Zero-delay sleep that records the requested wait instead of spending it,
+  // which keeps the retry timing assertions deterministic and instant.
+  function recordingSleep(): { sleep: SleepImpl; waits: number[] } {
+    const waits: number[] = [];
+    const sleep: SleepImpl = async ms => { waits.push(ms); };
+    return { sleep, waits };
+  }
+
+  async function expectRejection(
+    fetchImpl: FetchImpl,
+    sleep: SleepImpl
+  ): Promise<NcbiEsummaryFetchError> {
+    let failure: unknown = null;
+    await fetchEsummaryWithBoundedRetry(probeUrl, { fetchImpl, sleep }).catch((e: unknown) => { failure = e; });
+    expect(failure).toBeInstanceOf(NcbiEsummaryFetchError);
+    return failure as NcbiEsummaryFetchError;
+  }
+
+  it('recovers when esummary returns HTTP 500 twice and then HTTP 200', async () => {
+    const { fetchImpl, urls } = scriptedFetch([http(500), http(500), http(200, '{"result":{}}')]);
+    const { sleep, waits } = recordingSleep();
+    const result = await fetchEsummaryWithBoundedRetry(probeUrl, { fetchImpl, sleep });
+    expect(urls).toEqual([probeUrl, probeUrl, probeUrl]);
+    expect(result.attempts).toBe(3);
+    expect(result.response.status).toBe(200);
+    expect(waits).toEqual([500, 1500]);
+  });
+
+  it('fails closed after all four attempts on a persistent HTTP 500', async () => {
+    const { fetchImpl, urls } = scriptedFetch([http(500), http(500), http(500), http(500)]);
+    const { sleep, waits } = recordingSleep();
+    const error = await expectRejection(fetchImpl, sleep);
+    expect(error.attempts).toBe(4);
+    expect(error.status).toBe(500);
+    expect(error.message).toContain('HTTP 500');
+    expect(error.message).toContain('after 4 attempts');
+    expect(urls.length).toBe(4);
+    expect(waits).toEqual([500, 1500, 3000]);
+  });
+
+  it('fails fast on attempt 1 without retrying on HTTP 404', async () => {
+    const { fetchImpl, urls } = scriptedFetch([http(404, 'not found')]);
+    const { sleep, waits } = recordingSleep();
+    const error = await expectRejection(fetchImpl, sleep);
+    expect(error.attempts).toBe(1);
+    expect(error.status).toBe(404);
+    expect(error.message).toContain('HTTP 404');
+    expect(urls).toEqual([probeUrl]);
+    expect(waits).toEqual([]);
+  });
+
+  it('honors a bounded Retry-After on HTTP 429', async () => {
+    const clamped = scriptedFetch([http(429, 'slow down', { 'Retry-After': '99999' }), http(200, '{"result":{}}')]);
+    const clampedSleep = recordingSleep();
+    const clampedResult = await fetchEsummaryWithBoundedRetry(probeUrl, {
+      fetchImpl: clamped.fetchImpl,
+      sleep: clampedSleep.sleep,
+    });
+    expect(clampedResult.attempts).toBe(2);
+    expect(clampedResult.response.status).toBe(200);
+    expect(clampedSleep.waits).toEqual([RETRY_AFTER_CAP_MS]);
+
+    const honoured = scriptedFetch([http(429, 'slow down', { 'Retry-After': '2' }), http(200, '{"result":{}}')]);
+    const honouredSleep = recordingSleep();
+    const honouredResult = await fetchEsummaryWithBoundedRetry(probeUrl, {
+      fetchImpl: honoured.fetchImpl,
+      sleep: honouredSleep.sleep,
+    });
+    expect(honouredResult.attempts).toBe(2);
+    expect(honouredSleep.waits).toEqual([2000]);
+  });
+
+  it('retries a thrown network error, and fails closed when every attempt throws', async () => {
+    const recovered = scriptedFetch([new Error('socket hang up'), http(200, '{"result":{}}')]);
+    const recoveredSleep = recordingSleep();
+    const recoveredResult = await fetchEsummaryWithBoundedRetry(probeUrl, {
+      fetchImpl: recovered.fetchImpl,
+      sleep: recoveredSleep.sleep,
+    });
+    expect(recoveredResult.attempts).toBe(2);
+    expect(recoveredSleep.waits).toEqual([500]);
+
+    const exhausted = scriptedFetch([new Error('socket hang up')]);
+    const exhaustedSleep = recordingSleep();
+    const error = await expectRejection(exhausted.fetchImpl, exhaustedSleep.sleep);
+    expect(error.attempts).toBe(4);
+    expect(error.status).toBeNull();
+    expect(error.message).toContain('socket hang up');
+    expect(exhausted.urls.length).toBe(4);
+  });
 });
