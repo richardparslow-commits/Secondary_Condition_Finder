@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-crosswalk-source-provenance",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": 4
+  },
+  "authorities": [
+    {
+      "terminology": "ICD10CM",
+      "title": "ICD-10-CM (Clinical Modification of the WHO ICD-10)",
+      "authority": "CMS / CDC NCHS",
+      "license": "US_PUBLIC_DOMAIN",
+      "redistributionPolicy": "PERMITTED_PUBLIC_DOMAIN",
+      "sourceStatus": "PENDING_OFFICIAL_SOURCE_PIN",
+      "pinnedRelease": null,
+      "sourceSha256": null,
+      "committedFiles": [],
+      "candidateCount": 0,
+      "note": "Public-domain content, so it may be committed once an official release file is retrieved and pinned. No official ICD-10-CM release file is held in this checkout, so no ICD-10-CM code is emitted by any Step 4 artifact and none may be added until a release, its digest and its effective date are pinned in a reviewed diff."
+    },
+    {
+      "terminology": "MONDO",
+      "title": "MONDO Disease Ontology",
+      "authority": "Monarch Initiative",
+      "license": "CC-BY-4.0",
+      "redistributionPolicy": "PERMITTED_WITH_ATTRIBUTION",
+      "attribution": "MONDO Disease Ontology, CC BY 4.0, Monarch Initiative.",
+      "sourceStatus": "PINNED_OFFLINE_AUDIT_SUBSET",
+      "pinnedRelease": "v2026-10-06",
+      "version": "v2026-10-06",
+      "sourceUrl": "https://github.com/monarch-initiative/mondo/releases/download/v2026-10-06/mondo.obo",
+      "sourceSha256": "2631e8e165d41def1a46749adb1ce0a336c8aba7f6bc0978729592cee8fed60b",
+      "snapshot": "a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7",
+      "committedFiles": [
+        {
+          "path": "scripts/automation/fixtures/mondo-v2026-10-06/manifest.json",
+          "sha256": "5ac1437f9786be90ce93937708bc33f52ce75b0c2728d8f25c4d032c1d93a416",
+          "role": "fixture manifest",
+          "rows": null
+        },
+        {
+          "path": "scripts/automation/fixtures/mondo-v2026-10-06/app_audits.csv",
+          "sha256": "c19ee92c68b985dec8e3dc91eaf29abecb78745a212d6c1080aaed51547731e6",
+          "role": "lexical audit status per catalog identity",
+          "rows": 819
+        },
+        {
+          "path": "scripts/automation/fixtures/mondo-v2026-10-06/app_candidates.csv",
+          "sha256": "60abb80c7db9ddad6f1d220b433f47d9dbfe31c05e106fdfefa67d80baadc27e",
+          "role": "lexical candidate links from catalog identity to MONDO concept",
+          "rows": 565
+        }
+      ],
+      "candidateCount": 565,
+      "note": "Only the audit subset is held in Git: two CSVs plus the fixture manifest that pins them to the v2026-10-06 mondo.obo release digest. The full MONDO release is not committed, and a MONDO candidate is a lexical candidate pending terminology review, never an approved mapping."
+    },
+    {
+      "terminology": "SNOMED_CT_US",
+      "title": "SNOMED CT US Edition",
+      "authority": "NLM / SNOMED International",
+      "license": "UMLS_SNOMED_AFFILIATE",
+      "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+      "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+      "pinnedRelease": null,
+      "sourceSha256": null,
+      "committedFiles": [],
+      "candidateCount": 0,
+      "note": "SNOMED CT US Edition is UMLS affiliate content under a licence that does not permit redistributing the release files. No licensed SNOMED CT release file is committed to this repository and none may be committed under this policy; a future Step 4 SNOMED block must reference an authorised UMLS source through a governed ingestion route, pinned by release identifier and digest, before a single SCTID appears in a crosswalk record."
+    }
+  ],
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false
+}
