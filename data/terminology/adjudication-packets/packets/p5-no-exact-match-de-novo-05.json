@@ -1,0 +1,2291 @@
+{
+  "formatVersion": 1,
+  "artifact": "terminology-adjudication-packet",
+  "plan": {
+    "document": "SCF-Lighthouse-Master-Plan.md",
+    "phase": 1,
+    "step": "4.3"
+  },
+  "generator": "scripts/terminology/build-adjudication-packets.mjs",
+  "packetId": "p5-no-exact-match-de-novo-05",
+  "tier": "P5-no-exact-match-de-novo",
+  "tierPacketIndex": 5,
+  "tierPacketTotal": 6,
+  "recordCount": 50,
+  "publishedCount": 0,
+  "inputDigests": {
+    "crosswalkManifest": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826",
+    "crosswalkRegistry": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "crosswalkSourceProvenance": "28ab7f4cd83dc76db97d0f12e1baade447d2eda3f220660c76b9747587cbffa9",
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f"
+  },
+  "items": [
+    {
+      "scf_id": "unexplained-gastrointestinal-issues",
+      "preferred_name": "Unexplained gastrointestinal issues",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "unexplained-skin-conditions",
+      "preferred_name": "Unexplained skin conditions",
+      "aliases": [],
+      "body_system": "Infectious & Tropical Diseases",
+      "catalog_file": "infectious-expansion-wave-7.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "depersonalization-derealization-disorder",
+      "preferred_name": "Depersonalization / Derealization Disorder",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders-expansion-wave-6.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "fregoli-syndrome",
+      "preferred_name": "Fregoli syndrome",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders-expansion-wave-6.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "neurocognitive-disorders",
+      "preferred_name": "Neurocognitive disorders",
+      "aliases": [],
+      "body_system": "Mental Disorders",
+      "catalog_file": "mental-disorders-expansion-wave-6.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "amputation-of-thumb-fingers-toes",
+      "preferred_name": "Amputation of Thumb / Fingers / Toes",
+      "aliases": [
+        "thumb amputation",
+        "finger amputation",
+        "toe amputation",
+        "loss of digits"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "camptodactyly",
+      "preferred_name": "Camptodactyly",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "clinodactyly",
+      "preferred_name": "Clinodactyly",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "contractures",
+      "preferred_name": "Contractures",
+      "aliases": [
+        "muscle and joint",
+        "muscle contracture",
+        "joint contracture"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "contralateral-knee-condition",
+      "preferred_name": "Contralateral (opposite) knee condition",
+      "aliases": [
+        "opposite knee condition"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "carried-over.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "extensor-digitorum-brevis-strain",
+      "preferred_name": "Extensor digitorum brevis strain",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "hip-strain",
+      "preferred_name": "Hip strain",
+      "aliases": [
+        "hip condition",
+        "hip pain"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-quality-maintenance.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "interosseous-muscle-atrophy",
+      "preferred_name": "Interosseous muscle atrophy",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "intervertebral-disc-syndrome",
+      "preferred_name": "Intervertebral Disc Syndrome",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "jersey-finger",
+      "preferred_name": "Jersey finger",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "limitation-of-motion",
+      "preferred_name": "Limitation of motion",
+      "aliases": [
+        "loss of motion",
+        "decreased range of motion"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "loss-of-use-of-extremities",
+      "preferred_name": "Loss of use of extremities",
+      "aliases": [
+        "loss of use of limb",
+        "loss of use"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "lumbar-strain",
+      "preferred_name": "Lumbar Strain",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "muscle-atrophy",
+      "preferred_name": "Muscle atrophy",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "muscle-injury",
+      "preferred_name": "Muscle Injuries / Atrophy",
+      "aliases": [
+        "atrophy",
+        "muscle injuries"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "osteopenia",
+      "preferred_name": "Osteopenia",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "patellar-instability",
+      "preferred_name": "Patellar Instability",
+      "aliases": [
+        "recurrent patellar instability"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "pes-cavus",
+      "preferred_name": "Acquired Pes Cavus (Claw Foot)",
+      "aliases": [
+        "claw foot",
+        "pes cavus"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "post-traumatic-osteoarthritis",
+      "preferred_name": "Post-Traumatic Arthritis",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "posterior-tibial-tendon-dysfunction",
+      "preferred_name": "Posterior tibial tendon dysfunction",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "preiser-s-disease",
+      "preferred_name": "Preiser's disease",
+      "aliases": [
+        "preiser disease"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "pronator-teres-syndrome",
+      "preferred_name": "Pronator teres syndrome",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "rotator-cuff-injury",
+      "preferred_name": "Rotator Cuff Tendonitis / Tear",
+      "aliases": [
+        "rotator cuff tendonitis"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "sacroiliac-joint-dysfunction",
+      "preferred_name": "Sacroiliac Joint Dysfunction",
+      "aliases": [
+        "SI joint dysfunction",
+        "sacroiliac joint injury or weakness"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "scars",
+      "preferred_name": "Scars (Painful or Unstable)",
+      "aliases": [
+        "scars"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "shin-splints",
+      "preferred_name": "Shin Splints",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "shoulder-condition",
+      "preferred_name": "Shoulder Impingement / Instability",
+      "aliases": [
+        "instability",
+        "shoulder impingement"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "tarsal-metatarsal-malunion-nonunion",
+      "preferred_name": "Tarsal or Metatarsal Malunion / Nonunion",
+      "aliases": [
+        "tarsal malunion",
+        "tarsal nonunion",
+        "metatarsal malunion",
+        "metatarsal nonunion"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "thenar-hypothenar-atrophy",
+      "preferred_name": "Thenar / Hypothenar Atrophy",
+      "aliases": [
+        "thenar atrophy",
+        "hypothenar atrophy"
+      ],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "wartenberg-s-syndrome",
+      "preferred_name": "Wartenberg's syndrome",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-2.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "wrist-disarticulation",
+      "preferred_name": "Wrist disarticulation",
+      "aliases": [],
+      "body_system": "Musculoskeletal System",
+      "catalog_file": "musculoskeletal-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "balint-s-syndrome",
+      "preferred_name": "Balint's syndrome",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "common-peroneal-neuropathy",
+      "preferred_name": "Common Peroneal (Fibular) Neuropathy",
+      "aliases": [
+        "common fibular neuropathy",
+        "common peroneal neuropathy",
+        "external popliteal neuropathy"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-1.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "epidural-hematoma",
+      "preferred_name": "Epidural Hematoma",
+      "aliases": [
+        "EDH"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "gerstmann-s-syndrome",
+      "preferred_name": "Gerstmann's syndrome",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "micro-tbi",
+      "preferred_name": "Micro TBI",
+      "aliases": [
+        "Micro Traumatic Brain Injury"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "quadrilateral-space-syndrome",
+      "preferred_name": "Quadrilateral space syndrome",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "radiculopathy-femoral",
+      "preferred_name": "radiculopathy femoral",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "radiculopathy-sciatic",
+      "preferred_name": "radiculopathy sciatic",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "radiculopathy-upper-extremity",
+      "preferred_name": "radiculopathy upper extremity",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "sural-nerve-neuralgia",
+      "preferred_name": "Sural nerve neuralgia",
+      "aliases": [],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "syringobulbia",
+      "preferred_name": "Syringobulbia",
+      "aliases": [
+        "syringobulbia"
+      ],
+      "body_system": "Neurological",
+      "catalog_file": "neurological-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "gastrointestinal-cancers",
+      "preferred_name": "Gastrointestinal cancers",
+      "aliases": [
+        "gastrointestinal malignancy"
+      ],
+      "body_system": "Oncological Conditions",
+      "catalog_file": "oncological-expansion-wave-7.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "reproductive-cancers",
+      "preferred_name": "Reproductive cancers",
+      "aliases": [
+        "genital cancer"
+      ],
+      "body_system": "Oncological Conditions",
+      "catalog_file": "oncological-expansion-wave-7.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scf_id": "granulomatous-rhinitis",
+      "preferred_name": "Granulomatous Rhinitis",
+      "aliases": [],
+      "body_system": "Respiratory System",
+      "catalog_file": "respiratory-expansion-wave-4.json",
+      "relationship_cohort": "no_suggestion",
+      "publication_status": "NOT_AUTHORED",
+      "va_diagnostic_codes": [],
+      "isQuarantinedPointer": false,
+      "quarantinePointerFor": null,
+      "priorityTier": "P5-no-exact-match-de-novo",
+      "riskFlags": [
+        "SNOMED_CT_PENDING_UMLS_INGESTION"
+      ],
+      "allowedActions": [
+        "ACCEPT_CANDIDATE",
+        "ACCEPT_SUBSET",
+        "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+        "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+        "DEFER_TO_CLINICAL_SPECIALIST"
+      ],
+      "mondo": {
+        "auditStatus": "NO_EXACT_ONTOLOGY_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "icd10cm": {
+        "auditStatus": "NO_EXACT_ICD10CM_MATCH",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "snomedCtUs": {
+        "sourceStatus": "PENDING_LICENSED_SOURCE_INGESTION",
+        "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+        "candidateCount": 0,
+        "candidates": []
+      },
+      "terminologyApproval": "NOT_GRANTED",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false,
+      "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    }
+  ],
+  "terminologyApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "reviewStatus": "TERMINOLOGY_REVIEW_REQUIRED",
+  "runtimeEligible": false,
+  "recordedReviewerDecisions": 0
+}
