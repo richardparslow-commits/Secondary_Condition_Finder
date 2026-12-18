@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "b2b5896a48dcfca17098a13350c78e0de8f9d0c439c4aa8e14049e899f95de03",
+    "baselineSha256": "d89557de6fae4320f14ca222bc365009b2be557e835338ff6f8205e51920c633",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3549,19 +3549,19 @@
     },
     {
       "path": "data/terminology/crosswalk/crosswalk-registry.json",
-      "sha256": "a5dad479c82802e8547911099cbfc8471f71e1fc062079f06e24391fca83cff4"
+      "sha256": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1"
     },
     {
       "path": "data/terminology/crosswalk/manifest.json",
-      "sha256": "b8494b7a1ad42371fa614348625644893a6fc899328a47a0fa08f172c1e86a4f"
+      "sha256": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826"
     },
     {
       "path": "data/terminology/crosswalk/reconciliation-report.json",
-      "sha256": "1ba22ce25d71ef049447c108d13051e178b01b059b9f25511824a3dcfd46ec66"
+      "sha256": "bce3258decad1cd85027f0017484bc812ac0df6cc5ea9265727c111f7e7f9b53"
     },
     {
       "path": "data/terminology/crosswalk/source-provenance.json",
-      "sha256": "4563a5a4e8b4a3fd556a17c75983025e8679bff2d2ddc3389107613b6afdf998"
+      "sha256": "28ab7f4cd83dc76db97d0f12e1baade447d2eda3f220660c76b9747587cbffa9"
     }
   ],
   "restoredFrom": {

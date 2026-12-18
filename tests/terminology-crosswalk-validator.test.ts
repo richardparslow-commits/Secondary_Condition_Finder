@@ -50,6 +50,9 @@ type AnyManifest = {
   outputDigests: Record<string, string>;
   counts: Record<string, unknown>;
 };
+type AnyProvenance = {
+  authorities: Array<Record<string, unknown> & { terminology: string }>;
+};
 
 const queue = (() => {
   const raw = JSON.parse(readFileSync(join(ROOT, "docs", "master-condition-queue.json"), "utf8")) as {
@@ -103,7 +106,19 @@ type CrosswalkRecordShape = {
   reviewedAt: string | null;
   systems: {
     mondo: { candidates: Array<{ conceptId: string }>; reviewStatus: string };
-    icd10cm: { sourceStatus: string; candidateCount: number; candidates: string[] };
+    icd10cm: {
+      auditStatus: string;
+      sourceStatus: string;
+      candidateCount: number;
+      candidates: Array<{
+        code: string;
+        isHeader: boolean;
+        billable: boolean;
+        rule?: string;
+        matchedTerm?: string;
+        mappingPrecision?: string;
+      }>;
+    };
     snomedCtUs: { sourceStatus: string; candidateCount: number; candidates: string[] };
   };
 };
@@ -114,17 +129,76 @@ function recordOf(value: AnyRecord, scfId: string): CrosswalkRecordShape {
   return record as CrosswalkRecordShape;
 }
 
+/** A schema-shaped ICD-10-CM candidate object for negative tests. */
+type IcdCandidateShape = {
+  code: string;
+  rawOrderCode: string;
+  orderNumber: string;
+  longDescription: string;
+  isHeader: boolean;
+  billable: boolean;
+  rule: string;
+  matchedTerm: string;
+  mappingPrecision: string;
+};
+
+function icdCandidate(code: string, overrides: Record<string, unknown> = {}): IcdCandidateShape {
+  return {
+    code,
+    rawOrderCode: code.replace(".", ""),
+    orderNumber: "00001",
+    longDescription: `Test description for ${code}`,
+    isHeader: false,
+    billable: true,
+    rule: "EXACT_PREFERRED_NAME",
+    matchedTerm: "test",
+    mappingPrecision: "LEXICAL_CANDIDATE_UNREVIEWED",
+    ...overrides,
+  } as IcdCandidateShape;
+}
+
 /**
  * Re-pins the manifest registry digest and entry count to a mutated registry so
  * the mutation is judged by the layer it belongs to, not by Layer 1 digest drift.
  */
-function rehashedManifest(registryValue: AnyRecord): AnyManifest {
+function rehashedManifest(registryValue: AnyRecord, provenanceValue?: unknown): AnyManifest {
   const next = structuredClone(manifest) as unknown as AnyManifest;
   const text = canonicalArtifactText(registryValue);
   next.artifacts["crosswalk-registry.json"].sha256 = sha256Hex(text);
   next.artifacts["crosswalk-registry.json"].bytes = new TextEncoder().encode(text).length;
   next.artifacts["crosswalk-registry.json"].entries = registryValue.records.length;
   next.outputDigests["crosswalk-registry.json"] = next.artifacts["crosswalk-registry.json"].sha256;
+  if (provenanceValue !== undefined) {
+    const ptext = canonicalArtifactText(provenanceValue);
+    next.artifacts["source-provenance.json"].sha256 = sha256Hex(ptext);
+    next.artifacts["source-provenance.json"].bytes = new TextEncoder().encode(ptext).length;
+    next.artifacts["source-provenance.json"].entries = (provenanceValue as AnyProvenance).authorities.length;
+    next.outputDigests["source-provenance.json"] = next.artifacts["source-provenance.json"].sha256;
+  }
+  return next;
+}
+
+/** Mocks the ICD-10-CM authority back to the unpinned state for the source-pin negative test. */
+function mockUnpinnedIcdProvenance(): AnyProvenance {
+  const next = structuredClone(sourceProvenance) as AnyProvenance;
+  const icd = next.authorities.find((entry) => entry.terminology === "ICD10CM");
+  expect(icd, "ICD10CM authority block exists").toBeDefined();
+  Object.assign(icd!, {
+    sourceStatus: "PENDING_OFFICIAL_SOURCE_PIN",
+    pinnedRelease: null,
+    release: undefined,
+    fiscalYear: undefined,
+    effectiveDate: undefined,
+    effectiveThrough: undefined,
+    sourceZipName: undefined,
+    sourceZipBytes: undefined,
+    sourceSha256: null,
+    gzipSha256: undefined,
+    uncompressedSha256: undefined,
+    counts: undefined,
+    committedFiles: [],
+    candidateCount: 0,
+  });
   return next;
 }
 
@@ -148,9 +222,12 @@ describe("Step 4 terminology crosswalk artifact set", () => {
   it("rejects a guessed ICD-10-CM code while the ICD-10-CM source is unpinned", () => {
     const reg = cloneRegistry();
     const record = recordOf(reg, "acne");
-    record.systems.icd10cm.candidates = ["E11.9"];
+    record.systems.icd10cm.auditStatus = "UNIQUE_LEXICAL_CANDIDATE_REVIEW";
+    record.systems.icd10cm.sourceStatus = "PENDING_OFFICIAL_SOURCE_PIN";
     record.systems.icd10cm.candidateCount = 1;
-    const result = run({ registryValue: reg, manifestValue: rehashedManifest(reg) });
+    record.systems.icd10cm.candidates = [icdCandidate("E11.9")];
+    const provenanceValue = mockUnpinnedIcdProvenance();
+    const result = run({ registryValue: reg, manifestValue: rehashedManifest(reg, provenanceValue), provenanceValue });
     expect(hasCode(result, CROSSWALK_REASON_CODES.CANDIDATE_WITHOUT_PINNED_SOURCE)).toBe(true);
   });
 
@@ -175,8 +252,29 @@ describe("Step 4 terminology crosswalk artifact set", () => {
   it("rejects a malformed ICD-10-CM identifier", () => {
     const reg = cloneRegistry();
     const record = recordOf(reg, "acne");
-    record.systems.icd10cm.candidates = ["99999"];
+    record.systems.icd10cm.auditStatus = "UNIQUE_LEXICAL_CANDIDATE_REVIEW";
     record.systems.icd10cm.candidateCount = 1;
+    record.systems.icd10cm.candidates = [icdCandidate("99999")];
+    const result = run({ registryValue: reg, manifestValue: rehashedManifest(reg) });
+    expect(hasCode(result, CROSSWALK_REASON_CODES.SCHEMA_INVALID)).toBe(true);
+  });
+
+  it("rejects an ICD-10-CM candidate that is both header and billable", () => {
+    const reg = cloneRegistry();
+    const record = recordOf(reg, "acne");
+    record.systems.icd10cm.auditStatus = "UNIQUE_LEXICAL_CANDIDATE_REVIEW";
+    record.systems.icd10cm.candidateCount = 1;
+    record.systems.icd10cm.candidates = [icdCandidate("E11.9", { isHeader: true, billable: true })];
+    const result = run({ registryValue: reg, manifestValue: rehashedManifest(reg) });
+    expect(hasCode(result, CROSSWALK_REASON_CODES.SCHEMA_INVALID)).toBe(true);
+  });
+
+  it("rejects an ICD-10-CM auditStatus that contradicts the candidate count", () => {
+    const reg = cloneRegistry();
+    const record = recordOf(reg, "acne");
+    record.systems.icd10cm.auditStatus = "AMBIGUOUS_LEXICAL_CANDIDATES";
+    record.systems.icd10cm.candidateCount = 1;
+    record.systems.icd10cm.candidates = [icdCandidate("E11.9")];
     const result = run({ registryValue: reg, manifestValue: rehashedManifest(reg) });
     expect(hasCode(result, CROSSWALK_REASON_CODES.SCHEMA_INVALID)).toBe(true);
   });
