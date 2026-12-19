@@ -454,11 +454,71 @@ export function validateStep6DraftRecoveryArtifactSet(
         }
       }
 
-      aggEdges += p.suggestionCount;
-      aggRefs += p.referenceSummary.total;
-      aggVerified += p.referenceSummary.verified;
-      aggExempted += p.referenceSummary.digestExempted;
-      aggTodos += p.openTodoCount;
+      const derivedOpenTodos = p.openTodos.length;
+      const derivedSuggestions = p.suggestions.length;
+      let derivedPacketRefs = 0;
+      let derivedPacketVerified = 0;
+      let derivedPacketExempted = 0;
+      const derivedPacketExemptionIds = new Set<string>();
+
+      for (const s of p.suggestions) {
+        const derivedSuggestionRefs = s.references.length;
+        let derivedSuggestionVerified = 0;
+        for (const ref of s.references) {
+          derivedPacketRefs += 1;
+          if (ref.verified === true) {
+            derivedSuggestionVerified += 1;
+            derivedPacketVerified += 1;
+          }
+          if (ref.digestExemptionIds.length > 0) {
+            derivedPacketExempted += 1;
+            for (const ruleId of ref.digestExemptionIds) {
+              derivedPacketExemptionIds.add(ruleId);
+            }
+          }
+        }
+        if (
+          s.referenceCount !== derivedSuggestionRefs ||
+          s.verifiedReferenceCount !== derivedSuggestionVerified
+        ) {
+          l2Issues.push({
+            layer: STEP6_VALIDATION_LAYERS.L2_COHORT_AND_WAVE_PARTITION,
+            reasonCode: STEP6_REASON_CODES.COUNT_RECONCILIATION_MISMATCH,
+            path: `draft-recovery-packets.json#${p.scfId}/${s.conditionId}`,
+            message: `Suggestion summary counts (refs=${s.referenceCount}, verified=${s.verifiedReferenceCount}) do not match actual references array (refs=${derivedSuggestionRefs}, verified=${derivedSuggestionVerified}).`,
+          });
+        }
+      }
+
+      const derivedPacketUnverified = derivedPacketRefs - derivedPacketVerified;
+      const derivedSortedRuleIds = [...derivedPacketExemptionIds].sort();
+      const summaryRuleIds = [...p.referenceSummary.exemptionRuleIds].sort();
+      const ruleIdsMatch =
+        derivedSortedRuleIds.length === summaryRuleIds.length &&
+        derivedSortedRuleIds.every((id, idx) => id === summaryRuleIds[idx]);
+
+      if (
+        p.openTodoCount !== derivedOpenTodos ||
+        p.suggestionCount !== derivedSuggestions ||
+        p.referenceSummary.total !== derivedPacketRefs ||
+        p.referenceSummary.verified !== derivedPacketVerified ||
+        p.referenceSummary.unverified !== derivedPacketUnverified ||
+        p.referenceSummary.digestExempted !== derivedPacketExempted ||
+        !ruleIdsMatch
+      ) {
+        l2Issues.push({
+          layer: STEP6_VALIDATION_LAYERS.L2_COHORT_AND_WAVE_PARTITION,
+          reasonCode: STEP6_REASON_CODES.COUNT_RECONCILIATION_MISMATCH,
+          path: `draft-recovery-packets.json#${p.scfId}`,
+          message: `Packet summary does not match actual arrays on ${p.scfId} (derived refs=${derivedPacketRefs}, verified=${derivedPacketVerified}, exempted=${derivedPacketExempted}, todos=${derivedOpenTodos}, suggestions=${derivedSuggestions}).`,
+        });
+      }
+
+      aggEdges += derivedSuggestions;
+      aggRefs += derivedPacketRefs;
+      aggVerified += derivedPacketVerified;
+      aggExempted += derivedPacketExempted;
+      aggTodos += derivedOpenTodos;
     }
 
     if (

@@ -22,6 +22,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import digestExemptions from "../lib/citation-digest-exemptions.js";
+
+const { classifyDigestPosition, compileEntries, validateEntries } = digestExemptions;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(__dirname, "..", "..");
@@ -30,6 +33,7 @@ export const STEP6_FORMAT_VERSION = 1;
 export const STEP6_GENERATOR = "scripts/recovery/build-step6-draft-recovery.mjs";
 export const STEP6_PLAN_STEP = "Phase 1 Step 6";
 export const STEP6_OUTPUT_DIR_REL = "data/recovery/step6-draft-cohort";
+export const STEP6_EXEMPTION_AS_OF_DATE = "2026-12-18";
 
 export const STEP6_OUTPUT_FILES = Object.freeze([
   "cohort-batches.json",
@@ -155,10 +159,16 @@ function partitionBatches(draftRows, ledgerData) {
   return { waves, minBatch, maxBatch };
 }
 
-export function buildStep6DraftRecovery() {
+export function buildStep6DraftRecovery(options = {}) {
+  const asOfDate = options.asOfDate ?? STEP6_EXEMPTION_AS_OF_DATE;
   const queueInput = readJson("docs/master-condition-queue.json");
   const step4bInput = readJson("data/regulatory/reconciliation/step4b-review-preparation-v1.json");
-  const exemptionsInput = readJson("data/citation-digest-exemptions.json");
+  const exemptionsInput = options.exemptionsPath
+    ? (() => {
+        const raw = readFileSync(options.exemptionsPath, "utf8");
+        return { raw, sha256: sha256Hex(raw), data: JSON.parse(raw) };
+      })()
+    : readJson("data/citation-digest-exemptions.json");
   const ledgerInput = readJson("data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json");
 
   const queueRows = Array.isArray(queueInput.data.rows) ? queueInput.data.rows : [];
@@ -174,11 +184,14 @@ export function buildStep6DraftRecovery() {
     (step4bInput.data.scfToRegulatory ?? []).map((entry) => [entry.scfId, entry]),
   );
 
-  const exemptionRules = (exemptionsInput.data.exemptions ?? []).map((ex) => ({
-    id: ex.id,
-    reason: ex.reason,
-    regex: new RegExp(ex.urlPattern),
-  }));
+  const rawExemptions = Array.isArray(exemptionsInput.data.exemptions)
+    ? exemptionsInput.data.exemptions
+    : [];
+  const registerProblems =
+    exemptionsInput.data.version === 1
+      ? validateEntries(rawExemptions)
+      : [`unsupported register version ${JSON.stringify(exemptionsInput.data.version)}`];
+  const compiledExemptions = registerProblems.length === 0 ? compileEntries(rawExemptions) : [];
 
   const { waves, minBatch, maxBatch } = partitionBatches(draftRows, ledgerInput.data);
   const waveById = new Map();
@@ -225,9 +238,11 @@ export function buildStep6DraftRecovery() {
           fileVerifiedRefs += 1;
           verifiedRefs += 1;
         }
-        const matched = exemptionRules
-          .filter((rule) => rule.regex.test(ref.sourceUrl ?? ""))
-          .map((rule) => rule.id);
+        const digestPosition = classifyDigestPosition(ref, compiledExemptions, asOfDate);
+        const matched =
+          digestPosition.state === "exempt" && digestPosition.exemption
+            ? [digestPosition.exemption.id]
+            : [];
         if (matched.length > 0) {
           fileExemptedRefs += 1;
           exemptedRefs += 1;

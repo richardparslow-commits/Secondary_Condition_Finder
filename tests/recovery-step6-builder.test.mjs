@@ -124,3 +124,53 @@ test("committed directory matches declared artifact set with no stale files", ()
   assert.deepEqual(checkStep6ArtifactsOnDisk(COMMITTED_OUT_DIR, built), []);
   assert.ok(fileURLToPath(import.meta.url).endsWith("recovery-step6-builder.test.mjs"));
 });
+
+test("builder honors exemption approval status and assessment freshness before marking references exempt", () => {
+  const work = mkdtempSync(join(tmpdir(), "scf-step6-exemptions-"));
+  try {
+    const baseRegister = JSON.parse(
+      readFileSync(join(REPO_ROOT, "data/citation-digest-exemptions.json"), "utf8"),
+    );
+
+    // Rejected PubMed exemption must not mark PubMed URLs exempt (only the 1 eCFR ref remains exempt)
+    const rejectedRegister = structuredClone(baseRegister);
+    const rejectedPubmed = rejectedRegister.exemptions.find(
+      (e) => e.id === "pubmed-article-html-bot-challenge",
+    );
+    rejectedPubmed.review.status = "rejected";
+    const rejectedPath = join(work, "rejected-exemptions.json");
+    writeFileSync(rejectedPath, JSON.stringify(rejectedRegister, null, 2), "utf8");
+    const builtRejected = buildStep6DraftRecovery({ exemptionsPath: rejectedPath });
+    assert.equal(builtRejected.packetsDoc.counts.digestExemptedReferences, 1);
+    assert.equal(
+      builtRejected.packetsDoc.packets.some((p) =>
+        p.referenceSummary.exemptionRuleIds.includes("pubmed-article-html-bot-challenge"),
+      ),
+      false,
+    );
+
+    // Pending PubMed exemption must not activate
+    const pendingRegister = structuredClone(baseRegister);
+    const pendingPubmed = pendingRegister.exemptions.find(
+      (e) => e.id === "pubmed-article-html-bot-challenge",
+    );
+    pendingPubmed.review.status = "pending-qualified-human";
+    const pendingPath = join(work, "pending-exemptions.json");
+    writeFileSync(pendingPath, JSON.stringify(pendingRegister, null, 2), "utf8");
+    const builtPending = buildStep6DraftRecovery({ exemptionsPath: pendingPath });
+    assert.equal(builtPending.packetsDoc.counts.digestExemptedReferences, 1);
+
+    // Stale assessment (> 365 days old) must not activate
+    const staleRegister = structuredClone(baseRegister);
+    const stalePubmed = staleRegister.exemptions.find(
+      (e) => e.id === "pubmed-article-html-bot-challenge",
+    );
+    stalePubmed.assessment.assessedOn = "2024-01-01";
+    const stalePath = join(work, "stale-exemptions.json");
+    writeFileSync(stalePath, JSON.stringify(staleRegister, null, 2), "utf8");
+    const builtStale = buildStep6DraftRecovery({ exemptionsPath: stalePath });
+    assert.equal(builtStale.packetsDoc.counts.digestExemptedReferences, 1);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});

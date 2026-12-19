@@ -67,8 +67,25 @@ function loadLiveFixtureInput(): Step6ArtifactSetInput {
 
   const exemptionsJson = JSON.parse(
     readFileSync(join(ROOT, "data/citation-digest-exemptions.json"), "utf8"),
-  ) as { exemptions: Array<{ id: string }> };
-  const knownExemptionRuleIds = new Set(exemptionsJson.exemptions.map((e) => e.id));
+  ) as {
+    exemptions: Array<{
+      id: string;
+      review?: { status?: string; reviewedOn?: string };
+      assessment?: { assessedOn?: string };
+    }>;
+  };
+  const knownExemptionRuleIds = new Set(
+    exemptionsJson.exemptions
+      .filter(
+        (e) =>
+          e.review?.status === "approved" &&
+          typeof e.review.reviewedOn === "string" &&
+          e.review.reviewedOn <= "2026-12-18" &&
+          typeof e.assessment?.assessedOn === "string" &&
+          e.assessment.assessedOn <= e.review.reviewedOn,
+      )
+      .map((e) => e.id),
+  );
 
   return {
     files,
@@ -296,6 +313,66 @@ describe("Phase 1 Step 6 — 324-condition draft cohort recovery validator and l
     expect(result.passed).toBe(false);
     expect(result.issues.map((i) => i.reasonCode)).toContain(
       STEP6_REASON_CODES.PHI_OR_FHIR_PATTERN_DETECTED,
+    );
+  });
+
+  it("Layer 2 rejects truncated references, flipped verified flags, or mutated digestExemptionIds even with refreshed digests", () => {
+    // 1. Truncate references array while leaving summary counts intact
+    const input1 = loadLiveFixtureInput();
+    const files1 = new Map(input1.files);
+    const packets1 = JSON.parse(files1.get("draft-recovery-packets.json")!) as {
+      packets: Array<{
+        suggestions: Array<{
+          references: Array<{ verified: boolean; digestExemptionIds: string[] }>;
+        }>;
+      }>;
+    };
+    packets1.packets[0].suggestions[0].references.pop();
+    files1.set("draft-recovery-packets.json", canonicalStep6Text(packets1));
+    redigestManifest(files1);
+    const res1 = validateStep6DraftRecoveryArtifactSet({ ...input1, files: files1 });
+    expect(res1.passed).toBe(false);
+    expect(res1.issues.map((i) => i.reasonCode)).toContain(
+      STEP6_REASON_CODES.COUNT_RECONCILIATION_MISMATCH,
+    );
+
+    // 2. Flip verified flag on a reference while leaving summary counts intact
+    const input2 = loadLiveFixtureInput();
+    const files2 = new Map(input2.files);
+    const packets2 = JSON.parse(files2.get("draft-recovery-packets.json")!) as {
+      packets: Array<{
+        suggestions: Array<{
+          references: Array<{ verified: boolean; digestExemptionIds: string[] }>;
+        }>;
+      }>;
+    };
+    packets2.packets[0].suggestions[0].references[0].verified =
+      !packets2.packets[0].suggestions[0].references[0].verified;
+    files2.set("draft-recovery-packets.json", canonicalStep6Text(packets2));
+    redigestManifest(files2);
+    const res2 = validateStep6DraftRecoveryArtifactSet({ ...input2, files: files2 });
+    expect(res2.passed).toBe(false);
+    expect(res2.issues.map((i) => i.reasonCode)).toContain(
+      STEP6_REASON_CODES.COUNT_RECONCILIATION_MISMATCH,
+    );
+
+    // 3. Strip digestExemptionIds on a reference while leaving referenceSummary intact
+    const input3 = loadLiveFixtureInput();
+    const files3 = new Map(input3.files);
+    const packets3 = JSON.parse(files3.get("draft-recovery-packets.json")!) as {
+      packets: Array<{
+        suggestions: Array<{
+          references: Array<{ verified: boolean; digestExemptionIds: string[] }>;
+        }>;
+      }>;
+    };
+    packets3.packets[0].suggestions[0].references[0].digestExemptionIds = [];
+    files3.set("draft-recovery-packets.json", canonicalStep6Text(packets3));
+    redigestManifest(files3);
+    const res3 = validateStep6DraftRecoveryArtifactSet({ ...input3, files: files3 });
+    expect(res3.passed).toBe(false);
+    expect(res3.issues.map((i) => i.reasonCode)).toContain(
+      STEP6_REASON_CODES.COUNT_RECONCILIATION_MISMATCH,
     );
   });
 });
