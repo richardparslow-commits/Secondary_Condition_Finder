@@ -1,0 +1,2 @@
+# Official PDFs are byte-pinned, including ASCII-encoded PDF streams.
+*.pdf binary

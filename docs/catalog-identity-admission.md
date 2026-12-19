@@ -42,6 +42,15 @@ matching KB files, and no candidate `data/` directory was created. This refresh
 does not admit `chronic-pain`, restore an archive, publish a mapping or verify a
 citation; the pending decision still awaits the owner.
 
+### Baseline refresh — 2026-12-17 (Step 4B review preparation)
+
+The candidate-only Step 4B review preparation artifact changed the full-data
+snapshot. The existing admission CLI regenerated the pending review against
+that snapshot without a decision file. The original proposal remains
+byte-identical; no owner was recorded, no identity was admitted, and no candidate
+or live medical data was written. The previous Step 4A binding is preserved in
+Git history and is no longer current. The existing admission gate is unchanged.
+
 ## 1. Propose a distinct identity
 
 Use a versioned JSON proposal under `docs/`. Format version 1 requires:
