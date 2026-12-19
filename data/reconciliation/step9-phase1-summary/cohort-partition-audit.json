@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step9-cohort-partition-audit",
+  "plan": "Phase 1 Step 9",
+  "generator": "scripts/reconciliation/build-step9-phase1-reconciliation.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "identityPartition": {
+    "masterQueueIdentities": 819,
+    "step6DraftConditions": 324,
+    "step7NoSuggestionConditions": 245,
+    "step7ResearchableConditions": 242,
+    "step7QuarantinedPointers": 3,
+    "step8PublishedConditions": 250,
+    "unionCount": 819,
+    "exactDisjointPartition": true,
+    "overlaps": {
+      "step6AndStep7": 0,
+      "step6AndStep8": 0,
+      "step7AndStep8": 0
+    },
+    "missingFromUnionCount": 0,
+    "extraOutsideQueueCount": 0
+  },
+  "distinct324PopulationsGuard": {
+    "step6DraftCohortCount": 324,
+    "mondoNoExactOntologyMatchCount": 324,
+    "overlapCount": 128,
+    "step6DraftOnlyCount": 196,
+    "noExactOntologyOnlyCount": 196,
+    "populationsAreDistinct": true,
+    "policy": "B8 invariant: never merge Step 6 draft cohort (324) with MONDO NO_EXACT_ONTOLOGY_MATCH (324)."
+  },
+  "waveTotals": {
+    "step6DraftWaves": 21,
+    "step7NoSuggestionWaves": 30,
+    "step8PublishedWaves": 18,
+    "totalActiveWaves": 69,
+    "quarantinedPointerHolds": 3,
+    "step5SizingBasis": {
+      "step6DraftCohortCount": 324,
+      "step7NoSuggestionCohortCount": 245,
+      "step8PublishedReverificationCount": 250,
+      "recommendedInitialDraftBatchRange": [
+        10,
+        20
+      ],
+      "recommendedInitialNewResearchBatchRange": [
+        5,
+        10
+      ],
+      "sizingStatus": "PENDING_PILOT_HUMAN_EXECUTION"
+    }
+  },
+  "pathwayParity": {
+    "totalAuthoredPathways": 875,
+    "step6DraftPathways": 517,
+    "step7NoSuggestionPathways": 0,
+    "step8PublishedPathways": 358,
+    "step2CampaignInitialDirectional": 48,
+    "step2CampaignRemainder": 827,
+    "step2AllPathwayIdsSha256": "49f32e2eb3503f4393f3be694141100f7be77ad62e50081128edf708c1e4c023",
+    "derivedCohortPathwayIdsSha256": "49f32e2eb3503f4393f3be694141100f7be77ad62e50081128edf708c1e4c023",
+    "exactPairSetParity": true
+  },
+  "referenceReconciliation": {
+    "totalReferences": 1704,
+    "verifiedReferences": 398,
+    "unverifiedReferences": 1306,
+    "digestExemptedReferences": 1700,
+    "actionableDigestReferences": 4,
+    "matchesStep1Baseline1704": true,
+    "byStep": {
+      "step6": {
+        "total": 1324,
+        "verified": 18,
+        "unverified": 1306,
+        "digestExempted": 1324,
+        "actionableDigest": 0
+      },
+      "step7": {
+        "total": 0,
+        "verified": 0,
+        "unverified": 0,
+        "digestExempted": 0,
+        "actionableDigest": 0
+      },
+      "step8": {
+        "total": 380,
+        "verified": 380,
+        "unverified": 0,
+        "digestExempted": 376,
+        "actionableDigest": 4
+      }
+    },
+    "actionableDigestItems": [
+      {
+        "scfId": "abdominal-hernia",
+        "targetConditionId": "depressive-disorder",
+        "citation": "38 CFR 3.310",
+        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
+      },
+      {
+        "scfId": "rheumatoid-arthritis",
+        "targetConditionId": "depressive-disorder",
+        "citation": "38 CFR 3.310",
+        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
+      },
+      {
+        "scfId": "rheumatoid-arthritis",
+        "targetConditionId": "gerd",
+        "citation": "38 CFR 3.310",
+        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
+      },
+      {
+        "scfId": "stomach-cancer",
+        "targetConditionId": "depressive-disorder",
+        "citation": "38 CFR 3.310",
+        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
+      }
+    ]
+  },
+  "regulatoryStep4bReconciliation": {
+    "exactLabelCandidates": 109,
+    "noExactLabelCandidates": 707,
+    "quarantinedPointers": 3,
+    "byStep": {
+      "step6": {
+        "exact": 22,
+        "noExact": 302,
+        "quarantined": 0
+      },
+      "step7": {
+        "exact": 28,
+        "noExact": 214,
+        "quarantined": 3
+      },
+      "step8": {
+        "exact": 59,
+        "noExact": 191,
+        "quarantined": 0
+      }
+    },
+    "step4bPendingRegulatoryDecisions": 761,
+    "step4bPendingExclusions": 45,
+    "part4DiagnosticCodeRecords": 760,
+    "part4InventoryArtifact": "ecfr-part4-manifest"
+  },
+  "terminologyCrosswalkSummary": {
+    "totalIdentities": 819,
+    "activeCatalogIdentities": 816,
+    "quarantinedPointers": 3,
+    "mondoAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 51,
+      "NO_EXACT_ONTOLOGY_MATCH": 324,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 444
+    },
+    "icd10cmAuditStatus": {
+      "AMBIGUOUS_LEXICAL_CANDIDATES": 83,
+      "NO_EXACT_ICD10CM_MATCH": 529,
+      "UNIQUE_LEXICAL_CANDIDATE_REVIEW": 207
+    },
+    "snomedCtUsCandidateLinks": 0,
+    "adjudicationPacketCount": 20
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "releaseReady": false
+}
