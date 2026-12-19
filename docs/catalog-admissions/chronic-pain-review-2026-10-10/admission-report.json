@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "d731a7bbb3b9209728998bf6479f82b57ddd8dd67c8d1b7a39bafdf8414999a9",
+    "baselineSha256": "8e8a3d55c3a063bd16c1ffe1f52624128cdede5785514428ffcdfb15fbe53a8c",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3490,6 +3490,26 @@
     {
       "path": "data/knowledge-base-quarantine/2026-10-07-rel-01/RECONCILIATION.md",
       "sha256": "81a247c1254c2ba04d6d5dd200f19bb3a9007072ba99ccede258a1c2bb9d58a2"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/manifest.json",
+      "sha256": "9b0514d34eb9565af4457e578b7af16e8ebe352256d37fcfc0bd0e5947accaa0"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/pilot-evaluation-report.json",
+      "sha256": "27c4df9dcef4ed06291ce3ef7f914896345bfbb4999a9e6f28626620d3611f9b"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/REVIEW-INDEX.md",
+      "sha256": "285834e3b4a9db112f636b834eff6de6b13d0761c4874b6a68c22b37fd9b68b7"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json",
+      "sha256": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/scenarios.json",
+      "sha256": "94205e5c1b0348acffa1f2c3ce57d916fca4601d238bdb60b1ce910cca320dec"
     },
     {
       "path": "data/presumptives/agent-orange.json",
