@@ -51,6 +51,14 @@ byte-identical; no owner was recorded, no identity was admitted, and no candidat
 or live medical data was written. The previous Step 4A binding is preserved in
 Git history and is no longer current. The existing admission gate is unchanged.
 
+### Baseline refresh — 2026-12-18 (PR #527 citation-digest exemptions)
+
+The citation-digest exemption register (`data/citation-digest-exemptions.json`)
+changed the full-data snapshot. The existing admission CLI regenerated the
+pending review against the combined `data/` baseline without a decision file.
+The original proposal remains byte-identical; no owner was recorded, no
+identity was admitted, and no candidate or live medical data was written.
+
 ## 1. Propose a distinct identity
 
 Use a versioned JSON proposal under `docs/`. Format version 1 requires:

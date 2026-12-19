@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "status": "OFFLINE_RECONCILIATION_PASS",
+  "evaluatedOn": "2026-12-17",
+  "scope": "Offline revalidation after linking every PubMed body hash to its exact recorded request URL. No live network reassessment, new approval, source verification, digest capture, or policy decision was performed.",
+  "previousDispositionSnapshot": "docs/citation-decay-518-dispositions-2026-12-15.json",
+  "reconciliation": {
+    "register": "data/citation-digest-exemptions.json",
+    "evidence": "docs/citation-decay-518-evidence-2026-11-09.json",
+    "exemptionId": "pubmed-article-html-bot-challenge",
+    "sampleCount": 6,
+    "method": "The ordered request URLs, HTTP statuses, body lengths, and hashes are copied from the archived per-request observations; no URL-to-hash association was inferred.",
+    "approvalChanged": false,
+    "sourceVerificationChanged": false,
+    "contentDigestsAdded": 0,
+    "networkRequestsPerformed": 0
+  },
+  "inputFiles": [
+    {
+      "path": "data/citation-digest-exemptions.json",
+      "sha256": "3ffd2e68840645abd5460c796bca90f4a600841871237e1bc8d965f45520b0f5"
+    },
+    {
+      "path": "docs/citation-decay-518-evidence-2026-11-09.json",
+      "sha256": "301d535318f44e5e588665e6bc9690ced6ed9abf1cce1b4a758f553de36b55b1"
+    },
+    {
+      "path": "docs/citation-verification-sop.md",
+      "sha256": "1a5601fbc36db53bd0dba06b16c1ef4ff4fe03330085a7634c00bf82ddb21c28"
+    },
+    {
+      "path": "scripts/audit-citation-verification.js",
+      "sha256": "5657382f06cdf1d173263a148e4dab5acde1b72d353693f242a7db08d98ef224"
+    },
+    {
+      "path": "scripts/lib/citation-digest-exemptions.js",
+      "sha256": "fa1415da99e01dc1c2d3bbdaa42c09fc3206955d56e0bb3bff1462a99ccabe70"
+    }
+  ],
+  "registerProblems": [],
+  "baseline": {
+    "liveReferences": 1704,
+    "verifiedReferences": 398,
+    "verifiedWithDigest": 0,
+    "approvedExemptReferences": 394,
+    "pendingExemptionReferences": 0,
+    "actionableUndigestedReferences": 4,
+    "proposedActionableRatchet": 4,
+    "contentDriftCoveragePercent": 0,
+    "offlineStructuralStatus": "PASS",
+    "networkProbesPerformed": 0
+  },
+  "liveNetworkReassessmentPerformed": false
+}
