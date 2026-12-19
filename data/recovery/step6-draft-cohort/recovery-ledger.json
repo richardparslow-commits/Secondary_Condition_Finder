@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step6-recovery-ledger",
+  "plan": "Phase 1 Step 6",
+  "generator": "scripts/recovery/build-step6-draft-recovery.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "completedReviews": 0,
+  "enrolledReviewers": 0,
+  "promotedToPublished": 0,
+  "heldOrRetired": 0,
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "reviewStatus": "QUALIFIED_CLINICAL_REVIEW_REQUIRED",
+  "entries": []
+}

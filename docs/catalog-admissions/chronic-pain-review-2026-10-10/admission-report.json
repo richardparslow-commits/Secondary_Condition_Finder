@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "8e513d4b5668a04538043d8772edae2dbc1a3bbf2ed850943c0fa573cc013e3f",
+    "baselineSha256": "42e87a7aab088c8ef464718896060f13cb4d172510dfe5c1fae30f70cbe893bd",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3522,6 +3522,26 @@
     {
       "path": "data/presumptives/burn-pits.json",
       "sha256": "1c8fe0fd205a993de2dbcaf0f4c6719998fdc39044c2b618bafbf9849463e54c"
+    },
+    {
+      "path": "data/recovery/step6-draft-cohort/cohort-batches.json",
+      "sha256": "f7bef8d790ec97008d53722b8babb86169c2551f0f2a9f5a030fd82518972b39"
+    },
+    {
+      "path": "data/recovery/step6-draft-cohort/draft-recovery-packets.json",
+      "sha256": "ddfdaa567c10b7580745c4860b1c3eb6fc07f2b3b652f255bddd99e44fb491b7"
+    },
+    {
+      "path": "data/recovery/step6-draft-cohort/manifest.json",
+      "sha256": "466bf45e2df76a1ce8fe2ebbf61e9f931654244860f62a4445c75656799016dc"
+    },
+    {
+      "path": "data/recovery/step6-draft-cohort/recovery-ledger.json",
+      "sha256": "66378c5173296c0a79bfa6c40caf85a165a756229032d6fa6677453deeb7a6a8"
+    },
+    {
+      "path": "data/recovery/step6-draft-cohort/REVIEW-INDEX.md",
+      "sha256": "828972253dd4ade38fdb6f5eaea53c2eb9dec8b4b02082247a7d90bbc249334d"
     },
     {
       "path": "data/regulatory/ecfr-part4-inventory/diagnostic-codes.json",

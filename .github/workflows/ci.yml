@@ -320,6 +320,12 @@ jobs:
           # run inside npm test below.
           node scripts/pilot/build-step5-pilot-harness.mjs --check 2>&1 | tee ci-pilot-step5-check.log
           node --test tests/pilot-step5-harness.test.mjs 2>&1 | tee ci-pilot-step5-harness.log
+          # Phase 1 Step 6 324-condition draft cohort recovery: fails closed on any
+          # pinned-input or KB digest drift, and --check re-derives all 5 committed
+          # recovery artifacts byte-for-byte with zero writes. 6-layer Zod validator +
+          # live draft-isolation checks run inside npm test below.
+          node scripts/recovery/build-step6-draft-recovery.mjs --check 2>&1 | tee ci-recovery-step6-check.log
+          node --test tests/recovery-step6-builder.test.mjs 2>&1 | tee ci-recovery-step6-builder.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,
