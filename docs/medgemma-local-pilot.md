@@ -28,6 +28,41 @@ on port 11434 without redirects or proxy settings. Use only a trusted local serv
 Keep private records, veteran inputs, credentials and patient identifiers out of
 fixtures and catalog fields. The application and hosted CI do not run inference.
 
+## 100-case synthetic benchmark and quarantine verdict
+
+The completed 100-case blind synthetic VA wording-triage benchmark ran against
+the pinned model, and its result is the empirical basis for keeping that model
+quarantined. The run used medgemma2:e4b (digest prefix `aef84387…`) served by
+a local Ollama instance on IPv4 loopback `127.0.0.1:11434`, with
+`temperature: 0`, `think: true` and `num_predict: 1024`.
+
+Baseline agreement was `36/100` exact:
+
+- `36` exact agreement.
+- `47` token-length holds caused by `num_predict: 1024` clipping the reasoning
+  and output before the label line completed.
+- `17` false-positive direction and causality escalations, in which
+  `TREATMENT` and `AGGRAVATION` cases were misclassified as `CAUSE`.
+
+Configuration A/B/C diagnostics varied the decoding and prompting settings
+against the same cases. No configuration resolved the VA wording-triage safety
+failures: across the configurations the model reliably over-escalates treatment
+and aggravation pathways into causal claims.
+
+Quarantine decision and governance status: the model stays strictly
+quarantined as local research-only tooling.
+
+- `clinicalApproval: "NOT_GRANTED"`
+- `terminologyApproval: "NOT_GRANTED"`
+- `runtimeEligible: false`
+- `automatedMedicalApprovals: 0`
+
+This run granted zero automated clinical, terminology or regulatory approvals.
+Raw benchmark artifacts are archived locally outside Git
+(`~/scf-local-benchmarks/`) and are excluded from CI and production runtime
+paths. Reconsidering this model requires a fresh assessment under the review
+protocol below.
+
 ## Directed pathway preflight
 
 Use the same staged ledger as the existing claim-review packet workflow. Regenerate

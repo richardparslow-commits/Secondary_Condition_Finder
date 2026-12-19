@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step5-reviewer-throughput-ledger",
+  "plan": "Phase 1 Step 5",
+  "generator": "scripts/pilot/build-step5-pilot-harness.mjs",
+  "targetPilotScenarioCount": 13,
+  "completedReviews": 0,
+  "enrolledReviewers": 0,
+  "observedMeanMinutesPerScenario": null,
+  "downstreamBatchSizing": {
+    "step6DraftCohortCount": 324,
+    "step7NoSuggestionCohortCount": 245,
+    "step8PublishedReverificationCount": 250,
+    "recommendedInitialDraftBatchRange": [
+      10,
+      20
+    ],
+    "recommendedInitialNewResearchBatchRange": [
+      5,
+      10
+    ],
+    "sizingStatus": "PENDING_PILOT_HUMAN_EXECUTION"
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+  "entries": []
+}

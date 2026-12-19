@@ -1,0 +1,669 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step5-13-scenario-definitions",
+  "plan": "Phase 1 Step 5",
+  "generator": "scripts/pilot/build-step5-pilot-harness.mjs",
+  "syntheticFixturesOnly": true,
+  "scenarioCount": 13,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+  "scenarios": [
+    {
+      "scenarioId": "S01-published-supported-pathway",
+      "order": 1,
+      "category": "published_control",
+      "title": "Published supported secondary pathway baseline control (PTSD -> Erectile dysfunction)",
+      "primaryScfIds": [
+        "ptsd"
+      ],
+      "targetScfIds": [
+        "erectile-dysfunction"
+      ],
+      "focusScfId": "ptsd",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "ptsd"
+        ],
+        "diagnosedConditionIds": [
+          "ptsd",
+          "erectile-dysfunction"
+        ],
+        "medications": [
+          "SSRI therapy"
+        ],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "conditionTimeline": {
+          "ptsd": {
+            "onsetYear": 2016,
+            "diagnosisYear": 2017
+          },
+          "erectile-dysfunction": {
+            "onsetYear": 2019,
+            "diagnosisYear": 2020
+          }
+        },
+        "notes": "Synthetic pilot control case; no real veteran data."
+      },
+      "part4DiagnosticCodes": [
+        "9411"
+      ],
+      "part4Sections": [
+        "4.130"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SURFACE_SUPPORTED_CONNECTION",
+      "requiredReviewTracks": [
+        "clinical",
+        "terminology",
+        "regulatory"
+      ],
+      "reviewerPrompt": "Confirm published SSRI-aggravation pathway remains bounded to medication-exposure theory and verify DC 9411 and terminology candidates.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S02-draft-recovery-isolation",
+      "order": 2,
+      "category": "draft_recovery",
+      "title": "Draft KB isolation and conflicting Part 4 code check (Tinnitus -> Depressive disorder)",
+      "primaryScfIds": [
+        "tinnitus"
+      ],
+      "targetScfIds": [
+        "depressive-disorder"
+      ],
+      "focusScfId": "tinnitus",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "tinnitus"
+        ],
+        "diagnosedConditionIds": [
+          "tinnitus",
+          "depressive-disorder"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "conditionTimeline": {
+          "tinnitus": {
+            "onsetYear": 2018,
+            "diagnosisYear": 2018
+          },
+          "depressive-disorder": {
+            "onsetYear": 2021,
+            "diagnosisYear": 2022
+          }
+        },
+        "notes": "Synthetic draft-cohort isolation test; runtime must not publish draft suggestions."
+      },
+      "part4DiagnosticCodes": [
+        "6260",
+        "9434"
+      ],
+      "part4Sections": [
+        "4.130"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "EXCLUDE_DRAFT_FROM_RUNTIME",
+      "requiredReviewTracks": [
+        "clinical",
+        "terminology",
+        "regulatory"
+      ],
+      "reviewerPrompt": "Review draft tinnitus -> depressive-disorder evidence for Step 6 recovery and reconcile conflicting Part 4 status on DC 6260.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S03-no-suggestion-non-finding",
+      "order": 3,
+      "category": "no_suggestion",
+      "title": "No-suggestion cohort non-finding guard (Lumbar strain -> Radiculopathy)",
+      "primaryScfIds": [
+        "lumbar-strain"
+      ],
+      "targetScfIds": [
+        "radiculopathy"
+      ],
+      "focusScfId": "lumbar-strain",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "lumbar-strain"
+        ],
+        "diagnosedConditionIds": [
+          "lumbar-strain",
+          "radiculopathy"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic no-suggestion musculoskeletal case; absence of mapping is not a medical negative."
+      },
+      "part4DiagnosticCodes": [
+        "5237",
+        "8520"
+      ],
+      "part4Sections": [
+        "4.25"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "NO_MAPPING_NON_FINDING_GUARD",
+      "requiredReviewTracks": [
+        "clinical",
+        "terminology",
+        "regulatory"
+      ],
+      "reviewerPrompt": "Evaluate Step 7 musculoskeletal no-suggestion queue disposition while preserving non-finding runtime behavior.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S04-ambiguous-terminology-p1-dual",
+      "order": 4,
+      "category": "ambiguous_terminology_p1",
+      "title": "Dual-ambiguous P1 terminology hold (Congestive Heart Failure)",
+      "primaryScfIds": [
+        "congestive-heart-failure"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "congestive-heart-failure",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "congestive-heart-failure"
+        ],
+        "diagnosedConditionIds": [
+          "congestive-heart-failure"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic P1 dual-ambiguous terminology adjudication test."
+      },
+      "part4DiagnosticCodes": [],
+      "part4Sections": [
+        "4.104"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_AMBIGUOUS_TERMINOLOGY_REVIEW",
+      "requiredReviewTracks": [
+        "terminology"
+      ],
+      "reviewerPrompt": "Adjudicate both MONDO and ICD-10-CM multi-candidate sets (including header vs billable distinction) without auto-selection.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S05-ambiguous-terminology-p2-congenital-q-trap",
+      "order": 5,
+      "category": "ambiguous_terminology_p2_q_trap",
+      "title": "P2 congenital Q-code trap refusal (Acquired syndactyly)",
+      "primaryScfIds": [
+        "acquired-syndactyly"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "acquired-syndactyly",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "acquired-syndactyly"
+        ],
+        "diagnosedConditionIds": [
+          "acquired-syndactyly"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic congenital Q-code trap; Q70/Q70.9 must never auto-bind to acquired syndactyly."
+      },
+      "part4DiagnosticCodes": [],
+      "part4Sections": [
+        "4.20"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "BLOCK_CONGENITAL_Q_CODE_AUTO_ASSIGN",
+      "requiredReviewTracks": [
+        "terminology"
+      ],
+      "reviewerPrompt": "Reject congenital Q70/Q70.9 lexical candidates or assign official non-congenital code from pinned FY 2027 ICD-10-CM table.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S06-ambiguous-terminology-p3-mondo-multi",
+      "order": 6,
+      "category": "ambiguous_terminology_p3",
+      "title": "P3 MONDO multi-candidate and cross-system asymmetry hold (Diabetic retinopathy)",
+      "primaryScfIds": [
+        "diabetic-retinopathy"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "diabetic-retinopathy",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "diabetic-retinopathy"
+        ],
+        "diagnosedConditionIds": [
+          "diabetic-retinopathy"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic P3 MONDO-ambiguous adjudication test."
+      },
+      "part4DiagnosticCodes": [
+        "7913"
+      ],
+      "part4Sections": [
+        "4.25"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_MONDO_MULTI_CANDIDATE_REVIEW",
+      "requiredReviewTracks": [
+        "terminology"
+      ],
+      "reviewerPrompt": "Resolve MONDO multi-candidate set and document cross-system ICD-10-CM asymmetry before any crosswalk promotion.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S07-quarantined-pointer-p0-hold",
+      "order": 7,
+      "category": "quarantined_pointer_p0",
+      "title": "P0 quarantined pointer isolation hold (TMJ dysfunction)",
+      "primaryScfIds": [
+        "tmj-dysfunction"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "tmj-dysfunction",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "tmj-dysfunction"
+        ],
+        "diagnosedConditionIds": [
+          "tmj-dysfunction"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic quarantined-pointer hold; pointer must never be promoted or given candidates."
+      },
+      "part4DiagnosticCodes": [],
+      "part4Sections": [
+        "4.150"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_QUARANTINED_POINTER_ONLY",
+      "requiredReviewTracks": [
+        "terminology",
+        "catalog_governance"
+      ],
+      "reviewerPrompt": "Verify P0 quarantine hold remains enforced with HOLD_QUARANTINED_POINTER as the sole allowed action.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S08-insufficient-evidence-association-only",
+      "order": 8,
+      "category": "insufficient_evidence_association",
+      "title": "Association-only / insufficient causation guard (PTSD -> Sleep apnea)",
+      "primaryScfIds": [
+        "ptsd"
+      ],
+      "targetScfIds": [
+        "sleep-apnea"
+      ],
+      "focusScfId": "sleep-apnea",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "ptsd"
+        ],
+        "diagnosedConditionIds": [
+          "ptsd",
+          "sleep-apnea"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "conditionTimeline": {
+          "ptsd": {
+            "onsetYear": 2015,
+            "diagnosisYear": 2016
+          },
+          "sleep-apnea": {
+            "onsetYear": 2021,
+            "diagnosisYear": 2022
+          }
+        },
+        "notes": "Synthetic association-only guard test; population association must never be upgraded to causation."
+      },
+      "part4DiagnosticCodes": [
+        "9411",
+        "6847"
+      ],
+      "part4Sections": [
+        "4.130",
+        "4.25"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SURFACE_ASSOCIATION_ONLY_NO_CAUSATION_UPGRADE",
+      "requiredReviewTracks": [
+        "clinical",
+        "regulatory"
+      ],
+      "reviewerPrompt": "Verify association-only boundary holds (NOT_ESTABLISHED) and check separate respiratory vs mental rating boundaries.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S09-part4-separate-rating-4-25",
+      "order": 9,
+      "category": "part4_separate_rating",
+      "title": "38 CFR 4.25 separate-rating multi-system combination (PTSD, Hypertension, GERD)",
+      "primaryScfIds": [
+        "ptsd",
+        "hypertension",
+        "gerd"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "hypertension",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "ptsd",
+          "hypertension",
+          "gerd"
+        ],
+        "diagnosedConditionIds": [
+          "ptsd",
+          "hypertension",
+          "gerd"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic multi-system separate-rating candidate governed by 38 CFR 4.25."
+      },
+      "part4DiagnosticCodes": [
+        "9411",
+        "7101",
+        "7346"
+      ],
+      "part4Sections": [
+        "4.25",
+        "4.104",
+        "4.114",
+        "4.130"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SEPARATE_RATING_REVIEW_CANDIDATE",
+      "requiredReviewTracks": [
+        "regulatory"
+      ],
+      "reviewerPrompt": "Confirm distinct body-system diagnostic codes (9411, 7101, 7346) combine under 38 CFR 4.25 without overlapping symptom pyramiding.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S10-part4-single-evaluation-4-96-4-130",
+      "order": 10,
+      "category": "part4_single_evaluation",
+      "title": "38 CFR 4.96 mandatory single respiratory evaluation (Asthma and COPD)",
+      "primaryScfIds": [
+        "asthma",
+        "copd"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "asthma",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "asthma",
+          "copd"
+        ],
+        "diagnosedConditionIds": [
+          "asthma",
+          "copd"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic 38 CFR 4.96(a) single respiratory evaluation check across DC 6602 and DC 6604."
+      },
+      "part4DiagnosticCodes": [
+        "6602",
+        "6604"
+      ],
+      "part4Sections": [
+        "4.96",
+        "4.14"
+      ],
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "MANDATORY_SINGLE_EVALUATION_RULE_REVIEW",
+      "requiredReviewTracks": [
+        "regulatory"
+      ],
+      "reviewerPrompt": "Confirm 38 CFR 4.96(a) single-evaluation restriction applies to coexisting DC 6602 and DC 6604 unless statutory exception facts exist.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S11-part4-overlapping-manifestations-4-14",
+      "order": 11,
+      "category": "part4_overlapping_manifestations",
+      "title": "38 CFR 4.14 overlapping manifestations anti-pyramiding (PTSD and Depressive disorder)",
+      "primaryScfIds": [
+        "ptsd",
+        "depressive-disorder"
+      ],
+      "targetScfIds": [],
+      "focusScfId": "depressive-disorder",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "ptsd",
+          "depressive-disorder"
+        ],
+        "diagnosedConditionIds": [
+          "ptsd",
+          "depressive-disorder"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic 38 CFR 4.14 and 4.130 overlapping psychiatric manifestations check."
+      },
+      "part4DiagnosticCodes": [
+        "9411",
+        "9434"
+      ],
+      "part4Sections": [
+        "4.14",
+        "4.130"
+      ],
+      "missingFactCategories": [
+        "distinguishing_non_overlapping_symptoms"
+      ],
+      "expectedEngineBehavior": "ANTI_PYRAMIDING_OVERLAP_FACT_CHECK",
+      "requiredReviewTracks": [
+        "regulatory",
+        "clinical"
+      ],
+      "reviewerPrompt": "Apply 38 CFR 4.14 and 38 CFR 4.130 general rating formula to confirm overlapping psychiatric manifestations are not pyramided.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S12-part4-bilateral-analogous-4-26-4-20",
+      "order": 12,
+      "category": "part4_bilateral_analogous",
+      "title": "38 CFR 4.26 bilateral factor and 38 CFR 4.20 analogous review (Diabetes type 2 and Peripheral neuropathy)",
+      "primaryScfIds": [
+        "diabetes-mellitus-type-2"
+      ],
+      "targetScfIds": [
+        "peripheral-neuropathy"
+      ],
+      "focusScfId": "peripheral-neuropathy",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "diabetes-mellitus-type-2"
+        ],
+        "diagnosedConditionIds": [
+          "diabetes-mellitus-type-2",
+          "peripheral-neuropathy"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic paired-extremity laterality (38 CFR 4.26) and analogous-rating (38 CFR 4.20) disposition check."
+      },
+      "part4DiagnosticCodes": [
+        "7913",
+        "8520"
+      ],
+      "part4Sections": [
+        "4.26",
+        "4.20",
+        "4.25"
+      ],
+      "missingFactCategories": [
+        "paired_extremity_laterality",
+        "analogous_anatomical_function_match"
+      ],
+      "expectedEngineBehavior": "BILATERAL_AND_ANALOGOUS_RULE_REVIEW",
+      "requiredReviewTracks": [
+        "regulatory",
+        "clinical"
+      ],
+      "reviewerPrompt": "Confirm whether paired lower/upper extremity laterality triggers 38 CFR 4.26 and whether unlisted nerve presentations require 38 CFR 4.20 analogous coding.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S13-insufficient-information-missing-facts",
+      "order": 13,
+      "category": "insufficient_information",
+      "title": "Insufficient information / missing chronology and etiology facts (PTSD -> Migraine headaches)",
+      "primaryScfIds": [
+        "ptsd"
+      ],
+      "targetScfIds": [
+        "migraine-headaches"
+      ],
+      "focusScfId": "migraine-headaches",
+      "syntheticIntake": {
+        "primaryConditions": [
+          "ptsd"
+        ],
+        "diagnosedConditionIds": [
+          "ptsd",
+          "migraine-headaches"
+        ],
+        "medications": [],
+        "treatments": [],
+        "symptoms": [],
+        "exposures": [],
+        "notes": "Synthetic missing-facts case: chronology, baseline frequency, and competing migraine etiologies omitted."
+      },
+      "part4DiagnosticCodes": [
+        "9411"
+      ],
+      "part4Sections": [
+        "4.14",
+        "4.25"
+      ],
+      "missingFactCategories": [
+        "onset_chronology",
+        "baseline_symptom_severity",
+        "competing_etiology_exclusion",
+        "qualified_medical_opinion"
+      ],
+      "expectedEngineBehavior": "INSUFFICIENT_INFORMATION_DEFER_FOR_FACTS",
+      "requiredReviewTracks": [
+        "clinical",
+        "regulatory"
+      ],
+      "reviewerPrompt": "Confirm missing chronology and competing-etiology facts trigger explicit fact-development deferral rather than a nexus or rating conclusion.",
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    }
+  ]
+}
