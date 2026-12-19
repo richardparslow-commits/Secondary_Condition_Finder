@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "7190a3ffe4d764a98debcf322fe4b8a2dccefb25506778e2d3dc90097012cb69",
+    "baselineSha256": "42adea69cd56b4c7539591f906010637ca9a9936a88abb4a3db65de37e50ea49",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3614,6 +3614,26 @@
     {
       "path": "data/research/step7-no-suggestion-cohort/REVIEW-INDEX.md",
       "sha256": "74bde0108d4f2faf62b446685319decf2733077a300bc1be049c1dd4de19ab6f"
+    },
+    {
+      "path": "data/reverification/step8-published-cohort/cohort-batches.json",
+      "sha256": "db8248f03c36d223ea99a4034683249ff414bf668116891aaa323b91bf176e04"
+    },
+    {
+      "path": "data/reverification/step8-published-cohort/manifest.json",
+      "sha256": "b986786636598533ed76626ac134083d906f9eb28ef07e9f36f8e10a5afb97cb"
+    },
+    {
+      "path": "data/reverification/step8-published-cohort/published-reverification-packets.json",
+      "sha256": "541a59ea6499d746b0a199fd0be3de7cd53d5fe8e190b9d17df77fa3a10f27af"
+    },
+    {
+      "path": "data/reverification/step8-published-cohort/reverification-ledger.json",
+      "sha256": "82f1e4497eb44f8580ffbfff22b3fcde83754911d7eb2433895cb55fff6be19f"
+    },
+    {
+      "path": "data/reverification/step8-published-cohort/REVIEW-INDEX.md",
+      "sha256": "29f1cd57f4ed0494b93ba25cdf4737514c280af10c7bba1095bd71f1257077cd"
     },
     {
       "path": "data/terminology/adjudication-packets/packet-manifest.json",

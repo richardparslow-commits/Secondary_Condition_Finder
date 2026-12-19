@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step8-published-reverification-manifest",
+  "plan": "Phase 1 Step 8",
+  "generator": "scripts/reverification/build-step8-published-reverification.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "exemptionAsOfDate": "2026-12-19",
+  "reproducibility": {
+    "offlineOnly": true,
+    "wallClockReads": 0,
+    "networkCalls": 0,
+    "protectedCorpusWrites": 0
+  },
+  "inputs": {
+    "docs/master-condition-queue.json": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "data/terminology/crosswalk/crosswalk-registry.json": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "data/regulatory/reconciliation/step4b-review-preparation-v1.json": "c742e445d62ae3dd86a938c56be639287214bfbb4785a73ac8b7ca130c3d16e0",
+    "data/citation-digest-exemptions.json": "3ffd2e68840645abd5460c796bca90f4a600841871237e1bc8d965f45520b0f5",
+    "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183"
+  },
+  "kbFileCount": 250,
+  "kbDigestsSha256": "14af32af426a6cfeef04d1867272d658e7080a4019a0a369e87427459a3ec2e0",
+  "outputs": {
+    "cohort-batches.json": "db8248f03c36d223ea99a4034683249ff414bf668116891aaa323b91bf176e04",
+    "published-reverification-packets.json": "541a59ea6499d746b0a199fd0be3de7cd53d5fe8e190b9d17df77fa3a10f27af",
+    "reverification-ledger.json": "82f1e4497eb44f8580ffbfff22b3fcde83754911d7eb2433895cb55fff6be19f",
+    "REVIEW-INDEX.md": "29f1cd57f4ed0494b93ba25cdf4737514c280af10c7bba1095bd71f1257077cd"
+  },
+  "counts": {
+    "totalPublishedConditions": 250,
+    "priorityConditions": 22,
+    "causalOrAggravationConditions": 19,
+    "actionableDigestConditions": 3,
+    "anchorTargets": 2,
+    "edges": 358,
+    "associationOnlyEdges": 337,
+    "directCausationEdges": 19,
+    "aggravationEdges": 2,
+    "references": 380,
+    "verifiedReferences": 380,
+    "unverifiedReferences": 0,
+    "digestedReferences": 0,
+    "digestExemptedReferences": 376,
+    "actionableDigestReferences": 4,
+    "openTodos": 0,
+    "governanceNotes": 8,
+    "exactLabelCandidates": 59,
+    "noExactLabelCandidates": 191,
+    "snomedCandidates": 0,
+    "waves": 18,
+    "wave1Conditions": 11,
+    "wave2Conditions": 11
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false
+}
