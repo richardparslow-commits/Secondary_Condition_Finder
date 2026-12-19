@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step7-no-suggestion-manifest",
+  "plan": "Phase 1 Step 7",
+  "generator": "scripts/research/build-step7-no-suggestion-cohort.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "reproducibility": {
+    "offlineOnly": true,
+    "wallClockReads": 0,
+    "networkCalls": 0,
+    "protectedCorpusWrites": 0
+  },
+  "inputs": {
+    "docs/master-condition-queue.json": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "data/terminology/crosswalk/crosswalk-registry.json": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "data/regulatory/reconciliation/step4b-review-preparation-v1.json": "c742e445d62ae3dd86a938c56be639287214bfbb4785a73ac8b7ca130c3d16e0",
+    "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183"
+  },
+  "kbFileCount": 245,
+  "kbDigestsSha256": "d20b5ca983ca94495925a16e563f0d16c45246fd4912bef01f1154d177aa65e9",
+  "outputs": {
+    "cohort-batches.json": "fb1deaf2556c4a83a49953a44e0dc9eaf1027d137050f903a60a170f10da80e7",
+    "no-suggestion-packets.json": "71234b9f000adb8262f2fff769152308ee6cef770da50c0972057e3fea1f2163",
+    "research-ledger.json": "632df07b7f823a23fb878f992e6503502bc98f962cb36a1e059733030b893644",
+    "REVIEW-INDEX.md": "74bde0108d4f2faf62b446685319decf2733077a300bc1be049c1dd4de19ab6f"
+  },
+  "counts": {
+    "totalNoSuggestionConditions": 245,
+    "researchableConditions": 242,
+    "quarantinedPointers": 3,
+    "anchorTargets": 2,
+    "congenitalQTraps": 1,
+    "authoredSuggestions": 0,
+    "openTodos": 481,
+    "governanceNotes": 198,
+    "exactLabelCandidates": 28,
+    "noExactLabelCandidates": 214,
+    "quarantinedRegulatoryStatus": 3,
+    "snomedCandidates": 0,
+    "waves": 30,
+    "wave1Conditions": 7
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false
+}
