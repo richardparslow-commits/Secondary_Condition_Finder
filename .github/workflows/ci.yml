@@ -332,6 +332,12 @@ jobs:
           # validator + live non-finding isolation checks run inside npm test below.
           node scripts/research/build-step7-no-suggestion-cohort.mjs --check 2>&1 | tee ci-research-step7-check.log
           node --test tests/research-step7-builder.test.mjs 2>&1 | tee ci-research-step7-builder.log
+          # Phase 1 Step 8 250-condition published cohort re-verification: fails closed on any
+          # pinned-input, crosswalk, exemption, or KB digest drift, and --check re-derives all 5
+          # committed re-verification artifacts byte-for-byte with zero writes. 6-layer Zod
+          # validator + live published parity checks run inside npm test below.
+          node scripts/reverification/build-step8-published-reverification.mjs --check 2>&1 | tee ci-reverification-step8-check.log
+          node --test tests/reverification-step8-builder.test.mjs 2>&1 | tee ci-reverification-step8-builder.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

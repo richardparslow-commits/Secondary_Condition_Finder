@@ -1,0 +1,493 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step8-published-reverification-batches",
+  "plan": "Phase 1 Step 8",
+  "generator": "scripts/reverification/build-step8-published-reverification.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "sizingBasis": {
+    "source": "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json",
+    "sizingStatus": "PENDING_PILOT_HUMAN_EXECUTION",
+    "recommendedBatchRange": [
+      10,
+      20
+    ]
+  },
+  "counts": {
+    "totalPublishedConditions": 250,
+    "priorityConditions": 22,
+    "waves": 18,
+    "priorityWaves": 2,
+    "wave1Conditions": 11,
+    "wave2Conditions": 11,
+    "minWaveSize": 11,
+    "maxWaveSize": 19
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "waves": [
+    {
+      "waveId": "WAVE-01",
+      "label": "Priority causal/aggravation, actionable-digest & CRG anchor re-verification (part 1 of 2)",
+      "scopeType": "priority_causal_actionable_and_anchors",
+      "bodySystems": [
+        "Cardiovascular System",
+        "Digestive System",
+        "Endocrine",
+        "Genitourinary & Gynecological Systems",
+        "Mental Disorders",
+        "Neurological",
+        "Respiratory System"
+      ],
+      "conditionCount": 11,
+      "scfIds": [
+        "abdominal-hernia",
+        "anal-fistula",
+        "cauda-equina-syndrome",
+        "chronic-liver-disease",
+        "chronic-pyelonephritis",
+        "chronic-sinusitis",
+        "cushings-syndrome",
+        "depressive-disorder",
+        "hyperparathyroidism",
+        "hypertension",
+        "hypertensive-heart-disease"
+      ]
+    },
+    {
+      "waveId": "WAVE-02",
+      "label": "Priority causal/aggravation, actionable-digest & CRG anchor re-verification (part 2 of 2)",
+      "scopeType": "priority_causal_actionable_and_anchors",
+      "bodySystems": [
+        "Cardiovascular System",
+        "Endocrine",
+        "Genitourinary & Gynecological Systems",
+        "Mental Disorders",
+        "Musculoskeletal System",
+        "Oncological Conditions",
+        "Respiratory System"
+      ],
+      "conditionCount": 11,
+      "scfIds": [
+        "hypogonadism",
+        "implantable-cardiac-pacemaker",
+        "ovarian-cancer",
+        "pituitary-neoplasm",
+        "ptsd",
+        "pulmonary-hypertension",
+        "rheumatoid-arthritis",
+        "sleep-apnea",
+        "stomach-cancer",
+        "testicular-cancer",
+        "urethral-stricture"
+      ]
+    },
+    {
+      "waveId": "WAVE-03",
+      "label": "Auditory & Special Senses + Dental & Oral Conditions",
+      "scopeType": "combined_small_body_systems",
+      "bodySystems": [
+        "Auditory & Special Senses",
+        "Dental & Oral Conditions"
+      ],
+      "conditionCount": 19,
+      "scfIds": [
+        "acoustic-neuroma",
+        "ageusia",
+        "ankyloglossia",
+        "aphakia",
+        "atrophic-glossitis",
+        "cataracts",
+        "cholesteatoma",
+        "diabetic-retinopathy",
+        "erythroplakia",
+        "leukoplakia",
+        "maxillofacial-fracture",
+        "oral-lichen-planus-lichenoid-lesions",
+        "otitis-media",
+        "periodontal-disease",
+        "ptosis",
+        "retinal-detachment",
+        "retinal-dystrophy",
+        "superior-semicircular-canal-dehiscence",
+        "uveitis"
+      ]
+    },
+    {
+      "waveId": "WAVE-04",
+      "label": "Cardiovascular System",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Cardiovascular System"
+      ],
+      "conditionCount": 19,
+      "scfIds": [
+        "arrhythmogenic-right-ventricular-dysplasia",
+        "atrial-flutter",
+        "atrial-septal-defect",
+        "brugada-syndrome",
+        "cardiac-arrhythmia",
+        "cardiac-inflammatory-disease",
+        "cardiomyopathy",
+        "coarctation-of-the-aorta",
+        "congestive-heart-failure",
+        "deep-vein-thrombosis",
+        "heart-transplant-residuals",
+        "heart-valve-replacement-residuals",
+        "hypertrophic-obstructive-cardiomyopathy",
+        "ischemic-heart-disease",
+        "myocardial-infarction",
+        "peripheral-vascular-disease",
+        "pulmonary-embolism",
+        "thromboangiitis-obliterans",
+        "varicose-veins"
+      ]
+    },
+    {
+      "waveId": "WAVE-05",
+      "label": "Digestive System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Digestive System"
+      ],
+      "conditionCount": 13,
+      "scfIds": [
+        "abdominal-migraine",
+        "achalasia",
+        "anal-fissure",
+        "anismus-pelvic-floor-dyssynergia",
+        "anorectal-stricture",
+        "appendicitis",
+        "autoimmune-metaplastic-atrophic-gastritis",
+        "barretts-esophagus",
+        "blind-loop-syndrome",
+        "celiac-disease",
+        "cholelithiasis",
+        "cirrhosis-of-the-liver",
+        "dysphagia"
+      ]
+    },
+    {
+      "waveId": "WAVE-06",
+      "label": "Digestive System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Digestive System"
+      ],
+      "conditionCount": 12,
+      "scfIds": [
+        "eosinophilic-esophagitis",
+        "fecal-incontinence",
+        "gallbladder-disease",
+        "gastroparesis",
+        "gerd",
+        "hepatitis",
+        "hiatal-hernia",
+        "inflammatory-bowel-disease",
+        "pancreatitis",
+        "peptic-ulcer-disease",
+        "rectal-prolapse",
+        "short-bowel-syndrome"
+      ]
+    },
+    {
+      "waveId": "WAVE-07",
+      "label": "Endocrine",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Endocrine"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "acromegaly",
+        "addisons-disease",
+        "diabetes-mellitus-type-1",
+        "diabetes-mellitus-type-2",
+        "diabetic-gastroparesis",
+        "diabetic-nephropathy",
+        "hyperaldosteronism",
+        "hyperpituitarism",
+        "hyperthyroidism",
+        "hypoparathyroidism",
+        "hypothyroidism",
+        "insulin-resistance-syndrome",
+        "nontoxic-thyroid-enlargement",
+        "pheochromocytoma",
+        "thyroiditis"
+      ]
+    },
+    {
+      "waveId": "WAVE-08",
+      "label": "Genitourinary & Gynecological Systems",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Genitourinary & Gynecological Systems"
+      ],
+      "conditionCount": 12,
+      "scfIds": [
+        "adenomyosis",
+        "anorgasmia",
+        "benign-prostatic-hyperplasia",
+        "chronic-kidney-disease",
+        "endometriosis",
+        "erectile-dysfunction",
+        "kidney-stones",
+        "menstrual-disorders",
+        "pelvic-inflammatory-disease",
+        "polycystic-ovary-syndrome",
+        "testicular-torsion",
+        "uterine-fibroids"
+      ]
+    },
+    {
+      "waveId": "WAVE-09",
+      "label": "Hemic, Lymphatic & Immune Systems",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Hemic, Lymphatic & Immune Systems"
+      ],
+      "conditionCount": 14,
+      "scfIds": [
+        "agranulocytosis",
+        "al-amyloidosis",
+        "anemia",
+        "chronic-b-cell-leukemias",
+        "chronic-fatigue-syndrome",
+        "essential-thrombocythemia",
+        "hiv-aids",
+        "mixed-connective-tissue-disease",
+        "myelodysplastic-syndrome",
+        "polycythemia-vera",
+        "primary-myelofibrosis",
+        "scleroderma",
+        "sjogren-s-syndrome",
+        "systemic-lupus-erythematosus"
+      ]
+    },
+    {
+      "waveId": "WAVE-10",
+      "label": "Infectious & Tropical Diseases",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Infectious & Tropical Diseases"
+      ],
+      "conditionCount": 14,
+      "scfIds": [
+        "actinomycosis",
+        "adrenal-histoplasmosis",
+        "amebiasis",
+        "amebic-liver-abscess",
+        "beriberi",
+        "brucellosis",
+        "campylobacter-jejuni-infection",
+        "lyme-disease",
+        "malaria",
+        "nocardiosis",
+        "q-fever",
+        "shigella-or-salmonella",
+        "tuberculosis",
+        "typhoid-fever"
+      ]
+    },
+    {
+      "waveId": "WAVE-11",
+      "label": "Mental Disorders",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Mental Disorders"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "acute-stress-reaction",
+        "agoraphobia",
+        "anorexia-nervosa",
+        "binge-eating-disorder",
+        "body-dysmorphic-disorder",
+        "cyclothymic-disorder",
+        "hoarding-disorder",
+        "illness-anxiety-disorder",
+        "insomnia",
+        "panic-disorder",
+        "persistent-depressive-disorder",
+        "schizophrenia",
+        "social-anxiety-disorder",
+        "somatic-symptom-disorder",
+        "specific-phobia",
+        "substance-use-disorder"
+      ]
+    },
+    {
+      "waveId": "WAVE-12",
+      "label": "Musculoskeletal System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Musculoskeletal System"
+      ],
+      "conditionCount": 13,
+      "scfIds": [
+        "achilles-tendinopathy-rupture",
+        "acl-injury",
+        "amputation-of-arm",
+        "amputation-of-foot",
+        "amputation-of-hand",
+        "amputation-of-leg",
+        "amputation-or-loss-of-use",
+        "ankle-disarticulation",
+        "ankle-strain",
+        "ankylosing-spondylitis",
+        "ankylosis",
+        "anterior-interosseous-nerve-syndrome",
+        "avascular-necrosis"
+      ]
+    },
+    {
+      "waveId": "WAVE-13",
+      "label": "Musculoskeletal System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Musculoskeletal System"
+      ],
+      "conditionCount": 12,
+      "scfIds": [
+        "charcot-arthropathy",
+        "femoroacetabular-impingement",
+        "fibromyalgia",
+        "gout",
+        "knee-injury",
+        "lumbar-spinal-stenosis",
+        "osteitis-deformans",
+        "osteoarthritis",
+        "osteoporosis",
+        "pcl-injury",
+        "psoriatic-arthritis",
+        "reactive-arthritis"
+      ]
+    },
+    {
+      "waveId": "WAVE-14",
+      "label": "Neurological (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Neurological"
+      ],
+      "conditionCount": 14,
+      "scfIds": [
+        "alice-in-wonderland-syndrome",
+        "als",
+        "alzheimer-s-disease",
+        "anterior-cord-syndrome",
+        "apraxia",
+        "arnold-chiari-malformation",
+        "bell-s-palsy",
+        "brain-abscess",
+        "brain-tumors",
+        "brown-s-quard-syndrome",
+        "cerebral-contusion-diffuse-axonal-injury",
+        "cerebral-palsy",
+        "epilepsy",
+        "meningitis"
+      ]
+    },
+    {
+      "waveId": "WAVE-15",
+      "label": "Neurological (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Neurological"
+      ],
+      "conditionCount": 13,
+      "scfIds": [
+        "migraine-headaches",
+        "mild-tbi",
+        "multiple-sclerosis",
+        "narcolepsy",
+        "parkinsons-disease",
+        "penetrating-head-trauma",
+        "rem-sleep-disorder",
+        "skull-fracture-non-basilar-and-basal",
+        "subdural-hematoma",
+        "syringomyelia",
+        "transient-ischemic-attack-residuals",
+        "traumatic-brain-injury-residuals",
+        "trigeminal-neuralgia"
+      ]
+    },
+    {
+      "waveId": "WAVE-16",
+      "label": "Oncological Conditions",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Oncological Conditions"
+      ],
+      "conditionCount": 12,
+      "scfIds": [
+        "bladder-cancer",
+        "breast-cancer",
+        "colorectal-cancer",
+        "endometrial-cancer",
+        "esophageal-cancer",
+        "hodgkins-lymphoma",
+        "kidney-cancer",
+        "laryngeal-cancer",
+        "multiple-myeloma",
+        "non-hodgkins-lymphoma",
+        "prostate-cancer",
+        "thyroid-cancer"
+      ]
+    },
+    {
+      "waveId": "WAVE-17",
+      "label": "Respiratory System",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Respiratory System"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "acute-interstitial-pneumonia",
+        "allergic-rhinitis",
+        "asthma",
+        "bird-fancier-s-lung",
+        "bronchiectasis",
+        "bronchiolitis",
+        "chronic-bronchitis",
+        "chronic-rhinitis",
+        "copd",
+        "emphysema",
+        "interstitial-lung-disease",
+        "nasal-polyps",
+        "pneumoconiosis",
+        "pulmonary-fibrosis",
+        "sarcoidosis"
+      ]
+    },
+    {
+      "waveId": "WAVE-18",
+      "label": "Skin Conditions",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Skin Conditions"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "abscesses",
+        "acanthosis-nigricans",
+        "acne",
+        "acne-scarring",
+        "actinic-keratosis",
+        "alopecia-areata",
+        "atopic-dermatitis-eczema",
+        "bowen-s-disease",
+        "burns",
+        "cold-injury-residuals",
+        "discoid-lupus",
+        "hidradenitis-suppurativa",
+        "lichen-sclerosus",
+        "psoriasis",
+        "vitiligo"
+      ]
+    }
+  ]
+}

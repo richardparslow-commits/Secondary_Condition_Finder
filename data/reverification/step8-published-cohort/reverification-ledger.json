@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step8-reverification-ledger",
+  "plan": "Phase 1 Step 8",
+  "generator": "scripts/reverification/build-step8-published-reverification.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "completedReviews": 0,
+  "enrolledReviewers": 0,
+  "reaffirmedPublished": 0,
+  "downgradedToAssociation": 0,
+  "withdrawnToDraft": 0,
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "reviewStatus": "QUALIFIED_CLINICAL_REVERIFICATION_REQUIRED",
+  "entries": []
+}
