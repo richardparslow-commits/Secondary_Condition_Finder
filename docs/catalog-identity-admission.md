@@ -12,10 +12,8 @@ The six REL-01 archived files and their manifest hashes remain unchanged. The
 prior decision not to re-root to `unexplained-chronic-pain` remains in force.
 
 - [Pending proposal](catalog-admissions/chronic-pain-proposal-v1.json)
-- [Current pending decision](catalog-admissions/chronic-pain-review-merged-baseline/owner-decision.json)
-- [Current preflight record](catalog-admissions/chronic-pain-review-merged-baseline/admission-report.json)
-- [Historical pending review](catalog-admissions/chronic-pain-review-2026-12-17/admission-report.json) (preserved; stale after base integration)
-- [Historical pending review](catalog-admissions/chronic-pain-review-2026-12-15/admission-report.json) (preserved; stale after the citation-evidence reconciliation)
+- [Current pending decision](catalog-admissions/chronic-pain-review-2026-10-10/owner-decision.json)
+- [Current preflight record](catalog-admissions/chronic-pain-review-2026-10-10/admission-report.json)
 - [Historical pending review](catalog-admissions/chronic-pain-review-v2/admission-report.json) (preserved, not reusable against the current baseline)
 - [CLI and strict schemas](../scripts/catalog-identity-admission.ts)
 - [End-to-end regression tests](../tests/catalog-identity-admission.test.ts)
@@ -29,16 +27,6 @@ the live catalog remains 819, and no candidate `data/` directory was created.
 The historical v2 record is unchanged; its stale baseline binding is correctly
 refused. This refresh does not admit `chronic-pain`, restore an archive, publish
 a mapping or verify a citation.
-
-### Input refresh — 2026-12-17
-
-The citation-exemption register was reconciled with its existing per-request
-transport evidence, changing a hashed data input. The admission CLI generated a
-fresh pending review at
-`catalog-admissions/chronic-pain-review-2026-12-17/`; the prior 2026-12-15
-record remains historical. This refresh retains the same proposal and pending
-outcome, creates no candidate data, and grants no identity, restoration,
-publication, or citation-verification approval.
 
 ### Baseline refresh — 2026-12-17 (Step 4A regulatory inventory)
 
@@ -54,10 +42,22 @@ matching KB files, and no candidate `data/` directory was created. This refresh
 does not admit `chronic-pain`, restore an archive, publish a mapping or verify a
 citation; the pending decision still awaits the owner.
 
-The merged baseline combines the citation-evidence reconciliation with the
-regulatory inventory and other current `data/` inputs. The CLI generated a new
-pending review for that combined snapshot; neither earlier review is reused as
-an approval.
+### Baseline refresh — 2026-12-17 (Step 4B review preparation)
+
+The candidate-only Step 4B review preparation artifact changed the full-data
+snapshot. The existing admission CLI regenerated the pending review against
+that snapshot without a decision file. The original proposal remains
+byte-identical; no owner was recorded, no identity was admitted, and no candidate
+or live medical data was written. The previous Step 4A binding is preserved in
+Git history and is no longer current. The existing admission gate is unchanged.
+
+### Baseline refresh — 2026-12-18 (PR #527 citation-digest exemptions)
+
+The citation-digest exemption register (`data/citation-digest-exemptions.json`)
+changed the full-data snapshot. The existing admission CLI regenerated the
+pending review against the combined `data/` baseline without a decision file.
+The original proposal remains byte-identical; no owner was recorded, no
+identity was admitted, and no candidate or live medical data was written.
 
 ## 1. Propose a distinct identity
 

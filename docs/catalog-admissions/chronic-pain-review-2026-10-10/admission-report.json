@@ -6,11 +6,15 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "d731a7bbb3b9209728998bf6479f82b57ddd8dd67c8d1b7a39bafdf8414999a9",
+    "baselineSha256": "8e513d4b5668a04538043d8772edae2dbc1a3bbf2ed850943c0fa573cc013e3f",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
   "inputs": [
+    {
+      "path": "data/citation-digest-exemptions.json",
+      "sha256": "3ffd2e68840645abd5460c796bca90f4a600841871237e1bc8d965f45520b0f5"
+    },
     {
       "path": "data/citation-retirements.json",
       "sha256": "a70c3715b16e1cedae00f0df409a0490a54f1347af15998041daa9ccd67f5775"
@@ -3492,6 +3496,26 @@
       "sha256": "81a247c1254c2ba04d6d5dd200f19bb3a9007072ba99ccede258a1c2bb9d58a2"
     },
     {
+      "path": "data/pilot/step5-13-scenarios/manifest.json",
+      "sha256": "9b0514d34eb9565af4457e578b7af16e8ebe352256d37fcfc0bd0e5947accaa0"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/pilot-evaluation-report.json",
+      "sha256": "27c4df9dcef4ed06291ce3ef7f914896345bfbb4999a9e6f28626620d3611f9b"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/REVIEW-INDEX.md",
+      "sha256": "285834e3b4a9db112f636b834eff6de6b13d0761c4874b6a68c22b37fd9b68b7"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json",
+      "sha256": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183"
+    },
+    {
+      "path": "data/pilot/step5-13-scenarios/scenarios.json",
+      "sha256": "94205e5c1b0348acffa1f2c3ce57d916fca4601d238bdb60b1ce910cca320dec"
+    },
+    {
       "path": "data/presumptives/agent-orange.json",
       "sha256": "1e650f2a1cf2d157e20322a1fd06fe09d12825fe0397dc8ee88ca2ce46850d26"
     },
@@ -3526,6 +3550,10 @@
     {
       "path": "data/regulatory/ecfr-part4-inventory/tiger-dev-inventory-pin.json",
       "sha256": "2ed56f5c542d0eaba9331b9008e5dbca75f0d3b0a9d777e682da49f347513750"
+    },
+    {
+      "path": "data/regulatory/reconciliation/step4b-review-preparation-v1.json",
+      "sha256": "c742e445d62ae3dd86a938c56be639287214bfbb4785a73ac8b7ca130c3d16e0"
     },
     {
       "path": "data/regulatory-actions/2900-AR32.json",

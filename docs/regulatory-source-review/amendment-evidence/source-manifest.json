@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "acquiredOn": "2026-12-17",
+  "windowStart": "2025-07-01",
+  "windowEnd": "2026-12-11",
+  "sources": [
+    {
+      "file": "ecfr-2025.xml.gz",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-07-01/title-38.xml?subtitle=B&chapter=I&part=4",
+      "storedSha256": "787d6a5d4294694d376a186f81c6c909e84f453bcf139757893efed385c8a04d",
+      "storedBytes": 150797,
+      "sourceSha256": "9cd5ea46dc2c25f410eb81d68ccb847885d9d2450c4644a547cb0fdab024e945",
+      "sourceBytes": 1058468
+    },
+    {
+      "file": "ecfr-versions.json",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-38.json?part=4",
+      "storedSha256": "87ce4036a69c6fede0245d5d8a09f4bbeeda82efb89d056831e918e2c3d04707",
+      "storedBytes": 79876,
+      "sourceSha256": "87ce4036a69c6fede0245d5d8a09f4bbeeda82efb89d056831e918e2c3d04707",
+      "sourceBytes": 79876
+    },
+    {
+      "file": "ecfr-corrections.json",
+      "url": "https://www.ecfr.gov/api/admin/v1/corrections/title/38.json",
+      "storedSha256": "9282915def8f208ed186ae09ff6325d2db925f1cb8882dfe92e25759fb572260",
+      "storedBytes": 27874,
+      "sourceSha256": "9282915def8f208ed186ae09ff6325d2db925f1cb8882dfe92e25759fb572260",
+      "sourceBytes": 27874
+    },
+    {
+      "file": "fr-part4.json",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=38&conditions%5Bcfr%5D%5Bpart%5D=4&conditions%5Bpublication_date%5D%5Bgte%5D=2025-07-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-11&per_page=100&order=oldest",
+      "storedSha256": "b18b93ec4ab74d7877946fbe85141bcf14578e7d91696ff7de42895038ce9778",
+      "storedBytes": 8111,
+      "sourceSha256": "b18b93ec4ab74d7877946fbe85141bcf14578e7d91696ff7de42895038ce9778",
+      "sourceBytes": 8111
+    },
+    {
+      "file": "2025-18829.htm.gz",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-29/html/2025-18829.htm",
+      "storedSha256": "972d5e313969596486e43ee92725cef4b631ed57dfda5c65faad0d342fe102b8",
+      "storedBytes": 4283,
+      "sourceSha256": "8cefe44cfca0c540bac19a0c459cd17090c1b44ae778eb4873ff8705e4da7b4e",
+      "sourceBytes": 11477
+    },
+    {
+      "file": "2025-19229.htm.gz",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-10-01/html/2025-19229.htm",
+      "storedSha256": "383b059d7e234d5c10b2ac79ab1fafb792c0cd4dcc4f30a1f4bd620b03c3f69c",
+      "storedBytes": 4985,
+      "sourceSha256": "293f8aacd28b836f0d2fccd6af7fe5cb4a5d0b9c96a7a2a8791eebb36dd02d32",
+      "sourceBytes": 13636
+    },
+    {
+      "file": "2026-01875.htm.gz",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-30/html/2026-01875.htm",
+      "storedSha256": "c36a4d556781d6ce16a858d99e8ce28dfd286c4afcd6e86d25cafd82a50e3482",
+      "storedBytes": 3960,
+      "sourceSha256": "2689b9004cdd04f381bcee2d777a24e0e81924793440fb94f3dc180deac112a4",
+      "sourceBytes": 10486
+    },
+    {
+      "file": "2026-03068.htm.gz",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-17/html/2026-03068.htm",
+      "storedSha256": "5aeafe10f931435f0a648470ccf3180457a2fce2877085593fd47680d460e43c",
+      "storedBytes": 7654,
+      "sourceSha256": "a6bfbe8887c825ef798016d01491dd2eb636831e03d047d47283f8e13696d511",
+      "sourceBytes": 21728
+    },
+    {
+      "file": "2026-03940.htm.gz",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03940.htm",
+      "storedSha256": "f2840dc4e9c9eb7f423a5ff4f6093c1f53aa2f7961aa3aafec8301b7cb57696d",
+      "storedBytes": 2305,
+      "sourceSha256": "fd7fccf3fe953c71d2cc64ce545c346030b9211ff4768e1cddb14d1d4d0e66a5",
+      "sourceBytes": 4965
+    }
+  ],
+  "scope": "Publisher-supplied snapshots and indexed Federal Register results; not exact image-byte verification or qualified legal approval."
+}

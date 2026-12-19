@@ -286,6 +286,19 @@ jobs:
           # Phase 1 Step 4A regulatory inventory: validates the Part 4 inventory,
           # Q3 five-layer validator, Q5 five-metric engine, and 312 vs 311 reconciliation.
           node --test tests/regulatory-part4-inventory.test.mjs 2>&1 | tee ci-regulatory-part4-inventory.log
+          # Step 4B preparation is candidate-only; independently validate the pinned
+          # XML identities and fail if either direction or the pending holds drift.
+          python3 -m unittest discover -s tests -p 'test_step4b_review_preparation.py'
+          python3 scripts/regulatory/build-step4b-review-queue.py --check
+          # Research leads must cover every pending exclusion and graphic reference.
+          python3 -m unittest discover -s tests -p 'test_step4a_source_review_packet.py'
+          python3 scripts/regulatory/build-step4a-source-review-packet.py --check
+          # Historical graphic evidence and candidate transcriptions remain review-only.
+          # Offline checks never count historical bytes or AI output as current approval.
+          python3 -m unittest discover -s tests -p 'test_step4a_graphic_evidence.py'
+          python3 -m unittest discover -s tests -p 'test_step4a_amendment_evidence.py'
+          python3 -m unittest discover -s tests -p 'test_step4a_graphic_candidates.py'
+          python3 scripts/regulatory/build-step4a-graphic-candidates.py --check
           # Phase 1 Step 4 clinical-terminology crosswalk: the builder fails closed
           # on any pinned-digest or reconciliation drift, and --check re-derives the
           # committed crosswalk artifacts byte-for-byte with zero writes. The suite
@@ -301,6 +314,12 @@ jobs:
           # validator suite is part of npm test below.
           node scripts/terminology/build-adjudication-packets.mjs --check 2>&1 | tee ci-terminology-adjudication-packets-check.log
           node --test tests/terminology-adjudication-packets.test.mjs 2>&1 | tee ci-terminology-adjudication-packets.log
+          # Phase 1 Step 5 13-scenario pilot harness: fails closed on any pinned-input
+          # digest or reconciliation drift, and --check re-derives all 5 committed pilot
+          # artifacts byte-for-byte with zero writes. Validator + live recommend() checks
+          # run inside npm test below.
+          node scripts/pilot/build-step5-pilot-harness.mjs --check 2>&1 | tee ci-pilot-step5-check.log
+          node --test tests/pilot-step5-harness.test.mjs 2>&1 | tee ci-pilot-step5-harness.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

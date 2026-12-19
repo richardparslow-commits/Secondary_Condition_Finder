@@ -1,0 +1,28 @@
+{
+  "model": "medgemma2:e4b",
+  "digestBefore": "aef84387dfa4feb222b00e571c4322a8de0e838144c74371e60f7d58c005f6aa",
+  "digestAfter": "aef84387dfa4feb222b00e571c4322a8de0e838144c74371e60f7d58c005f6aa",
+  "inputSha256": "2ece32fecd47607dbd885306c05098d191e23d42d11c99d6d3636865ff7c7b5b",
+  "prompt": "Read the public regulatory image. Return JSON only with diagnosticCode as a four-digit string, and firstPrintedCell as the visible value including any asterisk. If uncertain return null. Do not explain or infer a rating or eligibility.",
+  "thinking": true,
+  "temperature": 0,
+  "response": "```json\n{\n  \"diagnosticCode\": \"6100\",\n  \"firstPrintedCell\": \"100*\"\n}\n```",
+  "doneReason": "stop",
+  "clinicalApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "reviewRequired": true,
+  "inputPath": "docs/regulatory-source-review/medgemma-public-table-vii-crop.png",
+  "sourcePdfPath": "docs/regulatory-source-review/FR-1999-05-11-99-11768.pdf",
+  "sourcePdfPage": 8,
+  "sourcePrintedPage": 25209,
+  "inputDescription": "Public source image only; resized to 1300x1458 before taking top 480 pixels; no patient data.",
+  "parsedOutput": {
+    "diagnosticCode": "6100",
+    "firstPrintedCell": "100*"
+  },
+  "firstAttempt": "UNPARSEABLE_RESPONSE; no approval or evidence count",
+  "result": "LIMITED_TRANSCRIPTION_MATCH_ONLY",
+  "coverageEligible": false,
+  "runtimeEligible": false,
+  "claimSpecificEvidenceAssessment": "NOT_ASSESSED"
+}

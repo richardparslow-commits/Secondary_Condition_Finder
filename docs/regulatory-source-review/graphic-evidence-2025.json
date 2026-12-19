@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-part4.pdf",
+    "edition": "2025-07-01",
+    "path": "docs/regulatory-source-review/CFR-2025-title38-vol1-part4.pdf",
+    "sha256": "5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2",
+    "byteLength": 1480578,
+    "pdfPageCount": 138,
+    "acquisitionDate": "2026-12-17",
+    "extractor": "pypdf 6.21.4"
+  },
+  "pinnedXml": {
+    "edition": "2026-12-11",
+    "sha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57"
+  },
+  "scope": "Historical official GovInfo annual CFR PDF; decoded RGB pixel hashes are derivative evidence, not eCFR GIF hashes.",
+  "acquisitionLimitations": [
+    "Direct eCFR GIF request returned HTML Request Access rather than a GIF.",
+    "GovInfo 2026 annual Part 4 PDF URL returned Page Not Found in this session.",
+    "Matching graphic identifiers do not prove unchanged content or legal applicability between editions."
+  ],
+  "summary": {
+    "xmlReferences": 9,
+    "historicalGraphicMatches": 9,
+    "exactPinnedEditionGraphicBytesVerified": 0,
+    "qualifiedGraphicApprovals": 0,
+    "coverageGate": "BLOCKED"
+  },
+  "graphics": [
+    {
+      "section": "4.71",
+      "graphicReference": "/graphics/ec04no91.001.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.001",
+      "pdfPage": 19,
+      "printedPage": 429,
+      "embeddedImageName": "Im4.tiff",
+      "extractedImageDimensions": [
+        2739,
+        3917
+      ],
+      "visualLabel": "Plate I — upper-extremity range of motion",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Measurement reference: joint movement and normal angles.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "9016e91b31fae21659aa703fb0efa50d816af0d187dbabcd6a6461d8fcfecc9e",
+      "decodedRgbPixelByteLength": 32185989
+    },
+    {
+      "section": "4.71",
+      "graphicReference": "/graphics/ec04no91.002.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.002",
+      "pdfPage": 20,
+      "printedPage": 430,
+      "embeddedImageName": "Im5.tiff",
+      "extractedImageDimensions": [
+        2767,
+        2300
+      ],
+      "visualLabel": "Plate II — lower-extremity range of motion",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Measurement reference: ankle, knee and hip movement.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "6232a2ae2a3c360147bbb9f0a5ce80ad3c215f7a197626dd87674ca9f902d566",
+      "decodedRgbPixelByteLength": 19092300
+    },
+    {
+      "section": "4.71a",
+      "graphicReference": "/graphics/ec04no91.004.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.004",
+      "pdfPage": 25,
+      "printedPage": 435,
+      "embeddedImageName": "Im6.tiff",
+      "extractedImageDimensions": [
+        2714,
+        3917
+      ],
+      "visualLabel": "Plate III — bones of right hand",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Anatomical reference for finger amputation and hand evaluation.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "9ee856cac5004b5b0f2653f8ccfd68ff5a1aba71f22a665f340bfd7d2eced3ab",
+      "decodedRgbPixelByteLength": 31892214
+    },
+    {
+      "section": "4.71a",
+      "graphicReference": "/graphics/ec04no91.003.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.003",
+      "pdfPage": 27,
+      "printedPage": 437,
+      "embeddedImageName": "Im7.tiff",
+      "extractedImageDimensions": [
+        2767,
+        3917
+      ],
+      "visualLabel": "Plate IV — bones of right foot",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Anatomical reference for foot amputation evaluation.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "365240a5d46e079ec88736182b0f9e3da78d2fe4a84537b717102f8e3c1df94c",
+      "decodedRgbPixelByteLength": 32515017
+    },
+    {
+      "section": "4.71a",
+      "graphicReference": "/graphics/er27au03.003.gif",
+      "annualCfrPrintedGraphicIdentifier": "ER27AU03.003",
+      "pdfPage": 33,
+      "printedPage": 443,
+      "embeddedImageName": "Im8.tiff",
+      "extractedImageDimensions": [
+        3544,
+        6124
+      ],
+      "visualLabel": "Plate V — cervical and thoracolumbar spine range of motion",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Measurement reference: spinal flexion, extension, lateral flexion and rotation.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "6ef717396b1daa182ed64686541d47ad1c6037affab8cf9317d0eb2c7c67cd53",
+      "decodedRgbPixelByteLength": 65110368
+    },
+    {
+      "section": "4.76a",
+      "graphicReference": "/graphics/ec04no91.005.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.005",
+      "pdfPage": 41,
+      "printedPage": 451,
+      "embeddedImageName": "Im9.tiff",
+      "extractedImageDimensions": [
+        2285,
+        3917
+      ],
+      "visualLabel": "Figure 1 — visual field chart",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Visual-field measurement and example; inspect rules for concentric contraction.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "50442d03a51562d236049e27af58171e2efaa68b5e6467c1bb66b63bcbc5b54f",
+      "decodedRgbPixelByteLength": 26851035
+    },
+    {
+      "section": "4.77",
+      "graphicReference": "/graphics/ec04no91.006.gif",
+      "annualCfrPrintedGraphicIdentifier": "EC04NO91.006",
+      "pdfPage": 43,
+      "printedPage": 453,
+      "embeddedImageName": "Im10.tiff",
+      "extractedImageDimensions": [
+        2875,
+        2521
+      ],
+      "visualLabel": "Figure 2 — Goldmann perimeter chart",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Visual acuity/diplopia chart with rating legend; reconcile § 4.77/4.78 context.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "bc2796db472f91dc57f2baec661aebef0039517767b9ddf274932fc6601426e9",
+      "decodedRgbPixelByteLength": 21743625
+    },
+    {
+      "section": "4.85",
+      "graphicReference": "/graphics/er11my99.005.gif",
+      "annualCfrPrintedGraphicIdentifier": "ER11MY99.005",
+      "pdfPage": 49,
+      "printedPage": 459,
+      "embeddedImageName": "Im11.tiff",
+      "extractedImageDimensions": [
+        4502,
+        5381
+      ],
+      "visualLabel": "Tables VI and VIA — hearing impairment numeric designations",
+      "visuallyObservedDiagnosticCodes": [],
+      "reviewImpact": "Numeric designation lookup tables and applicability footnote; reconcile §§ 4.85–4.86.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "e31706fca7f3e8834522a1f8fe2cbacd7b7a8cc9c081fcfb7f37e00404c1079d",
+      "decodedRgbPixelByteLength": 72675786
+    },
+    {
+      "section": "4.85",
+      "graphicReference": "/graphics/er11my99.006.gif",
+      "annualCfrPrintedGraphicIdentifier": "ER11MY99.006",
+      "pdfPage": 50,
+      "printedPage": 460,
+      "embeddedImageName": "Im12.tiff",
+      "extractedImageDimensions": [
+        3951,
+        4431
+      ],
+      "visualLabel": "Table VII — hearing impairment percentage evaluation",
+      "visuallyObservedDiagnosticCodes": [
+        "6100"
+      ],
+      "reviewImpact": "Explicit diagnostic code 6100 and rating matrix; special monthly compensation footnote; reconcile § 3.350.",
+      "classification": "HISTORICAL_CORROBORATION_ONLY",
+      "pinnedEditionGraphicBytesVerified": false,
+      "qualifiedReviewDecision": "PENDING",
+      "decodedRgbPixelSha256": "46e617c85752d5466042cfd884514175496be39d358018a48fc95684ea316f56",
+      "decodedRgbPixelByteLength": 52520643
+    }
+  ]
+}

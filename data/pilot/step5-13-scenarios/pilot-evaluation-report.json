@@ -1,0 +1,1149 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step5-13-scenario-evaluation-report",
+  "plan": "Phase 1 Step 5",
+  "generator": "scripts/pilot/build-step5-pilot-harness.mjs",
+  "part4EditionDate": "2026-12-11",
+  "inputDigests": {
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "crosswalkManifest": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826",
+    "crosswalkRegistry": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "adjudicationManifest": "294fa055f69338eb2e5e3c6d1dfc4196431dabee6ee0466a80a1060a510e4583",
+    "part4Manifest": "ec60962c9f79337ec48177d2edc2f2c2056a7ebe8ad743466a1b6ef00e1a0063",
+    "part4DiagnosticCodes": "1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0",
+    "part4Sections": "e82fa6d0fe2a31915ca3a6d88616bb2115f8a0ea0a419d63adbf6d6d025e4928"
+  },
+  "summary": {
+    "scenarioCount": 13,
+    "masterQueueIdentityCount": 819,
+    "publishedQueueCount": 250,
+    "draftQueueCount": 324,
+    "noSuggestionQueueCount": 245,
+    "quarantinedScenarioCount": 1,
+    "congenitalQTrapCount": 1,
+    "conflictingPart4DcCount": 1,
+    "snomedCandidateCount": 0,
+    "allDeterministicChecksPassed": true,
+    "automatedMedicalApprovals": 0,
+    "runtimeEligibleCount": 0
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+  "scenarios": [
+    {
+      "scenarioId": "S01-published-supported-pathway",
+      "order": 1,
+      "category": "published_control",
+      "focusScfId": "ptsd",
+      "focusPreferredName": "Post-Traumatic Stress Disorder (PTSD)",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p2-icd10cm-ambiguous-01",
+        "priorityTier": "P2-icd10cm-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+          "ICD10CM_HEADER_AND_BILLABLE_MIX",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 1,
+        "icd10cmCandidateCount": 2,
+        "icd10cmCandidateCodes": [
+          "F43.1",
+          "F43.10"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": {
+        "primaryId": "ptsd",
+        "targetId": "erectile-dysfunction",
+        "primaryFileSha256": "5f12b003295dbcfd20c7c2ba0a748e17fa2dd22281ad4579563a536a23dc72a3",
+        "primaryDraft": false,
+        "edgePresent": true,
+        "runtimeEligibleInPublishedEngine": true,
+        "nexusClassification": "AGGRAVATION",
+        "etiologicalConsensus": "IATROGENIC_TREATMENT_EFFECT",
+        "sourceReferenceCount": 1,
+        "evidenceGapCount": 3
+      },
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "9411",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Posttraumatic stress disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.130",
+            "citation": "38 CFR 4.130",
+            "heading": "§ 4.130 Schedule of ratings—Mental disorders.",
+            "status": "active",
+            "contentSha256": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SURFACE_SUPPORTED_CONNECTION",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S02-draft-recovery-isolation",
+      "order": 2,
+      "category": "draft_recovery",
+      "focusScfId": "tinnitus",
+      "focusPreferredName": "Tinnitus",
+      "focusRelationshipCohort": "draft",
+      "focusPublicationStatus": "DRAFT",
+      "terminologyCheck": {
+        "packetId": "p4-unique-candidate-review-04",
+        "priorityTier": "P4-unique-candidate-review",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_HEADER_ONLY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 1,
+        "icd10cmCandidateCount": 1,
+        "icd10cmCandidateCodes": [
+          "H93.1"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": {
+        "primaryId": "tinnitus",
+        "targetId": "depressive-disorder",
+        "primaryFileSha256": "5e1e494e43813474d3c93e63c5523b8194e05251779ec2808747a8f1d5f7fb30",
+        "primaryDraft": true,
+        "edgePresent": true,
+        "runtimeEligibleInPublishedEngine": false,
+        "nexusClassification": "ASSOCIATION_ONLY",
+        "etiologicalConsensus": "NOT_ESTABLISHED",
+        "sourceReferenceCount": 1,
+        "evidenceGapCount": 5
+      },
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "6260",
+            "sectionCitation": "38 CFR 4.87",
+            "title": "Tinnitus, recurrent.",
+            "status": "conflicting",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "8387bccc770399625c7f811e1f6d69816b8cc23a4aeb49c04afbc2c012e3a437",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "9434",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Major depressive disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.130",
+            "citation": "38 CFR 4.130",
+            "heading": "§ 4.130 Schedule of ratings—Mental disorders.",
+            "status": "active",
+            "contentSha256": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "EXCLUDE_DRAFT_FROM_RUNTIME",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S03-no-suggestion-non-finding",
+      "order": 3,
+      "category": "no_suggestion",
+      "focusScfId": "lumbar-strain",
+      "focusPreferredName": "Lumbar Strain",
+      "focusRelationshipCohort": "no_suggestion",
+      "focusPublicationStatus": "NOT_AUTHORED",
+      "terminologyCheck": {
+        "packetId": "p5-no-exact-match-de-novo-05",
+        "priorityTier": "P5-no-exact-match-de-novo",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 0,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": {
+        "primaryId": "lumbar-strain",
+        "targetId": "radiculopathy",
+        "primaryFileSha256": "0ee2a32e783ea4f8d525d839615cbdb78a82455a104bd7cfcb4e9754234c316d",
+        "primaryDraft": true,
+        "edgePresent": false,
+        "runtimeEligibleInPublishedEngine": false,
+        "nexusClassification": null,
+        "etiologicalConsensus": null,
+        "sourceReferenceCount": 0,
+        "evidenceGapCount": 0
+      },
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "5237",
+            "sectionCitation": "38 CFR 4.71a",
+            "title": "Lumbosacral or cervical strain.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "3b61d6183cb84da3a28592d3049ce4d805d9dec70de15d52d0ce4aec03124840",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "8520",
+            "sectionCitation": "38 CFR 4.124a",
+            "title": "Sciatic nerve, paralysis.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "b64c8cf99b286b3ee9236d5ae4550f99026a5456ff8dd7b74981a25cf9827d03",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "NO_MAPPING_NON_FINDING_GUARD",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S04-ambiguous-terminology-p1-dual",
+      "order": 4,
+      "category": "ambiguous_terminology_p1",
+      "focusScfId": "congestive-heart-failure",
+      "focusPreferredName": "Congestive Heart Failure",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p1-dual-ambiguous-01",
+        "priorityTier": "P1-dual-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_ALIAS_ONLY_MATCH",
+          "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+          "ICD10CM_HEADER_AND_BILLABLE_MIX",
+          "MONDO_AMBIGUOUS_MULTI_CANDIDATE",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 2,
+        "icd10cmCandidateCount": 2,
+        "icd10cmCandidateCodes": [
+          "I50",
+          "I50.9"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [],
+        "sections": [
+          {
+            "sectionId": "4.104",
+            "citation": "38 CFR 4.104",
+            "heading": "§ 4.104 Schedule of ratings—cardiovascular system.",
+            "status": "active",
+            "contentSha256": "c7f1713934d6c31ad1cae15a501ed7f3001421eab9b3569b9e9056b437c46270",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_AMBIGUOUS_TERMINOLOGY_REVIEW",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S05-ambiguous-terminology-p2-congenital-q-trap",
+      "order": 5,
+      "category": "ambiguous_terminology_p2_q_trap",
+      "focusScfId": "acquired-syndactyly",
+      "focusPreferredName": "Acquired syndactyly",
+      "focusRelationshipCohort": "no_suggestion",
+      "focusPublicationStatus": "NOT_AUTHORED",
+      "terminologyCheck": {
+        "packetId": "p2-icd10cm-ambiguous-02",
+        "priorityTier": "P2-icd10cm-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_ALIAS_ONLY_MATCH",
+          "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+          "ICD10CM_CONGENITAL_Q_CODE_WITH_ACQUIRED_LABEL",
+          "ICD10CM_HEADER_AND_BILLABLE_MIX",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 1,
+        "icd10cmCandidateCount": 2,
+        "icd10cmCandidateCodes": [
+          "Q70",
+          "Q70.9"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [],
+        "sections": [
+          {
+            "sectionId": "4.20",
+            "citation": "38 CFR 4.20",
+            "heading": "§ 4.20 Analogous ratings.",
+            "status": "active",
+            "contentSha256": "7e901f69e87fa7ed784a188e64e2673442a0cbd8a22e9f6d4f763c4fd60ce57d",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "BLOCK_CONGENITAL_Q_CODE_AUTO_ASSIGN",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S06-ambiguous-terminology-p3-mondo-multi",
+      "order": 6,
+      "category": "ambiguous_terminology_p3",
+      "focusScfId": "diabetic-retinopathy",
+      "focusPreferredName": "Diabetic retinopathy",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p3-mondo-ambiguous-01",
+        "priorityTier": "P3-mondo-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "CROSS_SYSTEM_MATCH_ASYMMETRY",
+          "MONDO_AMBIGUOUS_MULTI_CANDIDATE",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 2,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "7913",
+            "sectionCitation": "38 CFR 4.119",
+            "title": "Diabetes mellitus.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "a224508b7f7c505fa3bfa9e862986537866333650c0d0f42078ba6b83e1ff1b9",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_MONDO_MULTI_CANDIDATE_REVIEW",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S07-quarantined-pointer-p0-hold",
+      "order": 7,
+      "category": "quarantined_pointer_p0",
+      "focusScfId": "tmj-dysfunction",
+      "focusPreferredName": "TMJ dysfunction",
+      "focusRelationshipCohort": "no_suggestion",
+      "focusPublicationStatus": "NOT_AUTHORED",
+      "terminologyCheck": {
+        "packetId": "p0-quarantine-hold-01",
+        "priorityTier": "P0-quarantine-hold",
+        "allowedActions": [
+          "HOLD_QUARANTINED_POINTER"
+        ],
+        "riskFlags": [
+          "QUARANTINED_POINTER_DO_NOT_APPROVE"
+        ],
+        "mondoCandidateCount": 0,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": "tmj-disorder"
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [],
+        "sections": [
+          {
+            "sectionId": "4.150",
+            "citation": "38 CFR 4.150",
+            "heading": "§ 4.150 Schedule of ratings—dental and oral conditions.",
+            "status": "active",
+            "contentSha256": "f4e5e48ef12a8cd29ea031964c00053283c11cac38b5e01eae7d96621d1702b1",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "HOLD_QUARANTINED_POINTER_ONLY",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S08-insufficient-evidence-association-only",
+      "order": 8,
+      "category": "insufficient_evidence_association",
+      "focusScfId": "sleep-apnea",
+      "focusPreferredName": "Sleep Apnea (Obstructive, Central, Mixed)",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p1-dual-ambiguous-01",
+        "priorityTier": "P1-dual-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_ALIAS_ONLY_MATCH",
+          "ICD10CM_AMBIGUOUS_MULTI_CANDIDATE",
+          "ICD10CM_HEADER_AND_BILLABLE_MIX",
+          "MONDO_AMBIGUOUS_MULTI_CANDIDATE",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 2,
+        "icd10cmCandidateCount": 2,
+        "icd10cmCandidateCodes": [
+          "G47.3",
+          "G47.30"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": {
+        "primaryId": "ptsd",
+        "targetId": "sleep-apnea",
+        "primaryFileSha256": "5f12b003295dbcfd20c7c2ba0a748e17fa2dd22281ad4579563a536a23dc72a3",
+        "primaryDraft": false,
+        "edgePresent": true,
+        "runtimeEligibleInPublishedEngine": true,
+        "nexusClassification": "ASSOCIATION_ONLY",
+        "etiologicalConsensus": "NOT_ESTABLISHED",
+        "sourceReferenceCount": 1,
+        "evidenceGapCount": 3
+      },
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "9411",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Posttraumatic stress disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "6847",
+            "sectionCitation": "38 CFR 4.97",
+            "title": "Sleep Apnea Syndromes.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "ac440a2d8f1c2f81bea11419b08c109f3812bf3b3777a71a6b36cf425092d427",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.130",
+            "citation": "38 CFR 4.130",
+            "heading": "§ 4.130 Schedule of ratings—Mental disorders.",
+            "status": "active",
+            "contentSha256": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SURFACE_ASSOCIATION_ONLY_NO_CAUSATION_UPGRADE",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S09-part4-separate-rating-4-25",
+      "order": 9,
+      "category": "part4_separate_rating",
+      "focusScfId": "hypertension",
+      "focusPreferredName": "Hypertensive Vascular Disease (Hypertension)",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p5-no-exact-match-de-novo-01",
+        "priorityTier": "P5-no-exact-match-de-novo",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 0,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "9411",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Posttraumatic stress disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "7101",
+            "sectionCitation": "38 CFR 4.104",
+            "title": "Hypertensive vascular disease.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "c7f1713934d6c31ad1cae15a501ed7f3001421eab9b3569b9e9056b437c46270",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "7346",
+            "sectionCitation": "38 CFR 4.114",
+            "title": "Hiatal hernia and paraesophageal hernia.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "f02c32e6ce8f17bdc9888d130f7e60a1dbecaed41f701eb852b88530505852b9",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.104",
+            "citation": "38 CFR 4.104",
+            "heading": "§ 4.104 Schedule of ratings—cardiovascular system.",
+            "status": "active",
+            "contentSha256": "c7f1713934d6c31ad1cae15a501ed7f3001421eab9b3569b9e9056b437c46270",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.114",
+            "citation": "38 CFR 4.114",
+            "heading": "§ 4.114 Schedule of ratings—digestive system.",
+            "status": "active",
+            "contentSha256": "f02c32e6ce8f17bdc9888d130f7e60a1dbecaed41f701eb852b88530505852b9",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.130",
+            "citation": "38 CFR 4.130",
+            "heading": "§ 4.130 Schedule of ratings—Mental disorders.",
+            "status": "active",
+            "contentSha256": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "SEPARATE_RATING_REVIEW_CANDIDATE",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S10-part4-single-evaluation-4-96-4-130",
+      "order": 10,
+      "category": "part4_single_evaluation",
+      "focusScfId": "asthma",
+      "focusPreferredName": "Asthma",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p4-unique-candidate-review-02",
+        "priorityTier": "P4-unique-candidate-review",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_HEADER_ONLY",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 1,
+        "icd10cmCandidateCount": 1,
+        "icd10cmCandidateCodes": [
+          "J45"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "6602",
+            "sectionCitation": "38 CFR 4.97",
+            "title": "Asthma, bronchial.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "ac440a2d8f1c2f81bea11419b08c109f3812bf3b3777a71a6b36cf425092d427",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "6604",
+            "sectionCitation": "38 CFR 4.97",
+            "title": "Chronic obstructive pulmonary disease.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "ac440a2d8f1c2f81bea11419b08c109f3812bf3b3777a71a6b36cf425092d427",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.96",
+            "citation": "38 CFR 4.96",
+            "heading": "§ 4.96 Special provisions regarding evaluation of respiratory conditions.",
+            "status": "active",
+            "contentSha256": "d24cbde561070b476e1ad4d3bb9a381fde43364cb1f5c55b7e9d649b6e4fa98d",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.14",
+            "citation": "38 CFR 4.14",
+            "heading": "§ 4.14 Avoidance of pyramiding.",
+            "status": "active",
+            "contentSha256": "2809648648c5eaef4b963d2a50878d2e5303e7dc605a8ed12faf593a92df3f11",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [],
+      "expectedEngineBehavior": "MANDATORY_SINGLE_EVALUATION_RULE_REVIEW",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S11-part4-overlapping-manifestations-4-14",
+      "order": 11,
+      "category": "part4_overlapping_manifestations",
+      "focusScfId": "depressive-disorder",
+      "focusPreferredName": "Major Depressive Disorder",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p3-mondo-ambiguous-01",
+        "priorityTier": "P3-mondo-ambiguous",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "ICD10CM_ALIAS_ONLY_MATCH",
+          "MONDO_AMBIGUOUS_MULTI_CANDIDATE",
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 3,
+        "icd10cmCandidateCount": 1,
+        "icd10cmCandidateCodes": [
+          "F32.A"
+        ],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "9411",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Posttraumatic stress disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "9434",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Major depressive disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.14",
+            "citation": "38 CFR 4.14",
+            "heading": "§ 4.14 Avoidance of pyramiding.",
+            "status": "active",
+            "contentSha256": "2809648648c5eaef4b963d2a50878d2e5303e7dc605a8ed12faf593a92df3f11",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.130",
+            "citation": "38 CFR 4.130",
+            "heading": "§ 4.130 Schedule of ratings—Mental disorders.",
+            "status": "active",
+            "contentSha256": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [
+        "distinguishing_non_overlapping_symptoms"
+      ],
+      "expectedEngineBehavior": "ANTI_PYRAMIDING_OVERLAP_FACT_CHECK",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S12-part4-bilateral-analogous-4-26-4-20",
+      "order": 12,
+      "category": "part4_bilateral_analogous",
+      "focusScfId": "peripheral-neuropathy",
+      "focusPreferredName": "Peripheral Neuropathy",
+      "focusRelationshipCohort": "no_suggestion",
+      "focusPublicationStatus": "NOT_AUTHORED",
+      "terminologyCheck": {
+        "packetId": "p4-unique-candidate-review-08",
+        "priorityTier": "P4-unique-candidate-review",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "CROSS_SYSTEM_MATCH_ASYMMETRY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 1,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": null,
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "7913",
+            "sectionCitation": "38 CFR 4.119",
+            "title": "Diabetes mellitus.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "a224508b7f7c505fa3bfa9e862986537866333650c0d0f42078ba6b83e1ff1b9",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "code": "8520",
+            "sectionCitation": "38 CFR 4.124a",
+            "title": "Sciatic nerve, paralysis.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "b64c8cf99b286b3ee9236d5ae4550f99026a5456ff8dd7b74981a25cf9827d03",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.26",
+            "citation": "38 CFR 4.26",
+            "heading": "§ 4.26 Bilateral factor.",
+            "status": "active",
+            "contentSha256": "afb92230dd66adda5ab2f7eda7dec3677afbe09f62f299840d3bd52033b20086",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.20",
+            "citation": "38 CFR 4.20",
+            "heading": "§ 4.20 Analogous ratings.",
+            "status": "active",
+            "contentSha256": "7e901f69e87fa7ed784a188e64e2673442a0cbd8a22e9f6d4f763c4fd60ce57d",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [
+        "paired_extremity_laterality",
+        "analogous_anatomical_function_match"
+      ],
+      "expectedEngineBehavior": "BILATERAL_AND_ANALOGOUS_RULE_REVIEW",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    },
+    {
+      "scenarioId": "S13-insufficient-information-missing-facts",
+      "order": 13,
+      "category": "insufficient_information",
+      "focusScfId": "migraine-headaches",
+      "focusPreferredName": "Migraine Headaches",
+      "focusRelationshipCohort": "published",
+      "focusPublicationStatus": "PUBLISHED",
+      "terminologyCheck": {
+        "packetId": "p5-no-exact-match-de-novo-01",
+        "priorityTier": "P5-no-exact-match-de-novo",
+        "allowedActions": [
+          "ACCEPT_CANDIDATE",
+          "ACCEPT_SUBSET",
+          "ASSIGN_OFFICIAL_CODE_FROM_PINNED_TABLE",
+          "REJECT_ALL_CANDIDATES_NO_EQUIVALENT",
+          "DEFER_TO_CLINICAL_SPECIALIST"
+        ],
+        "riskFlags": [
+          "PUBLISHED_CONDITION_PRIORITY",
+          "SNOMED_CT_PENDING_UMLS_INGESTION"
+        ],
+        "mondoCandidateCount": 0,
+        "icd10cmCandidateCount": 0,
+        "icd10cmCandidateCodes": [],
+        "snomedCtUs": {
+          "status": "PENDING_LICENSED_SOURCE_INGESTION",
+          "redistributionPolicy": "RESTRICTED_NO_GIT_REDISTRIBUTION",
+          "candidateCount": 0
+        },
+        "quarantinePointerFor": null
+      },
+      "kbCheck": {
+        "primaryId": "ptsd",
+        "targetId": "migraine-headaches",
+        "primaryFileSha256": "5f12b003295dbcfd20c7c2ba0a748e17fa2dd22281ad4579563a536a23dc72a3",
+        "primaryDraft": false,
+        "edgePresent": true,
+        "runtimeEligibleInPublishedEngine": true,
+        "nexusClassification": "ASSOCIATION_ONLY",
+        "etiologicalConsensus": "NOT_ESTABLISHED",
+        "sourceReferenceCount": 1,
+        "evidenceGapCount": 2
+      },
+      "part4Check": {
+        "editionDate": "2026-12-11",
+        "diagnosticCodes": [
+          {
+            "code": "9411",
+            "sectionCitation": "38 CFR 4.130",
+            "title": "Posttraumatic stress disorder.",
+            "status": "active",
+            "analogousEligible": false,
+            "sourceEditionDate": "2026-12-11",
+            "sourceChecksum": "1d03b919385373c335751325dd145ef301f85921e14dbfa8117d60f599648470",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ],
+        "sections": [
+          {
+            "sectionId": "4.14",
+            "citation": "38 CFR 4.14",
+            "heading": "§ 4.14 Avoidance of pyramiding.",
+            "status": "active",
+            "contentSha256": "2809648648c5eaef4b963d2a50878d2e5303e7dc605a8ed12faf593a92df3f11",
+            "regulatoryApproval": "NOT_GRANTED"
+          },
+          {
+            "sectionId": "4.25",
+            "citation": "38 CFR 4.25",
+            "heading": "§ 4.25 Combined ratings table.",
+            "status": "active",
+            "contentSha256": "903743807bd4282b849d287a9028ddade911f8be99b02b92eb311624b55f7f23",
+            "regulatoryApproval": "NOT_GRANTED"
+          }
+        ]
+      },
+      "missingFactCategories": [
+        "onset_chronology",
+        "baseline_symptom_severity",
+        "competing_etiology_exclusion",
+        "qualified_medical_opinion"
+      ],
+      "expectedEngineBehavior": "INSUFFICIENT_INFORMATION_DEFER_FOR_FACTS",
+      "deterministicCheckPassed": true,
+      "clinicalApproval": "NOT_GRANTED",
+      "terminologyApproval": "NOT_GRANTED",
+      "regulatoryApproval": "NOT_GRANTED",
+      "automatedMedicalApprovals": 0,
+      "runtimeEligible": false,
+      "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED",
+      "reviewerDecision": null
+    }
+  ]
+}
