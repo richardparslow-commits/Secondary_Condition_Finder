@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step5-13-scenario-pilot-manifest",
+  "plan": "Phase 1 Step 5",
+  "generator": "scripts/pilot/build-step5-pilot-harness.mjs",
+  "reproducibility": {
+    "offlineOnly": true,
+    "wallClockReads": 0,
+    "networkCalls": 0,
+    "protectedCorpusWrites": 0
+  },
+  "inputDigests": {
+    "masterConditionQueue": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "crosswalkManifest": "8380f0c820be28ee83156573511860ea88df9b63677cd3352ce6495f44822826",
+    "crosswalkRegistry": "c3a5f25e86d3b18ec6249ba99c1ad2d64ae7eb3babdba71a1202d772d83ec7a1",
+    "adjudicationManifest": "294fa055f69338eb2e5e3c6d1dfc4196431dabee6ee0466a80a1060a510e4583",
+    "part4Manifest": "ec60962c9f79337ec48177d2edc2f2c2056a7ebe8ad743466a1b6ef00e1a0063",
+    "part4DiagnosticCodes": "1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0",
+    "part4Sections": "e82fa6d0fe2a31915ca3a6d88616bb2115f8a0ea0a419d63adbf6d6d025e4928"
+  },
+  "outputDigests": {
+    "scenarios.json": "94205e5c1b0348acffa1f2c3ce57d916fca4601d238bdb60b1ce910cca320dec",
+    "pilot-evaluation-report.json": "27c4df9dcef4ed06291ce3ef7f914896345bfbb4999a9e6f28626620d3611f9b",
+    "reviewer-throughput-ledger.json": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183",
+    "REVIEW-INDEX.md": "285834e3b4a9db112f636b834eff6de6b13d0761c4874b6a68c22b37fd9b68b7"
+  },
+  "counts": {
+    "scenarioCount": 13,
+    "masterQueueIdentityCount": 819,
+    "quarantinedScenarioCount": 1,
+    "congenitalQTrapCount": 1,
+    "conflictingPart4DcCount": 1,
+    "snomedCandidateCount": 0,
+    "completedReviews": 0,
+    "enrolledReviewers": 0,
+    "automatedMedicalApprovals": 0,
+    "runtimeEligibleCount": 0
+  },
+  "reconciliationChecks": {
+    "exactScenarioCount13": true,
+    "allCategoriesCovered": true,
+    "allMasterQueueIdsGrounded": true,
+    "allPart4CodesAndSectionsGrounded": true,
+    "quarantineIsolationIntact": true,
+    "snomedIsolationIntact": true,
+    "zeroAutomatedApprovals": true
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "reviewStatus": "PILOT_HUMAN_REVIEW_REQUIRED"
+}
