@@ -186,7 +186,6 @@ export function buildStep6DraftRecovery() {
     for (const id of w.scfIds) waveById.set(id, w.waveId);
   }
 
-  const kbDir = join(REPO_ROOT, "data", "knowledge-base");
   const kbDigests = {};
   const packets = [];
   let totalEdges = 0;
