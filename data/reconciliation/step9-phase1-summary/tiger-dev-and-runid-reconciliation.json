@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step9-tiger-dev-and-runid-reconciliation",
+  "plan": "Phase 1 Step 9",
+  "generator": "scripts/reconciliation/build-step9-phase1-reconciliation.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "tigerDevEditions": {
+    "preservedHistoricalReference": {
+      "edition": "b24de5cf62e227e20e7da79b0c9acd3855413e30309638a55c474b1093bc2d21",
+      "role": "PRESERVED_HISTORICAL_REFERENCE",
+      "gitRevision": "382c354",
+      "conditions": 819,
+      "publishedConditions": 140,
+      "publishedPathways": 248,
+      "draftPathways": 627,
+      "totalPathways": 875,
+      "disposition": "Retained append-only on Tiger DEV; never deleted or overwritten."
+    },
+    "approvedEngineeringBaseline": {
+      "edition": "b28559f00cdc447708e357112371560da160cdd2a360bb119b030085ca4d7214",
+      "role": "APPROVED_ENGINEERING_BASELINE",
+      "gitRevision": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+      "conditions": 819,
+      "publishedConditions": 250,
+      "publishedPathways": 358,
+      "draftPathways": 517,
+      "totalPathways": 875,
+      "disposition": "Verified engineering baseline for 08bb2dcc; queue activity never re-seeds it."
+    },
+    "offsetExplained": {
+      "publishedConditionsDelta": 110,
+      "publishedPathwaysDelta": 110,
+      "totalIdentitiesDelta": 0,
+      "totalPathwaysDelta": 0,
+      "explanation": "Six verified promotion batches (#738, #739, #741, #742, #743, #745) advanced publication state monotonically from 140 published conditions / 248 published pathways at b24de5cf to 250 published conditions / 358 published pathways at b28559f0 (+110 conditions, +110 pathways) while the 819 catalog identities and 875 pathway ID pairs stayed byte-identical."
+    },
+    "futureReleaseEdition": {
+      "edition": null,
+      "role": "FUTURE_RELEASE_EDITION",
+      "status": "NOT_YET_GENERATED",
+      "generatedAfter": "Qualified human completion of Steps 4.3, 4B/4C, 5, 6, 7, and 8 and formal release-scope approval."
+    }
+  },
+  "runIdDriftBlockerB6": {
+    "blockerId": "B6",
+    "databaseResidentRunId": "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+    "ciGeneratedRunIdAtBaseline": "5ec694f5b55d8a369c74135fbc15aed55fc38e8ac67294f6b1ee73d44e73401d",
+    "ciRunIdPresentInDatabase": false,
+    "isDataCorruption": false,
+    "explanation": "The clinical-review ledger is regenerated from committed inputs on every CI run, and its runId is a SHA-256 self-digest of the whole manifest. The database holds the 2026-12-04 edition dcd66813..., built when the KB had 140 published conditions. Six promotion batches later the same generator emits 5ec694f5... at 08bb2dcc. These are two editions of the same deterministic function over different inputs, not a corruption.",
+    "hardcodedScriptCount": 8,
+    "hardcodedScripts": [
+      {
+        "scriptPath": "scripts/automation/candidate-review-tiger-dev.mjs",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "a06d150be57329799a82deb1acba158aab04858a33dd45851c5283c1f712f7f2"
+      },
+      {
+        "scriptPath": "scripts/automation/citation-research-dev.mjs",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "dc8f2835d6f4e3826896d3ad03ac2fd3d804e7731d7f8539a3fa71349bbb4507"
+      },
+      {
+        "scriptPath": "scripts/automation/citation_provenance_reconcile.py",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "ea503f138f093d55c715273fc42f7e0d04300f7a08c8921f39860298327326c5"
+      },
+      {
+        "scriptPath": "scripts/automation/clinical-accuracy-tiger-dev.mjs",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "90e9e3fa240c3bda2f2c7fb3d7aea6a0c33040cfe7fe49e4f7915db183f2c239"
+      },
+      {
+        "scriptPath": "scripts/automation/clinical_accuracy_triage.py",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "cef10766188659e354d45feeb02ef8967198df18ed59ecf91e7cc5f88e6d4403"
+      },
+      {
+        "scriptPath": "scripts/automation/secondary_evidence_discovery.py",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "ab93bb3d746e7edd0fa2f2a94554175e7a01662b0d4ee4de88ba966aba5c1a21"
+      },
+      {
+        "scriptPath": "scripts/automation/source-specific-tiger-dev.mjs",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "275af10008a31999f0a36bde11414f680c42c3531c56eb2a473fa128c91ea6b2"
+      },
+      {
+        "scriptPath": "scripts/automation/source_specific_preflight.py",
+        "exists": true,
+        "referencesDatabaseResidentRunId": true,
+        "fileSha256": "095b4f83fa253c88126add309a464e534865411ca2e978ed3c29c8697a3b745a"
+      }
+    ],
+    "reconciliationDisposition": "DOCUMENTED_HISTORICAL_OFFSET_PENDING_OWNER_DECISION",
+    "allowedOwnerOptions": [
+      "Keep dcd66813... as the pinned historical 140-published research baseline alongside the documented +110 offset.",
+      "Append a fresh clinical-review ledger edition to Tiger DEV and migrate the 8 scripts in a dedicated PR."
+    ]
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "releaseReady": false
+}

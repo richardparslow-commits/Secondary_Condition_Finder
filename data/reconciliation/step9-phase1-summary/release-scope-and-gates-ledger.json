@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step9-release-scope-and-gates-ledger",
+  "plan": "Phase 1 Step 9",
+  "generator": "scripts/reconciliation/build-step9-phase1-reconciliation.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "dynamicReleaseScopeContract": {
+    "computedDynamically": true,
+    "historicalBaselineNeverUsedAsReleaseDenominator": true,
+    "derivationFormula": "approved release identities = historical baseline identities + identities admitted through scripts/catalog-identity-admission.ts - identities removed from release scope",
+    "historicalBaselineIdentities": 819,
+    "approvedAdmissionsCount": 0,
+    "ownerRemovalsCount": 0,
+    "currentDerivedReleaseScopeIdentities": 819,
+    "releaseScopeManifestCount": 0,
+    "admissionQueueEntries": 0,
+    "preExistingPendingProposals": [
+      {
+        "proposalId": "chronic-pain-admission-v1",
+        "proposedConditionId": "chronic-pain",
+        "proposalPath": "docs/catalog-admissions/chronic-pain-proposal-v1.json",
+        "recordedOutcomeInQueue": "pending",
+        "admittedIntoRuntime": false
+      }
+    ]
+  },
+  "phase1StepStatusMatrix": [
+    {
+      "step": "Phase 1 Step 1",
+      "scope": "Baseline verification, 819-identity freeze, Tiger DEV append-only baseline",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "ENGINEERING_BASELINE_RECORDED_CLINICAL_NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 2",
+      "scope": "Immutable 875-pathway expanded-evidence campaign scope manifest v1",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 3",
+      "scope": "Master condition queue (819 rows) and cohort reconciliation",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 4 / 4.3",
+      "scope": "Clinical terminology crosswalk (MONDO + ICD-10-CM; SNOMED pending) & 20 adjudication packets",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 4A / 4B",
+      "scope": "38 CFR Part 4 inventory (2026-12-11) & 114 candidate-pair review preparation",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 5",
+      "scope": "13-scenario offline pilot harness & reviewer throughput calibration ledger",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 6",
+      "scope": "324-condition draft recovery cohort (21 waves, 517 edges, 1,324 refs)",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 7",
+      "scope": "245-condition no-suggestion cohort (30 waves + 3 quarantined pointer holds)",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 8",
+      "scope": "250-condition published re-verification cohort (18 waves, 358 edges, 380 refs)",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    },
+    {
+      "step": "Phase 1 Step 9",
+      "scope": "Offline cross-step reconciliation, Tiger DEV / B6 offset record & release-scope gate ledger",
+      "offlineArtifactsCommitted": true,
+      "humanSignOffStatus": "NOT_GRANTED"
+    }
+  ],
+  "humanExecutionGatesBlockingRelease": [
+    {
+      "gateId": "GATE-STEP5-PILOT-EXECUTION",
+      "status": "BLOCKED_PENDING_ENROLLED_REVIEWERS",
+      "detail": "Execute 13-scenario pilot with enrolled clinical/terminology/regulatory reviewers to finalize wave sizing."
+    },
+    {
+      "gateId": "GATE-STEP4-TERMINOLOGY-AND-SNOMED",
+      "status": "BLOCKED_PENDING_ENROLLED_REVIEWERS_AND_LICENSE",
+      "detail": "Adjudicate 20 terminology packets (819 identities) and resolve licensed SNOMED CT US ingestion outside Git redistribution."
+    },
+    {
+      "gateId": "GATE-STEP4C-PART4-RECONCILIATION",
+      "status": "BLOCKED_PENDING_REGULATORY_REVIEW",
+      "detail": "Complete two-way 38 CFR Part 4 reconciliation across 761 regulatory candidates and 45 pending exclusions; queue any new discoveries in docs/phase1-admission-queue-v1.json."
+    },
+    {
+      "gateId": "GATE-STEP6-STEP7-STEP8-CLINICAL-REVIEWS",
+      "status": "BLOCKED_PENDING_ENROLLED_REVIEWERS",
+      "detail": "Complete human clinical review across all 69 active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds."
+    },
+    {
+      "gateId": "GATE-STEP8-ACTIONABLE-CITATION-DIGESTS",
+      "status": "OPEN_4_REFERENCES",
+      "detail": "Capture content digests or record qualified-human exemption dispositions for the 4 actionable 38 CFR 3.310 references (abdominal-hernia, rheumatoid-arthritis x2, stomach-cancer)."
+    },
+    {
+      "gateId": "GATE-B6-TIGER-DEV-RUNID-DECISION",
+      "status": "DOCUMENTED_PENDING_OWNER_DECISION",
+      "detail": "Confirm whether dcd66813... remains the pinned historical research baseline or receives a successor DEV ledger edition."
+    }
+  ],
+  "completedHumanReviews": 0,
+  "enrolledReviewers": 0,
+  "automatedMedicalApprovals": 0,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "runtimeEligible": false,
+  "releaseReady": false,
+  "futureReleaseEditionStatus": "NOT_YET_GENERATED"
+}
