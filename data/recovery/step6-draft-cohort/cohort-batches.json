@@ -1,0 +1,593 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step6-cohort-batches",
+  "plan": "Phase 1 Step 6",
+  "generator": "scripts/recovery/build-step6-draft-recovery.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "sizingBasis": {
+    "source": "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json",
+    "sizingStatus": "PENDING_PILOT_HUMAN_EXECUTION",
+    "recommendedBatchRange": [
+      10,
+      20
+    ]
+  },
+  "counts": {
+    "draftConditions": 324,
+    "waves": 21,
+    "wave1Conditions": 19,
+    "minWaveSize": 10,
+    "maxWaveSize": 20
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "waves": [
+    {
+      "waveId": "WAVE-01",
+      "label": "Priority readiness & CRG anchors (Tier 1, Tier 2, anchored Tier 3)",
+      "scopeType": "priority_readiness_and_anchors",
+      "bodySystems": [
+        "Auditory & Special Senses",
+        "Dental & Oral Conditions",
+        "Digestive System",
+        "Endocrine",
+        "Genitourinary & Gynecological Systems",
+        "Mental Disorders",
+        "Musculoskeletal System",
+        "Oncological Conditions"
+      ],
+      "conditionCount": 19,
+      "scfIds": [
+        "alcohol-use-disorder",
+        "anxiety-disorder",
+        "bipolar-disorder",
+        "bruxism-awake-sleep",
+        "bulimia-nervosa",
+        "degenerative-disc-disease",
+        "elbow-disarticulation",
+        "hemipelvectomy",
+        "hip-disarticulation",
+        "irritable-bowel-syndrome",
+        "knee-disarticulation",
+        "liver-cancer",
+        "malunion-nonunion-of-fractures",
+        "metabolic-syndrome",
+        "ocd",
+        "shoulder-disarticulation",
+        "stress-fractures",
+        "stress-urinary-incontinence",
+        "tinnitus"
+      ]
+    },
+    {
+      "waveId": "WAVE-02",
+      "label": "Auditory & Special Senses (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Auditory & Special Senses"
+      ],
+      "conditionCount": 17,
+      "scfIds": [
+        "astigmatism",
+        "benign-paroxysmal-positional-vertigo",
+        "blindness",
+        "chalazion",
+        "choroiditis",
+        "conductive-hearing-loss",
+        "conjunctivitis",
+        "corneal-scarring",
+        "dizziness",
+        "dry-eye-syndrome",
+        "enophthalmos",
+        "episcleritis",
+        "exophthalmos",
+        "glaucoma",
+        "hearing-loss",
+        "hyperopia",
+        "hypertensive-retinopathy"
+      ]
+    },
+    {
+      "waveId": "WAVE-03",
+      "label": "Auditory & Special Senses (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Auditory & Special Senses"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "keratitis",
+        "labyrinthitis",
+        "loss-of-eyelids",
+        "mastoiditis",
+        "myopia",
+        "optic-atrophy",
+        "otitis-externa",
+        "otosclerosis",
+        "papilledema",
+        "perforated-eardrum",
+        "persistent-postural-perceptual-dizziness",
+        "pseudophakia",
+        "retinitis",
+        "scleritis",
+        "scotoma",
+        "strabismus"
+      ]
+    },
+    {
+      "waveId": "WAVE-04",
+      "label": "Cardiovascular System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Cardiovascular System"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "aortic-aneurysm",
+        "arteriosclerosis",
+        "arteriovenous-fistula",
+        "bundle-branch-block",
+        "coronary-bypass-residuals",
+        "eosinophilic-myocarditis",
+        "erythromelalgia",
+        "giant-cell-myocarditis",
+        "glomus-tumor",
+        "heart-block",
+        "heart-valve-disorders",
+        "hemangioma",
+        "hypotension",
+        "inappropriate-sinus-tachycardia",
+        "kaposi-s-sarcoma"
+      ]
+    },
+    {
+      "waveId": "WAVE-05",
+      "label": "Cardiovascular System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Cardiovascular System"
+      ],
+      "conditionCount": 14,
+      "scfIds": [
+        "libman-sacks-endocarditis",
+        "livedo-reticularis",
+        "loeffler-s-endocarditis",
+        "long-qt-syndrome",
+        "lymphangioma",
+        "marantic-endocarditis",
+        "orthostatic-hypotension",
+        "patent-ductus-arteriosus",
+        "peripheral-aneurysm",
+        "postural-orthostatic-tachycardia-syndrome",
+        "premature-atrial-ventricular-contractions",
+        "raynaud-s-phenomenon",
+        "short-qt-syndrome",
+        "sick-sinus-syndrome"
+      ]
+    },
+    {
+      "waveId": "WAVE-06",
+      "label": "Dental & Oral Conditions (part 1 of 1)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Dental & Oral Conditions"
+      ],
+      "conditionCount": 20,
+      "scfIds": [
+        "atypical-odontalgia",
+        "benign-migratory-glossitis",
+        "burning-mouth-syndrome",
+        "cleft-lip-palate-residuals",
+        "cracked-tooth-syndrome",
+        "dental-abrasion-erosion-abfraction",
+        "gingivitis",
+        "halitosis",
+        "loss-of-jaw",
+        "loss-of-tongue",
+        "macroglossia",
+        "malocclusion",
+        "median-rhomboid-glossitis",
+        "mucocele",
+        "oral-cancer",
+        "oral-candidiasis",
+        "periodontitis",
+        "sialadenitis",
+        "sialolithiasis",
+        "stomatitis"
+      ]
+    },
+    {
+      "waveId": "WAVE-07",
+      "label": "Digestive System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Digestive System"
+      ],
+      "conditionCount": 13,
+      "scfIds": [
+        "bile-reflux-gastritis",
+        "cannabinoid-hyperemesis-syndrome",
+        "chronic-intestinal-pseudo-obstruction",
+        "cyclic-vomiting-syndrome",
+        "diffuse-esophageal-spasm",
+        "diverticulitis",
+        "diverticulosis",
+        "dumping-syndrome",
+        "eosinophilic-gastroenteritis",
+        "esophageal-stricture",
+        "esophagitis",
+        "fecal-impaction",
+        "fitz-hugh-curtis-syndrome"
+      ]
+    },
+    {
+      "waveId": "WAVE-08",
+      "label": "Digestive System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Digestive System"
+      ],
+      "conditionCount": 13,
+      "scfIds": [
+        "gastritis",
+        "gastrointestinal-stromal-tumors",
+        "hemorrhoids",
+        "hepatic-steatosis",
+        "levator-ani-syndrome",
+        "liver-abscess",
+        "malabsorption-syndrome",
+        "menetrier-s-disease",
+        "microscopic-colitis",
+        "nutcracker-esophagus",
+        "pruritus-ani",
+        "rumination-syndrome",
+        "solitary-rectal-ulcer-syndrome"
+      ]
+    },
+    {
+      "waveId": "WAVE-09",
+      "label": "Endocrine (part 1 of 1)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Endocrine"
+      ],
+      "conditionCount": 19,
+      "scfIds": [
+        "bullosis-diabeticorum",
+        "carcinoid-syndrome",
+        "diabetes-insipidus",
+        "dwarfism",
+        "gastrinoma",
+        "glucagonoma",
+        "hashimoto-s-encephalopathy",
+        "hyperinsulinism",
+        "hypoglycemia",
+        "hypopituitarism",
+        "insulinoma",
+        "multiple-endocrine-neoplasia",
+        "necrobiosis-lipoidica",
+        "neuroblastoma",
+        "paraganglioma",
+        "postpartum-thyroiditis",
+        "riedel-s-thyroiditis",
+        "scleredema",
+        "somatostatinoma"
+      ]
+    },
+    {
+      "waveId": "WAVE-10",
+      "label": "Genitourinary & Gynecological Systems (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Genitourinary & Gynecological Systems"
+      ],
+      "conditionCount": 11,
+      "scfIds": [
+        "balanitis-balanoposthitis",
+        "bladder-contracture",
+        "bladder-pain-syndrome-interstitial-cystitis",
+        "chronic-pelvic-pain-syndrome",
+        "cystitis",
+        "cystitis-or-neurogenic-bladder",
+        "delayed-ejaculation",
+        "epididymitis-orchitis",
+        "fournier-s-gangrene",
+        "loss-of-testicle",
+        "meatal-stenosis"
+      ]
+    },
+    {
+      "waveId": "WAVE-11",
+      "label": "Genitourinary & Gynecological Systems (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Genitourinary & Gynecological Systems"
+      ],
+      "conditionCount": 10,
+      "scfIds": [
+        "mixed-urinary-incontinence",
+        "nephritis",
+        "nephrosis",
+        "nocturnal-enuresis",
+        "ovarian-cysts",
+        "overactive-bladder",
+        "phimosis",
+        "renal-toxicity",
+        "retrograde-ejaculation",
+        "spermatocele"
+      ]
+    },
+    {
+      "waveId": "WAVE-12",
+      "label": "Mental Disorders (part 1 of 1)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Mental Disorders"
+      ],
+      "conditionCount": 14,
+      "scfIds": [
+        "apathy",
+        "capgras-syndrome",
+        "circadian-rhythm-sleep-wake-phase-disorders",
+        "cotard-s-syndrome",
+        "excoriation-disorder",
+        "exploding-head-syndrome",
+        "factitious-disorder",
+        "nightmare-disorder",
+        "pseudobulbar-affect",
+        "selective-mutism",
+        "separation-anxiety-disorder",
+        "sleep-related-eating-disorder",
+        "sleep-terror-disorder",
+        "sleepwalking-disorder"
+      ]
+    },
+    {
+      "waveId": "WAVE-13",
+      "label": "Musculoskeletal System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Musculoskeletal System"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "bankart-lesion",
+        "bicipital-tendinitis",
+        "bone-cysts",
+        "bone-tumors",
+        "cervical-strain",
+        "de-quervain-s-tenosynovitis",
+        "dupuytren-s-contracture",
+        "epicondylitis",
+        "fasciitis",
+        "flatfoot",
+        "flexor-hallucis-longus-tendinitis",
+        "freiberg-s-infraction",
+        "gamekeeper-s-thumb",
+        "ganglion-cysts",
+        "greater-trochanteric-pain-syndrome",
+        "hallux-valgus"
+      ]
+    },
+    {
+      "waveId": "WAVE-14",
+      "label": "Musculoskeletal System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Musculoskeletal System"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "hammertoe",
+        "heterotopic-ossification",
+        "hill-sachs-lesion",
+        "hip-labral-tear",
+        "joint-replacement-residuals",
+        "kienbock-s-disease",
+        "legg-calve-perthes-disease",
+        "mallet-finger",
+        "mallet-toes",
+        "morton-s-neuroma",
+        "muscle-hernias",
+        "osgood-schlatter-disease",
+        "patellar-subluxation",
+        "rickets",
+        "sever-s-disease",
+        "slap-tear"
+      ]
+    },
+    {
+      "waveId": "WAVE-15",
+      "label": "Neurological (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Neurological"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "aphasia-dysphasia",
+        "auriculotemporal-neuralgia",
+        "central-cord-syndrome",
+        "cerebral-contusion",
+        "cerebrovascular-accident-stroke-residuals",
+        "charles-bonnet-syndrome",
+        "cluster-headache",
+        "coccydynia",
+        "cognitive-disorder",
+        "complex-regional-pain-syndrome",
+        "conus-medullaris-syndrome",
+        "dandy-walker-syndrome",
+        "dementia",
+        "diffuse-axonal-injury",
+        "encephalitis",
+        "femoral-neuropathy"
+      ]
+    },
+    {
+      "waveId": "WAVE-16",
+      "label": "Neurological (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Neurological"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "genitofemoral-nerve-neuralgia",
+        "guillain-barre-syndrome",
+        "guyon-s-canal-syndrome",
+        "hydrocephalus",
+        "iliohypogastric-ilioinguinal-nerve-neuralgia",
+        "intracranial-injury-without-skull-fracture",
+        "lingual-neuralgia",
+        "memory-loss",
+        "muscular-dystrophy",
+        "normal-pressure-hydrocephalus",
+        "occipital-neuralgia",
+        "peripheral-nerve-paralysis",
+        "phantom-limb-pain",
+        "postherpetic-neuralgia",
+        "restless-leg-syndrome",
+        "spina-bifida"
+      ]
+    },
+    {
+      "waveId": "WAVE-17",
+      "label": "Respiratory System (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Respiratory System"
+      ],
+      "conditionCount": 17,
+      "scfIds": [
+        "aphonia",
+        "bacterial-rhinitis",
+        "bagassosis",
+        "bronchitis",
+        "bronchomalacia",
+        "chemical-pneumonitis",
+        "chronic-laryngitis",
+        "churg-strauss-syndrome",
+        "cryptogenic-organizing-pneumonia",
+        "deviated-nasal-septum",
+        "diaphragm-paralysis",
+        "empty-nose-syndrome",
+        "eosinophilic-bronchitis",
+        "farmer-s-lung",
+        "goodpasture-syndrome",
+        "granulomatosis-with-polyangiitis",
+        "hemothorax"
+      ]
+    },
+    {
+      "waveId": "WAVE-18",
+      "label": "Respiratory System (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Respiratory System"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "katayama-fever",
+        "laryngeal-stenosis",
+        "laryngomalacia",
+        "lipoid-pneumonia",
+        "lung-abscess",
+        "lymphangioleiomyomatosis",
+        "microscopic-polyangiitis",
+        "nasal-valve-collapse",
+        "pleural-effusion",
+        "pleurisy",
+        "pneumonia-residuals",
+        "pneumothorax",
+        "pulmonary-langerhans-cell-histiocytosis",
+        "rhinitis-vasomotor",
+        "samter-s-triad",
+        "spasmodic-dysphonia"
+      ]
+    },
+    {
+      "waveId": "WAVE-19",
+      "label": "Skin Conditions (part 1 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Skin Conditions"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "cellulitis",
+        "cicatricial-pemphigoid",
+        "contact-dermatitis",
+        "decubitus-ulcers",
+        "dermatitis",
+        "dysplastic-nevus-syndrome",
+        "epidermolysis-bullosa-acquired",
+        "erythroplasia-of-queyrat",
+        "erythropoietic-protoporphyria",
+        "frontal-fibrosizing-alopecia",
+        "fungal-skin-infection",
+        "halo-nevus",
+        "hyperhidrosis",
+        "ichthyosis",
+        "impetigo"
+      ]
+    },
+    {
+      "waveId": "WAVE-20",
+      "label": "Skin Conditions (part 2 of 2)",
+      "scopeType": "body_system_batch",
+      "bodySystems": [
+        "Skin Conditions"
+      ],
+      "conditionCount": 15,
+      "scfIds": [
+        "keloids",
+        "lichen-planopilaris",
+        "lichen-planus",
+        "lichen-simplex-chronicus",
+        "linear-iga",
+        "lupus-profundus",
+        "necrobiotic-xanthogranuloma",
+        "porphyria-cutanea-tarda",
+        "prurigo-nodularis",
+        "pyoderma-gangrenosum",
+        "rosacea",
+        "seborrheic-dermatitis",
+        "seborrheic-keratosis",
+        "squamous-cell-carcinoma",
+        "stevens-johnson-syndrome"
+      ]
+    },
+    {
+      "waveId": "WAVE-21",
+      "label": "Small body-system tail cohort",
+      "scopeType": "multi_system_tail",
+      "bodySystems": [
+        "Hemic, Lymphatic & Immune Systems",
+        "Infectious & Tropical Diseases",
+        "Oncological Conditions"
+      ],
+      "conditionCount": 16,
+      "scfIds": [
+        "biliary-tract-cancer",
+        "brain-cancer",
+        "broncho-alveolar-carcinoma",
+        "dermatomyositis",
+        "early-onset-peripheral-neuropathy",
+        "female-infertility",
+        "hairy-cell-leukemia",
+        "leishmaniasis",
+        "malnutrition-residuals",
+        "miscarriage",
+        "pleura-cancer",
+        "polymyalgia-rheumatica",
+        "polymyositis",
+        "salivary-gland-cancer",
+        "small-intestine-cancer",
+        "soft-tissue-sarcomas"
+      ]
+    }
+  ]
+}

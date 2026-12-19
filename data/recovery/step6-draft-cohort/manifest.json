@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step6-recovery-manifest",
+  "plan": "Phase 1 Step 6",
+  "generator": "scripts/recovery/build-step6-draft-recovery.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "inputs": {
+    "docs/master-condition-queue.json": "2ef4816be1bbcfd02ec09180e51c7903d169637cdc94362ced456cda97fdae4f",
+    "data/regulatory/reconciliation/step4b-review-preparation-v1.json": "c742e445d62ae3dd86a938c56be639287214bfbb4785a73ac8b7ca130c3d16e0",
+    "data/citation-digest-exemptions.json": "3ffd2e68840645abd5460c796bca90f4a600841871237e1bc8d965f45520b0f5",
+    "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183",
+    "kbFileCount": 324,
+    "kbDigestsSha256": "374541d273389135d7c7b66f0447a5dd622b182cb1042ab9518fe2762c14bc29"
+  },
+  "outputs": {
+    "cohort-batches.json": "f7bef8d790ec97008d53722b8babb86169c2551f0f2a9f5a030fd82518972b39",
+    "draft-recovery-packets.json": "ddfdaa567c10b7580745c4860b1c3eb6fc07f2b3b652f255bddd99e44fb491b7",
+    "recovery-ledger.json": "66378c5173296c0a79bfa6c40caf85a165a756229032d6fa6677453deeb7a6a8",
+    "REVIEW-INDEX.md": "828972253dd4ade38fdb6f5eaea53c2eb9dec8b4b02082247a7d90bbc249334d"
+  },
+  "counts": {
+    "draftConditions": 324,
+    "suggestionEdges": 517,
+    "totalReferences": 1324,
+    "verifiedReferences": 18,
+    "unverifiedReferences": 1306,
+    "digestExemptedReferences": 1324,
+    "openTodos": 927,
+    "waves": 21,
+    "wave1Conditions": 19
+  },
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false
+}
