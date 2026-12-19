@@ -326,6 +326,12 @@ jobs:
           # live draft-isolation checks run inside npm test below.
           node scripts/recovery/build-step6-draft-recovery.mjs --check 2>&1 | tee ci-recovery-step6-check.log
           node --test tests/recovery-step6-builder.test.mjs 2>&1 | tee ci-recovery-step6-builder.log
+          # Phase 1 Step 7 245-condition no-suggestion cohort: fails closed on any
+          # pinned-input, crosswalk, or KB digest drift, and --check re-derives all 5
+          # committed research artifacts byte-for-byte with zero writes. 6-layer Zod
+          # validator + live non-finding isolation checks run inside npm test below.
+          node scripts/research/build-step7-no-suggestion-cohort.mjs --check 2>&1 | tee ci-research-step7-check.log
+          node --test tests/research-step7-builder.test.mjs 2>&1 | tee ci-research-step7-builder.log
           npm test 2>&1 | tee ci-test.log
       # Focused coordination gate: the fleet simulation holds 30–40 simulated
       # instances to the shared-cache, single-flight, circuit, invalidation,

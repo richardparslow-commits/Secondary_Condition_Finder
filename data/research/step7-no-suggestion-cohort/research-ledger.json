@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "artifact": "phase1-step7-research-ledger",
+  "plan": "Phase 1 Step 7",
+  "generator": "scripts/research/build-step7-no-suggestion-cohort.mjs",
+  "baselineCommit": "08bb2dcce2ed48d3d7448fa533d0608079123b58",
+  "completedReviews": 0,
+  "enrolledReviewers": 0,
+  "authoredAndPromoted": 0,
+  "closedInsufficientEvidence": 0,
+  "closedScopeDisposition": 0,
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "reviewStatus": "QUALIFIED_CLINICAL_RESEARCH_REQUIRED",
+  "entries": []
+}
