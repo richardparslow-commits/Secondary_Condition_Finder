@@ -4,6 +4,7 @@ import {
   deploymentIdFromTargetUrl,
   formatWorkbookRows,
   parseArgs,
+  selectWorkflowRun,
 } from "../scripts/resolve-review-build-identity.mjs";
 
 /**
@@ -126,6 +127,50 @@ describe("resolve-review-build-identity helpers", () => {
       expect(rows).not.toContain("FAIL");
       expect(rows).not.toContain("NOT TESTED");
       expect(rows).not.toContain("Tester");
+    });
+  });
+
+  describe("selectWorkflowRun", () => {
+    it("prefers the newest executed run over a newer skipped PR workflow_run shadow", () => {
+      const selected = selectWorkflowRun([
+        { id: 202, conclusion: "skipped" },
+        { id: 201, conclusion: "success" },
+      ]);
+
+      expect(selected?.id).toBe(201);
+    });
+
+    it("never masks a real failure behind an older success", () => {
+      const selected = selectWorkflowRun([
+        { id: 303, conclusion: "skipped" },
+        { id: 302, conclusion: "failure" },
+        { id: 301, conclusion: "success" },
+      ]);
+
+      expect(selected?.id).toBe(302);
+    });
+
+    it("preserves an in-progress run whose conclusion is null", () => {
+      const selected = selectWorkflowRun([
+        { id: 402, status: "in_progress", conclusion: null },
+        { id: 401, conclusion: "success" },
+      ]);
+
+      expect(selected?.id).toBe(402);
+    });
+
+    it("falls back to the newest run when all runs were skipped", () => {
+      const selected = selectWorkflowRun([
+        { id: 502, conclusion: "skipped" },
+        { id: 501, conclusion: "skipped" },
+      ]);
+
+      expect(selected?.id).toBe(502);
+    });
+
+    it("returns null for empty or non-array inputs", () => {
+      expect(selectWorkflowRun([])).toBeNull();
+      expect(selectWorkflowRun(null)).toBeNull();
     });
   });
 });
