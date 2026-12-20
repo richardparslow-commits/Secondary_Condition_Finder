@@ -19,18 +19,18 @@
     "data/pilot/step5-13-scenarios/reviewer-throughput-ledger.json": "842e6e9cb1969e92d08f841c9360c5c48b6aa7abd958106129dbc0d582803183"
   },
   "kbFileCount": 250,
-  "kbDigestsSha256": "14af32af426a6cfeef04d1867272d658e7080a4019a0a369e87427459a3ec2e0",
+  "kbDigestsSha256": "648d83b3a6637911ceeff0f49aa74e2d7d54c29b39a0e4ee7c27f7be4dc2e609",
   "outputs": {
-    "cohort-batches.json": "db8248f03c36d223ea99a4034683249ff414bf668116891aaa323b91bf176e04",
-    "published-reverification-packets.json": "541a59ea6499d746b0a199fd0be3de7cd53d5fe8e190b9d17df77fa3a10f27af",
+    "cohort-batches.json": "60d01a9dbed986cb6c37a41b3f2f0681d10c1de3c8ac3d308b32d4e69c146b10",
+    "published-reverification-packets.json": "3fe6e28c3da14c63bbfe0428b2728b6a7545737e51386eee5bb0ba872a58ca31",
     "reverification-ledger.json": "82f1e4497eb44f8580ffbfff22b3fcde83754911d7eb2433895cb55fff6be19f",
-    "REVIEW-INDEX.md": "29f1cd57f4ed0494b93ba25cdf4737514c280af10c7bba1095bd71f1257077cd"
+    "REVIEW-INDEX.md": "2ce5507779b42b1199707f4544d622c5d0e1ce4b9a0c0f15fc483bf9be206d38"
   },
   "counts": {
     "totalPublishedConditions": 250,
-    "priorityConditions": 22,
+    "priorityConditions": 19,
     "causalOrAggravationConditions": 19,
-    "actionableDigestConditions": 3,
+    "actionableDigestConditions": 0,
     "anchorTargets": 2,
     "edges": 358,
     "associationOnlyEdges": 337,
@@ -39,17 +39,17 @@
     "references": 380,
     "verifiedReferences": 380,
     "unverifiedReferences": 0,
-    "digestedReferences": 0,
+    "digestedReferences": 4,
     "digestExemptedReferences": 376,
-    "actionableDigestReferences": 4,
+    "actionableDigestReferences": 0,
     "openTodos": 0,
     "governanceNotes": 8,
     "exactLabelCandidates": 59,
     "noExactLabelCandidates": 191,
     "snomedCandidates": 0,
-    "waves": 18,
-    "wave1Conditions": 11,
-    "wave2Conditions": 11
+    "waves": 17,
+    "wave1Conditions": 19,
+    "wave2Conditions": 19
   },
   "clinicalApproval": "NOT_GRANTED",
   "terminologyApproval": "NOT_GRANTED",

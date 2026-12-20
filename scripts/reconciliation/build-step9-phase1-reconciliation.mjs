@@ -75,10 +75,10 @@ export const STEP9_EXPECTED = Object.freeze({
   step7ResearchableCount: 242,
   step7QuarantinedCount: 3,
   step8PublishedCount: 250,
-  totalActiveWaves: 69,
+  totalActiveWaves: 68,
   step6Waves: 21,
   step7Waves: 30,
-  step8Waves: 18,
+  step8Waves: 17,
   totalPathways: 875,
   step6Pathways: 517,
   step7Pathways: 0,
@@ -88,8 +88,9 @@ export const STEP9_EXPECTED = Object.freeze({
   totalReferences: 1704,
   verifiedReferences: 398,
   unverifiedReferences: 1306,
+  digestedReferences: 4,
   digestExemptedReferences: 1700,
-  actionableDigestReferences: 4,
+  actionableDigestReferences: 0,
   step4bExactLabelCandidates: 109,
   step4bNoExactLabelCandidates: 707,
   step4bQuarantinedPointers: 3,
@@ -251,18 +252,21 @@ export function buildStep9Phase1Reconciliation(options = {}) {
   const step6TotalRefs = step6Manifest.counts.totalReferences;
   const step6VerifiedRefs = step6Manifest.counts.verifiedReferences;
   const step6UnverifiedRefs = step6Manifest.counts.unverifiedReferences;
+  const step6DigestedRefs = 0;
   const step6ExemptRefs = step6Manifest.counts.digestExemptedReferences;
-  const step6ActionableRefs = step6TotalRefs - step6ExemptRefs;
+  const step6ActionableRefs = step6TotalRefs - step6ExemptRefs - step6DigestedRefs;
 
   const step8TotalRefs = step8Manifest.counts.references;
   const step8VerifiedRefs = step8Manifest.counts.verifiedReferences;
   const step8UnverifiedRefs = step8Manifest.counts.unverifiedReferences;
+  const step8DigestedRefs = step8Manifest.counts.digestedReferences;
   const step8ExemptRefs = step8Manifest.counts.digestExemptedReferences;
   const step8ActionableRefs = step8Manifest.counts.actionableDigestReferences;
 
   const totalRefs = step6TotalRefs + step8TotalRefs;
   const totalVerifiedRefs = step6VerifiedRefs + step8VerifiedRefs;
   const totalUnverifiedRefs = step6UnverifiedRefs + step8UnverifiedRefs;
+  const totalDigestedRefs = step6DigestedRefs + step8DigestedRefs;
   const totalExemptRefs = step6ExemptRefs + step8ExemptRefs;
   const totalActionableRefs = step6ActionableRefs + step8ActionableRefs;
 
@@ -376,6 +380,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       totalReferences: totalRefs,
       verifiedReferences: totalVerifiedRefs,
       unverifiedReferences: totalUnverifiedRefs,
+      digestedReferences: totalDigestedRefs,
       digestExemptedReferences: totalExemptRefs,
       actionableDigestReferences: totalActionableRefs,
       matchesStep1Baseline1704:
@@ -385,6 +390,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
           total: step6TotalRefs,
           verified: step6VerifiedRefs,
           unverified: step6UnverifiedRefs,
+          digested: step6DigestedRefs,
           digestExempted: step6ExemptRefs,
           actionableDigest: step6ActionableRefs,
         },
@@ -392,6 +398,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
           total: 0,
           verified: 0,
           unverified: 0,
+          digested: 0,
           digestExempted: 0,
           actionableDigest: 0,
         },
@@ -399,6 +406,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
           total: step8TotalRefs,
           verified: step8VerifiedRefs,
           unverified: step8UnverifiedRefs,
+          digested: step8DigestedRefs,
           digestExempted: step8ExemptRefs,
           actionableDigest: step8ActionableRefs,
         },
@@ -671,8 +679,8 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       },
       {
         gateId: "GATE-STEP8-ACTIONABLE-CITATION-DIGESTS",
-        status: "OPEN_4_REFERENCES",
-        detail: "Capture content digests or record qualified-human exemption dispositions for the 4 actionable 38 CFR 3.310 references (abdominal-hernia, rheumatoid-arthritis x2, stomach-cancer).",
+        status: "CLOSED_VERIFIED_2026-12-19",
+        detail: "Owner verified 38 CFR 3.310(a)-(b) on Cornell LII on 2026-12-19, recorded deterministic SHA-256 contentDigest on all 4 references, and tightened MAX_UNDIGESTED_VERIFIED_REFS to 0.",
       },
       {
         gateId: "GATE-B6-TIGER-DEV-RUNID-DECISION",
@@ -700,7 +708,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
     `- **Partition status:** Exact disjoint union — \`${ids6.size}\` (Step 6 draft) + \`${ids7.size}\` (Step 7 no-suggestion: \`${step7Manifest.counts.researchableConditions}\` researchable + \`${step7Manifest.counts.quarantinedPointers}\` quarantined) + \`${ids8.size}\` (Step 8 published) = **\`${unionIds.size}\`** (\`0\` overlaps)`,
     `- **Distinct 324 populations (B8):** Step 6 draft (\`${ids6.size}\`) vs. MONDO \`NO_EXACT_ONTOLOGY_MATCH\` (\`${noExactOntologyIds.size}\`) overlap in only \`${draftAndNoExactOverlap.length}\` identities and are never merged`,
     `- **Pathway parity:** \`${step6Manifest.counts.suggestionEdges}\` (Step 6) + \`0\` (Step 7) + \`${step8Manifest.counts.edges}\` (Step 8) = **\`${sortedCohortPairs.length}\`** (SHA-256 matches Step 2 \`expanded-evidence-campaign-v1.json\`)`,
-    `- **Reference totals:** **\`${totalRefs}\`** total (\`${totalVerifiedRefs}\` verified, \`${totalUnverifiedRefs}\` unverified; \`${totalExemptRefs}\` active approved exemptions, \`${totalActionableRefs}\` actionable digest debt on \`38 CFR 3.310\`)`,
+    `- **Reference totals:** **\`${totalRefs}\`** total (\`${totalVerifiedRefs}\` verified, \`${totalUnverifiedRefs}\` unverified; \`${totalDigestedRefs}\` digested, \`${totalExemptRefs}\` active approved exemptions, \`${totalActionableRefs}\` actionable digest debt)`,
     `- **Step 4B regulatory split:** \`${regExactTotal}\` exact label candidates, \`${regNoExactTotal}\` no exact label candidate, \`${regQuarTotal}\` quarantined pointers`,
     `- **Tiger DEV & Blocker B6:** \`b24de5cf...\` (\`140\` published / \`248\` pathways) vs. \`b28559f0...\` (\`250\` published / \`358\` pathways, \`+110\` delta); \`dcd66813...\` verified in \`${b6ScriptChecks.length}/8\` automation scripts; \`FUTURE_RELEASE_EDITION\` = \`NOT_YET_GENERATED\``,
     `- **Governance posture:** \`clinicalApproval: "NOT_GRANTED"\`, \`terminologyApproval: "NOT_GRANTED"\`, \`regulatoryApproval: "NOT_GRANTED"\`, \`automatedMedicalApprovals: 0\`, \`runtimeEligible: false\`, \`releaseReady: false\``,
@@ -769,6 +777,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       totalReferences: totalRefs,
       verifiedReferences: totalVerifiedRefs,
       unverifiedReferences: totalUnverifiedRefs,
+      digestedReferences: totalDigestedRefs,
       digestExemptedReferences: totalExemptRefs,
       actionableDigestReferences: totalActionableRefs,
       step4bExactLabelCandidates: regExactTotal,

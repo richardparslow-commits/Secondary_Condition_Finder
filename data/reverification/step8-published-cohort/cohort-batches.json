@@ -14,12 +14,12 @@
   },
   "counts": {
     "totalPublishedConditions": 250,
-    "priorityConditions": 22,
-    "waves": 18,
-    "priorityWaves": 2,
-    "wave1Conditions": 11,
-    "wave2Conditions": 11,
-    "minWaveSize": 11,
+    "priorityConditions": 19,
+    "waves": 17,
+    "priorityWaves": 1,
+    "wave1Conditions": 19,
+    "wave2Conditions": 19,
+    "minWaveSize": 12,
     "maxWaveSize": 19
   },
   "clinicalApproval": "NOT_GRANTED",
@@ -30,7 +30,7 @@
   "waves": [
     {
       "waveId": "WAVE-01",
-      "label": "Priority causal/aggravation, actionable-digest & CRG anchor re-verification (part 1 of 2)",
+      "label": "Priority causal/aggravation, actionable-digest & CRG anchor re-verification",
       "scopeType": "priority_causal_actionable_and_anchors",
       "bodySystems": [
         "Cardiovascular System",
@@ -39,11 +39,11 @@
         "Genitourinary & Gynecological Systems",
         "Mental Disorders",
         "Neurological",
+        "Oncological Conditions",
         "Respiratory System"
       ],
-      "conditionCount": 11,
+      "conditionCount": 19,
       "scfIds": [
-        "abdominal-hernia",
         "anal-fistula",
         "cauda-equina-syndrome",
         "chronic-liver-disease",
@@ -53,39 +53,20 @@
         "depressive-disorder",
         "hyperparathyroidism",
         "hypertension",
-        "hypertensive-heart-disease"
-      ]
-    },
-    {
-      "waveId": "WAVE-02",
-      "label": "Priority causal/aggravation, actionable-digest & CRG anchor re-verification (part 2 of 2)",
-      "scopeType": "priority_causal_actionable_and_anchors",
-      "bodySystems": [
-        "Cardiovascular System",
-        "Endocrine",
-        "Genitourinary & Gynecological Systems",
-        "Mental Disorders",
-        "Musculoskeletal System",
-        "Oncological Conditions",
-        "Respiratory System"
-      ],
-      "conditionCount": 11,
-      "scfIds": [
+        "hypertensive-heart-disease",
         "hypogonadism",
         "implantable-cardiac-pacemaker",
         "ovarian-cancer",
         "pituitary-neoplasm",
         "ptsd",
         "pulmonary-hypertension",
-        "rheumatoid-arthritis",
         "sleep-apnea",
-        "stomach-cancer",
         "testicular-cancer",
         "urethral-stricture"
       ]
     },
     {
-      "waveId": "WAVE-03",
+      "waveId": "WAVE-02",
       "label": "Auditory & Special Senses + Dental & Oral Conditions",
       "scopeType": "combined_small_body_systems",
       "bodySystems": [
@@ -116,7 +97,7 @@
       ]
     },
     {
-      "waveId": "WAVE-04",
+      "waveId": "WAVE-03",
       "label": "Cardiovascular System",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -146,7 +127,7 @@
       ]
     },
     {
-      "waveId": "WAVE-05",
+      "waveId": "WAVE-04",
       "label": "Digestive System (part 1 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -154,6 +135,7 @@
       ],
       "conditionCount": 13,
       "scfIds": [
+        "abdominal-hernia",
         "abdominal-migraine",
         "achalasia",
         "anal-fissure",
@@ -165,19 +147,19 @@
         "blind-loop-syndrome",
         "celiac-disease",
         "cholelithiasis",
-        "cirrhosis-of-the-liver",
-        "dysphagia"
+        "cirrhosis-of-the-liver"
       ]
     },
     {
-      "waveId": "WAVE-06",
+      "waveId": "WAVE-05",
       "label": "Digestive System (part 2 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
         "Digestive System"
       ],
-      "conditionCount": 12,
+      "conditionCount": 13,
       "scfIds": [
+        "dysphagia",
         "eosinophilic-esophagitis",
         "fecal-incontinence",
         "gallbladder-disease",
@@ -193,7 +175,7 @@
       ]
     },
     {
-      "waveId": "WAVE-07",
+      "waveId": "WAVE-06",
       "label": "Endocrine",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -219,7 +201,7 @@
       ]
     },
     {
-      "waveId": "WAVE-08",
+      "waveId": "WAVE-07",
       "label": "Genitourinary & Gynecological Systems",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -242,7 +224,7 @@
       ]
     },
     {
-      "waveId": "WAVE-09",
+      "waveId": "WAVE-08",
       "label": "Hemic, Lymphatic & Immune Systems",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -267,7 +249,7 @@
       ]
     },
     {
-      "waveId": "WAVE-10",
+      "waveId": "WAVE-09",
       "label": "Infectious & Tropical Diseases",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -292,7 +274,7 @@
       ]
     },
     {
-      "waveId": "WAVE-11",
+      "waveId": "WAVE-10",
       "label": "Mental Disorders",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -319,7 +301,7 @@
       ]
     },
     {
-      "waveId": "WAVE-12",
+      "waveId": "WAVE-11",
       "label": "Musculoskeletal System (part 1 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -343,13 +325,13 @@
       ]
     },
     {
-      "waveId": "WAVE-13",
+      "waveId": "WAVE-12",
       "label": "Musculoskeletal System (part 2 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
         "Musculoskeletal System"
       ],
-      "conditionCount": 12,
+      "conditionCount": 13,
       "scfIds": [
         "charcot-arthropathy",
         "femoroacetabular-impingement",
@@ -362,11 +344,12 @@
         "osteoporosis",
         "pcl-injury",
         "psoriatic-arthritis",
-        "reactive-arthritis"
+        "reactive-arthritis",
+        "rheumatoid-arthritis"
       ]
     },
     {
-      "waveId": "WAVE-14",
+      "waveId": "WAVE-13",
       "label": "Neurological (part 1 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -391,7 +374,7 @@
       ]
     },
     {
-      "waveId": "WAVE-15",
+      "waveId": "WAVE-14",
       "label": "Neurological (part 2 of 2)",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -415,13 +398,13 @@
       ]
     },
     {
-      "waveId": "WAVE-16",
+      "waveId": "WAVE-15",
       "label": "Oncological Conditions",
       "scopeType": "body_system_batch",
       "bodySystems": [
         "Oncological Conditions"
       ],
-      "conditionCount": 12,
+      "conditionCount": 13,
       "scfIds": [
         "bladder-cancer",
         "breast-cancer",
@@ -434,11 +417,12 @@
         "multiple-myeloma",
         "non-hodgkins-lymphoma",
         "prostate-cancer",
+        "stomach-cancer",
         "thyroid-cancer"
       ]
     },
     {
-      "waveId": "WAVE-17",
+      "waveId": "WAVE-16",
       "label": "Respiratory System",
       "scopeType": "body_system_batch",
       "bodySystems": [
@@ -464,7 +448,7 @@
       ]
     },
     {
-      "waveId": "WAVE-18",
+      "waveId": "WAVE-17",
       "label": "Skin Conditions",
       "scopeType": "body_system_batch",
       "bodySystems": [

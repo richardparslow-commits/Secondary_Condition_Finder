@@ -67,13 +67,14 @@ test("Step 9 pins exact 819/875/1704/69/128/110/8 counts, dynamic scope contract
   assert.equal(manifestDoc.counts.step7QuarantinedPointers, 3);
   assert.equal(manifestDoc.counts.step8PublishedConditions, 250);
   assert.equal(manifestDoc.counts.distinct324OverlapCount, 128);
-  assert.equal(manifestDoc.counts.totalActiveWaves, 69);
+  assert.equal(manifestDoc.counts.totalActiveWaves, 68);
   assert.equal(manifestDoc.counts.totalPathways, 875);
   assert.equal(manifestDoc.counts.totalReferences, 1704);
   assert.equal(manifestDoc.counts.verifiedReferences, 398);
   assert.equal(manifestDoc.counts.unverifiedReferences, 1306);
   assert.equal(manifestDoc.counts.digestExemptedReferences, 1700);
-  assert.equal(manifestDoc.counts.actionableDigestReferences, 4);
+  assert.equal(manifestDoc.counts.digestedReferences, 4);
+  assert.equal(manifestDoc.counts.actionableDigestReferences, 0);
   assert.equal(manifestDoc.counts.step4bExactLabelCandidates, 109);
   assert.equal(manifestDoc.counts.step4bNoExactLabelCandidates, 707);
   assert.equal(manifestDoc.counts.step4bQuarantinedPointers, 3);

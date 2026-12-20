@@ -111,7 +111,7 @@ const {
 
 const CITATION_CEILING = 10;
 // Proposed approval-gated ratchet; independent of main's measured-class policy.
-const MAX_UNDIGESTED_VERIFIED_REFS = 4;
+const MAX_UNDIGESTED_VERIFIED_REFS = 0;
 /**
  * Non-regression ratchet for content-drift observability. A `contentDigest`
  * may only be recorded by the qualified human who verified the source
@@ -138,7 +138,7 @@ const MAX_UNDIGESTED_VERIFIED_REFS = 4;
  * grew with each verification batch, so the gate reported a regression on every
  * run. See docs/citation-digest-ineligibility-policy-2026-10-14.md.
  */
-const MAX_UNDIGESTED_ELIGIBLE_VERIFIED_REFS = 5;
+const MAX_UNDIGESTED_ELIGIBLE_VERIFIED_REFS = 1;
 /**
  * Reviewed register of the URL classes in which a `contentDigest` cannot be
  * recorded or validated, each with the measurement that justifies it. Keeping

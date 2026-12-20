@@ -49,7 +49,7 @@ describe("offline citations:audit digest enforcement (#518)", () => {
     expect(report.verified).toBe(398);
     expect(report.verifiedDigestExemptCount).toBe(394);
     expect(report.verifiedDigestExemptionPendingCount).toBe(0);
-    expect(report.verifiedUndigestedActionableCount).toBe(4);
+    expect(report.verifiedUndigestedActionableCount).toBe(0);
     expect(report.hardFindings).toEqual([]);
   });
 
@@ -57,7 +57,7 @@ describe("offline citations:audit digest enforcement (#518)", () => {
     const { status, report } = runAudit(approveFixtureRegister);
     expect(status).toBe(0);
     expect(report.verifiedDigestExemptCount).toBe(394);
-    expect(report.verifiedUndigestedActionableCount).toBe(4);
+    expect(report.verifiedUndigestedActionableCount).toBe(0);
     expect(report.hardFindings).toEqual([]);
   });
 
@@ -75,7 +75,7 @@ describe("offline citations:audit digest enforcement (#518)", () => {
       writeFileSync(file, JSON.stringify(mapping));
     });
     expect(status).toBe(1);
-    expect(report.verifiedUndigestedActionableCount).toBe(5);
+    expect(report.verifiedUndigestedActionableCount).toBe(1);
     expect(report.hardFindings.some((finding) => finding.includes("content-drift observability regressed"))).toBe(true);
   });
 

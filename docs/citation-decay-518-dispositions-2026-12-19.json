@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "status": "OFFLINE_RECONCILIATION_PASS",
+  "evaluatedOn": "2026-12-19",
+  "scope": "Owner re-verified 38 CFR 3.310(a)-(b) live at https://www.law.cornell.edu/cfr/text/38/3.310 on 2026-12-19, recorded the deterministic SHA-256 contentDigest on all 4 references, and tightened both citation-decay ratchets (MAX_UNDIGESTED_VERIFIED_REFS 4->0, MAX_UNDIGESTED_ELIGIBLE_VERIFIED_REFS 5->1).",
+  "previousDispositionSnapshot": "docs/citation-decay-518-dispositions-2026-12-17.json",
+  "reconciliation": {
+    "reviewer": "Richard Parslow (Owner/Veteran)",
+    "reviewedOn": "2026-12-19",
+    "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310",
+    "contentDigest": "sha256-9b456ed4233f4f807fc59fc920888e90037e8e1ead4b93d820bdf4257f9fde1d",
+    "bodyBytes": 39069,
+    "deterministicAcrossFetches": true,
+    "referencesUpdated": 4,
+    "approvalChanged": false,
+    "sourceVerificationChanged": true,
+    "contentDigestsAdded": 4,
+    "networkRequestsPerformed": 5
+  },
+  "corpusBinding": {
+    "fileCount": 819,
+    "sha256": "0846d405167153493e0c5cb0e7043f0246458cff056287b41211ef1b38808496"
+  },
+  "inputFiles": [
+    {
+      "path": "data/citation-digest-exemptions.json",
+      "sha256": "3ffd2e68840645abd5460c796bca90f4a600841871237e1bc8d965f45520b0f5"
+    },
+    {
+      "path": "docs/citation-decay-518-evidence-2026-11-09.json",
+      "sha256": "301d535318f44e5e588665e6bc9690ced6ed9abf1cce1b4a758f553de36b55b1"
+    },
+    {
+      "path": "docs/citation-verification-sop.md",
+      "sha256": "1a5601fbc36db53bd0dba06b16c1ef4ff4fe03330085a7634c00bf82ddb21c28"
+    },
+    {
+      "path": "scripts/audit-citation-decay.js",
+      "sha256": "3685748bd0710a1d080e6c0aceb4b1c5e252b9385896224d5f09eb1fa49ad85d"
+    },
+    {
+      "path": "scripts/audit-citation-verification.js",
+      "sha256": "5657382f06cdf1d173263a148e4dab5acde1b72d353693f242a7db08d98ef224"
+    },
+    {
+      "path": "scripts/lib/citation-digest-exemptions.js",
+      "sha256": "fa1415da99e01dc1c2d3bbdaa42c09fc3206955d56e0bb3bff1462a99ccabe70"
+    }
+  ],
+  "registerProblems": [],
+  "baseline": {
+    "liveReferences": 1704,
+    "verifiedReferences": 398,
+    "verifiedWithDigest": 4,
+    "approvedExemptReferences": 394,
+    "pendingExemptionReferences": 0,
+    "actionableUndigestedReferences": 0,
+    "proposedActionableRatchet": 0,
+    "contentDriftCoveragePercent": 1,
+    "offlineStructuralStatus": "PASS",
+    "networkProbesPerformed": 0
+  },
+  "liveNetworkReassessmentPerformed": false
+}

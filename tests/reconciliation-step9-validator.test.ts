@@ -158,7 +158,7 @@ describe("Phase 1 Step 9 — cross-step reconciliation 6-layer validator", () =>
     audit.identityPartition.overlaps.step6AndStep7 = 1;
     audit.distinct324PopulationsGuard.populationsAreDistinct = false;
     audit.pathwayParity.derivedCohortPathwayIdsSha256 = "a".repeat(64);
-    audit.referenceReconciliation.actionableDigestItems.pop();
+    audit.referenceReconciliation.actionableDigestItems.push({ scfId: "x", targetConditionId: "y", citation: "z", sourceUrl: "https://example.org" });
     audit.regulatoryStep4bReconciliation.exactLabelCandidates = 110;
     files.set("cohort-partition-audit.json", canonicalStep9Text(audit));
     redigestManifest(files);

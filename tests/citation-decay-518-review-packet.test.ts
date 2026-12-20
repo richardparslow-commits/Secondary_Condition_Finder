@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import snapshot from "../docs/citation-decay-518-review-inputs.json";
 import recordedSnapshot from "../docs/citation-decay-518-dispositions-2026-12-15.json";
-import currentSnapshot from "../docs/citation-decay-518-dispositions-2026-12-17.json";
+import currentSnapshot from "../docs/citation-decay-518-dispositions-2026-12-19.json";
 import transportEvidence from "../docs/citation-decay-518-evidence-2026-11-09.json";
 import { buildReport } from "../scripts/audit-citation-decay";
 import { findDigestExemption, loadDigestExemptions } from "../scripts/lib/citation-digest-exemptions";
@@ -51,8 +51,8 @@ describe("#518 historical packet and current dispositions", () => {
       expect(sha256(readFileSync(input.path)), `Review input changed: ${input.path}; regenerate the disposition snapshot`).toBe(input.sha256);
     }
     const corpusFiles = files.map(({ file }) => ({ path: `data/knowledge-base/${file}`, sha256: sha256(readFileSync(`data/knowledge-base/${file}`)) }));
-    expect(corpusFiles).toHaveLength(recordedSnapshot.corpusBinding.fileCount);
-    expect(sha256(JSON.stringify(corpusFiles))).toBe(recordedSnapshot.corpusBinding.sha256);
+    expect(corpusFiles).toHaveLength(currentSnapshot.corpusBinding.fileCount);
+    expect(sha256(JSON.stringify(corpusFiles))).toBe(currentSnapshot.corpusBinding.sha256);
   });
 
   it("preserves the unsigned historical proposals and binds recorded dispositions and potential uses separately", () => {
@@ -82,8 +82,19 @@ describe("#518 historical packet and current dispositions", () => {
         nexusClaim: suggestion.nexusClaim, causalMechanism: suggestion.causalMechanism,
         evidentiaryProfile: suggestion.evidentiaryProfile,
       }));
-    expect(snapshot.cornellReferences).toEqual(expected);
     expect(expected).toHaveLength(4);
+    expect(snapshot.cornellReferences).toHaveLength(4);
+    const stripReverification = (r: (typeof expected)[number]) => {
+      const restRef = { ...r.reference };
+      delete restRef.sourceCheckedOn;
+      delete restRef.contentDigest;
+      return { ...r, reference: restRef };
+    };
+    expect(snapshot.cornellReferences.map(stripReverification)).toEqual(expected.map(stripReverification));
+    for (const liveRow of expected) {
+      expect(liveRow.reference.sourceCheckedOn).toBe("2026-12-19");
+      expect(liveRow.reference.contentDigest).toBe("sha256-9b456ed4233f4f807fc59fc920888e90037e8e1ead4b93d820bdf4257f9fde1d");
+    }
     for (const row of snapshot.cornellReferences) {
       expect(packet).toContain(`### ${row.worksheetId} — ${row.primary} → ${row.target}`);
       expect(packet).toContain(row.path.replace(/^data\//, "../data/"));
@@ -119,8 +130,9 @@ describe("#518 historical packet and current dispositions", () => {
     expect(snapshot.status).toBe("PREPARED_UNREVIEWED");
     expect(snapshot.qualifiedHumanDecisionsRecorded).toBe(false);
     expect(report.status).toBe("PASS");
+    expect(report.verifiedWithDigestCount).toBe(4);
     expect(report.verifiedDigestExemptCount).toBe(394);
-    expect(report.verifiedUndigestedActionableCount).toBe(4);
+    expect(report.verifiedUndigestedActionableCount).toBe(0);
   });
 
   it("preserves the exact per-request PubMed URLs, status, size, and hashes from archived evidence", () => {
