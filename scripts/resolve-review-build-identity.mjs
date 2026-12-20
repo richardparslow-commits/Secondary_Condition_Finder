@@ -97,17 +97,28 @@ export function deploymentIdFromTargetUrl(targetUrl) {
   return slug.startsWith("dpl_") ? slug : `dpl_${slug}`;
 }
 
-/** Pick the newest run for a workflow, or null. */
+/**
+ * Pick the newest executed run for a workflow, ignoring skipped PR-triggered
+ * `workflow_run` shadows when an executed run (success, failure, cancelled, or
+ * in-progress) exists for the same SHA. Falls back to the newest run if all
+ * runs were skipped.
+ */
+export function selectWorkflowRun(runs) {
+  if (!Array.isArray(runs) || runs.length === 0) return null;
+  return runs.find((run) => run?.conclusion !== "skipped") ?? runs[0];
+}
+
+/** Pick the newest relevant run for a workflow, or null. */
 function newestRun(repo, sha, workflowFile) {
   const out = gh([
     "api",
-    `repos/${repo}/actions/workflows/${workflowFile}/runs?head_sha=${sha}&per_page=5`,
+    `repos/${repo}/actions/workflows/${workflowFile}/runs?head_sha=${sha}&per_page=20`,
   ]);
   if (!out) return null;
   try {
     const runs = JSON.parse(out)?.workflow_runs;
-    if (!Array.isArray(runs) || runs.length === 0) return null;
-    const run = runs[0];
+    const run = selectWorkflowRun(runs);
+    if (!run) return null;
     return {
       id: String(run.id ?? ""),
       number: run.run_number ?? null,
