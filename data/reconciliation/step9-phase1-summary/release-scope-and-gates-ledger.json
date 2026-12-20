@@ -114,8 +114,8 @@
     },
     {
       "gateId": "GATE-B6-TIGER-DEV-RUNID-DECISION",
-      "status": "DOCUMENTED_PENDING_OWNER_DECISION",
-      "detail": "Confirm whether dcd66813... remains the pinned historical research baseline or receives a successor DEV ledger edition."
+      "status": "CLOSED_MIGRATED_2026-12-19",
+      "detail": "Owner selected Option 2 on 2026-12-19: appended and verified successor clinical-review ledger edition 85585354... (250 published / 358 pathways) on Tiger DEV while preserving dcd66813... append-only, and migrated all 8 automation scripts and coupled fixtures."
     }
   ],
   "completedHumanReviews": 0,

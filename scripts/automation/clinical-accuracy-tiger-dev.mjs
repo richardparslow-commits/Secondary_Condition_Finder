@@ -13,7 +13,7 @@ const DB="tsdb";
 const SCHEMA="scf_clinical_triage_dev";
 const DIR="/tmp/scf-clinical-accuracy-triage";
 const IDENTITY="./scripts/automation/fixtures/mondo-v2026-10-06/identity-review-candidates.json";
-const SOURCE_LEDGER="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
+const SOURCE_LEDGER="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 const ONTOLOGY="a165dc2fc61761f5e5413b6395dd4afb14c89d78783af213a9b8f1d0a3f2a8c7";
 const NO_APPROVAL="NOT_GRANTED";
 
