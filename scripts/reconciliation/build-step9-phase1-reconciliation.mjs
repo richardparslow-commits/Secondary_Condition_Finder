@@ -645,7 +645,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       },
       {
         step: "Phase 1 Step 8",
-        scope: "250-condition published re-verification cohort (18 waves, 358 edges, 380 refs)",
+        scope: `250-condition published re-verification cohort (${STEP9_EXPECTED.step8Waves} waves, 358 edges, 380 refs)`,
         offlineArtifactsCommitted: true,
         humanSignOffStatus: "NOT_GRANTED",
       },
@@ -675,7 +675,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       {
         gateId: "GATE-STEP6-STEP7-STEP8-CLINICAL-REVIEWS",
         status: "BLOCKED_PENDING_ENROLLED_REVIEWERS",
-        detail: "Complete human clinical review across all 69 active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds.",
+        detail: `Complete human clinical review across all ${STEP9_EXPECTED.totalActiveWaves} active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds.`,
       },
       {
         gateId: "GATE-STEP8-ACTIONABLE-CITATION-DIGESTS",

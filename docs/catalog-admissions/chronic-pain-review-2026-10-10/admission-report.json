@@ -6,7 +6,7 @@
     "formatVersion": 1,
     "proposalId": "chronic-pain-admission-v1",
     "proposalSha256": "8bc2145429eb73267b6fe6762c6383565ee5e0f2ebad944fbfb0a7c60ad34ae5",
-    "baselineSha256": "f08cdd0b7e17a44f2b180c9d81cb5f9b1842147ab83b124adcfe88d6813783e0",
+    "baselineSha256": "650063b87825bf94ea4a703d15ef47197cc73694cd5e48018bd257c77f84691f",
     "outcome": "pending",
     "reason": "Owner has requested process and a pending proposal only; no identity or restoration approval has been granted."
   },
@@ -3529,15 +3529,15 @@
     },
     {
       "path": "data/reconciliation/step9-phase1-summary/manifest.json",
-      "sha256": "251d94a52dc61f8b43aa0343731ee588f01145c81b2502fbcb48f4e07e64afe8"
+      "sha256": "aeb72fcdd67f6b539ebf314483a6c26bbe7a383ec33b2797e5a368ce4e2f14de"
     },
     {
       "path": "data/reconciliation/step9-phase1-summary/RECONCILIATION-SUMMARY.md",
-      "sha256": "9d5c905c7f6c553a0a004f8892db47997d51c94400d3ef42e813177c9ad060e8"
+      "sha256": "dcdfc16b571a406c7c5cb0d45388817ec5b243fa846c00956ac9ca13935dcd0f"
     },
     {
       "path": "data/reconciliation/step9-phase1-summary/release-scope-and-gates-ledger.json",
-      "sha256": "dc2db1cb6c05484a3fc3ca4a4f20479e16e175c80ad1b44cb8ab9ddf1dfcb069"
+      "sha256": "4437b88427f78880b8f40a965b108255333e0ddacd2cb42659b98e4fc61c6f2f"
     },
     {
       "path": "data/reconciliation/step9-phase1-summary/tiger-dev-and-runid-reconciliation.json",
