@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { sha, validate, project, schemaStatements, compare,
   assertDevAdmin, processCandidate } from "../scripts/automation/candidate-review-tiger-dev.mjs";
 
-const LEDGER="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
+const LEDGER="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 const clone=x=>JSON.parse(JSON.stringify(x));
 const hash=d=>({...d,runSha256:sha(d)});
 function fixture(){

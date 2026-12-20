@@ -43,63 +43,63 @@
   },
   "runIdDriftBlockerB6": {
     "blockerId": "B6",
-    "databaseResidentRunId": "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+    "databaseResidentRunId": "85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a",
     "ciGeneratedRunIdAtBaseline": "5ec694f5b55d8a369c74135fbc15aed55fc38e8ac67294f6b1ee73d44e73401d",
     "ciRunIdPresentInDatabase": false,
     "isDataCorruption": false,
-    "explanation": "The clinical-review ledger is regenerated from committed inputs on every CI run, and its runId is a SHA-256 self-digest of the whole manifest. The database holds the 2026-12-04 edition dcd66813..., built when the KB had 140 published conditions. Six promotion batches later the same generator emits 5ec694f5... at 08bb2dcc. These are two editions of the same deterministic function over different inputs, not a corruption.",
+    "explanation": "Owner selected Option 2 on 2026-12-19: appended and verified successor clinical-review ledger edition 85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a (250 published conditions / 358 published pathways, post-#769 Cornell 3.310 digests) on Tiger DEV (lntiisvfhb, EXACT_REVIEW_LEDGER_PARITY) while preserving historical 140-published edition dcd66813... append-only, and migrated all 8 automation scripts plus their 2 coupled 21-case fixtures.",
     "hardcodedScriptCount": 8,
     "hardcodedScripts": [
       {
         "scriptPath": "scripts/automation/candidate-review-tiger-dev.mjs",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "a06d150be57329799a82deb1acba158aab04858a33dd45851c5283c1f712f7f2"
+        "fileSha256": "2f3551c92a9d87604eef13417dd99455810115b9f31b8cd69540f166698b87bb"
       },
       {
         "scriptPath": "scripts/automation/citation-research-dev.mjs",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "dc8f2835d6f4e3826896d3ad03ac2fd3d804e7731d7f8539a3fa71349bbb4507"
+        "fileSha256": "31d7edae82b8fe8b81d31d703847f74a5123e7deefeb51fb0782e44ddf0486dd"
       },
       {
         "scriptPath": "scripts/automation/citation_provenance_reconcile.py",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "ea503f138f093d55c715273fc42f7e0d04300f7a08c8921f39860298327326c5"
+        "fileSha256": "6bcac91c9937ea911383312bab2f133376736d4e94037c45de7c5b71ba4ab32f"
       },
       {
         "scriptPath": "scripts/automation/clinical-accuracy-tiger-dev.mjs",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "90e9e3fa240c3bda2f2c7fb3d7aea6a0c33040cfe7fe49e4f7915db183f2c239"
+        "fileSha256": "ad3304e2ce7d1fd794ef52e79e411862b1f5f442762e975bc4cc165ad4c0f971"
       },
       {
         "scriptPath": "scripts/automation/clinical_accuracy_triage.py",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "cef10766188659e354d45feeb02ef8967198df18ed59ecf91e7cc5f88e6d4403"
+        "fileSha256": "c849f32e67ab99fc1ed7984ed63d586c07924c2aa6a0b34d5a8c026130921566"
       },
       {
         "scriptPath": "scripts/automation/secondary_evidence_discovery.py",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "ab93bb3d746e7edd0fa2f2a94554175e7a01662b0d4ee4de88ba966aba5c1a21"
+        "fileSha256": "2b5f6bfe490db4d9a278434f7276c94f91ad541132e6416d3997abea561f12f5"
       },
       {
         "scriptPath": "scripts/automation/source-specific-tiger-dev.mjs",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "275af10008a31999f0a36bde11414f680c42c3531c56eb2a473fa128c91ea6b2"
+        "fileSha256": "8e514b09adcb8374ccf353e8a413a4f4987386adc3ccb34b533edd174c3f82d2"
       },
       {
         "scriptPath": "scripts/automation/source_specific_preflight.py",
         "exists": true,
         "referencesDatabaseResidentRunId": true,
-        "fileSha256": "095b4f83fa253c88126add309a464e534865411ca2e978ed3c29c8697a3b745a"
+        "fileSha256": "3836c21d395ec0350bb932ab87b7208eadd9193738271620729a6d25dfb81132"
       }
     ],
-    "reconciliationDisposition": "DOCUMENTED_HISTORICAL_OFFSET_PENDING_OWNER_DECISION",
+    "reconciliationDisposition": "CLOSED_MIGRATED_TO_SUCCESSOR_EDITION_2026-12-19",
     "allowedOwnerOptions": [
       "Keep dcd66813... as the pinned historical 140-published research baseline alongside the documented +110 offset.",
       "Append a fresh clinical-review ledger edition to Tiger DEV and migrate the 8 scripts in a dedicated PR."

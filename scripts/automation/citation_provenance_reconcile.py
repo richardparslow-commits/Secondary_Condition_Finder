@@ -67,7 +67,7 @@ def metadata_index(path):
         return {}
     raw = json.loads(path.read_text(encoding="utf8"))
     if not isinstance(raw, dict) or raw.get("sourceLedgerId") != (
-        "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa"):
+        "85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a"):
         raise ValueError("Unknown DEV bibliographic ledger or metadata format")
     rows = raw.get("articles")
     if not isinstance(rows, list) or len(rows) > 12000:

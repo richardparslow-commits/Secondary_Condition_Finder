@@ -63,7 +63,7 @@ export const STEP9_EXPECTED = Object.freeze({
   tigerPublishedConditionDelta: 110,
   tigerPublishedPathwayDelta: 110,
   databaseResidentRunId:
-    "dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+    "85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a",
   ciGeneratedRunIdAtBaseline:
     "5ec694f5b55d8a369c74135fbc15aed55fc38e8ac67294f6b1ee73d44e73401d",
   b6ScriptCount: 8,
@@ -563,7 +563,7 @@ export function validateStep9Phase1ReconciliationArtifactSet(
         layer: STEP9_VALIDATION_LAYERS.L3_TIGER_DEV_AND_B6_RECONCILIATION,
         reasonCode: STEP9_REASON_CODES.B6_RUNID_DRIFT_MISMATCH,
         path: "tiger-dev-and-runid-reconciliation.json#runIdDriftBlockerB6",
-        message: "Blocker B6 runIdDrift metadata drifted from pinned dcd66813 / 5ec694f5 across 8 scripts.",
+        message: "Blocker B6 runId metadata drifted from migrated 85585354 / baseline 5ec694f5 across 8 scripts.",
       });
     }
 
@@ -576,7 +576,7 @@ export function validateStep9Phase1ReconciliationArtifactSet(
           layer: STEP9_VALIDATION_LAYERS.L3_TIGER_DEV_AND_B6_RECONCILIATION,
           reasonCode: STEP9_REASON_CODES.B6_SCRIPT_DIGEST_MISMATCH,
           path: `tiger-dev-and-runid-reconciliation.json#${s.scriptPath}`,
-          message: `B6 script ${s.scriptPath} failed existence, dcd66813 reference, or SHA-256 verification.`,
+          message: `B6 script ${s.scriptPath} failed existence, 85585354 reference, or SHA-256 verification.`,
         });
       }
     }

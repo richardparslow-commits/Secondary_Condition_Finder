@@ -10,7 +10,7 @@ import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 const SERVICE="lntiisvfhb";
 const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA="scf_candidate_review_dev";
-const SOURCE="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
+const SOURCE="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 const SCOPE="OFFICIAL_PUBMED_CANDIDATE_BIBLIOGRAPHY_NOT_CLINICAL_VERIFICATION";
 const DEFAULT="/tmp/scf-source-specific-review/secondary-evidence-discovery/candidate-metadata-preflight/candidate-metadata.json";
 const NO="NOT_GRANTED",DIGEST=/^[a-f0-9]{64}$/,PMID=/^[1-9][0-9]{3,8}$/,SLUG=/^[a-z0-9-]{2,90}$/;

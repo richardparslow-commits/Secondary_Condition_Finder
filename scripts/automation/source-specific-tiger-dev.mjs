@@ -10,7 +10,7 @@ import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 const SERVICE="lntiisvfhb";
 const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA="scf_source_claim_preflight_dev";
-const SOURCE="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
+const SOURCE="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 export function canonical(x){
   if(Array.isArray(x)) return "["+x.map(canonical).join(",")+"]";
   if(x && typeof x==="object")return "{"+

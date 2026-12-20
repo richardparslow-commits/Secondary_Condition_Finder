@@ -32,7 +32,7 @@ class CitationTriageTests(unittest.TestCase):
     def test_metadata_ingest_rejects_other_ledger_or_claim_approval(self):
         for bad in [
             {"sourceLedgerId":"not-the-ledger","articles":[]},
-            {"sourceLedgerId":"dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa",
+            {"sourceLedgerId":"85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a",
              "articles":[{"pmid":"12345678","status":"METADATA_RETRIEVED",
                           "clinicalSupport":"VERIFIED"}]},
         ]:

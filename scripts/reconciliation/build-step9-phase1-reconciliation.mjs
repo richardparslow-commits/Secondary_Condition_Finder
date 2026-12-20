@@ -14,7 +14,7 @@
  *   - Exact 1,324 + 0 + 380 = 1,704 reference & digest-exemption totals across Steps 6-8
  *   - Exact 109 + 707 + 3 = 819 Step 4B regulatory candidate totals across Steps 6-8
  *   - Tiger DEV edition offset (b24de5cf @ 140/248 vs. b28559f0 @ 250/358, +110 delta) and
- *     Blocker B6 runIdDrift (dcd66813 across 8 automation scripts vs. CI 5ec694f5)
+ *     Blocker B6 runId migration (85585354 appended & verified on Tiger DEV across 8 scripts; dcd66813 retained append-only)
  *   - Dynamic release-scope contract (approved = baseline + admitted - removed; FUTURE_RELEASE_EDITION = null)
  *
  * Hard-locks clinicalApproval: "NOT_GRANTED", terminologyApproval: "NOT_GRANTED",
@@ -447,8 +447,9 @@ export function buildStep9Phase1Reconciliation(options = {}) {
     releaseReady: false,
   };
 
-  // 4. Tiger DEV & Blocker B6 runIdDrift reconciliation
-  const dbRunId = step1Manifest.databaseEditions.runIdDrift.databaseResidentRunId;
+  // 4. Tiger DEV & Blocker B6 runId reconciliation (Option 2 executed 2026-12-19)
+  const historicalDbRunId = step1Manifest.databaseEditions.runIdDrift.databaseResidentRunId;
+  const dbRunId = "85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
   const ciRunId = step1Manifest.databaseEditions.runIdDrift.ciGeneratedRunIdAtBaseline;
   const b6ScriptChecks = STEP9_B6_SCRIPTS.map((scriptPath) => {
     const full = join(repoRoot, scriptPath);
@@ -457,7 +458,8 @@ export function buildStep9Phase1Reconciliation(options = {}) {
     return {
       scriptPath,
       exists,
-      referencesDatabaseResidentRunId: exists && content.includes(dbRunId),
+      referencesDatabaseResidentRunId:
+        exists && content.includes(dbRunId) && !content.includes(historicalDbRunId),
       fileSha256: exists ? sha256Hex(content) : null,
     };
   });
@@ -529,10 +531,11 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       ciGeneratedRunIdAtBaseline: ciRunId,
       ciRunIdPresentInDatabase: step1Manifest.databaseEditions.runIdDrift.ciRunIdPresentInDatabase,
       isDataCorruption: false,
-      explanation: step1Manifest.databaseEditions.runIdDrift.explanation,
+      explanation:
+        "Owner selected Option 2 on 2026-12-19: appended and verified successor clinical-review ledger edition 85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a (250 published conditions / 358 published pathways, post-#769 Cornell 3.310 digests) on Tiger DEV (lntiisvfhb, EXACT_REVIEW_LEDGER_PARITY) while preserving historical 140-published edition dcd66813... append-only, and migrated all 8 automation scripts plus their 2 coupled 21-case fixtures.",
       hardcodedScriptCount: b6ScriptChecks.length,
       hardcodedScripts: b6ScriptChecks,
-      reconciliationDisposition: "DOCUMENTED_HISTORICAL_OFFSET_PENDING_OWNER_DECISION",
+      reconciliationDisposition: "CLOSED_MIGRATED_TO_SUCCESSOR_EDITION_2026-12-19",
       allowedOwnerOptions: [
         "Keep dcd66813... as the pinned historical 140-published research baseline alongside the documented +110 offset.",
         "Append a fresh clinical-review ledger edition to Tiger DEV and migrate the 8 scripts in a dedicated PR.",
@@ -684,8 +687,8 @@ export function buildStep9Phase1Reconciliation(options = {}) {
       },
       {
         gateId: "GATE-B6-TIGER-DEV-RUNID-DECISION",
-        status: "DOCUMENTED_PENDING_OWNER_DECISION",
-        detail: "Confirm whether dcd66813... remains the pinned historical research baseline or receives a successor DEV ledger edition.",
+        status: "CLOSED_MIGRATED_2026-12-19",
+        detail: "Owner selected Option 2 on 2026-12-19: appended and verified successor clinical-review ledger edition 85585354... (250 published / 358 pathways) on Tiger DEV while preserving dcd66813... append-only, and migrated all 8 automation scripts and coupled fixtures.",
       },
     ],
     completedHumanReviews: totalCompletedHumanReviews,
@@ -710,7 +713,7 @@ export function buildStep9Phase1Reconciliation(options = {}) {
     `- **Pathway parity:** \`${step6Manifest.counts.suggestionEdges}\` (Step 6) + \`0\` (Step 7) + \`${step8Manifest.counts.edges}\` (Step 8) = **\`${sortedCohortPairs.length}\`** (SHA-256 matches Step 2 \`expanded-evidence-campaign-v1.json\`)`,
     `- **Reference totals:** **\`${totalRefs}\`** total (\`${totalVerifiedRefs}\` verified, \`${totalUnverifiedRefs}\` unverified; \`${totalDigestedRefs}\` digested, \`${totalExemptRefs}\` active approved exemptions, \`${totalActionableRefs}\` actionable digest debt)`,
     `- **Step 4B regulatory split:** \`${regExactTotal}\` exact label candidates, \`${regNoExactTotal}\` no exact label candidate, \`${regQuarTotal}\` quarantined pointers`,
-    `- **Tiger DEV & Blocker B6:** \`b24de5cf...\` (\`140\` published / \`248\` pathways) vs. \`b28559f0...\` (\`250\` published / \`358\` pathways, \`+110\` delta); \`dcd66813...\` verified in \`${b6ScriptChecks.length}/8\` automation scripts; \`FUTURE_RELEASE_EDITION\` = \`NOT_YET_GENERATED\``,
+    `- **Tiger DEV & Blocker B6:** \`b24de5cf...\` (\`140\` published / \`248\` pathways) vs. \`b28559f0...\` (\`250\` published / \`358\` pathways, \`+110\` delta); successor ledger \`85585354...\` verified on Tiger DEV and migrated in \`${b6ScriptChecks.length}/8\` automation scripts (\`dcd66813...\` preserved append-only); \`FUTURE_RELEASE_EDITION\` = \`NOT_YET_GENERATED\``,
     `- **Governance posture:** \`clinicalApproval: "NOT_GRANTED"\`, \`terminologyApproval: "NOT_GRANTED"\`, \`regulatoryApproval: "NOT_GRANTED"\`, \`automatedMedicalApprovals: 0\`, \`runtimeEligible: false\`, \`releaseReady: false\``,
     "",
     "## Cross-Cohort Reconciliation Table",

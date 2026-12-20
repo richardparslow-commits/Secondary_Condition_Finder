@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { Client } from "pg";
 import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 
-const SOURCE="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
+const SOURCE="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 const OUTPUT="/tmp/scf-clinical-accuracy-triage/citation-research-metadata.json";
 export function assertRows(rows) {
   assert.ok(Array.isArray(rows) && rows.length<=12000);

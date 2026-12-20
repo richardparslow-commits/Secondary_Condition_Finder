@@ -7,7 +7,7 @@
 - **Pathway parity:** `517` (Step 6) + `0` (Step 7) + `358` (Step 8) = **`875`** (SHA-256 matches Step 2 `expanded-evidence-campaign-v1.json`)
 - **Reference totals:** **`1704`** total (`398` verified, `1306` unverified; `4` digested, `1700` active approved exemptions, `0` actionable digest debt)
 - **Step 4B regulatory split:** `109` exact label candidates, `707` no exact label candidate, `3` quarantined pointers
-- **Tiger DEV & Blocker B6:** `b24de5cf...` (`140` published / `248` pathways) vs. `b28559f0...` (`250` published / `358` pathways, `+110` delta); `dcd66813...` verified in `8/8` automation scripts; `FUTURE_RELEASE_EDITION` = `NOT_YET_GENERATED`
+- **Tiger DEV & Blocker B6:** `b24de5cf...` (`140` published / `248` pathways) vs. `b28559f0...` (`250` published / `358` pathways, `+110` delta); successor ledger `85585354...` verified on Tiger DEV and migrated in `8/8` automation scripts (`dcd66813...` preserved append-only); `FUTURE_RELEASE_EDITION` = `NOT_YET_GENERATED`
 - **Governance posture:** `clinicalApproval: "NOT_GRANTED"`, `terminologyApproval: "NOT_GRANTED"`, `regulatoryApproval: "NOT_GRANTED"`, `automatedMedicalApprovals: 0`, `runtimeEligible: false`, `releaseReady: false`
 
 ## Cross-Cohort Reconciliation Table
@@ -26,4 +26,4 @@
 - **`GATE-STEP4C-PART4-RECONCILIATION`** (`BLOCKED_PENDING_REGULATORY_REVIEW`): Complete two-way 38 CFR Part 4 reconciliation across 761 regulatory candidates and 45 pending exclusions; queue any new discoveries in docs/phase1-admission-queue-v1.json.
 - **`GATE-STEP6-STEP7-STEP8-CLINICAL-REVIEWS`** (`BLOCKED_PENDING_ENROLLED_REVIEWERS`): Complete human clinical review across all 68 active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds.
 - **`GATE-STEP8-ACTIONABLE-CITATION-DIGESTS`** (`CLOSED_VERIFIED_2026-12-19`): Owner verified 38 CFR 3.310(a)-(b) on Cornell LII on 2026-12-19, recorded deterministic SHA-256 contentDigest on all 4 references, and tightened MAX_UNDIGESTED_VERIFIED_REFS to 0.
-- **`GATE-B6-TIGER-DEV-RUNID-DECISION`** (`DOCUMENTED_PENDING_OWNER_DECISION`): Confirm whether dcd66813... remains the pinned historical research baseline or receives a successor DEV ledger edition.
+- **`GATE-B6-TIGER-DEV-RUNID-DECISION`** (`CLOSED_MIGRATED_2026-12-19`): Owner selected Option 2 on 2026-12-19: appended and verified successor clinical-review ledger edition 85585354... (250 published / 358 pathways) on Tiger DEV while preserving dcd66813... append-only, and migrated all 8 automation scripts and coupled fixtures.
