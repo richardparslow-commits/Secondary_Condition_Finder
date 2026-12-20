@@ -48,7 +48,7 @@ test("committed data/reverification/step8-published-cohort matches --check byte-
   assert.equal(summary.runtimeEligible, false);
 });
 
-test("Step 8 pins exact 250/358/380/376/4/18/22 counts, priority waves, and zero approvals", () => {
+test("Step 8 pins exact 250/358/380/376/0/17/19 counts, priority waves, and zero approvals", () => {
   const { cohortBatchesDoc, ledgerDoc, manifestDoc } = buildStep8PublishedReverification();
 
   assert.equal(manifestDoc.counts.totalPublishedConditions, STEP8_EXPECTED.cohortCount);

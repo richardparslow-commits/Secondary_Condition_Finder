@@ -24,6 +24,6 @@
 - **`GATE-STEP5-PILOT-EXECUTION`** (`BLOCKED_PENDING_ENROLLED_REVIEWERS`): Execute 13-scenario pilot with enrolled clinical/terminology/regulatory reviewers to finalize wave sizing.
 - **`GATE-STEP4-TERMINOLOGY-AND-SNOMED`** (`BLOCKED_PENDING_ENROLLED_REVIEWERS_AND_LICENSE`): Adjudicate 20 terminology packets (819 identities) and resolve licensed SNOMED CT US ingestion outside Git redistribution.
 - **`GATE-STEP4C-PART4-RECONCILIATION`** (`BLOCKED_PENDING_REGULATORY_REVIEW`): Complete two-way 38 CFR Part 4 reconciliation across 761 regulatory candidates and 45 pending exclusions; queue any new discoveries in docs/phase1-admission-queue-v1.json.
-- **`GATE-STEP6-STEP7-STEP8-CLINICAL-REVIEWS`** (`BLOCKED_PENDING_ENROLLED_REVIEWERS`): Complete human clinical review across all 69 active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds.
+- **`GATE-STEP6-STEP7-STEP8-CLINICAL-REVIEWS`** (`BLOCKED_PENDING_ENROLLED_REVIEWERS`): Complete human clinical review across all 68 active waves (324 draft + 242 researchable + 250 published) and 3 quarantined pointer holds.
 - **`GATE-STEP8-ACTIONABLE-CITATION-DIGESTS`** (`CLOSED_VERIFIED_2026-12-19`): Owner verified 38 CFR 3.310(a)-(b) on Cornell LII on 2026-12-19, recorded deterministic SHA-256 contentDigest on all 4 references, and tightened MAX_UNDIGESTED_VERIFIED_REFS to 0.
 - **`GATE-B6-TIGER-DEV-RUNID-DECISION`** (`DOCUMENTED_PENDING_OWNER_DECISION`): Confirm whether dcd66813... remains the pinned historical research baseline or receives a successor DEV ledger edition.

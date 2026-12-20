@@ -51,7 +51,7 @@ test("committed data/reconciliation/step9-phase1-summary matches --check byte-fo
   assert.equal(summary.releaseReady, false);
 });
 
-test("Step 9 pins exact 819/875/1704/69/128/110/8 counts, dynamic scope contract, and zero approvals", () => {
+test("Step 9 pins exact 819/875/1704/68/128/110/8 counts, dynamic scope contract, and zero approvals", () => {
   const { cohortPartitionAuditDoc, tigerDevAndRunIdDoc, releaseScopeAndGatesDoc, manifestDoc } =
     buildStep9Phase1Reconciliation();
 
