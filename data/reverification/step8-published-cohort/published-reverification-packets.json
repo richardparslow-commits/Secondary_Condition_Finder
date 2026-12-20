@@ -7,9 +7,9 @@
   "exemptionAsOfDate": "2026-12-19",
   "counts": {
     "conditions": 250,
-    "priorityConditions": 22,
+    "priorityConditions": 19,
     "causalOrAggravationConditions": 19,
-    "actionableDigestConditions": 3,
+    "actionableDigestConditions": 0,
     "anchorTargets": 2,
     "edges": 358,
     "associationOnlyEdges": 337,
@@ -18,9 +18,9 @@
     "references": 380,
     "verifiedReferences": 380,
     "unverifiedReferences": 0,
-    "digestedReferences": 0,
+    "digestedReferences": 4,
     "digestExemptedReferences": 376,
-    "actionableDigestReferences": 4,
+    "actionableDigestReferences": 0,
     "openTodos": 0,
     "governanceNotes": 8,
     "exactLabelCandidates": 59,
@@ -55,9 +55,7 @@
       "existingRatingScheduleCitations": [
         "38 CFR 4.114"
       ],
-      "riskFlags": [
-        "ACTIONABLE_CITATION_DIGEST_DEBT"
-      ],
+      "riskFlags": [],
       "terminology": {
         "mondoAuditStatus": "NO_EXACT_ONTOLOGY_MATCH",
         "mondoCandidateCount": 0,
@@ -73,7 +71,7 @@
           "candidateCount": 0
         }
       },
-      "kbFileSha256": "d95e3302a515ce8c52bbca524c77bed22090f7c55bdf736d0ec741820f904c3e",
+      "kbFileSha256": "375114d3cf03ed5ffd4585199fc70f01a757138575f08705880fad2d14b5261b",
       "draftFlag": false,
       "suggestionCount": 1,
       "edgeClassificationSummary": {
@@ -89,9 +87,9 @@
         "total": 2,
         "verified": 2,
         "unverified": 0,
-        "digested": 0,
+        "digested": 1,
         "digestExempted": 1,
-        "actionableDigest": 1,
+        "actionableDigest": 0,
         "exemptionRuleIds": [
           "pubmed-article-html-bot-challenge"
         ]
@@ -104,7 +102,7 @@
           "causationStatus": "Neither causation nor aggravation under 38 CFR § 3.310 is established by the current evidence; the guard explicitly limits the claim to association.",
           "referenceCount": 2,
           "verifiedReferenceCount": 2,
-          "actionableDigestReferenceCount": 1,
+          "actionableDigestReferenceCount": 0,
           "references": [
             {
               "citation": "IsHak et al., Pain and Depression: A Systematic Review, PMID 30407234",
@@ -124,8 +122,8 @@
               "verified": true,
               "verificationScope": "legal-framework",
               "authorityCategory": "current-regulatory-authority",
-              "hasContentDigest": false,
-              "digestPosition": "actionable",
+              "hasContentDigest": true,
+              "digestPosition": "digested",
               "digestExemptionIds": []
             }
           ]
@@ -136,7 +134,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-01"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "abdominal-migraine",
@@ -225,7 +223,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "abscesses",
@@ -316,7 +314,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "acanthosis-nigricans",
@@ -407,7 +405,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "achalasia",
@@ -498,7 +496,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "achilles-tendinopathy-rupture",
@@ -591,7 +589,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "acl-injury",
@@ -681,7 +679,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "acne",
@@ -776,7 +774,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "acne-scarring",
@@ -866,7 +864,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "acoustic-neuroma",
@@ -955,7 +953,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "acromegaly",
@@ -1067,7 +1065,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "actinic-keratosis",
@@ -1158,7 +1156,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "actinomycosis",
@@ -1276,7 +1274,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "acute-interstitial-pneumonia",
@@ -1365,7 +1363,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "acute-stress-reaction",
@@ -1456,7 +1454,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "addisons-disease",
@@ -1549,7 +1547,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "adenomyosis",
@@ -1638,7 +1636,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "adrenal-histoplasmosis",
@@ -1728,7 +1726,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "ageusia",
@@ -1818,7 +1816,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "agoraphobia",
@@ -1910,7 +1908,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "agranulocytosis",
@@ -1999,7 +1997,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "al-amyloidosis",
@@ -2089,7 +2087,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "alice-in-wonderland-syndrome",
@@ -2178,7 +2176,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "allergic-rhinitis",
@@ -2269,7 +2267,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "alopecia-areata",
@@ -2361,7 +2359,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "als",
@@ -2448,7 +2446,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "alzheimer-s-disease",
@@ -2540,7 +2538,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "amebiasis",
@@ -2636,7 +2634,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "amebic-liver-abscess",
@@ -2727,7 +2725,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "amputation-of-arm",
@@ -2817,7 +2815,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "amputation-of-foot",
@@ -2904,7 +2902,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "amputation-of-hand",
@@ -2991,7 +2989,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "amputation-of-leg",
@@ -3081,7 +3079,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "amputation-or-loss-of-use",
@@ -3171,7 +3169,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "anal-fissure",
@@ -3260,7 +3258,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "anal-fistula",
@@ -3448,7 +3446,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "anismus-pelvic-floor-dyssynergia",
@@ -3540,7 +3538,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "ankle-disarticulation",
@@ -3627,7 +3625,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "ankle-strain",
@@ -3720,7 +3718,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "ankyloglossia",
@@ -3813,7 +3811,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "ankylosing-spondylitis",
@@ -3927,7 +3925,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "ankylosis",
@@ -4021,7 +4019,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "anorectal-stricture",
@@ -4110,7 +4108,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "anorexia-nervosa",
@@ -4202,7 +4200,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "anorgasmia",
@@ -4289,7 +4287,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "anterior-cord-syndrome",
@@ -4378,7 +4376,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "anterior-interosseous-nerve-syndrome",
@@ -4465,7 +4463,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "aphakia",
@@ -4554,7 +4552,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "appendicitis",
@@ -4645,7 +4643,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "apraxia",
@@ -4738,7 +4736,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "arnold-chiari-malformation",
@@ -4827,7 +4825,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "arrhythmogenic-right-ventricular-dysplasia",
@@ -4919,7 +4917,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "asthma",
@@ -5010,7 +5008,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "atopic-dermatitis-eczema",
@@ -5109,7 +5107,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "atrial-flutter",
@@ -5198,7 +5196,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "atrial-septal-defect",
@@ -5292,7 +5290,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "atrophic-glossitis",
@@ -5381,7 +5379,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "autoimmune-metaplastic-atrophic-gastritis",
@@ -5468,7 +5466,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "avascular-necrosis",
@@ -5564,7 +5562,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-12"
+      "waveId": "WAVE-11"
     },
     {
       "scfId": "barretts-esophagus",
@@ -5655,7 +5653,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "bell-s-palsy",
@@ -5746,7 +5744,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "benign-prostatic-hyperplasia",
@@ -5864,7 +5862,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "beriberi",
@@ -5955,7 +5953,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "binge-eating-disorder",
@@ -6047,7 +6045,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "bird-fancier-s-lung",
@@ -6138,7 +6136,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "bladder-cancer",
@@ -6225,7 +6223,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "blind-loop-syndrome",
@@ -6314,7 +6312,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "body-dysmorphic-disorder",
@@ -6405,7 +6403,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "bowen-s-disease",
@@ -6492,7 +6490,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "brain-abscess",
@@ -6581,7 +6579,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "brain-tumors",
@@ -6668,7 +6666,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "breast-cancer",
@@ -6803,7 +6801,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "bronchiectasis",
@@ -6917,7 +6915,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "bronchiolitis",
@@ -7030,7 +7028,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "brown-s-quard-syndrome",
@@ -7123,7 +7121,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "brucellosis",
@@ -7215,7 +7213,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "brugada-syndrome",
@@ -7306,7 +7304,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "burns",
@@ -7396,7 +7394,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "campylobacter-jejuni-infection",
@@ -7506,7 +7504,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "cardiac-arrhythmia",
@@ -7602,7 +7600,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "cardiac-inflammatory-disease",
@@ -7699,7 +7697,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "cardiomyopathy",
@@ -7814,7 +7812,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "cataracts",
@@ -7901,7 +7899,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "cauda-equina-syndrome",
@@ -8135,7 +8133,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "cerebral-contusion-diffuse-axonal-injury",
@@ -8220,7 +8218,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "cerebral-palsy",
@@ -8333,7 +8331,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "charcot-arthropathy",
@@ -8446,7 +8444,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "cholelithiasis",
@@ -8541,7 +8539,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "cholesteatoma",
@@ -8630,7 +8628,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "chronic-b-cell-leukemias",
@@ -8723,7 +8721,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "chronic-bronchitis",
@@ -8812,7 +8810,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "chronic-fatigue-syndrome",
@@ -8902,7 +8900,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "chronic-kidney-disease",
@@ -9025,7 +9023,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "chronic-liver-disease",
@@ -9343,7 +9341,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "chronic-sinusitis",
@@ -9524,7 +9522,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-05"
+      "waveId": "WAVE-04"
     },
     {
       "scfId": "coarctation-of-the-aorta",
@@ -9611,7 +9609,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "cold-injury-residuals",
@@ -9705,7 +9703,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "colorectal-cancer",
@@ -9822,7 +9820,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "congestive-heart-failure",
@@ -9918,7 +9916,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "copd",
@@ -10035,7 +10033,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "cushings-syndrome",
@@ -10243,7 +10241,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "deep-vein-thrombosis",
@@ -10337,7 +10335,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "depressive-disorder",
@@ -10587,7 +10585,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "diabetes-mellitus-type-2",
@@ -10758,7 +10756,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "diabetic-gastroparesis",
@@ -10845,7 +10843,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "diabetic-nephropathy",
@@ -10934,7 +10932,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "diabetic-retinopathy",
@@ -11026,7 +11024,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "discoid-lupus",
@@ -11189,7 +11187,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "dysphagia",
@@ -11371,7 +11369,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "endometrial-cancer",
@@ -11462,7 +11460,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "endometriosis",
@@ -11577,7 +11575,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "eosinophilic-esophagitis",
@@ -11668,7 +11666,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "epilepsy",
@@ -11760,7 +11758,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "erectile-dysfunction",
@@ -11849,7 +11847,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "erythroplakia",
@@ -11938,7 +11936,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "esophageal-cancer",
@@ -12050,7 +12048,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "essential-thrombocythemia",
@@ -12139,7 +12137,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "fecal-incontinence",
@@ -12228,7 +12226,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "femoroacetabular-impingement",
@@ -12317,7 +12315,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "fibromyalgia",
@@ -12408,7 +12406,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "gallbladder-disease",
@@ -12503,7 +12501,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "gastroparesis",
@@ -12594,7 +12592,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "gerd",
@@ -12824,7 +12822,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "gout",
@@ -12941,7 +12939,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "heart-transplant-residuals",
@@ -13054,7 +13052,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "heart-valve-replacement-residuals",
@@ -13144,7 +13142,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "hepatitis",
@@ -13277,7 +13275,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "hiatal-hernia",
@@ -13389,7 +13387,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "hidradenitis-suppurativa",
@@ -13480,7 +13478,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "hiv-aids",
@@ -13596,7 +13594,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "hoarding-disorder",
@@ -13685,7 +13683,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "hodgkins-lymphoma",
@@ -13774,7 +13772,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "hyperaldosteronism",
@@ -13893,7 +13891,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "hyperparathyroidism",
@@ -14099,7 +14097,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "hypertension",
@@ -14466,7 +14464,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "hypertrophic-obstructive-cardiomyopathy",
@@ -14555,7 +14553,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "hypogonadism",
@@ -14671,7 +14669,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "hypoparathyroidism",
@@ -14786,7 +14784,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "hypothyroidism",
@@ -14924,7 +14922,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "illness-anxiety-disorder",
@@ -15011,7 +15009,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "implantable-cardiac-pacemaker",
@@ -15103,7 +15101,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "inflammatory-bowel-disease",
@@ -15225,7 +15223,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "insomnia",
@@ -15343,7 +15341,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "insulin-resistance-syndrome",
@@ -15430,7 +15428,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "interstitial-lung-disease",
@@ -15542,7 +15540,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "ischemic-heart-disease",
@@ -15661,7 +15659,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "kidney-cancer",
@@ -15751,7 +15749,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "kidney-stones",
@@ -15843,7 +15841,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "knee-injury",
@@ -15933,7 +15931,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "laryngeal-cancer",
@@ -16037,7 +16035,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "leukoplakia",
@@ -16126,7 +16124,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "lichen-sclerosus",
@@ -16213,7 +16211,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "lumbar-spinal-stenosis",
@@ -16304,7 +16302,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "lyme-disease",
@@ -16419,7 +16417,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "malaria",
@@ -16531,7 +16529,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "maxillofacial-fracture",
@@ -16621,7 +16619,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "meningitis",
@@ -16714,7 +16712,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-14"
+      "waveId": "WAVE-13"
     },
     {
       "scfId": "menstrual-disorders",
@@ -16801,7 +16799,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "migraine-headaches",
@@ -16888,7 +16886,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "mild-tbi",
@@ -16996,7 +16994,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "mixed-connective-tissue-disease",
@@ -17087,7 +17085,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "multiple-myeloma",
@@ -17202,7 +17200,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "multiple-sclerosis",
@@ -17296,7 +17294,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "myelodysplastic-syndrome",
@@ -17413,7 +17411,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "myocardial-infarction",
@@ -17529,7 +17527,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "narcolepsy",
@@ -17643,7 +17641,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "nasal-polyps",
@@ -17730,7 +17728,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "nocardiosis",
@@ -17825,7 +17823,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "non-hodgkins-lymphoma",
@@ -17914,7 +17912,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "nontoxic-thyroid-enlargement",
@@ -18008,7 +18006,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "oral-lichen-planus-lichenoid-lesions",
@@ -18100,7 +18098,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "osteitis-deformans",
@@ -18191,7 +18189,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "osteoarthritis",
@@ -18286,7 +18284,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "osteoporosis",
@@ -18396,7 +18394,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "otitis-media",
@@ -18487,7 +18485,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "ovarian-cancer",
@@ -18604,7 +18602,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "pancreatitis",
@@ -18716,7 +18714,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "panic-disorder",
@@ -18805,7 +18803,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "parkinsons-disease",
@@ -18899,7 +18897,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "pcl-injury",
@@ -18989,7 +18987,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "pelvic-inflammatory-disease",
@@ -19078,7 +19076,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "penetrating-head-trauma",
@@ -19165,7 +19163,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "peptic-ulcer-disease",
@@ -19258,7 +19256,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "periodontal-disease",
@@ -19372,7 +19370,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "peripheral-vascular-disease",
@@ -19467,7 +19465,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "persistent-depressive-disorder",
@@ -19559,7 +19557,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "pheochromocytoma",
@@ -19648,7 +19646,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "pituitary-neoplasm",
@@ -19742,7 +19740,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "pneumoconiosis",
@@ -19860,7 +19858,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "polycystic-ovary-syndrome",
@@ -19975,7 +19973,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "polycythemia-vera",
@@ -20089,7 +20087,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "primary-myelofibrosis",
@@ -20201,7 +20199,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "prostate-cancer",
@@ -20313,7 +20311,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "psoriasis",
@@ -20497,7 +20495,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     },
     {
       "scfId": "psoriatic-arthritis",
@@ -20609,7 +20607,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "ptosis",
@@ -20700,7 +20698,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "ptsd",
@@ -21355,7 +21353,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "pulmonary-embolism",
@@ -21447,7 +21445,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "pulmonary-fibrosis",
@@ -21561,7 +21559,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "pulmonary-hypertension",
@@ -21681,7 +21679,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "q-fever",
@@ -21798,7 +21796,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "reactive-arthritis",
@@ -21888,7 +21886,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-13"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "rectal-prolapse",
@@ -21979,7 +21977,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "rem-sleep-disorder",
@@ -22075,7 +22073,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "retinal-detachment",
@@ -22164,7 +22162,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "retinal-dystrophy",
@@ -22259,7 +22257,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "rheumatoid-arthritis",
@@ -22281,9 +22279,7 @@
       "existingRatingScheduleCitations": [
         "38 CFR 4.71a"
       ],
-      "riskFlags": [
-        "ACTIONABLE_CITATION_DIGEST_DEBT"
-      ],
+      "riskFlags": [],
       "terminology": {
         "mondoAuditStatus": "AMBIGUOUS_LEXICAL_CANDIDATES",
         "mondoCandidateCount": 2,
@@ -22302,7 +22298,7 @@
           "candidateCount": 0
         }
       },
-      "kbFileSha256": "8fd85a94b5c2ba8730d955bda0d943c26062eb3f130dd4484daf431d9f228f83",
+      "kbFileSha256": "e6425eb81a3367380a0d4660c0a24b540d711e59b58dd1a4f4368c94aa6a6a45",
       "draftFlag": false,
       "suggestionCount": 2,
       "edgeClassificationSummary": {
@@ -22318,9 +22314,9 @@
         "total": 4,
         "verified": 4,
         "unverified": 0,
-        "digested": 0,
+        "digested": 2,
         "digestExempted": 2,
-        "actionableDigest": 2,
+        "actionableDigest": 0,
         "exemptionRuleIds": [
           "pubmed-article-html-bot-challenge"
         ]
@@ -22333,7 +22329,7 @@
           "causationStatus": "Neither causation nor aggravation under 38 CFR § 3.310 is established by the current evidence; the guard explicitly limits the claim to association.",
           "referenceCount": 2,
           "verifiedReferenceCount": 2,
-          "actionableDigestReferenceCount": 1,
+          "actionableDigestReferenceCount": 0,
           "references": [
             {
               "citation": "IsHak et al., Pain and Depression: A Systematic Review, PMID 30407234",
@@ -22353,8 +22349,8 @@
               "verified": true,
               "verificationScope": "legal-framework",
               "authorityCategory": "current-regulatory-authority",
-              "hasContentDigest": false,
-              "digestPosition": "actionable",
+              "hasContentDigest": true,
+              "digestPosition": "digested",
               "digestExemptionIds": []
             }
           ]
@@ -22366,7 +22362,7 @@
           "causationStatus": "The guard explicitly declines to establish individual causation or aggravation under 38 CFR § 3.310: the clinical source does not establish that rheumatoid arthritis itself causes GERD or that an NSAID caused or aggravated an individual veteran's GERD. Chronology, prescription indication and exposure, and competing gastrointestinal contributors require case-specific medical assessment.",
           "referenceCount": 2,
           "verifiedReferenceCount": 2,
-          "actionableDigestReferenceCount": 1,
+          "actionableDigestReferenceCount": 0,
           "references": [
             {
               "citation": "Ruszniewski et al., Aliment Pharmacol Ther (2008), PMID 18671778",
@@ -22386,8 +22382,8 @@
               "verified": true,
               "verificationScope": "legal-framework",
               "authorityCategory": "current-regulatory-authority",
-              "hasContentDigest": false,
-              "digestPosition": "actionable",
+              "hasContentDigest": true,
+              "digestPosition": "digested",
               "digestExemptionIds": []
             }
           ]
@@ -22398,7 +22394,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-12"
     },
     {
       "scfId": "sarcoidosis",
@@ -22513,7 +22509,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-17"
+      "waveId": "WAVE-16"
     },
     {
       "scfId": "schizophrenia",
@@ -22607,7 +22603,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "scleroderma",
@@ -22701,7 +22697,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "shigella-or-salmonella",
@@ -22791,7 +22787,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "short-bowel-syndrome",
@@ -22885,7 +22881,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-06"
+      "waveId": "WAVE-05"
     },
     {
       "scfId": "sjogren-s-syndrome",
@@ -22975,7 +22971,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "skull-fracture-non-basilar-and-basal",
@@ -23066,7 +23062,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "sleep-apnea",
@@ -23214,7 +23210,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "social-anxiety-disorder",
@@ -23315,7 +23311,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "somatic-symptom-disorder",
@@ -23402,7 +23398,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "specific-phobia",
@@ -23491,7 +23487,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "stomach-cancer",
@@ -23511,9 +23507,7 @@
       "existingRatingScheduleCitations": [
         "38 CFR 4.114"
       ],
-      "riskFlags": [
-        "ACTIONABLE_CITATION_DIGEST_DEBT"
-      ],
+      "riskFlags": [],
       "terminology": {
         "mondoAuditStatus": "UNIQUE_LEXICAL_CANDIDATE_REVIEW",
         "mondoCandidateCount": 1,
@@ -23529,7 +23523,7 @@
           "candidateCount": 0
         }
       },
-      "kbFileSha256": "1899de51908bbb54643cd709df32f98140c849dca50b43665e2db8c843ae80ac",
+      "kbFileSha256": "65eeafe50574fc1f87cde0ae311c17ab8f4ebee36e122095350bf346eac496c2",
       "draftFlag": false,
       "suggestionCount": 1,
       "edgeClassificationSummary": {
@@ -23545,9 +23539,9 @@
         "total": 2,
         "verified": 2,
         "unverified": 0,
-        "digested": 0,
+        "digested": 1,
         "digestExempted": 1,
-        "actionableDigest": 1,
+        "actionableDigest": 0,
         "exemptionRuleIds": [
           "pubmed-article-html-bot-challenge"
         ]
@@ -23560,7 +23554,7 @@
           "causationStatus": "Neither causation nor aggravation under 38 CFR § 3.310 is established by the current evidence; the guard explicitly limits the claim to association.",
           "referenceCount": 2,
           "verifiedReferenceCount": 2,
-          "actionableDigestReferenceCount": 1,
+          "actionableDigestReferenceCount": 0,
           "references": [
             {
               "citation": "IsHak et al., Pain and Depression: A Systematic Review, PMID 30407234",
@@ -23580,8 +23574,8 @@
               "verified": true,
               "verificationScope": "legal-framework",
               "authorityCategory": "current-regulatory-authority",
-              "hasContentDigest": false,
-              "digestPosition": "actionable",
+              "hasContentDigest": true,
+              "digestPosition": "digested",
               "digestExemptionIds": []
             }
           ]
@@ -23592,7 +23586,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "subdural-hematoma",
@@ -23679,7 +23673,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "substance-use-disorder",
@@ -23793,7 +23787,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-11"
+      "waveId": "WAVE-10"
     },
     {
       "scfId": "superior-semicircular-canal-dehiscence",
@@ -23882,7 +23876,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "syringomyelia",
@@ -23971,7 +23965,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "systemic-lupus-erythematosus",
@@ -24088,7 +24082,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-09"
+      "waveId": "WAVE-08"
     },
     {
       "scfId": "testicular-cancer",
@@ -24205,7 +24199,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "testicular-torsion",
@@ -24294,7 +24288,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "thromboangiitis-obliterans",
@@ -24389,7 +24383,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "thyroid-cancer",
@@ -24478,7 +24472,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-16"
+      "waveId": "WAVE-15"
     },
     {
       "scfId": "thyroiditis",
@@ -24593,7 +24587,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-07"
+      "waveId": "WAVE-06"
     },
     {
       "scfId": "transient-ischemic-attack-residuals",
@@ -24685,7 +24679,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "traumatic-brain-injury-residuals",
@@ -24775,7 +24769,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "trigeminal-neuralgia",
@@ -24870,7 +24864,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-15"
+      "waveId": "WAVE-14"
     },
     {
       "scfId": "tuberculosis",
@@ -24981,7 +24975,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "typhoid-fever",
@@ -25073,7 +25067,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-10"
+      "waveId": "WAVE-09"
     },
     {
       "scfId": "urethral-stricture",
@@ -25167,7 +25161,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-02"
+      "waveId": "WAVE-01"
     },
     {
       "scfId": "uterine-fibroids",
@@ -25277,7 +25271,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-08"
+      "waveId": "WAVE-07"
     },
     {
       "scfId": "uveitis",
@@ -25389,7 +25383,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-03"
+      "waveId": "WAVE-02"
     },
     {
       "scfId": "varicose-veins",
@@ -25476,7 +25470,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-04"
+      "waveId": "WAVE-03"
     },
     {
       "scfId": "vitiligo",
@@ -25567,7 +25561,7 @@
       "terminologyApproval": "NOT_GRANTED",
       "regulatoryApproval": "NOT_GRANTED",
       "runtimeEligible": false,
-      "waveId": "WAVE-18"
+      "waveId": "WAVE-17"
     }
   ]
 }

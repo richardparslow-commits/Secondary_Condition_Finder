@@ -15,6 +15,7 @@ const step9RefStepSummarySchema = z.object({
   total: z.number().int().nonnegative(),
   verified: z.number().int().nonnegative(),
   unverified: z.number().int().nonnegative(),
+  digested: z.number().int().nonnegative(),
   digestExempted: z.number().int().nonnegative(),
   actionableDigest: z.number().int().nonnegative(),
 });
@@ -93,6 +94,7 @@ export const step9CohortPartitionAuditSchema = z.object({
     totalReferences: z.number().int().nonnegative(),
     verifiedReferences: z.number().int().nonnegative(),
     unverifiedReferences: z.number().int().nonnegative(),
+    digestedReferences: z.number().int().nonnegative(),
     digestExemptedReferences: z.number().int().nonnegative(),
     actionableDigestReferences: z.number().int().nonnegative(),
     matchesStep1Baseline1704: z.boolean(),
@@ -269,6 +271,7 @@ export const step9ManifestSchema = z.object({
     totalReferences: z.number().int().nonnegative(),
     verifiedReferences: z.number().int().nonnegative(),
     unverifiedReferences: z.number().int().nonnegative(),
+    digestedReferences: z.number().int().nonnegative(),
     digestExemptedReferences: z.number().int().nonnegative(),
     actionableDigestReferences: z.number().int().nonnegative(),
     step4bExactLabelCandidates: z.number().int().nonnegative(),

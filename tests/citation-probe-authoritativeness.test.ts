@@ -10,7 +10,7 @@ import {
   isBotBlockedProbe,
   NON_AUTHORITATIVE_STATUSES,
 } from "../scripts/audit-citation-decay";
-import { corpus, register, TODAY, verifiedRef } from "./helpers/citation-digest-exemption-fixtures";
+import { corpus, register, TODAY, verifiedRef, volatileEntry } from "./helpers/citation-digest-exemption-fixtures";
 
 /**
  * A success status is not evidence about the origin.
@@ -31,7 +31,7 @@ const CHALLENGE_BODY = '<!doctype html><title>pubmed.ncbi.nlm.nih.gov</title><sc
 const ARTICLE_BODY = "<html><body><h1>Depression and type 2 diabetes</h1><div id='abstract'>...</div></body></html>";
 
 function report(probeResults: Map<string, unknown>) {
-  return buildReport(corpus([verifiedRef({ sourceUrl: URL_ })]), probeResults, TODAY, register([]));
+  return buildReport(corpus([verifiedRef({ sourceUrl: URL_ })]), probeResults, TODAY, register([volatileEntry()]));
 }
 
 describe("bot-challenge detection", () => {

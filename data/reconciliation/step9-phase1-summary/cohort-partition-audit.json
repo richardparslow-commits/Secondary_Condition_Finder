@@ -33,8 +33,8 @@
   "waveTotals": {
     "step6DraftWaves": 21,
     "step7NoSuggestionWaves": 30,
-    "step8PublishedWaves": 18,
-    "totalActiveWaves": 69,
+    "step8PublishedWaves": 17,
+    "totalActiveWaves": 68,
     "quarantinedPointerHolds": 3,
     "step5SizingBasis": {
       "step6DraftCohortCount": 324,
@@ -66,14 +66,16 @@
     "totalReferences": 1704,
     "verifiedReferences": 398,
     "unverifiedReferences": 1306,
+    "digestedReferences": 4,
     "digestExemptedReferences": 1700,
-    "actionableDigestReferences": 4,
+    "actionableDigestReferences": 0,
     "matchesStep1Baseline1704": true,
     "byStep": {
       "step6": {
         "total": 1324,
         "verified": 18,
         "unverified": 1306,
+        "digested": 0,
         "digestExempted": 1324,
         "actionableDigest": 0
       },
@@ -81,6 +83,7 @@
         "total": 0,
         "verified": 0,
         "unverified": 0,
+        "digested": 0,
         "digestExempted": 0,
         "actionableDigest": 0
       },
@@ -88,36 +91,12 @@
         "total": 380,
         "verified": 380,
         "unverified": 0,
+        "digested": 4,
         "digestExempted": 376,
-        "actionableDigest": 4
+        "actionableDigest": 0
       }
     },
-    "actionableDigestItems": [
-      {
-        "scfId": "abdominal-hernia",
-        "targetConditionId": "depressive-disorder",
-        "citation": "38 CFR 3.310",
-        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
-      },
-      {
-        "scfId": "rheumatoid-arthritis",
-        "targetConditionId": "depressive-disorder",
-        "citation": "38 CFR 3.310",
-        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
-      },
-      {
-        "scfId": "rheumatoid-arthritis",
-        "targetConditionId": "gerd",
-        "citation": "38 CFR 3.310",
-        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
-      },
-      {
-        "scfId": "stomach-cancer",
-        "targetConditionId": "depressive-disorder",
-        "citation": "38 CFR 3.310",
-        "sourceUrl": "https://www.law.cornell.edu/cfr/text/38/3.310"
-      }
-    ]
+    "actionableDigestItems": []
   },
   "regulatoryStep4bReconciliation": {
     "exactLabelCandidates": 109,

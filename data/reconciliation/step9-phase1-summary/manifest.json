@@ -24,13 +24,13 @@
     "data/pilot/step5-13-scenarios/manifest.json": "9b0514d34eb9565af4457e578b7af16e8ebe352256d37fcfc0bd0e5947accaa0",
     "data/recovery/step6-draft-cohort/manifest.json": "466bf45e2df76a1ce8fe2ebbf61e9f931654244860f62a4445c75656799016dc",
     "data/research/step7-no-suggestion-cohort/manifest.json": "7c90f17916348cfdbae31be99524b1dcb0dfc9ed943677459d73dfdfb41671f3",
-    "data/reverification/step8-published-cohort/manifest.json": "b986786636598533ed76626ac134083d906f9eb28ef07e9f36f8e10a5afb97cb"
+    "data/reverification/step8-published-cohort/manifest.json": "9d83eea427fd4ec00bbb679a416f7104cb181386ee9e3b76e0342c71a56f05be"
   },
   "outputs": {
-    "cohort-partition-audit.json": "2e0645c3f43883d1eec5f007c1e881bc8f18f580da2d5ec2b20bd35461a2ad6a",
+    "cohort-partition-audit.json": "d9a1ecb2257b98ca74ca94b73997bfbcb380501b1934022c12cc15c1d4553649",
     "tiger-dev-and-runid-reconciliation.json": "456ca2fccf718e55d993f64541bbf405f4c73113586da9ef8147ebb7c3e6b150",
-    "release-scope-and-gates-ledger.json": "74d4986b69799f3efb8b1f41953ad9409e86f2ebc911fd856d3a48f225702bfc",
-    "RECONCILIATION-SUMMARY.md": "baf36a880f717e5568480fe1275d04a7dc50bd11d53e3a0f8c9b874cc4f95acb"
+    "release-scope-and-gates-ledger.json": "dc2db1cb6c05484a3fc3ca4a4f20479e16e175c80ad1b44cb8ab9ddf1dfcb069",
+    "RECONCILIATION-SUMMARY.md": "9d5c905c7f6c553a0a004f8892db47997d51c94400d3ef42e813177c9ad060e8"
   },
   "counts": {
     "historicalBaselineIdentities": 819,
@@ -41,13 +41,14 @@
     "step8PublishedConditions": 250,
     "exactDisjointPartitionUnion": 819,
     "distinct324OverlapCount": 128,
-    "totalActiveWaves": 69,
+    "totalActiveWaves": 68,
     "totalPathways": 875,
     "totalReferences": 1704,
     "verifiedReferences": 398,
     "unverifiedReferences": 1306,
+    "digestedReferences": 4,
     "digestExemptedReferences": 1700,
-    "actionableDigestReferences": 4,
+    "actionableDigestReferences": 0,
     "step4bExactLabelCandidates": 109,
     "step4bNoExactLabelCandidates": 707,
     "step4bQuarantinedPointers": 3,

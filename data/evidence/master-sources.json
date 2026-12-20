@@ -90,7 +90,8 @@
       "verified": true,
       "sourceCheckedOnValues": [
         "2026-08-11",
-        "2026-08-19"
+        "2026-08-19",
+        "2026-12-19"
       ],
       "liveUsageCount": 5,
       "liveUses": [
@@ -178,8 +179,8 @@
         }
       ],
       "rawReferenceHashes": [
-        "e0145088141f9c38f44e2d5aa7d1daae9ec0833a1a4cf71318a083163181f18f",
-        "819c1bab702766dd1611b6359fd7e104987d8afb81f27f9750d4ed9abd18ea97"
+        "819c1bab702766dd1611b6359fd7e104987d8afb81f27f9750d4ed9abd18ea97",
+        "9afd92d96af01e9c50e7f1ce97a20c1e91b4d0114d3cff35f3424685ff34d5ce"
       ]
     },
     {

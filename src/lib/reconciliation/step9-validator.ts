@@ -31,10 +31,10 @@ export const STEP9_EXPECTED = Object.freeze({
   step7QuarantinedCount: 3,
   step8PublishedCount: 250,
   distinct324OverlapCount: 128,
-  totalActiveWaves: 69,
+  totalActiveWaves: 68,
   step6Waves: 21,
   step7Waves: 30,
-  step8Waves: 18,
+  step8Waves: 17,
   totalPathways: 875,
   step6Pathways: 517,
   step7Pathways: 0,
@@ -44,8 +44,9 @@ export const STEP9_EXPECTED = Object.freeze({
   totalReferences: 1704,
   verifiedReferences: 398,
   unverifiedReferences: 1306,
+  digestedReferences: 4,
   digestExemptedReferences: 1700,
-  actionableDigestReferences: 4,
+  actionableDigestReferences: 0,
   step4bExactLabelCandidates: 109,
   step4bNoExactLabelCandidates: 707,
   step4bQuarantinedPointers: 3,
@@ -440,6 +441,8 @@ export function validateStep9Phase1ReconciliationArtifactSet(
       rr.byStep.step6.verified + rr.byStep.step7.verified + rr.byStep.step8.verified;
     const refSumUnverified =
       rr.byStep.step6.unverified + rr.byStep.step7.unverified + rr.byStep.step8.unverified;
+    const refSumDigested =
+      rr.byStep.step6.digested + rr.byStep.step7.digested + rr.byStep.step8.digested;
     const refSumExempt =
       rr.byStep.step6.digestExempted +
       rr.byStep.step7.digestExempted +
@@ -453,20 +456,23 @@ export function validateStep9Phase1ReconciliationArtifactSet(
       rr.totalReferences !== STEP9_EXPECTED.totalReferences ||
       rr.verifiedReferences !== STEP9_EXPECTED.verifiedReferences ||
       rr.unverifiedReferences !== STEP9_EXPECTED.unverifiedReferences ||
+      rr.digestedReferences !== STEP9_EXPECTED.digestedReferences ||
       rr.digestExemptedReferences !== STEP9_EXPECTED.digestExemptedReferences ||
       rr.actionableDigestReferences !== STEP9_EXPECTED.actionableDigestReferences ||
       refSumTotal !== rr.totalReferences ||
       refSumVerified !== rr.verifiedReferences ||
       refSumUnverified !== rr.unverifiedReferences ||
       refSumVerified + refSumUnverified !== rr.totalReferences ||
+      refSumDigested !== rr.digestedReferences ||
       refSumExempt !== rr.digestExemptedReferences ||
       refSumActionable !== rr.actionableDigestReferences ||
-      refSumExempt + refSumActionable !== rr.totalReferences ||
+      refSumDigested + refSumExempt + refSumActionable !== rr.totalReferences ||
       rr.actionableDigestItems.length !== rr.actionableDigestReferences ||
       rr.matchesStep1Baseline1704 !== true ||
       manifestDoc.counts.totalReferences !== rr.totalReferences ||
       manifestDoc.counts.verifiedReferences !== rr.verifiedReferences ||
       manifestDoc.counts.unverifiedReferences !== rr.unverifiedReferences ||
+      manifestDoc.counts.digestedReferences !== rr.digestedReferences ||
       manifestDoc.counts.digestExemptedReferences !== rr.digestExemptedReferences ||
       manifestDoc.counts.actionableDigestReferences !== rr.actionableDigestReferences
     ) {

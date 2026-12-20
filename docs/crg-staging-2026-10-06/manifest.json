@@ -334,15 +334,15 @@
     },
     {
       "path": "data/evidence/master-relationships.json",
-      "sha256": "6923d8db6cafba1a6edbd48b6e96a98f0dc82ea0257ea968eaf18feed05e8094"
+      "sha256": "2cc4f9cdde266dad4fcf8b82f3eca30b7137f5e94447a4866e1a9af241613ad6"
     },
     {
       "path": "data/evidence/master-sources.json",
-      "sha256": "3bef86125ebd7abc05cbd60321e40a4876b30eb0faa8614fc234004635cea04f"
+      "sha256": "c0ee2ef3166a8255860faa11b9f076991d8cd6e9afb6ee8971025114e03c8ae4"
     },
     {
       "path": "data/knowledge-base/abdominal-hernia.json",
-      "sha256": "d95e3302a515ce8c52bbca524c77bed22090f7c55bdf736d0ec741820f904c3e"
+      "sha256": "375114d3cf03ed5ffd4585199fc70f01a757138575f08705880fad2d14b5261b"
     },
     {
       "path": "data/knowledge-base/abdominal-migraine.json",
@@ -2970,7 +2970,7 @@
     },
     {
       "path": "data/knowledge-base/rheumatoid-arthritis.json",
-      "sha256": "8fd85a94b5c2ba8730d955bda0d943c26062eb3f130dd4484daf431d9f228f83"
+      "sha256": "e6425eb81a3367380a0d4660c0a24b540d711e59b58dd1a4f4368c94aa6a6a45"
     },
     {
       "path": "data/knowledge-base/rhinitis-vasomotor.json",
@@ -3218,7 +3218,7 @@
     },
     {
       "path": "data/knowledge-base/stomach-cancer.json",
-      "sha256": "1899de51908bbb54643cd709df32f98140c849dca50b43665e2db8c843ae80ac"
+      "sha256": "65eeafe50574fc1f87cde0ae311c17ab8f4ebee36e122095350bf346eac496c2"
     },
     {
       "path": "data/knowledge-base/stomatitis.json",

@@ -109,8 +109,8 @@
     },
     {
       "gateId": "GATE-STEP8-ACTIONABLE-CITATION-DIGESTS",
-      "status": "OPEN_4_REFERENCES",
-      "detail": "Capture content digests or record qualified-human exemption dispositions for the 4 actionable 38 CFR 3.310 references (abdominal-hernia, rheumatoid-arthritis x2, stomach-cancer)."
+      "status": "CLOSED_VERIFIED_2026-12-19",
+      "detail": "Owner verified 38 CFR 3.310(a)-(b) on Cornell LII on 2026-12-19, recorded deterministic SHA-256 contentDigest on all 4 references, and tightened MAX_UNDIGESTED_VERIFIED_REFS to 0."
     },
     {
       "gateId": "GATE-B6-TIGER-DEV-RUNID-DECISION",

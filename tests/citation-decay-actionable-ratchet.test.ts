@@ -159,38 +159,34 @@ describe("the committed register against the real corpus", () => {
     expect(loaded.entries).toHaveLength(3);
   });
 
-  it("splits 394 approved exemptions from the four actionable verified references", () => {
+  it("splits 394 approved exemptions and four digested references with zero actionable debt", () => {
     expect(result.verifiedReferenceCount).toBe(398);
-    expect(result.verifiedWithDigestCount).toBe(0);
+    expect(result.verifiedWithDigestCount).toBe(4);
     expect(result.verifiedDigestExemptCount).toBe(394);
     expect(result.verifiedDigestExemptionPendingCount).toBe(0);
-    expect(result.verifiedUndigestedActionableCount).toBe(4);
+    expect(result.verifiedUndigestedActionableCount).toBe(0);
   });
 
-  it("passes structurally when the actionable debt is at the ratchet", () => {
-    expect(MAX_UNDIGESTED_VERIFIED_REFS).toBe(4);
+  it("passes structurally when the actionable debt is at the zeroed ratchet", () => {
+    expect(MAX_UNDIGESTED_VERIFIED_REFS).toBe(0);
     expect(result.status).toBe("PASS");
     expect(result.structuralFlags).toEqual([]);
   });
 
-  it("retains the four Cornell CFR references in the worklist", () => {
+  it("clears the four verified Cornell CFR references from the actionable worklist", () => {
     const cornell = result.actionableUndigested.filter((r: { sourceUrl: string }) => r.sourceUrl === STABLE_URL);
-    expect(cornell).toHaveLength(4);
-    // Recorded 2026-08-11, before the digest field existed. A digest computed
-    // now would not be anchored to that date, so this stays human work and is
-    // reported as debt rather than quietly written off.
-    expect(cornell.every((r: { sourceCheckedOn: string }) => r.sourceCheckedOn === "2026-08-11")).toBe(true);
+    expect(cornell).toHaveLength(0);
   });
 
-  it("still reports drift as undetectable, so the blindness is never implied to be coverage", () => {
-    expect(result.contentDriftDetectable).toBe(false);
-    expect(result.contentDriftCoveragePercent).toBe(0);
+  it("reports drift detection active for the four digested Cornell references", () => {
+    expect(result.contentDriftDetectable).toBe(true);
+    expect(result.contentDriftCoveragePercent).toBe(1);
     expect(result.contentDriftCount).toBe(0);
   });
 
   it("excludes approved volatile sources from the actionable worklist", () => {
     expect(result.actionableUndigested.some((r: { sourceUrl: string }) => r.sourceUrl.startsWith(VOLATILE_URL))).toBe(false);
-    expect(result.actionableUndigested).toHaveLength(4);
+    expect(result.actionableUndigested).toHaveLength(0);
   });
 });
 
