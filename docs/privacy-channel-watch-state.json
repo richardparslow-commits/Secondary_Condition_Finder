@@ -1,12 +1,13 @@
 {
-  "purpose": "Accepted state for scripts/watch-privacy-channel.mjs. `expected` is what the published privacy-request channel has been accepted as; `reviewBy` is the date by which a dead channel must stop being a pending operator action. Written only by --record, and a dead channel cannot be recorded without a reason and a review date.",
+  "purpose": "Accepted state for scripts/watch-privacy-channel.mjs. `expected` is what the published privacy-request channel has been accepted as; `reviewBy` is the date by which a dead channel must stop being a pending operator action. Written only by --record.",
   "expected": "dead",
-  "acceptedAt": "2026-10-16",
+  "acceptedAt": "2026-12-20",
   "acceptedBy": "Richard Parslow (richardparslow-commits)",
   "gate": "#539 (gate C, R-01 §9)",
   "reason": "the domain is not registered, so the published address cannot receive mail; the owner's recorded decision (2026-10-15) is to register secondaryconditionfinder.org and operate the mailbox at privacy@secondaryconditionfinder.org rather than rewrite the published promise",
-  "reviewBy": "2026-11-15",
-  "lastObservedAt": "2026-10-16T02:04:02.949Z",
+  "reviewBy": "2027-01-31",
+  "path": "/Users/richardparslow/WebstormProjects/Secondary_Condition_Finder/docs/privacy-channel-watch-state.json",
+  "lastObservedAt": "2026-12-20T04:11:49.316Z",
   "lastObserved": {
     "deliverable": false,
     "registrySubject": 404,
