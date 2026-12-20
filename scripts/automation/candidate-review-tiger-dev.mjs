@@ -10,6 +10,7 @@ import { parseDevConnection } from "./tiger-evidence-dev.mjs";
 const SERVICE="lntiisvfhb";
 const HOST="lntiisvfhb.a7rfekzmk7.tsdb.cloud.timescale.com";
 const SCHEMA="scf_candidate_review_dev";
+const HISTORICAL_SOURCE="dcd6681315b0b36c4a0a8270405f5446f0bd75d01465fefae1114f2206bcd7aa";
 const SOURCE="85585354271f1b41a623d46c2ca93d49c131e9b4cf8f19d0269c70a6b9e12f1a";
 const SCOPE="OFFICIAL_PUBMED_CANDIDATE_BIBLIOGRAPHY_NOT_CLINICAL_VERIFICATION";
 const DEFAULT="/tmp/scf-source-specific-review/secondary-evidence-discovery/candidate-metadata-preflight/candidate-metadata.json";
@@ -130,12 +131,16 @@ export function schemaStatements(){
     "CREATE SCHEMA IF NOT EXISTS "+s,
     "CREATE TABLE IF NOT EXISTS "+s+".runs ("+
       "run_id text PRIMARY KEY CHECK(run_id ~ '^[a-f0-9]{64}$'),"+
-      "source_ledger text NOT NULL CHECK(source_ledger='"+SOURCE+"'),"+
+      "source_ledger text NOT NULL CONSTRAINT runs_source_ledger_check "+
+      "CHECK(source_ledger IN ('"+HISTORICAL_SOURCE+"','"+SOURCE+"')),"+
       "source_candidate_run text NOT NULL CHECK(source_candidate_run ~ '^[a-f0-9]{64}$'),"+
       "official_pubmed_count integer NOT NULL CHECK(official_pubmed_count BETWEEN 0 AND 252),"+
       "candidate_link_count integer NOT NULL CHECK(candidate_link_count BETWEEN 0 AND 252),"+
       "approval_state text NOT NULL DEFAULT '"+NO+"' CHECK(approval_state='"+NO+"'),"+
       "created_at timestamptz NOT NULL DEFAULT now())",
+    "ALTER TABLE "+s+".runs DROP CONSTRAINT IF EXISTS runs_source_ledger_check",
+    "ALTER TABLE "+s+".runs ADD CONSTRAINT runs_source_ledger_check "+
+      "CHECK(source_ledger IN ('"+HISTORICAL_SOURCE+"','"+SOURCE+"'))",
     "CREATE TABLE IF NOT EXISTS "+s+".publications ("+
       "run_id text NOT NULL REFERENCES "+s+".runs(run_id),"+
       "pmid text NOT NULL CHECK(pmid ~ '^[1-9][0-9]{3,8}$'),"+
