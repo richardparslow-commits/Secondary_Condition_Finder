@@ -59,6 +59,8 @@ jobs:
 
       - name: Run the privacy channel watch
         id: watch
+        env:
+          PRIVACY_CONTACT_EMAIL: ${{ vars.PRIVACY_CONTACT_EMAIL }}
         # Not `continue-on-error`: exit 1 (channel regressed or outlived its review date) and
         # exit 2 (the watch could not read the facts) are both signals this workflow exists to
         # surface. The reporting steps below are gated on this step's outcome and outputs.
