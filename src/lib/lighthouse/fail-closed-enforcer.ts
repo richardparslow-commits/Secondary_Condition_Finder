@@ -4,7 +4,7 @@ import type { LighthouseFailClosedResponse } from './fail-closed-contract';
 export const LIGHTHOUSE_CONTRACT_VERSION = 'lighthouse-fail-closed-v1' as const;
 
 export const LIGHTHOUSE_REPO_BASELINE = Object.freeze({
-  commit: '57a87255' as const,
+  commit: '9fce1cd0' as const,
   catalogBaselineCount: 250 as const,
   wipParkedRef: 'wip/citation-verification-batch-14@a50e79f0' as const,
 });
@@ -106,7 +106,7 @@ export const LighthouseFailClosedResponseSchema = z
     contractVersion: z.literal(LIGHTHOUSE_CONTRACT_VERSION),
     repoBaseline: z
       .object({
-        commit: z.literal('57a87255'),
+        commit: z.literal('9fce1cd0'),
         catalogBaselineCount: z.literal(250),
         wipParkedRef: z.literal('wip/citation-verification-batch-14@a50e79f0'),
       })
@@ -217,17 +217,22 @@ export function guardMedGemmaPromotion(modelId: string): GateRejection | { allow
 }
 
 export function evaluateExternalFreezeGate(
-  unresolvedAdvisories: string[] = ['GHSA-fp33-4hh4-xjj5', 'GHSA-wp8c-jm64-5g84'],
+  unresolvedAdvisories: string[] = [],
 ): GateRejection {
   const blockingGates = [
     ...LIGHTHOUSE_OPEN_GATES.reviewerGates,
     ...LIGHTHOUSE_OPEN_GATES.privacyLegalGates,
   ];
+  const gateList = blockingGates.map((g) => `#${g}`).join(', ');
+  const advisorySuffix =
+    unresolvedAdvisories.length > 0
+      ? ` and advisories (${unresolvedAdvisories.join(', ')})`
+      : '';
   return {
     allowed: false,
     httpStatus: 503,
     code: 'LIGHTHOUSE_FREEZE_HOLD',
     blockingGates,
-    message: `External Lighthouse promotion blocked by open gates (${blockingGates.map((g) => `#${g}`).join(', ')}) and advisories (${unresolvedAdvisories.join(', ')}).`,
+    message: `External Lighthouse promotion blocked by open gates (${gateList})${advisorySuffix}.`,
   };
 }

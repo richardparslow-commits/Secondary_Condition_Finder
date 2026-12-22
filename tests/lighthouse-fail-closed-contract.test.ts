@@ -9,7 +9,7 @@ import {
 } from '../src/lib/lighthouse/fail-closed-enforcer';
 
 describe('Lighthouse API fail-closed contract', () => {
-  it('builds a valid fail-closed payload anchored to main @ 57a87255', () => {
+  it('builds a valid fail-closed payload anchored to main @ 9fce1cd0', () => {
     const res = buildFailClosedLighthouseResponse([
       {
         edgeId: 'chf-to-depressive-disorder',
@@ -24,7 +24,7 @@ describe('Lighthouse API fail-closed contract', () => {
       },
     ]);
 
-    expect(res.repoBaseline.commit).toBe('57a87255');
+    expect(res.repoBaseline.commit).toBe('9fce1cd0');
     expect(res.repoBaseline.catalogBaselineCount).toBe(250);
     expect(res.governance.automatedMedicalApprovals).toBe(0);
     expect(res.governance.clinicalApproval).toBe('NOT_GRANTED');

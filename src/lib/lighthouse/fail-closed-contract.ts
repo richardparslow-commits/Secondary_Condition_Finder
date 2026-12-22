@@ -3,7 +3,7 @@ export type ApprovalState = 'NOT_GRANTED';
 export interface LighthouseFailClosedResponse {
   contractVersion: 'lighthouse-fail-closed-v1';
   repoBaseline: {
-    commit: '57a87255';
+    commit: '9fce1cd0';
     catalogBaselineCount: 250;
     wipParkedRef: 'wip/citation-verification-batch-14@a50e79f0';
   };
