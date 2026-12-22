@@ -32,7 +32,7 @@ describe("Priority 1B direct browser-local document ingestion", () => {
     };
     expect(lock.packages[""].dependencies?.["pdfjs-dist"]).toBe(pkg.dependencies["pdfjs-dist"]);
     expect(lock.packages["node_modules/pdfjs-dist"].version).toBe(pkg.dependencies["pdfjs-dist"]);
-    expect(pkg.dependencies.mammoth).toBe("1.12.2");
+    expect(pkg.dependencies.mammoth).toBe("1.12.3");
     // The install step now also builds the public client corpus that the
     // browser-local workflow steps fetch; both scripts are required artifacts.
     expect(pkg.scripts.postinstall).toBe(
