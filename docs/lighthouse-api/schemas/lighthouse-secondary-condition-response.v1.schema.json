@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://secondary-condition-finder.local/schemas/lighthouse-secondary-condition-response.v1.json",
+  "title": "LighthouseSecondaryConditionResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "repoBaseline",
+    "scopeBoundary",
+    "governance",
+    "modelQuarantine",
+    "openGates",
+    "edges",
+    "intakeGaps"
+  ],
+  "properties": {
+    "contractVersion": { "type": "string", "const": "lighthouse-fail-closed-v1" },
+    "repoBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "catalogBaselineCount", "wipParkedRef"],
+      "properties": {
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{8,40}$" },
+        "catalogBaselineCount": { "type": "integer", "const": 250 },
+        "wipParkedRef": { "type": "string", "const": "wip/citation-verification-batch-14@a50e79f0" }
+      }
+    },
+    "scopeBoundary": {
+      "type": "string",
+      "enum": ["VETERAN_ENTERED_NON_DIAGNOSTIC_DISCUSSION_ONLY"]
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automatedMedicalApprovals",
+        "clinicalApproval",
+        "terminologyApproval",
+        "runtimeEligible",
+        "phiInGit"
+      ],
+      "properties": {
+        "automatedMedicalApprovals": { "type": "integer", "const": 0 },
+        "clinicalApproval": { "type": "string", "enum": ["NOT_GRANTED"] },
+        "terminologyApproval": { "type": "string", "enum": ["NOT_GRANTED"] },
+        "runtimeEligible": { "type": "boolean", "const": false },
+        "phiInGit": { "type": "boolean", "const": false }
+      }
+    },
+    "modelQuarantine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["medgemma", "reason"],
+      "properties": {
+        "medgemma": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "runtimeEligible", "approval"],
+          "properties": {
+            "status": { "type": "string", "const": "QUARANTINED" },
+            "runtimeEligible": { "type": "boolean", "const": false },
+            "approval": { "type": "string", "const": "NOT_GRANTED" }
+          }
+        },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "openGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewerGates", "privacyLegalGates", "devFeeds", "scopeLocks"],
+      "properties": {
+        "reviewerGates": { "type": "array", "items": { "type": "integer" } },
+        "privacyLegalGates": { "type": "array", "items": { "type": "integer" } },
+        "devFeeds": { "type": "array", "items": { "type": "integer" } },
+        "scopeLocks": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "edgeId",
+          "sourceConditionId",
+          "targetConditionId",
+          "publicationState",
+          "reviewStatus",
+          "evidenceClass",
+          "causalClaimAllowed",
+          "bidirectionalGuardRequired",
+          "inAssociationCycle",
+          "part4ExclusionHold",
+          "clinicalApproval",
+          "terminologyApproval",
+          "runtimeEligible"
+        ],
+        "properties": {
+          "edgeId": { "type": "string" },
+          "sourceConditionId": { "type": "string" },
+          "targetConditionId": { "type": "string" },
+          "publicationState": { "type": "string", "enum": ["PUBLISHED_FROZEN", "DRAFT_HELD", "QUARANTINED"] },
+          "reviewStatus": { "type": "string", "enum": ["PENDING_HUMAN_REVIEW", "CONTRADICTION_HOLD", "TERMINOLOGY_OVERLAP_HOLD"] },
+          "evidenceClass": { "type": "string", "enum": ["ASSOCIATION_ONLY", "NOT_ESTABLISHED", "UNVERIFIED_PROSE_CONFLICT"] },
+          "causalClaimAllowed": { "type": "boolean", "const": false },
+          "bidirectionalGuardRequired": { "type": "boolean" },
+          "inAssociationCycle": { "type": "boolean" },
+          "part4ExclusionHold": { "type": "boolean" },
+          "clinicalApproval": { "type": "string", "enum": ["NOT_GRANTED"] },
+          "terminologyApproval": { "type": "string", "enum": ["NOT_GRANTED"] },
+          "runtimeEligible": { "type": "boolean", "const": false }
+        }
+      }
+    },
+    "intakeGaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issueRef", "drugName", "drugClass", "flags", "intakeRecognized", "blocksSilentEligibility"],
+        "properties": {
+          "issueRef": { "type": "integer", "const": 727 },
+          "drugName": { "type": "string" },
+          "drugClass": { "type": "string" },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["BOXED_WARNING_COHORT_HIT", "OPENFDA_LABEL_LAG_GT_30D", "PRIORITY_2_INTAKE_GAP"]
+            },
+            "minItems": 1
+          },
+          "intakeRecognized": { "type": "boolean", "const": false },
+          "blocksSilentEligibility": { "type": "boolean", "const": true }
+        }
+      }
+    }
+  }
+}
