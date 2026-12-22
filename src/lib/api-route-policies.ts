@@ -22,6 +22,7 @@ import {
   accountAuthLoginLimiter,
   adminCacheClearLimiter,
   healthLimiter,
+  referenceReadLimiter,
   regulatoryPreflightLimiter,
   tigerCatalogProbeLimiter,
 } from "./rate-limiter";
@@ -76,6 +77,17 @@ export const API_ROUTE_LIMIT_POLICIES: readonly ApiRouteLimitPolicy[] = [
     limitedBody: { error: "Rate limit exceeded. Please try again later." },
     rationale:
       "Authenticated preview probe opens a database connection and executes catalog queries.",
+  },
+  {
+    path: "/api/lighthouse/v1/status",
+    limiter: referenceReadLimiter,
+    limitedBody: {
+      ok: false,
+      code: "LIGHTHOUSE_RATE_LIMITED",
+      error: "Rate limit exceeded. Please try again later.",
+    },
+    rationale:
+      "Public, unauthenticated read-only Lighthouse freeze-mode status endpoint; rate-limited to prevent polling abuse while external exposure gates remain open.",
   },
   {
     path: "/api/health",

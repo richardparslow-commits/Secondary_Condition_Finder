@@ -1,0 +1,110 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Secondary Condition Finder - Lighthouse API (Fail-Closed Freeze Mode)",
+    "version": "1.0.0-freeze",
+    "summary": "Read-only fail-closed status and contract surface enforcing Phase 1 governance guardrails.",
+    "description": "Exposes read-only freeze-mode gate metadata and the fail-closed Lighthouse v1 contract while clinical, terminology, privacy, and legal sign-off gates remain open. Never grants automated medical approvals, never enables runtime eligibility, keeps MedGemma quarantined, and surfaces #727 medication intake gaps."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Same-origin deployment"
+    }
+  ],
+  "paths": {
+    "/api/lighthouse/v1/status": {
+      "get": {
+        "operationId": "getLighthouseFreezeStatus",
+        "summary": "Return fail-closed Lighthouse freeze-mode gate metadata and v1 contract payload",
+        "description": "Always fails closed with HTTP 503 while reviewer gates (#755, #757, #683, #688) or privacy/legal gates (#777, #539) remain unresolved.",
+        "responses": {
+          "503": {
+            "description": "External Lighthouse promotion is held in fail-closed freeze mode.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Prevents caching of live freeze-gate status.",
+                "schema": { "type": "string", "const": "no-store" }
+              },
+              "X-Lighthouse-Freeze-Hold": {
+                "description": "Explicit freeze-mode indicator.",
+                "schema": { "type": "string", "const": "true" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LighthouseFreezeStatusEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded on the read-only status endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LighthouseRateLimitedError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LighthouseFreezeStatusEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ok", "freezeGate", "contract"],
+        "properties": {
+          "ok": { "type": "boolean", "const": false },
+          "freezeGate": {
+            "$ref": "#/components/schemas/LighthouseFreezeGateRejection"
+          },
+          "contract": {
+            "$ref": "./schemas/lighthouse-secondary-condition-response.v1.schema.json"
+          }
+        }
+      },
+      "LighthouseFreezeGateRejection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["allowed", "httpStatus", "code", "blockingGates", "message"],
+        "properties": {
+          "allowed": { "type": "boolean", "const": false },
+          "httpStatus": { "type": "integer", "const": 503 },
+          "code": { "type": "string", "const": "LIGHTHOUSE_FREEZE_HOLD" },
+          "blockingGates": {
+            "type": "array",
+            "items": { "type": "integer" }
+          },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      },
+      "MedGemmaQuarantineError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["allowed", "httpStatus", "code", "message"],
+        "properties": {
+          "allowed": { "type": "boolean", "const": false },
+          "httpStatus": { "type": "integer", "const": 409 },
+          "code": { "type": "string", "const": "MEDGEMMA_QUARANTINED" },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      },
+      "LighthouseRateLimitedError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ok", "code", "error"],
+        "properties": {
+          "ok": { "type": "boolean", "const": false },
+          "code": { "type": "string", "const": "LIGHTHOUSE_RATE_LIMITED" },
+          "error": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
