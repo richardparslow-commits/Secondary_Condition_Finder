@@ -11,7 +11,7 @@ export const LIGHTHOUSE_REPO_BASELINE = Object.freeze({
 
 export const LIGHTHOUSE_OPEN_GATES = Object.freeze({
   reviewerGates: [755, 757, 683, 688] as [755, 757, 683, 688],
-  privacyLegalGates: [777, 539] as [777, 539],
+  privacyLegalGates: [] as [],
   devFeeds: [729, 727, 724] as [729, 727, 724],
   scopeLocks: [690, 684] as [690, 684],
 });
@@ -136,7 +136,7 @@ export const LighthouseFailClosedResponseSchema = z
     openGates: z
       .object({
         reviewerGates: z.tuple([z.literal(755), z.literal(757), z.literal(683), z.literal(688)]),
-        privacyLegalGates: z.tuple([z.literal(777), z.literal(539)]),
+        privacyLegalGates: z.tuple([]),
         devFeeds: z.tuple([z.literal(729), z.literal(727), z.literal(724)]),
         scopeLocks: z.tuple([z.literal(690), z.literal(684)]),
       })
@@ -176,7 +176,7 @@ export function buildFailClosedLighthouseResponse(
     },
     openGates: {
       reviewerGates: [...LIGHTHOUSE_OPEN_GATES.reviewerGates] as [755, 757, 683, 688],
-      privacyLegalGates: [...LIGHTHOUSE_OPEN_GATES.privacyLegalGates] as [777, 539],
+      privacyLegalGates: [...LIGHTHOUSE_OPEN_GATES.privacyLegalGates] as [],
       devFeeds: [...LIGHTHOUSE_OPEN_GATES.devFeeds] as [729, 727, 724],
       scopeLocks: [...LIGHTHOUSE_OPEN_GATES.scopeLocks] as [690, 684],
     },

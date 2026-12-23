@@ -113,7 +113,8 @@ describe('Lighthouse API fail-closed contract', () => {
     expect(freezeGate.allowed).toBe(false);
     expect(freezeGate.httpStatus).toBe(503);
     expect(freezeGate.code).toBe('LIGHTHOUSE_FREEZE_HOLD');
-    expect(freezeGate.blockingGates).toEqual([755, 757, 683, 688, 777, 539]);
+    expect(freezeGate.blockingGates).toEqual([755, 757, 683, 688]);
+    expect(buildFailClosedLighthouseResponse().openGates.privacyLegalGates).toEqual([]);
   });
 
   it('stays aligned with the on-disk JSON Schema constants', () => {

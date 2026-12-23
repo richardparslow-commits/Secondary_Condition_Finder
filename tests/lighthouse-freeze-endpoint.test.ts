@@ -32,7 +32,7 @@ describe("GET /api/lighthouse/v1/status (fail-closed freeze mode)", () => {
       allowed: false,
       httpStatus: 503,
       code: "LIGHTHOUSE_FREEZE_HOLD",
-      blockingGates: [755, 757, 683, 688, 777, 539],
+      blockingGates: [755, 757, 683, 688],
     });
 
     const parsedContract = LighthouseFailClosedResponseSchema.parse(body.contract);
