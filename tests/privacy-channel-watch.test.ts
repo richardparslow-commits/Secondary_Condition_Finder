@@ -203,16 +203,17 @@ describe("the scheduled workflow can reach a human and cannot re-baseline", () =
 });
 
 describe("the accepted state is a dated decision, not a placeholder", () => {
-  it("records the dead channel with a reason, a review date and the gate it belongs to", () => {
-    expect(STATE.expected).toBe("dead");
+  it("records the live channel with attribution, a reason, and the gate it belongs to", () => {
+    expect(STATE.expected).toBe("live");
     expect(STATE.acceptedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(STATE.reviewBy).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(new Date(STATE.reviewBy).getTime()).toBeGreaterThan(new Date(STATE.acceptedAt).getTime());
+    expect(STATE.acceptedBy).toContain("Richard Parslow");
+    expect(STATE.reviewBy).toBeUndefined();
     expect(STATE.gate).toContain("#539");
-    expect(STATE.reason).toContain("not registered");
+    expect(STATE.reason).toContain("mail route exists");
     expect(STATE.purpose).toContain("Written only by --record");
     // The last observed reading travels with acceptance, so a reader sees both facts.
-    expect(STATE.lastObserved.deliverable).toBe(false);
-    expect(STATE.lastObserved.mx).toEqual([]);
+    expect(STATE.lastObserved.deliverable).toBe(true);
+    expect(STATE.lastObserved.registrySubject).toBe(200);
+    expect(STATE.lastObserved.mx.length).toBeGreaterThan(0);
   });
 });
