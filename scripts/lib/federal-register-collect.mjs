@@ -297,7 +297,9 @@ export function normalizeDocument(raw, { checkedDate, inventory, scope = "title3
 
   const reasons = [];
   const isRulemaking = docType === "RULE" || docType === "PRORULE";
-  const touchesParts3Or4 = cfrParts.includes(3) || cfrParts.includes(4) || isKbReferenced;
+  const mentionsParts3Or4 = /\b38\s*C\.?\s*F\.?\s*R\.?\s+parts?\s*(?:3(?:\s*(?:and|&|,)\s*4)?|4)\b/i.test(combinedText);
+  const touchesParts3Or4 = cfrParts.includes(3) || cfrParts.includes(4) || isKbReferenced || mentionsParts3Or4;
+  const isCompensationRelevant = touchesParts3Or4 || trackedRins.length > 0 || isTrackedDocument;
   if (isRulemaking && touchesParts3Or4 && !isTrackedDocument && trackedRins.length === 0) {
     reasons.push("untracked-title38-rulemaking");
   }
@@ -307,10 +309,10 @@ export function normalizeDocument(raw, { checkedDate, inventory, scope = "title3
   if (isRulemaking && isKbReferenced) {
     reasons.push("kb-section-rulemaking");
   }
-  if (openCommentPeriod) {
+  if (openCommentPeriod && isCompensationRelevant) {
     reasons.push("open-comment-period");
   }
-  if (upcomingEffectiveDate) {
+  if (upcomingEffectiveDate && isCompensationRelevant) {
     reasons.push("upcoming-effective-date");
   }
 

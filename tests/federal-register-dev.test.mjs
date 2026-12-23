@@ -146,6 +146,59 @@ test("classifies tracked documents without false untracked flags and detects ope
   );
   assert.equal(openNprm.openCommentPeriod, true);
   assert.deepEqual(openNprm.reviewReasons, ["open-comment-period", "untracked-title38-rulemaking"]);
+
+  const outOfScopeGrant = normalizeDocument(
+    {
+      document_number: "2026-23886",
+      citation: "91 FR 75814",
+      title: "Streamlining Grants for Adaptive Sports Programs",
+      type: "Proposed Rule",
+      publication_date: "2026-11-24",
+      comments_close_on: "2027-01-25",
+      effective_on: "2026-12-20",
+      regulation_id_numbers: ["2900-AS64"],
+      cfr_references: [{ title: 38, part: 77 }],
+      abstract: "Updates grant application rules under 38 CFR Part 77.",
+    },
+    { checkedDate: "2026-12-08", inventory },
+  );
+  assert.equal(outOfScopeGrant.openCommentPeriod, true);
+  assert.equal(outOfScopeGrant.upcomingEffectiveDate, true);
+  assert.equal(outOfScopeGrant.needsReview, false);
+  assert.deepEqual(outOfScopeGrant.reviewReasons, []);
+
+  const outOfScopeLoanNotice = normalizeDocument(
+    {
+      document_number: "2026-21800",
+      citation: "91 FR 60000",
+      title: "Agency Information Collection Activity: Maintenance of Records Under 38 CFR 36.4333",
+      type: "Notice",
+      publication_date: "2026-10-26",
+      comments_close_on: "2026-12-28",
+      cfr_references: [],
+      abstract: "Paperwork Reduction Act notice for 38 CFR 36.4333.",
+    },
+    { checkedDate: "2026-12-08", inventory },
+  );
+  assert.equal(outOfScopeLoanNotice.openCommentPeriod, true);
+  assert.equal(outOfScopeLoanNotice.needsReview, false);
+  assert.deepEqual(outOfScopeLoanNotice.reviewReasons, []);
+
+  const prosePart4Notice = normalizeDocument(
+    {
+      document_number: "2026-88999",
+      citation: "91 FR 60999",
+      title: "Request for Information on 38 CFR Part 4 Rating Criteria",
+      type: "Notice",
+      publication_date: "2026-12-01",
+      comments_close_on: "2027-01-15",
+      cfr_references: [],
+      abstract: "Public comment request affecting 38 CFR Part 4.",
+    },
+    { checkedDate: "2026-12-08", inventory },
+  );
+  assert.equal(prosePart4Notice.needsReview, true);
+  assert.deepEqual(prosePart4Notice.reviewReasons, ["open-comment-period"]);
 });
 
 test("manifest validation, apply, and verify preserve exact hashes and handle SQLSTATE 25001", async () => {
