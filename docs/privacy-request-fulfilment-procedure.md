@@ -55,6 +55,19 @@ section 9 stay unchecked — and it changes one method: availability is now read
 the registry that issues the name, against positive controls, instead of from a
 redirect service that answers 403 in this environment.
 
+**Resolution and live verification (2026-12-23) — channel live and external
+round-trip confirmed.** The dated 2026-10-15 and 2026-10-16 negative findings
+above are preserved as historical record and superseded by live evidence:
+
+| Reading / step | Result (2026-12-23) |
+| --- | --- |
+| `.org` registry RDAP (`rdap.publicinterestregistry.org`) | **HTTP 200** for `secondaryconditionfinder.org` against **HTTP 200** control (`example.org`) |
+| DNS (`ns1/ns2.vercel-dns.com`) | `MX 1 smtp.google.com.`, `SPF` (`include:_spf.google.com ~all`), `_dmarc` (`p=none`), and `google._domainkey` DKIM TXT published |
+| `scripts/verify-privacy-channel.mjs --smtp` | Verdict code **0** — `250 2.1.5 OK` (`gsmtp`) on `RCPT TO` probe (no mail sent) |
+| Production `/privacy/request` | Verified rendering `privacy@secondaryconditionfinder.org` |
+| Scheduled watch (`privacy-channel-watch.yml`) | Re-baselined to `expected: "live"` (PR #781, `main @ 1c18b065`), verified **`green`** (run `51238151936`); tracking issue `#777` closed automatically |
+| External send/receive test (§8 step 4, sanitized) | `g.austincc.edu` → `privacy@secondaryconditionfinder.org` (`2026-12-23 14:08 UTC`, TLS) and outbound reply `privacy@secondaryconditionfinder.org` → `g.austincc.edu` (`2026-12-23 14:09 UTC`, TLS) both delivered and confirmed by named handler **Richard Parslow** (`richardparslow-commits`); zero message content or requester identifiers recorded |
+
 Consequences, stated plainly:
 
 - A Veteran who follows the published instruction and sends a request gets no
@@ -259,12 +272,17 @@ Gate C closes when **all** of these are recorded, and not before:
       (report §9; package "Privacy approval and monitored contact").
 - [x] The named handler recorded (section 2).
 - [x] The fulfilment procedure recorded (this document).
-- [ ] **The channel resolves and receives mail** (section 8, steps 1–4) — currently
-      unmet, on the 2026-10-15 finding in section 1, re-verified 2026-10-16: the name
-      is still NXDOMAIN and the registry reports it unregistered.
-- [ ] **The sanitized send/receive test outcome recorded** (section 8, steps 5–6) —
-      currently unmet, and it cannot be recorded before the mailbox exists.
+- [x] **The channel resolves and receives mail** (section 8, steps 1–4) — verified
+      live on 2026-12-23 (`.org` RDAP 200/200, Vercel DNS MX/SPF/DMARC/DKIM, SMTP
+      `250 2.1.5 OK`, production `/privacy/request` live, Privacy Channel Watch
+      `green`, `#777` closed), superseding the historical 2026-10-15/2026-10-16
+      NXDOMAIN findings in section 1.
+- [x] **The sanitized send/receive test outcome recorded** (section 8, steps 5–6) —
+      recorded 2026-12-23: external round-trip `g.austincc.edu` ↔
+      `secondaryconditionfinder.org` (14:08 UTC inbound / 14:09 UTC reply received
+      with `From: privacy@secondaryconditionfinder.org`, TLS encrypted), confirmed
+      by named handler Richard Parslow (`richardparslow-commits`); sanitized
+      metadata only.
 
-The two unchecked lines are the whole remaining gate. Everything else that #539's
-criterion names is recorded, dated, and pinned — including the parts that were
-missing when this document was written.
+All six lines of the gate C closure checklist are now complete and backed by dated
+evidence.

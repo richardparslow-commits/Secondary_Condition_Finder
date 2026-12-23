@@ -25,7 +25,7 @@ export interface LighthouseFailClosedResponse {
   };
   openGates: {
     reviewerGates: [755, 757, 683, 688];
-    privacyLegalGates: [777, 539];
+    privacyLegalGates: [];
     devFeeds: [729, 727, 724];
     scopeLocks: [690, 684];
   };

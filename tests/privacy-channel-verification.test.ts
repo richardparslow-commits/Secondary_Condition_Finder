@@ -176,18 +176,19 @@ describe("gate C's named handler and fulfilment procedure (#539)", () => {
   });
 });
 
-describe("gate C's closure checklist holds the gate open until the channel works", () => {
-  it("keeps exactly the two channel items unchecked and the rest checked", () => {
+describe("gate C's closure checklist records all six completed items (#539)", () => {
+  it("keeps all six gate C items checked with dated verification and sanitized round-trip evidence", () => {
     const unchecked = closureChecklist.match(/^- \[ \]/gm) ?? [];
     const checked = closureChecklist.match(/^- \[x\]/gm) ?? [];
-    expect(unchecked).toHaveLength(2);
-    expect(checked).toHaveLength(4);
+    expect(unchecked).toHaveLength(0);
+    expect(checked).toHaveLength(6);
     expect(closureChecklist).toContain("**The channel resolves and receives mail**");
     expect(closureChecklist).toContain("**The sanitized send/receive test outcome recorded**");
-    expect(closureChecklist).toContain("currently");
-    expect(closureChecklist).toContain("unmet");
+    expect(closureChecklist).toContain("2026-12-23");
+    expect(closureChecklist).toContain("g.austincc.edu");
+    expect(closureChecklist).toContain("secondaryconditionfinder.org");
     expect(closureChecklist).toContain(
-      "The two unchecked lines are the whole remaining gate.",
+      "All six lines of the gate C closure checklist are now complete",
     );
   });
 
@@ -209,32 +210,41 @@ describe("gate C's closure checklist holds the gate open until the channel works
     );
   });
 
-  it("says what may not be transposed into the gate C record", () => {
+  it("says what may not be transposed into the gate C record and omits requester PII", () => {
     expect(gateCSection).toContain("**What this record does not claim.**");
     expect(gateCSection).toContain(
-      "It does not claim the mailbox is live or monitored, that any request has been received or answered, that a send/receive test has been run",
+      "Approving published language (2026-10-15) and operating a verified mailbox (2026-12-23) remain distinct facts",
     );
-    // The two halves are different facts, and the record must not merge them.
     expect(gateCSection).toContain(
-      "approving published language and operating a mailbox are different facts, the first is now recorded, and the second is not.",
+      "does not claim independent legal counsel review beyond sole-operator approval",
     );
-    expect(gateCSection).toContain("**false rather than unverified**");
+    expect(gateCSection).toContain(
+      "does not claim any real Veteran privacy request has been received or exercised under the 45-day commitment",
+    );
+    expect(gateCSection).toContain("g.austincc.edu");
+    // Sanitized record guard: no personal requester address may appear in the gate C section.
+    expect(gateCSection).not.toMatch(/[a-z0-9._%+-]+@g\.austincc\.edu/i);
+    expect(gateCSection).not.toMatch(/@gmail\.com/i);
   });
 });
 
-describe("every surface that tells a Veteran where to write carries the finding (#539)", () => {
-  it("keeps the register, the report, the package and the ops docs on one status", () => {
+describe("every surface that tells a Veteran where to write carries the verified gate C closure (#539)", () => {
+  it("keeps the register, the report, the package and the ops docs on one closed status", () => {
     for (const [name, doc] of [
       ["register", register],
       ["report", report],
       ["production-access package", accessPackage],
-      ["security operations", securityOps],
       ["deployment readiness", deploymentReadiness],
     ] as const) {
-      expect(flat(doc), `${name} must record the channel-unverified status`).toContain(
+      expect(flat(doc), `${name} must record the closed gate C status`).toContain(
+        "COMPLETE / CLOSED",
+      );
+      expect(flat(doc), `${name} must not retain stale OPEN / CHANNEL UNVERIFIED`).not.toContain(
         "OPEN / CHANNEL UNVERIFIED",
       );
     }
+    expect(flat(securityOps)).toContain("**#539 — privacy approval/monitored contact:** CLOSED;");
+    expect(flat(securityOps)).not.toContain("OPEN / CHANNEL UNVERIFIED");
   });
 
   it("links the retention policy's gate C anchor to a heading that exists", () => {
@@ -269,22 +279,14 @@ describe("every surface that tells a Veteran where to write carries the finding 
     expect(policy).toContain("privacy-request-fulfilment-procedure.md");
   });
 
-  it("leaves the report's B-02 close-out unchecked while the address is dead", () => {
+  it("ticks the report's B-02 close-out and records the 2026-12-23 verification across report and package", () => {
     const readiness = flat(report);
+    expect(readiness).toContain("- [x] **B-02**");
+    expect(readiness).toContain("**COMPLETE / VERIFIED (R-01, PR #531 + Gate C closure 2026-12-23)**");
     expect(readiness).toContain(
-      "The published *address* is the gap: `privacy@secondaryconditionfinder.org` is at a domain that does not resolve (NXDOMAIN, 2026-10-15), so the channel half of B-02 is unmet",
+      "That 2026-10-15 text-approval row did **not** by itself close issue [#539](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/539)",
     );
-    expect(readiness).toContain(
-      "the channel half of B-02 is unmet",
-    );
-    // The §9 matrix records the approval without claiming it closes the issue.
-    expect(readiness).toContain(
-      "That row does **not** close issue [#539](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/539)",
-    );
-    // And the package keeps the gate as a submission blocker, in the
-    // conditional sense: it closes when the address actually receives mail.
-    expect(flat(accessPackage)).toContain(
-      "**and the published privacy-request address actually receives mail** — it does not today",
-    );
+    expect(flat(accessPackage)).toContain("**Gate status: COMPLETE / CLOSED (2026-12-23).**");
+    expect(flat(accessPackage)).toContain("Issue #539 (R-04 gate C) is now **COMPLETE / CLOSED (2026-12-23)**");
   });
 });

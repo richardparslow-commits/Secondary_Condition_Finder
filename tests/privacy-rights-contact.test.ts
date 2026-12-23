@@ -246,19 +246,19 @@ describe("privacy policy deletion right and contact channel (R-01 / B-02)", () =
     expect(decision).toContain("**Accept as published**");
     expect(decision).toContain("it verifies no channel");
     expect(date).toContain("2026-10-15");
-    // The channel is a recorded *negative finding*, not an unrecorded field.
-    expect(channel).toContain("**No — a dated negative finding (2026-10-15).**");
+    // The channel is verified live (2026-12-23) while preserving the historical NXDOMAIN reference.
+    expect(channel).toContain("**Yes — verified live (2026-12-23), superseding the 2026-10-15 NXDOMAIN finding.**");
     expect(channel).toContain("NXDOMAIN");
-    expect(channel, "a channel row without the finding is an unfilled field").not.toMatch(
+    expect(channel, "a channel row must not be an unfilled field").not.toMatch(
       /\(not recorded/,
     );
     expect(handler).toContain("Richard Parslow");
-    // The send/receive outcome stays open, and says why it cannot be recorded.
-    expect(test).toContain("Outcome: **not recorded**");
-    expect(test).toContain("cannot run until the address resolves");
-    // The package still lists the gate as a submission blocker.
-    expect(pkg).toContain(
-      "issue #539's recorded approval, named handler and fulfilment procedure are in place",
-    );
+    // The sanitized send/receive outcome is recorded without requester identifiers.
+    expect(test).toContain("Outcome: **recorded (2026-12-23)**");
+    expect(test).toContain("g.austincc.edu");
+    expect(test).toContain("secondaryconditionfinder.org");
+    expect(test).not.toMatch(/[a-z0-9._%+-]+@g\.austincc\.edu/i);
+    // The package records #539 as closed rather than an open channel blocker.
+    expect(pkg).toContain("Issue #539 (R-04 gate C) is now **COMPLETE / CLOSED (2026-12-23)**");
   });
 });
