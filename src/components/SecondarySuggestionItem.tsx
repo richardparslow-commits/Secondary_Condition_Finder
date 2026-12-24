@@ -13,6 +13,7 @@ import {
 } from "@/lib/recommendation-prevalence";
 import type { VaConditionReferenceMatch } from "@/lib/va/condition-reference";
 import type { VaApiEnvironment } from "@/lib/va/sandbox";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 
 interface VaReferenceSummary {
   live: boolean;
@@ -52,6 +53,7 @@ export function SecondarySuggestionItem({ recommendation, primaryId, vaReference
     (primary) => primary.id === primaryId,
   );
   const pathwayIntelligence = primaryContext?.pathwayIntelligence;
+  const associationRestricted = isAssociationRestricted(primaryId, recommendation.conditionId);
 
   return (
     <article className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
@@ -61,14 +63,14 @@ export function SecondarySuggestionItem({ recommendation, primaryId, vaReference
           <h3 className="text-base font-semibold text-slate-900">{recommendation.condition}</h3>
         </div>
         <span
-          className={`shrink-0 rounded-full border px-2 py-1 text-xs font-medium ${CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
-          title={CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
+          className={`shrink-0 rounded-full border px-2 py-1 text-xs font-medium ${associationRestricted ? CONSENSUS_BADGE_CLASS[consensusTone("NOT_ESTABLISHED")] : CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
+          title={CONSENSUS_EXPLANATION[associationRestricted ? "NOT_ESTABLISHED" : recommendation.etiologicalConsensus]}
         >
-          {CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
+          {CONSENSUS_LABEL[associationRestricted ? "NOT_ESTABLISHED" : recommendation.etiologicalConsensus]}
         </span>
       </header>
       <p className="mt-1.5 text-xs text-muted">
-        {CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
+        {CONSENSUS_EXPLANATION[associationRestricted ? "NOT_ESTABLISHED" : recommendation.etiologicalConsensus]}
       </p>
 
       {primaryContext && (

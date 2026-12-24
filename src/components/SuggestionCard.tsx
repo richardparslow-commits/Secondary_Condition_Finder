@@ -7,6 +7,7 @@ import {
 } from "@/lib/recommendation-prevalence";
 import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 import type { SourceReference } from "@/lib/kb/schema";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 
 export function SuggestionCard({
   recommendation,
@@ -44,6 +45,9 @@ export function SuggestionCard({
           {recommendation.contributingPrimaries.map((primary) => (
             <li key={primary.id} className="text-sm leading-relaxed text-slate-700">
               <span className="font-medium text-slate-900">{primary.name}:</span>{" "}
+              {isAssociationRestricted(primary.id, recommendation.conditionId) && (
+                <span className="font-semibold text-slate-700">Association-only research — individual causation and aggravation not established. </span>
+              )}
               {primary.rationale}
             </li>
           ))}

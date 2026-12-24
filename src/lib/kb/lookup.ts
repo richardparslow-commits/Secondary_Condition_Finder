@@ -1,4 +1,5 @@
 import type { KnowledgeBase, ConditionMapping } from "./schema";
+import { projectRuntimeMapping } from "./runtime-evidence-guard.mts";
 
 const publishedMappingsCache = new WeakMap<KnowledgeBase, [string, ConditionMapping][]>();
 const mappedConditionIdsCache = new WeakMap<KnowledgeBase, string[]>();
@@ -12,7 +13,7 @@ export function publishedMappings(
   if (cached) return new Map(cached);
   const mappings = kb
     .filter((mapping) => !mapping.draft)
-    .map((mapping) => [mapping.id, mapping] as [string, ConditionMapping]);
+    .map((mapping) => [mapping.id, projectRuntimeMapping(mapping)] as [string, ConditionMapping]);
   publishedMappingsCache.set(kb, mappings);
   return new Map(mappings);
 }

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import { actionPlanSteps, buildActionPlan, formatActionPlan } from "@/lib/secondary-workflow/action-plan";
+import { actionPlanSteps, buildActionPlan, formatActionPlan, restrictedAssociationNotice } from "@/lib/secondary-workflow/action-plan";
 import { PrintReportButton } from "@/components/secondary/PrintReportButton";
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
 
@@ -63,6 +63,9 @@ export function ActionPlan({ results }: Props) {
               <p className="mt-1 text-xs text-slate-600">
                 Via {entry.contributingPrimaryNames.join(", ")} · Nexus {entry.nexusClassifications.join(", ")} · Score {entry.score} · {entry.evidenceGapCount} checklist item(s)
               </p>
+              {restrictedAssociationNotice(entry) && (
+                <p className="mt-2 text-sm text-slate-700">{restrictedAssociationNotice(entry)}</p>
+              )}
               <ol className="mt-3 space-y-2 text-sm leading-relaxed">
                 {steps.map((step) => (
                   <li key={step.action} className="flex gap-2">
