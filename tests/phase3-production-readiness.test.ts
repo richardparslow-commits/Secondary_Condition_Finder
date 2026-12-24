@@ -65,7 +65,19 @@ describe("Phase 3 production-access package contracts", () => {
     expect(checklist).toContain("- [x] Issue #189 is closed with sanitized credentialed sandbox success evidence for VA Forms and Benefits Reference Data.");
     expect(gates).toMatch(/Issue #189[\s\S]*COMPLETE \/ CLOSED/i);
     expect(gates).toMatch(/Issue #195[\s\S]*OPEN \/ HUMAN-ONLY/i);
-    expect(audit).toContain("Phase 2 external completion status: PENDING ONE EXTERNAL GATE");
+    expect(audit).toContain("Historical VA public-reference sandbox verification (#189): COMPLETE / CLOSED (2026-09-05)");
+    expect(audit).toContain("33997305230");
+    expect(audit).not.toContain("Phase 2 external completion status: PENDING ONE EXTERNAL GATE");
+    expect(audit).not.toContain("there is still no recorded credentialed run");
+    expect(audit).toContain("unresolved Phase 1 human-review gates");
+    expect(audit).toContain("does not override");
+    expect(audit).toContain("or constitute formal Phase 2 acceptance or production-access submission authorization");
+
+    const integration = readRepoFile("docs/phase2-sandbox-integration.md");
+    expect(integration).toContain("is COMPLETE / CLOSED (2026-09-05)");
+    expect(integration).toContain("33997305230");
+    expect(integration).not.toContain("Issue #189 remains open");
+    expect(integration).toContain("does not grant production access or satisfy the newer Phase 1 human-review gates");
     expect(audit).toContain("it now has one successful credentialed run on `main`");
   });
 
