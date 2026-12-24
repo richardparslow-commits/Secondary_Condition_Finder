@@ -138,6 +138,10 @@ Never sign in with a real Veteran account. Use a VA sandbox test account, or the
 - Offline rehearsal: add `VA_ACCOUNT_DEMO_FIXTURES=true`. The application then answers the authorization, token, JWKS, read and revocation calls from a synthetic provider **at the network boundary**. The real PKCE, transaction, cookie, CSRF and revocation code still runs, no route serves veteran-shaped data, and the gate refuses any hosted or production runtime.
 - Failure rehearsal: set `VA_ACCOUNT_DEMO_FAULT` to `503`, `429`, `invalid-payload`, `401`, or `timeout`, restart, and remove it before the live run.
 
+#### Automated offline browser regression
+
+From an isolated checkout with dependencies and generated runtime assets installed, under Node 22 and with no private environment files, run `node e2e/va-oauth-lifecycle.mjs`. The required CI browser journey runs the same test. It starts an isolated loopback Next development server, uses the gated synthetic provider, intercepts only the authorization navigation, and blocks unexpected non-loopback browser requests and server fetches. The test covers consent, invalid state, denial, independent ratings/claims sessions, cookie isolation, rendered synthetic data, stale-handle rejection after disconnect, and callback replay. It is not evidence of live VA integration, provider revocation in production, or Lighthouse acceptance.
+
 #### Authorization (Authorization Code Grant with PKCE)
 
 1. Open `/va-account`. With the phase off, each section states that the connection is disabled or unconfigured — that is the fail-closed default, not an error.

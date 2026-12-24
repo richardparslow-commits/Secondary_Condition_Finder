@@ -170,7 +170,16 @@ class SharedAccountStore implements AccountStore {
   }
 }
 
-const localStores = new Map<string, AccountStore>();
+// Next dev can instantiate this module separately for route handlers and RSC
+// pages. Keep the explicitly local, encrypted store shared within that one
+// process, so a successful callback is readable by the account page. Do not
+// initialize it until the existing loopback/non-distributed gate admits it.
+function localAccountStores(): Map<string, AccountStore> {
+  const runtime = globalThis as typeof globalThis & {
+    __scfLocalVaAccountStores?: Map<string, AccountStore>;
+  };
+  return runtime.__scfLocalVaAccountStores ??= new Map<string, AccountStore>();
+}
 
 export function loadAccountStore(config: VaAccountConfig, env: AccountEnv = process.env): AccountStore | null {
   const url = env.VA_ACCOUNT_STORE_URL?.trim();
@@ -189,6 +198,7 @@ export function loadAccountStore(config: VaAccountConfig, env: AccountEnv = proc
   if (env.VA_ACCOUNT_LOCAL_ONLY !== "true" || isDistributedRuntime(env) ||
     !["localhost", "127.0.0.1", "[::1]"].includes(new URL(config.appOrigin).hostname)) return null;
   const key = createHash("sha256").update(config.encryptionSecret).digest("hex");
+  const localStores = localAccountStores();
   let store = localStores.get(key);
   if (!store) { store = createMemoryAccountStore(config.encryptionSecret); localStores.set(key, store); }
   return store;
