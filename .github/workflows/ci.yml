@@ -395,7 +395,11 @@ jobs:
         if: steps.build.outcome == 'success'
         run: |
           set -o pipefail
-          (node e2e/secondary-workflow.mjs && node e2e/validation-errors.mjs && node e2e/coi-isolation.mjs && node e2e/pathways-smoke.mjs) 2>&1 | tee ci-e2e.log
+          # The account fixture is deliberately restricted to non-distributed
+          # development. The script starts/stops an isolated loopback server;
+          # the other journeys above it use the production build.
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          (node e2e/secondary-workflow.mjs && node e2e/validation-errors.mjs && node e2e/coi-isolation.mjs && node e2e/pathways-smoke.mjs && CHROME_PATH="$browser" node e2e/va-oauth-lifecycle.mjs) 2>&1 | tee ci-e2e.log
         continue-on-error: true
         id: e2e
       # R-05 (VA Lighthouse §5.5): real-browser axe color-contrast with the
