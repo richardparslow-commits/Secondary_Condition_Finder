@@ -282,6 +282,146 @@ function buildContentSecurityPolicy(nonce: string): string {
   ].join("; ");
 }
 
+/** Predicate for the reference-read budget; pathname is already normalized. */
+function isReferenceReadRequest(method: string, pathname: string): boolean {
+  return (method === "GET" || method === "HEAD" || method === "POST") &&
+    (pathname === "/va-forms" ||
+      pathname === "/va-forms/finder" ||
+      pathname === "/va-reference" ||
+      pathname === "/va-reference/service-branches" ||
+      pathname === "/presumptive" ||
+      pathname === "/presumptive/results" ||
+      pathname === "/secondary/suggestions" ||
+      pathname === "/secondary/evidence" ||
+      pathname === "/va-account" ||
+      pathname.startsWith("/va-account/oauth/"));
+}
+
+/**
+ * Records which budget refused, for the health-surface refusal window.
+ *
+ * The 429 body deliberately does not say which budget refused, so one probe
+ * cannot tell the shared ceiling from a per-client bucket; the reason is
+ * recorded here instead, where it makes ceiling saturation alertable without
+ * making it probeable. `chargeAdmission` cannot report `limited` with a null
+ * reason, so the guard is for the type rather than a case that happens — and a
+ * refusal that somehow carried no reason is recorded as nothing, not guessed
+ * at. See `src/lib/observability/refusal-window.ts` (SEC-02).
+ */
+const recordRefusal = (
+  surface: string,
+  reason: ReturnType<typeof chargeAdmission>["refusedBy"],
+) => {
+  if (reason !== null) recordAdmissionRefusal({ surface, budget: reason });
+};
+
+type RateLimitRefusalResponse = (
+  body: Record<string, unknown> | string,
+  retryAfterSeconds: number,
+) => Response;
+
+function checkMethodAdmission(
+  method: string,
+  pathname: string,
+  clientKey: ReturnType<typeof resolveClientKey>["key"],
+  isFormsFinderActionRequest: boolean,
+  tooManyRequests: RateLimitRefusalResponse,
+): Response | null {
+  // Method-scoped rule, not a route rule: this covers every POST that is not a
+  // Next.js asset request, including Server Action form submissions to pages
+  // with server-only directives *and* API POSTs. An API POST therefore consumes
+  // this bucket as well as its own route policy below.
+  if (method === "POST" && !pathname.startsWith("/_next")) {
+    const result = chargeAdmission(workflowSessionLimiter, clientKey);
+    if (result.limited) {
+      recordRefusal("method-post", result.refusedBy);
+      return tooManyRequests(
+        isFormsFinderActionRequest
+          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
+          : { error: "Too many requests. Please try again later." },
+        result.retryAfterSeconds,
+      );
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Charge each applicable budget in the original order. Stop at the first
+ * refusal, preserving its surface, retry interval, and response body. The
+ * response factory stays request-scoped so the existing nonce, security
+ * headers and retired-cookie tombstones are applied to every refusal.
+ */
+function checkRateLimitAdmission(
+  method: string,
+  pathname: string,
+  clientKey: ReturnType<typeof resolveClientKey>["key"],
+  isFormsFinderActionRequest: boolean,
+  tooManyRequests: RateLimitRefusalResponse,
+): Response | null {
+  // Admission control runs on every limited surface, attributed or not: a
+  // request cannot opt out by omitting identity, because `chargeAdmission`
+  // charges the shared ceiling first and the per-client bucket only when a
+  // validated identity exists. See `rate-limiter.ts` (SEC-02).
+
+  const methodRefusal = checkMethodAdmission(
+    method, pathname, clientKey, isFormsFinderActionRequest, tooManyRequests,
+  );
+  if (methodRefusal) return methodRefusal;
+
+  // Public dynamic reference reads (forms search, accredited-representative
+  // lookup) reach upstream VA quota and must be bounded even though the
+  // workflow limiter above only covers POSTs and the registry below only
+  // matches `/api/*` routes. HEAD can execute the same page loader as GET,
+  // so it consumes the same budget. Query/RSC/prefetch variants are not exempt.
+  //
+  // POST is included because the Forms Finder search is a Server Action now
+  // (audit A01): the visitor's text travels in the request body instead of the
+  // URL, and the request still reaches the same reference loader. Leaving POST
+  // out would have moved the search off the reference budget rather than off
+  // the URL, which is the regression this branch exists to prevent. A reference
+  // POST therefore consumes both this budget and the method-scoped POST bucket.
+  // Pinned by the page-loader inventory and behavioral coverage tests in
+  // tests/api-route-rate-limit-coverage.test.ts (SEC-02).
+  if (isReferenceReadRequest(method, pathname)) {
+    const result = chargeAdmission(referenceReadLimiter, clientKey);
+    if (result.limited) {
+      recordRefusal("reference-read", result.refusedBy);
+      return tooManyRequests(
+        isFormsFinderActionRequest
+          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
+          : { error: "Too many requests. Please try again later." },
+        result.retryAfterSeconds,
+      );
+    }
+  }
+
+  // Route-scoped policies. The registry in `api-route-policies.ts` is the only
+  // place that knows which routes are limited and what each one answers on
+  // rejection, so this loop is all the wiring a new policed route needs.
+  //
+  // Matched against the *normalized* pathname, never the raw `url.pathname`:
+  // the compiled patterns are anchored (`^/api/health$`), so a trailing or
+  // doubled slash would slip past the registry while still reaching the route,
+  // which is the bypass `normalizePathname` exists to close.
+  const routePolicy = findApiRouteLimitPolicy(pathname);
+  if (routePolicy) {
+    const result = chargeAdmission(routePolicy.limiter, clientKey);
+    if (result.limited) {
+      recordRefusal(routePolicy.path, result.refusedBy);
+      return tooManyRequests(
+        isFormsFinderActionRequest
+          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
+          : routePolicy.limitedBody,
+        result.retryAfterSeconds,
+      );
+    }
+  }
+
+  return null;
+}
+
 /**
  * Edge proxy entry point (Next.js 16 convention).
  *
@@ -356,24 +496,6 @@ export function proxy(request: NextRequest) {
   };
 
   /**
-   * Records which budget refused, for the health-surface refusal window.
-   *
-   * The 429 body deliberately does not say which budget refused, so one probe
-   * cannot tell the shared ceiling from a per-client bucket; the reason is
-   * recorded here instead, where it makes ceiling saturation alertable without
-   * making it probeable. `chargeAdmission` cannot report `limited` with a null
-   * reason, so the guard is for the type rather than a case that happens — and a
-   * refusal that somehow carried no reason is recorded as nothing, not guessed
-   * at. See `src/lib/observability/refusal-window.ts` (SEC-02).
-   */
-  const recordRefusal = (
-    surface: string,
-    reason: ReturnType<typeof chargeAdmission>["refusedBy"],
-  ) => {
-    if (reason !== null) recordAdmissionRefusal({ surface, budget: reason });
-  };
-
-  /**
    * 429 response carrying the full security-header set, not just CSP.
    *
    * Forms Finder action POSTs get the fixed rate-limit message as an exact
@@ -417,88 +539,12 @@ export function proxy(request: NextRequest) {
       }),
     );
 
-  // Admission control runs on every limited surface, attributed or not: a
-  // request cannot opt out by omitting identity, because `chargeAdmission`
-  // charges the shared ceiling first and the per-client bucket only when a
-  // validated identity exists. See `rate-limiter.ts` (SEC-02).
-
-  // Method-scoped rule, not a route rule: this covers every POST that is not a
-  // Next.js asset request, including Server Action form submissions to pages
-  // with server-only directives *and* API POSTs. An API POST therefore consumes
-  // this bucket as well as its own route policy below.
-  if (method === "POST" && !pathname.startsWith("/_next")) {
-    const result = chargeAdmission(workflowSessionLimiter, client.key);
-    if (result.limited) {
-      recordRefusal("method-post", result.refusedBy);
-      return tooManyRequests(
-        isFormsFinderActionRequest
-          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
-          : { error: "Too many requests. Please try again later." },
-        result.retryAfterSeconds,
-      );
-    }
-  }
-
-  // Public dynamic reference reads (forms search, accredited-representative
-  // lookup) reach upstream VA quota and must be bounded even though the
-  // workflow limiter above only covers POSTs and the registry below only
-  // matches `/api/*` routes. HEAD can execute the same page loader as GET,
-  // so it consumes the same budget. Query/RSC/prefetch variants are not exempt.
-  //
-  // POST is included because the Forms Finder search is a Server Action now
-  // (audit A01): the visitor's text travels in the request body instead of the
-  // URL, and the request still reaches the same reference loader. Leaving POST
-  // out would have moved the search off the reference budget rather than off
-  // the URL, which is the regression this branch exists to prevent. A reference
-  // POST therefore consumes both this budget and the method-scoped POST bucket.
-  // Pinned by the page-loader inventory and behavioral coverage tests in
-  // tests/api-route-rate-limit-coverage.test.ts (SEC-02).
-  if (
-    (method === "GET" || method === "HEAD" || method === "POST") &&
-    (pathname === "/va-forms" ||
-      pathname === "/va-forms/finder" ||
-      pathname === "/va-reference" ||
-      pathname === "/va-reference/service-branches" ||
-      pathname === "/presumptive" ||
-      pathname === "/presumptive/results" ||
-      pathname === "/secondary/suggestions" ||
-      pathname === "/secondary/evidence" ||
-      pathname === "/va-account" ||
-      pathname.startsWith("/va-account/oauth/"))
-  ) {
-    const result = chargeAdmission(referenceReadLimiter, client.key);
-    if (result.limited) {
-      recordRefusal("reference-read", result.refusedBy);
-      return tooManyRequests(
-        isFormsFinderActionRequest
-          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
-          : { error: "Too many requests. Please try again later." },
-        result.retryAfterSeconds,
-      );
-    }
-  }
-
-  // Route-scoped policies. The registry in `api-route-policies.ts` is the only
-  // place that knows which routes are limited and what each one answers on
-  // rejection, so this loop is all the wiring a new policed route needs.
-  //
-  // Matched against the *normalized* pathname, never the raw `url.pathname`:
-  // the compiled patterns are anchored (`^/api/health$`), so a trailing or
-  // doubled slash would slip past the registry while still reaching the route,
-  // which is the bypass `normalizePathname` exists to close.
-  const routePolicy = findApiRouteLimitPolicy(pathname);
-  if (routePolicy) {
-    const result = chargeAdmission(routePolicy.limiter, client.key);
-    if (result.limited) {
-      recordRefusal(routePolicy.path, result.refusedBy);
-      return tooManyRequests(
-        isFormsFinderActionRequest
-          ? FORMS_FINDER_RATE_LIMITED_MESSAGE
-          : routePolicy.limitedBody,
-        result.retryAfterSeconds,
-      );
-    }
-  }
+  // Rate-limit admission precedes private-context refusal, even if a request
+  // would ultimately fail the privacy guard. A refused write is still charged.
+  const limited = checkRateLimitAdmission(
+    method, pathname, client.key, isFormsFinderActionRequest, tooManyRequests,
+  );
+  if (limited) return limited;
 
   // --- PRIV-01: refuse any request that carries veteran health context ---
   //
