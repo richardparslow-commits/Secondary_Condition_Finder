@@ -123,4 +123,4 @@ Current regression coverage verifies disabled-mode no-network behavior, environm
 - Sandbox data is test data and may not be current.
 - No authenticated Veteran-specific API is part of the current scope.
 - Production mode is configuration-ready but must remain disabled until VA grants production access and live production connectivity is objectively verified.
-- Issue #189 remains open because the dedicated credentialed sandbox workflow has not yet recorded a successful run.
+- [Issue #189](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/189) is COMPLETE / CLOSED (2026-09-05). The credentialed [VA Sandbox Smoke Test run 33997305230](https://github.com/richardparslow-commits/Secondary_Condition_Finder/actions/runs/33997305230) succeeded for both VA Forms and Benefits Reference Data (HTTP 200). See the [external and manual gates status](external-manual-gates-status.md) and [Phase 2 completion audit](phase2-completion-audit.md) for sanitized evidence. This historical public-reference sandbox gate does not grant production access or satisfy the newer Phase 1 human-review gates.
