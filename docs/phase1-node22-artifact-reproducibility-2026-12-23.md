@@ -15,13 +15,27 @@
 With Node 22.23.2 and npm 10.9.8 on PATH, execute the following from each independently extracted snapshot. The npm cache must already contain the locked dependencies; use isolated npm user/global configuration and disable the update notifier. Do not run lifecycle scripts during dependency installation.
 
 ```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
-# Run both commands twice on the same snapshot:
-npm run build:client-corpus
-npm run build:embedded-data
-shasum -a 256 public/kb/client-corpus.json \
-  .data-bundle/embedded-data.generated.json \
-  .data-bundle/embedded-data.generated.ts
+set -eu
+report_dir=$(mktemp -d)
+touch "$report_dir/user.npmrc" "$report_dir/global.npmrc"
+npm ci --offline --ignore-scripts --no-audit --no-fund \
+  --userconfig="$report_dir/user.npmrc" \
+  --globalconfig="$report_dir/global.npmrc" --update-notifier=false
+# Capture hashes and byte counts before the next run overwrites artifacts.
+for run in 1 2; do
+  npm run build:client-corpus
+  npm run build:embedded-data
+  for artifact in public/kb/client-corpus.json \
+    .data-bundle/embedded-data.generated.json \
+    .data-bundle/embedded-data.generated.ts; do
+    shasum -a 256 "$artifact"
+    printf 'bytes: %s\n' "$(wc -c < "$artifact" | tr -d '[:space:]')"
+  done > "$report_dir/run-$run.txt"
+done
+# diff exits nonzero if any hash or byte count changed.
+diff -u "$report_dir/run-1.txt" "$report_dir/run-2.txt"
+cat "$report_dir/run-1.txt" "$report_dir/run-2.txt"
+printf 'Preserved evidence: %s\n' "$report_dir"
 ```
 
 Acceptance criteria: all three historical SHA-256 digests and byte counts agree with the recorded Node 24 manifest; both historical Node 22 runs agree; both current Node 22 runs agree independently. Do not compare different source revisions as if they were the same input.
@@ -34,7 +48,7 @@ Acceptance criteria: all three historical SHA-256 digests and byte counts agree 
 | `.data-bundle/embedded-data.generated.json` | `c7d2045322131a1e1b57644afffe05cb2efa8d98575dee62c90c6d5271d8f708` | 9092356 | MATCH |
 | `.data-bundle/embedded-data.generated.ts` | `103468598ca35919f6e9bea3766aaefb3ea626d4e7e88bb242f4ced83a72e5db` | 2169159 | MATCH |
 
-All three historical artifacts reproduced the recorded Node 24 bytes exactly, independently on Node 22. The two Node 22 runs also produced identical SHA-256 lists.
+All three historical artifacts reproduced the recorded Node 24 bytes exactly, independently on Node 22. The two Node 22 runs also produced identical SHA-256 lists. An independent re-run on December 24, 2026 reproduced all three historical hashes and byte counts and all three audited-current hashes again.
 
 ## Audited current revision — separate repeatability evidence
 
