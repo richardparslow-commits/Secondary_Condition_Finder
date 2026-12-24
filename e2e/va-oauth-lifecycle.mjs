@@ -116,6 +116,7 @@ try {
   let providerContractFailed = false;
   let outcome = "tamper";
   const callbacks = new Map();
+  const bindings = new Map(); // Original synthetic HttpOnly bindings, retained in memory only.
   const providerVisits = [];
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
@@ -148,7 +149,10 @@ try {
       if (outcome === "deny") callback.searchParams.set("error", "access_denied");
       else callback.searchParams.set("code", "synthetic-browser-code");
       providerVisits.push(service);
-      if (outcome === "success") callbacks.set(service, callback.href);
+      if (outcome === "success") {
+        callbacks.set(service, callback.href);
+        bindings.set(service, transaction);
+      }
       return await route.fulfill({ status: 302, headers: { location: callback.href }, body: "" });
     } catch {
       providerContractFailed = true;
@@ -263,8 +267,23 @@ try {
 
   stage = "replay and claims disconnect";
   await delay(2_100);
-  await page.goto(callbacks.get("ratings"));
+  // Replay the exact successful callback with its original, still-unexpired
+  // HttpOnly binding. Merely omitting the cookie tests the input guard, not
+  // whether the stored transaction was consumed on the first redemption.
+  const originalBinding = bindings.get("ratings");
+  const replayUrl = callbacks.get("ratings");
+  assert(originalBinding && replayUrl, "Missing successful synthetic callback evidence");
+  assert(originalBinding.expires > Date.now() / 1000, "Original binding expired before replay");
+  await context.addCookies([originalBinding]);
+  const [replayRequest] = await Promise.all([
+    page.waitForRequest(request => request.url() === replayUrl && request.isNavigationRequest()),
+    page.goto(replayUrl),
+  ]);
+  const replayCookies = (await replayRequest.headerValue("cookie") ?? "").split(/;\s*/);
+  assert(replayCookies.includes(`${originalBinding.name}=${originalBinding.value}`),
+    "Original synthetic binding was not sent on replay");
   await waitNotice(page, "connection-failed");
+  assert(!(await hasCookie(transactionName("ratings"))), "Replayed binding survived callback");
   assert(!(await hasCookie(sessionName("ratings"))));
   assert(await hasCookie(sessionName("claims")));
   await section("claims").getByRole("button", { name: "Disconnect sandbox claims" }).click();

@@ -118,11 +118,13 @@ describe("automation and CI hardening", () => {
     const workflow = read(".github/workflows/ci.yml");
     const lifecycle = read("e2e/va-oauth-lifecycle.mjs");
     expect(workflow).toContain('CHROME_PATH="$browser" node e2e/va-oauth-lifecycle.mjs');
-    expect(workflow).toContain("steps.e2e.outcome");
+    expect(workflow).toContain('[ "${{ steps.e2e.outcome }}" = "failure" ]');
     expect(lifecycle).toContain('VA_ACCOUNT_DEMO_FIXTURES: "true"');
     expect(lifecycle).toContain('VA_ACCOUNT_LOCAL_ONLY: "true"');
     expect(lifecycle).toContain('VA_BROWSER_TEST_BLOCKED_EGRESS');
     expect(lifecycle).toContain('Use an isolated checkout with no private .env files');
+    expect(lifecycle).toContain('await context.addCookies([originalBinding])');
+    expect(lifecycle).toContain('Original synthetic binding was not sent on replay');
     expect(lifecycle).toContain('Callback replay rejected; claims disconnect and both egress guards pass');
   });
 
