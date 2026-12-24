@@ -6,6 +6,7 @@ import {
   type PathwayHop,
 } from "@/lib/kb/schema";
 import { deriveCompositeNexus } from "@/lib/kb/utils";
+import { isAssociationRestricted, projectRuntimeGraphEdge } from "@/lib/kb/runtime-evidence-guard.mts";
 
 /**
  * Graph traversal engine — multi-hop claim-pathway generation.
@@ -134,7 +135,7 @@ export function generateClaimPathwaysBounded(
     const node = graph.get(conditionId);
     if (!node) return;
 
-    const outgoing = [...node.outgoingEdges].sort((a, b) => a.rank - b.rank);
+    const outgoing = node.outgoingEdges.map(projectRuntimeGraphEdge).sort((a, b) => a.rank - b.rank);
     for (const edge of outgoing) {
       // Total-output bound: stop before emitting past the cap. `capped` is set
       // only when output actually ran into the bound, so an ordinary graph
@@ -148,6 +149,8 @@ export function generateClaimPathwaysBounded(
       // Cycle guard: an ancestor (including the origin) is already on this
       // branch; descending would build a loop, so the edge is skipped.
       if (branchNodes.has(target)) continue;
+      // Do not bypass a restricted direct relationship via an alternate chain.
+      if (hops.length > 0 && isAssociationRestricted(originConditionId, target)) continue;
 
       hops.push({ stepIndex: hops.length, edge });
       const compositeNexus = deriveCompositeNexus(hops);

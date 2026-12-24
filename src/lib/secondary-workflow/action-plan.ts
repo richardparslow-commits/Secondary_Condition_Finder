@@ -1,4 +1,5 @@
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 
 export interface ActionPlanEntry {
   rank: number;
@@ -10,6 +11,7 @@ export interface ActionPlanEntry {
   contributingPrimaryNames: string[];
   evidenceGapCount: number;
   nexusClassifications: string[];
+  associationRestrictedPrimaryNames?: string[];
 }
 
 const CONSENSUS_ORDER: Record<string, number> = {
@@ -34,6 +36,9 @@ export function buildActionPlan(
       etiologicalConsensus: rec.etiologicalConsensus,
       score: rec.score,
       contributingPrimaryNames: rec.contributingPrimaries.map((primary) => primary.name),
+      associationRestrictedPrimaryNames: rec.contributingPrimaries
+        .filter((primary) => isAssociationRestricted(primary.id, rec.conditionId))
+        .map((primary) => primary.name),
       evidenceGapCount: rec.evidenceGaps.length,
       nexusClassifications: [...new Set(rec.contributingPrimaries.map((primary) => primary.nexusClaim?.nexusClassification ?? "unknown"))],
     };
@@ -54,7 +59,16 @@ export interface ActionPlanStep {
   detail: string;
 }
 
+export function restrictedAssociationNotice(entry: Pick<ActionPlanEntry, "associationRestrictedPrimaryNames">): string | null {
+  const names = entry.associationRestrictedPrimaryNames ?? [];
+  return names.length > 0
+    ? `Association-only research for ${names.join(" / ")}: individual causation and aggravation are not established. Do not rely on these relationships as a filing basis; evaluate other research leads separately.`
+    : null;
+}
+
 export function actionPlanSteps(entry: ActionPlanEntry): ActionPlanStep[] {
+  const restrictedNotice = restrictedAssociationNotice(entry);
+  const allRestricted = Boolean(restrictedNotice && entry.associationRestrictedPrimaryNames?.length === entry.contributingPrimaryNames.length);
   return [
     {
       action: `Gather Checklist for ${entry.conditionName}`,
@@ -64,11 +78,17 @@ export function actionPlanSteps(entry: ActionPlanEntry): ActionPlanStep[] {
       action: "Discuss Nexus With a Qualified Clinician",
       detail: `Share the research recommendations and records with a provider who can evaluate ${entry.contributingPrimaryNames.join(" / ")} → ${entry.conditionName} in your individual case (${entry.nexusClassifications.join(", ")}; ${entry.etiologicalConsensus}). A clinician's opinion is weighed separately from any tool output.`,
     },
-    {
+    allRestricted ? {
+      action: "Review the Evidence Boundary",
+      detail: restrictedNotice ?? "Association-only research does not establish individual causation or aggravation.",
+    } : {
       action: "Choose the VA Form With an Accredited Representative",
       detail: "Your VSO or accredited representative will select the correct filing form (often VA Form 21-526EZ for new secondary claims) after reviewing the record. Forms depend on claim type and phase — confirm on VA.gov.",
     },
-    {
+    allRestricted ? {
+      action: "Keep the Research Lead Pending",
+      detail: "This tool does not establish a basis to file. Seek case-specific evidence and appropriate professional advice before relying on the association.",
+    } : {
       action: "File and Track on VA.gov",
       detail: "File through VA.gov or with your representative, upload supporting evidence, and track the claim status. Initial VA processing is commonly 3–5 months but varies by claim.",
     },
@@ -88,7 +108,7 @@ export function formatActionPlan(entries: ActionPlanEntry[]): string {
     "Suggested timeline (informational — actual processing varies):",
     "  Weeks 1–2:  Gather records using the checklist (per condition)",
     "  Weeks 2–4:  Clinician nexus review and DBQ or opinion, if appropriate",
-    "  Week 4+:    File with your representative; upload evidence to VA.gov",
+    "  Week 4+:    If case-specific evidence supports filing, discuss it with your representative; keep association-only leads pending",
     "  Months 3–5: VA evidence review and examination scheduling (typical initial window)",
     "",
     "Prioritized conditions:",
@@ -100,6 +120,8 @@ export function formatActionPlan(entries: ActionPlanEntry[]): string {
     for (const entry of entries) {
       lines.push(`#${entry.rank}  ${entry.conditionName} (${entry.bodySystem}) — ${entry.etiologicalConsensus} | score ${entry.score} | ${entry.evidenceGapCount} checklist items | via ${entry.contributingPrimaryNames.join(", ")}`);
       lines.push(`     Nexus: ${entry.nexusClassifications.join(", ")}`);
+      const restrictedNotice = restrictedAssociationNotice(entry);
+      if (restrictedNotice) lines.push(`     ${restrictedNotice}`);
       for (const step of actionPlanSteps(entry)) {
         lines.push(`     → ${step.action}`);
         lines.push(`       ${step.detail}`);

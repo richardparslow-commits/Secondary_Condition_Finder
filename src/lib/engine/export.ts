@@ -1,5 +1,6 @@
 import type { Recommendation } from "./types";
 import type { EvidenceEvaluation } from "./evaluation";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 
 /**
  * Formats secondary claim research recommendations into a clean exportable text document
@@ -21,6 +22,13 @@ export function formatClaimSummary(
     lines.push(`${index + 1}. Recommended Theory: ${rec.condition} (${rec.bodySystem})`);
     lines.push(`   Etiological Consensus: ${rec.etiologicalConsensus}`);
     lines.push(`   Contributing Primaries: ${rec.contributingPrimaries.map((primary) => primary.name).join(", ")}`);
+
+    for (const primary of rec.contributingPrimaries) {
+      if (isAssociationRestricted(primary.id, rec.conditionId)) {
+        lines.push(`   Research-only: ${primary.name} → ${rec.condition}; ASSOCIATION_ONLY; individual causation and aggravation not established.`);
+        lines.push(`       ${primary.rationale}`);
+      }
+    }
 
     if (rec.intermediatePathways?.length) {
       lines.push("   Intermediate-Chain Research Pathways (not direct nexus findings):");

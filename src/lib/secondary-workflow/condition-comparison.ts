@@ -3,12 +3,15 @@ import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflo
 
 import type { EtiologicalConsensus, ConsensusTone } from "@/lib/recommendation-prevalence";
 import { consensusTone } from "@/lib/recommendation-prevalence";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
+import { restrictedAssociationNotice } from "./action-plan";
 
 export interface ComparisonRow {
   conditionId: string;
   conditionName: string;
   bodySystem: string;
   nexusClassifications: string[];
+  associationRestrictedPrimaryNames?: string[];
   etiologicalConsensus: EtiologicalConsensus;
   citationCount: number;
   evidenceGapCount: number;
@@ -39,6 +42,9 @@ export function buildComparisonRows(
         conditionName: result.conditionName,
         bodySystem: result.bodySystem,
         nexusClassifications: nexus,
+        associationRestrictedPrimaryNames: rec.contributingPrimaries
+          .filter((primary) => isAssociationRestricted(primary.id, rec.conditionId))
+          .map((primary) => primary.name),
         etiologicalConsensus: rec.etiologicalConsensus,
         citationCount: rec.sourceReferences.length,
         evidenceGapCount: rec.evidenceGaps.length,
@@ -67,7 +73,7 @@ export function formatConditionComparison(rows: ComparisonRow[]): string {
       [
         row.conditionName,
         row.bodySystem,
-        row.nexusClassifications.join(", "),
+        [row.nexusClassifications.join(", "), restrictedAssociationNotice(row)].filter(Boolean).join("; "),
         row.etiologicalConsensus,
         String(row.citationCount),
         String(row.evidenceGapCount),

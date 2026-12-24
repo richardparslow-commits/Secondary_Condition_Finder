@@ -9,6 +9,7 @@ import {
   type ComparisonRow,
 } from "@/lib/secondary-workflow/condition-comparison";
 import { indexById } from "@/lib/catalog/lookup";
+import { restrictedAssociationNotice } from "@/lib/secondary-workflow/action-plan";
 import { CONSENSUS_BADGE_CLASS } from "@/lib/recommendation-prevalence";
 import type { ConditionCatalog } from "@/lib/catalog/schema";
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
@@ -130,7 +131,10 @@ export function ConditionComparisonTool({ results, catalog }: Props) {
                         <strong className="block text-slate-900">{row.conditionName}</strong>
                         <span className="text-xs text-slate-600">{row.bodySystem}</span>
                       </td>
-                      <td className="border-b border-slate-100 px-3 py-3 text-slate-800">{row.nexusClassifications.join(", ")}</td>
+                      <td className="border-b border-slate-100 px-3 py-3 text-slate-800">
+                        {row.nexusClassifications.join(", ")}
+                        {restrictedAssociationNotice(row) && <p className="mt-1 text-xs text-slate-600">{restrictedAssociationNotice(row)}</p>}
+                      </td>
                       <td className="border-b border-slate-100 px-3 py-3">
                         <span className={`rounded-full border px-2 py-1 text-xs font-semibold ${CONSENSUS_BADGE_CLASS[tone]}`}>{row.etiologicalConsensus}</span>
                       </td>

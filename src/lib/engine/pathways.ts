@@ -11,6 +11,7 @@
  */
 
 import { isWithinPathwayDepth } from "@/lib/kb/pathway-depth";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 import type { KnowledgeBase, SourceReference } from "@/lib/kb/schema";
 
 import { CONSENSUS_ORDER } from "./ranking";
@@ -103,7 +104,8 @@ export function findIntermediatePathways(
   for (const firstSuggestion of firstMapping.suggestions) {
     const intermediate = byId.get(firstSuggestion.conditionId);
     if (!intermediate || intermediate.id === primary.id || recognizedIds.has(intermediate.id)) continue;
-    if (firstSuggestion.nexusClaim.nexusClassification === "ASSOCIATION_ONLY") continue;
+    if (firstSuggestion.nexusClaim.nexusClassification === "ASSOCIATION_ONLY" ||
+        isAssociationRestricted(primary.id, intermediate.id)) continue;
 
     const secondMapping = mappings.get(intermediate.id);
     if (!secondMapping) continue;
@@ -113,6 +115,8 @@ export function findIntermediatePathways(
         secondSuggestion.conditionId === primary.id ||
         secondSuggestion.conditionId === intermediate.id ||
         secondSuggestion.nexusClaim.nexusClassification === "ASSOCIATION_ONLY" ||
+        isAssociationRestricted(intermediate.id, secondSuggestion.conditionId) ||
+        isAssociationRestricted(primary.id, secondSuggestion.conditionId) ||
         !diagnosedSet.has(secondSuggestion.conditionId) ||
         recognizedIds.has(secondSuggestion.conditionId)
       )

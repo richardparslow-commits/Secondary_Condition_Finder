@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CitationDeepDiveExplorer } from "@/components/secondary/CitationDeepDiveExplorer";
 import { MedicationContextExplainer } from "@/components/secondary/MedicationContextExplainer";
 import { getSpicerAggravationGuidance } from "@/lib/secondary-workflow/spicer-aggravation";
+import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
 import {
   CONSENSUS_BADGE_CLASS,
   CONSENSUS_EXPLANATION,
@@ -110,11 +111,14 @@ export function NonServiceConnectedConditionResult({ result, vaReference }: Prop
                       Already service connected
                     </p>
                     <h5 className="mt-1 font-bold text-blue-950">{primary.name}</h5>
+                    {isAssociationRestricted(primary.id, result.conditionId) && (
+                      <p className="mt-1.5 text-sm font-semibold text-slate-700">Association-only research — individual causation and aggravation not established.</p>
+                    )}
                     <p className="mt-1.5 text-sm italic text-slate-700">
                       {consensusLiteratureSentence(
                         primary.name,
                         result.conditionName,
-                        recommendation.etiologicalConsensus,
+                        primary.evidentiaryProfile?.etiologicalConsensus ?? recommendation.etiologicalConsensus,
                       )}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-slate-800">

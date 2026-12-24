@@ -25,6 +25,7 @@ import { z } from "zod";
 import { conditionCatalogSchema, type ConditionCatalog } from "@/lib/catalog/schema";
 import { anchorsForHop } from "@/lib/engine/graph-pathway-projection";
 import { assertGraphEvidenceJoins } from "@/lib/kb/graph-evidence-joins.mts";
+import { projectRuntimeMapping, projectRuntimeGraphNode } from "@/lib/kb/runtime-evidence-guard.mts";
 import type { GraphPathwayAnchorView } from "@/lib/engine/pathway-view";
 import {
   KbNodeMappingSchema,
@@ -105,8 +106,8 @@ export function buildClientCorpus(
   return {
     version: CLIENT_CORPUS_VERSION,
     conditions,
-    publishedMappings: knowledgeBase.filter((mapping) => !mapping.draft),
-    graph: [...graph],
+    publishedMappings: knowledgeBase.filter((mapping) => !mapping.draft).map(projectRuntimeMapping),
+    graph: graph.map(projectRuntimeGraphNode),
     graphAnchors,
   };
 }
@@ -191,8 +192,9 @@ export function parseClientCorpus(input: unknown): ClientCorpus {
   return {
     version: CLIENT_CORPUS_VERSION,
     conditions: conditions.data,
-    publishedMappings: publishedMappings.data,
-    graph: graph.data,
+    // Apply the same restrictions even if a browser receives an older v2 corpus.
+    publishedMappings: publishedMappings.data.map(projectRuntimeMapping),
+    graph: graph.data.map(projectRuntimeGraphNode),
     graphAnchors: graphAnchors.data,
   };
 }

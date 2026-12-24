@@ -21,6 +21,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { assertGraphEvidenceJoins } from "../src/lib/kb/graph-evidence-joins.mts";
 import { conditionMappingSchema, KbNodeMappingSchema } from "../src/lib/kb/schema.ts";
+import { projectRuntimeMapping, projectRuntimeGraphNode } from "../src/lib/kb/runtime-evidence-guard.mts";
 
 /**
  * Fail closed on data the shared schemas reject, without rewriting what is
@@ -102,7 +103,7 @@ for (const file of jsonFiles(KB_DIR)) {
 }
 // Drafts stay out of the shipped corpus; the anchor join below still reads the
 // full authored corpus, exactly like the server-rendered /pathways explorer.
-const publishedMappings = mappings.filter((mapping) => mapping.draft !== true);
+const publishedMappings = mappings.filter((mapping) => mapping.draft !== true).map(projectRuntimeMapping);
 
 const graph = [];
 const seenNodeIds = new Set();
@@ -148,7 +149,7 @@ for (const node of graph) {
   }
 }
 
-const corpus = { version: VERSION, conditions, publishedMappings, graph, graphAnchors };
+const corpus = { version: VERSION, conditions, publishedMappings, graph: graph.map(projectRuntimeGraphNode), graphAnchors };
 const serialized = JSON.stringify(corpus);
 
 mkdirSync(OUT_DIR, { recursive: true });
