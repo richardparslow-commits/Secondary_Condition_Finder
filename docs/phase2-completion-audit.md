@@ -2,17 +2,17 @@
 
 ## Audit objective
 
-Determine whether repository implementation for the selected low-sensitivity VA public/reference integrations is complete and identify the remaining external proof required before Phase 2 can be called complete.
+Record repository implementation and the historical external sandbox verification gate for the selected low-sensitivity VA public/reference integrations. This is a scope-limited historical audit, not formal acceptance of the subsequent Lighthouse master plan's Phase 2.
 
 ## Executive result
 
 **Repository implementation status: PASS.**
 
-**Phase 2 external completion status: PENDING ONE EXTERNAL GATE.**
+**Historical VA public-reference sandbox verification (#189): COMPLETE / CLOSED (2026-09-05).**
 
 The repository has the required adapter architecture, service-specific credentials, environment controls, bounded retries/timeouts, payload validation, privacy-safe observations, shared reference caching/status, local fallback behavior, user-facing reference surfaces, CI coverage, Vercel production deployment, and exact-commit runtime-readiness verification.
 
-The remaining gate is not a code defect: there is still no recorded credentialed run of the dedicated VA sandbox smoke workflow. Phase 2 therefore remains **code-complete / externally pending** until issue #189 contains sanitized successful live sandbox evidence for both selected API services.
+The originally pending credentialed sandbox gate was satisfied by [VA Sandbox Smoke Test run 33997305230](https://github.com/richardparslow-commits/Secondary_Condition_Finder/actions/runs/33997305230): both VA Forms and Benefits Reference Data succeeded (HTTP 200). [Issue #189](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/189) remains closed; the [external and manual gates status](external-manual-gates-status.md) records the sanitized evidence. This is not a new runtime test, a clinical or regulatory approval, or VA production authorization.
 
 ## Current implementation evidence
 
@@ -82,7 +82,7 @@ Repository regression coverage enforces that:
 
 ## Current objective validation checkpoint
 
-The current production checkpoint recorded by this audit refresh is:
+The historical production checkpoint recorded by this audit refresh is:
 
 - `main`: `193f26030b9b90b81c832c6a645f179717abf307`
 - main CI #797: success, including dependency audit, citation audit, KB validation, lint, typecheck, tests, build, and real-browser E2E
@@ -107,7 +107,7 @@ Phase 2 therefore moved from **code-complete / externally pending** to **complet
 
 ## Phase 3 readiness conclusion
 
-The repository is ready for Phase 3 package maintenance and demo preparation. Submission remains gated on:
+For the historical public-reference integration scope, the repository was assessed as ready for Phase 3 package maintenance and demo preparation. This does not override the subsequent Lighthouse master plan's unresolved Phase 1 human-review gates or constitute formal Phase 2 acceptance or production-access submission authorization. Submission remains gated on:
 
 - manual Section 508/accessibility evidence (#195);
 - truthful applicant/business details;
