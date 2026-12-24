@@ -1,5 +1,5 @@
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
-import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
+import { isAssociationRestricted, isScopeLimitedResearch } from "@/lib/kb/runtime-evidence-guard.mts";
 
 export interface ActionPlanEntry {
   rank: number;
@@ -12,6 +12,7 @@ export interface ActionPlanEntry {
   evidenceGapCount: number;
   nexusClassifications: string[];
   associationRestrictedPrimaryNames?: string[];
+  scopeLimitedPrimaryNames?: string[];
 }
 
 const CONSENSUS_ORDER: Record<string, number> = {
@@ -39,6 +40,7 @@ export function buildActionPlan(
       associationRestrictedPrimaryNames: rec.contributingPrimaries
         .filter((primary) => isAssociationRestricted(primary.id, rec.conditionId))
         .map((primary) => primary.name),
+      scopeLimitedPrimaryNames: rec.contributingPrimaries.filter(primary => isScopeLimitedResearch(primary.id, rec.conditionId)).map(primary => primary.name),
       evidenceGapCount: rec.evidenceGaps.length,
       nexusClassifications: [...new Set(rec.contributingPrimaries.map((primary) => primary.nexusClaim?.nexusClassification ?? "unknown"))],
     };
@@ -59,11 +61,14 @@ export interface ActionPlanStep {
   detail: string;
 }
 
-export function restrictedAssociationNotice(entry: Pick<ActionPlanEntry, "associationRestrictedPrimaryNames">): string | null {
-  const names = entry.associationRestrictedPrimaryNames ?? [];
-  return names.length > 0
-    ? `Association-only research for ${names.join(" / ")}: individual causation and aggravation are not established. Do not rely on these relationships as a filing basis; evaluate other research leads separately.`
-    : null;
+export function restrictedAssociationNotice(entry: Pick<ActionPlanEntry, "associationRestrictedPrimaryNames" | "scopeLimitedPrimaryNames">): string | null {
+  const scopeNames = entry.scopeLimitedPrimaryNames ?? [];
+  const names = (entry.associationRestrictedPrimaryNames ?? []).filter(name => !scopeNames.includes(name));
+  const notices = [
+    names.length ? `Association-only research for ${names.join(" / ")}` : null,
+    scopeNames.length ? `Scope-limited research for ${scopeNames.join(" / ")}` : null,
+  ].filter(Boolean);
+  return notices.length ? `${notices.join("; ")}: individual causation and aggravation are not established. Do not rely on these relationships as a filing basis; evaluate other research leads separately.` : null;
 }
 
 export function actionPlanSteps(entry: ActionPlanEntry): ActionPlanStep[] {

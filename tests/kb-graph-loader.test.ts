@@ -121,7 +121,7 @@ describe("adjacency-graph loader", () => {
     expect(generateCatalogClaimPathways("not-a-real-condition")).toEqual([]);
   });
 
-  it("parses a fixture graph through the loader into generator pathways", () => {
+  it("parses the authored fixture graph but blocks restricted hypertension-to-CKD traversal", () => {
     const dir = fixtureDir({
       "hypertension.json": node("hypertension", ["chronic-kidney-disease", 1]),
       "chronic-kidney-disease.json": node("chronic-kidney-disease", ["anemia", 1, "ASSOCIATION_ONLY"]),
@@ -131,10 +131,10 @@ describe("adjacency-graph loader", () => {
     expect([...graph.keys()].sort()).toEqual(["chronic-kidney-disease", "hypertension"]);
 
     const pathways = generateClaimPathways("hypertension", graph);
-    expect(pathways.map((pathway) => pathway.terminalConditionId)).toEqual([
-      "chronic-kidney-disease",
-      "anemia",
-    ]);
+    expect(graph.get("hypertension")?.outgoingEdges[0].nexusClaim.nexusClassification).toBe("DIRECT_CAUSATION");
+    expect(pathways.map((pathway) => pathway.terminalConditionId)).toEqual(["chronic-kidney-disease"]);
+    expect(pathways[0].compositeNexus).toBe("ASSOCIATION_ONLY_CHAIN_BROKEN");
+    expect(pathways[0].hops[0].edge.evidentiaryProfile.vaNexusProbabilityAlignment).toBe("NOT_ASSERTED");
   });
 
   it("treats a missing or empty graph directory as the empty pre-migration state", () => {

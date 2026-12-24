@@ -103,11 +103,15 @@ describe("Phase 1 Step 5 — 13-scenario pilot harness validator and live engine
 
     const byId = new Map(scenariosDoc.scenarios.map((s) => [s.scenarioId, s]));
 
-    // S01: published aggravation control surfaces erectile-dysfunction
+    // S01: historical published control still surfaces ED, now guarded at runtime.
+    // Do not change the pinned synthetic artifact or its historical approval fields.
     const s01 = recommend(catalog, kb, byId.get("S01-published-supported-pathway")!.syntheticIntake);
     const edRec = s01.recommendations.find((r) => r.conditionId === "erectile-dysfunction");
     expect(edRec).toBeDefined();
-    expect(edRec?.etiologicalConsensus).toBe("IATROGENIC_TREATMENT_EFFECT");
+    expect(edRec?.etiologicalConsensus).toBe("NOT_ESTABLISHED");
+    expect(edRec?.contributingPrimaries[0].nexusClaim?.nexusClassification).toBe("ASSOCIATION_ONLY");
+    expect(edRec?.contributingPrimaries[0].evidentiaryProfile?.vaNexusProbabilityAlignment).toBe("NOT_ASSERTED");
+    expect(edRec?.contributingPrimaries[0].rationale).toContain("not a PTSD-specific aggravation study");
     expect(edRec?.contributingPrimaries.length).toBeGreaterThan(0);
 
     // S02: draft tinnitus KB is excluded from published runtime

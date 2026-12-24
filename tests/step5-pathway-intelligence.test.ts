@@ -85,9 +85,13 @@ describe("Step 5 authored pathway intelligence", () => {
     const ed = ptsd.recommendations.find((item) => item.conditionId === "erectile-dysfunction");
 
     expect(osa?.contributingPrimaries[0]?.pathwayIntelligence).toBeUndefined();
-    expect(ed?.contributingPrimaries[0]?.pathwayIntelligence?.pathways).toEqual([
-      "medication-related",
-    ]);
+    // The audited broad PTSD-to-ED pair must not project a treatment label.
+    expect(ed?.contributingPrimaries[0]?.pathwayIntelligence).toBeUndefined();
+    expect(ed?.contributingPrimaries[0]?.rationale).toContain("SSRI exposure");
+    // The unaffected authored medication-related pathway still passes through.
+    const unaffected = recommend(catalog,kb,{...intake,primaryConditions:["rheumatoid-arthritis"]});
+    const gerd = unaffected.recommendations.find(item=>item.conditionId === "gerd");
+    expect(gerd?.contributingPrimaries[0]?.pathwayIntelligence?.pathways).toEqual(["medication-related"]);
 
     const stripped = recommend(catalog, stripPathwayIntelligence(kb), intake);
     const strippedOsa = stripped.recommendations.find(

@@ -18,6 +18,7 @@ import { buildActionPlan, actionPlanSteps, formatActionPlan } from "@/lib/second
 import { buildComparisonRows, formatConditionComparison } from "@/lib/secondary-workflow/condition-comparison";
 import { buildPathwayRecordChecklist, formatPathwayRecordChecklist } from "@/lib/secondary-workflow/pathway-record-checklist";
 import { NonServiceConnectedConditionResult } from "@/components/NonServiceConnectedConditionResult";
+import { SuggestionCard } from "@/components/SuggestionCard";
 import { SecondarySuggestionItem } from "@/components/SecondarySuggestionItem";
 import { ActionPlan } from "@/components/secondary/ActionPlan";
 import { buildCausalMechanism, buildEvidentiaryProfile } from "./helpers/crg-fixtures";
@@ -28,6 +29,27 @@ const cases = [
   ["sleep-apnea", "depressive-disorder", "38888794", /cross-sectional dose-response meta-analysis/],
   ["cauda-equina-syndrome", "erectile-dysfunction", "40380123", /does not isolate surgery as the cause/],
 ] as const;
+
+const scopedCases = [
+  ["anal-fistula", "fecal-incontinence", "33387100", /sphincter-cutting/],
+  ["chronic-liver-disease", "cirrhosis-of-the-liver", "32108989", /hepatic fibrosis/],
+  ["chronic-pyelonephritis", "chronic-kidney-disease", "11110586", /preserved renal function/],
+  ["cushings-syndrome", "hypertension", "35950979", /glucocorticoid excess/],
+  ["depressive-disorder", "erectile-dysfunction", "34247952", /specific psychotropic/],
+  ["hyperparathyroidism", "kidney-stones", "36245251", /primary hyperparathyroidism/],
+  ["hypertension", "chronic-kidney-disease", "40811497", /reverse direction/],
+  ["hypertension", "congestive-heart-failure", "40811497", /heart-failure risk/],
+  ["hypertensive-heart-disease", "congestive-heart-failure", "36082670", /cardiac remodeling/],
+  ["hypogonadism", "osteoporosis", "29499097", /men with confirmed clinical hypogonadism/],
+  ["implantable-cardiac-pacemaker", "heart-valve-disorders", "34389210", /tricuspid regurgitation/],
+  ["ovarian-cancer", "peripheral-neuropathy", "24582486", /paclitaxel-containing/],
+  ["pituitary-neoplasm", "visual-impairment", "32419072", /optic-chiasm compression/],
+  ["ptsd", "erectile-dysfunction", "19473282", /SSRI exposure/],
+  ["pulmonary-hypertension", "congestive-heart-failure", "36017548", /right-sided heart failure/],
+  ["testicular-cancer", "hypogonadism", "27009402", /orchiectomy alone/],
+  ["urethral-stricture", "hydronephrosis", "8571802", /objective obstruction/],
+] as const;
+const allCases = [...cases, ...scopedCases] as const;
 
 const catalog = loadConditionCatalog();
 const kb = loadKnowledgeBase();
@@ -44,8 +66,8 @@ function pair(source: string, target: string) {
   return { rec, rows, primary: rec.contributingPrimaries.find((p) => p.id === source)! };
 }
 
-describe("four source-to-render association-only safety restrictions", () => {
-  it.each(cases)("keeps %s to %s research-only with cited evidence intact", (source, target, pmid, wording) => {
+describe("21 source-to-render individual nexus safety restrictions", () => {
+  it.each(allCases)("keeps %s to %s research-only with cited evidence intact", (source, target, pmid, wording) => {
     const { rec, rows, primary } = pair(source, target);
     const original = kb.find(m => m.id === source)!.suggestions.find(s => s.conditionId === target)!;
     expect(primary.nexusClaim?.nexusClassification).toBe("ASSOCIATION_ONLY");
@@ -62,7 +84,8 @@ describe("four source-to-render association-only safety restrictions", () => {
     expect(rec.intermediatePathways ?? []).toHaveLength(0);
 
     const html = renderToStaticMarkup(<NonServiceConnectedConditionResult result={rows[0]} vaReference={fallback} />);
-    expect(html).toContain("Association-only research");
+    const isScoped = scopedCases.some(([a,b]) => a === source && b === target);
+    expect(html).toContain(isScoped ? "Scope-limited research" : "Association-only research");
     expect(html).toContain("Not established");
     expect(html).toMatch(wording);
     expect(html).not.toContain("describes an established treatment effect");
@@ -70,23 +93,36 @@ describe("four source-to-render association-only safety restrictions", () => {
     const legacy = renderToStaticMarkup(<SecondarySuggestionItem recommendation={rec} primaryId={source} vaReference={fallback} />);
     expect(legacy).toContain("Not established");
     expect(legacy).toMatch(wording);
+    const standalone = renderToStaticMarkup(<SuggestionCard recommendation={rec} position={1} />);
+    expect(standalone).toContain(isScoped ? "Scope-limited research" : "Association-only research");
+    expect(standalone).toMatch(wording);
+    if (isScoped) {
+      expect(html).toContain("population-level or conditional relationship");
+      expect(legacy).toContain("population-level or conditional relationship");
+      expect(standalone).toContain("population-level or conditional relationship");
+      expect(html).not.toContain("is not established as causal, which means the pathway rests on association");
+    }
 
     const plan = buildActionPlan(rows);
     const planHtml = renderToStaticMarkup(<ActionPlan results={rows} />);
     const planText = formatActionPlan(plan);
     const claim = formatClaimSummary([rec], []);
     const checklist = formatPathwayRecordChecklist(buildPathwayRecordChecklist(rows));
+    if (isScoped) {
+      expect(checklist).toContain("Scope-limited research");
+      expect(checklist).toMatch(wording);
+    }
     const comparison = formatConditionComparison(buildComparisonRows(rows, [target], byId));
     for (const value of [planHtml, planText, claim, checklist, comparison]) {
       expect(value).toContain("ASSOCIATION_ONLY");
       expect(value).not.toContain("AT_LEAST_AS_LIKELY_AS_NOT");
     }
-    for (const value of [planHtml, planText, claim, comparison]) expect(value).toMatch(/association-only|research-only/i);
+    for (const value of [planHtml, planText, claim, comparison]) expect(value).toMatch(/association-only|research-only|scope-limited/i);
     expect(actionPlanSteps(plan[0]).map(step => step.action)).toContain("Keep the Research Lead Pending");
     expect(actionPlanSteps(plan[0]).map(step => step.action)).not.toContain("File and Track on VA.gov");
   });
 
-  it("changes exactly four runtime suggestions without modifying authoritative records", () => {
+  it("changes exactly 21 runtime suggestions without modifying authoritative records", () => {
     const projected = publishedMappings(kb);
     const changed: string[] = [];
     for (const mapping of kb.filter(m => !m.draft)) {
@@ -101,7 +137,7 @@ describe("four source-to-render association-only safety restrictions", () => {
         }
       }
     }
-    expect(changed.sort()).toEqual(cases.map(([source,target]) => source + "->" + target).sort());
+    expect(changed.sort()).toEqual(allCases.map(([source,target]) => source + "->" + target).sort());
     expect(JSON.stringify(kb)).toEqual(initialBytes);
   });
 
@@ -111,7 +147,7 @@ describe("four source-to-render association-only safety restrictions", () => {
     const stale = { ...corpus, publishedMappings: kb.filter(m => !m.draft) };
     const parsed = parseClientCorpus(stale);
     expect(parsed.publishedMappings).toEqual(parseClientCorpus(corpus).publishedMappings);
-    for (const [source,target] of cases) {
+    for (const [source,target] of allCases) {
       const intake = intakeSchema.parse({ primaryConditions:[source], diagnosedConditionIds:[source,target] });
       const rec = recommend(parsed.conditions,parsed.publishedMappings,intake).recommendations.find(r => r.conditionId === target)!;
       expect(rec.contributingPrimaries[0].nexusClaim?.nexusClassification).toBe("ASSOCIATION_ONLY");
@@ -119,21 +155,27 @@ describe("four source-to-render association-only safety restrictions", () => {
     }
   });
 
-  it("fails closed if a restricted source is substituted or expanded without re-screening", () => {
+  it.each(allCases)("fails closed if source changes from %s to %s", (source,target) => {
     const corpus = buildClientCorpus(catalog, kb, [...loadKbGraph().values()]);
     const modified = structuredClone(corpus);
-    const candidate = modified.publishedMappings.find(m=>m.id==="chronic-sinusitis")!.suggestions.find(s=>s.conditionId==="sleep-apnea")!;
+    const candidate = modified.publishedMappings.find(m=>m.id===source)!.suggestions.find(s=>s.conditionId===target)!;
     candidate.sourceReferences[0].sourceUrl = "https://pubmed.ncbi.nlm.nih.gov/12345678/";
     expect(() => parseClientCorpus(modified)).toThrow(/source set changed/);
   });
 
   it("keeps a stronger unrelated primary from raising cauda equina's research-only sentence or legacy card", () => {
-    const source = "cauda-equina-syndrome", target = "erectile-dysfunction", other = "ptsd";
+    const source = "cauda-equina-syndrome", target = "erectile-dysfunction", other = "synthetic-stronger-primary";
+    // PTSD is itself now scoped. Use a fictional identity with a synthetic strong
+    // profile to exercise the same mixed-strength rendering invariant.
+    const model = kb.find(m => m.id === "ptsd")!;
+    const sample = model.suggestions.find(s => s.conditionId === target)!;
+    const syntheticMapping = {...model, id: other, suggestions: [{...sample, rank: 1, rationale: "Synthetic stronger lead used only for regression testing, not medical evidence."}]};
+    const syntheticCatalog = [...catalog, {...byId.get("ptsd")!, id: other, name: "Synthetic stronger primary"}];
     const intake = intakeSchema.parse({ primaryConditions:[source,other], diagnosedConditionIds:[source,other,target] });
-    const rec = recommend(catalog,kb,intake).recommendations.find(r=>r.conditionId===target)!;
+    const rec = recommend(syntheticCatalog,[...kb,syntheticMapping],intake).recommendations.find(r=>r.conditionId===target)!;
     expect(rec.contributingPrimaries).toHaveLength(2);
     expect(rec.etiologicalConsensus).not.toBe("NOT_ESTABLISHED");
-    const rows = buildNonServiceConnectedConditionResults(catalog,[source,other,target],[source,other],[rec]);
+    const rows = buildNonServiceConnectedConditionResults(syntheticCatalog,[source,other,target],[source,other],[rec]);
     const html = renderToStaticMarkup(<NonServiceConnectedConditionResult result={rows[0]} vaReference={fallback}/>);
     expect(html).toContain("Association-only research");
     expect(html).not.toMatch(/Cauda Equina Syndrome treatment leading to Erectile Dysfunction describes an established treatment effect/);
@@ -146,8 +188,23 @@ describe("four source-to-render association-only safety restrictions", () => {
     expect(plan).toContain("evaluate other research leads separately");
   });
 
-  it("breaks a future migrated graph edge and disallows an alternate causal chain to the exact restricted endpoint", () => {
-    const source = "chronic-sinusitis", target = "sleep-apnea", intermediate = "intermediate-example", end = "downstream-example";
+  it("keeps mixed association-only and scope-limited actual research leads pending", () => {
+    const source = "cauda-equina-syndrome", target = "erectile-dysfunction", other = "ptsd";
+    const intake = intakeSchema.parse({primaryConditions:[source,other], diagnosedConditionIds:[source,other,target]});
+    const rec = recommend(catalog,kb,intake).recommendations.find(r=>r.conditionId===target)!;
+    expect(rec.contributingPrimaries).toHaveLength(2);
+    expect(rec.etiologicalConsensus).toBe("NOT_ESTABLISHED");
+    const rows = buildNonServiceConnectedConditionResults(catalog,[source,other,target],[source,other],[rec]);
+    const plan = buildActionPlan(rows);
+    const text = formatActionPlan(plan);
+    expect(text).toContain("Association-only research for Cauda Equina Syndrome");
+    expect(text).toMatch(/Scope-limited research for .*Stress Disorder/i);
+    expect(actionPlanSteps(plan[0]).map(step=>step.action)).not.toContain("File and Track on VA.gov");
+    expect(rec.contributingPrimaries.every(p=>p.evidentiaryProfile?.vaNexusProbabilityAlignment === "NOT_ASSERTED")).toBe(true);
+  });
+
+  it.each(allCases)("breaks migrated graph edges and alternate routes from %s to %s", (source, target) => {
+    const intermediate = "intermediate-example", end = "downstream-example";
     function node(id: string, targets: string[]): KbNodeMapping {
       return KbNodeMappingSchema.parse({nodeId:id,outgoingEdges:targets.map((t,i)=>({
         sourceConditionId:id,targetConditionId:t,rank:i+1,nexusClaim:{nexusClassification:"DIRECT_CAUSATION"},
@@ -165,9 +222,10 @@ describe("four source-to-render association-only safety restrictions", () => {
     expect(raw.get(source)!.outgoingEdges[0].nexusClaim.nexusClassification).toBe("DIRECT_CAUSATION");
   });
 
-  it("legacy two-hop composer refuses direct restricted hops and alternative routes to withheld endpoints", () => {
-    const source = "chronic-sinusitis", target = "sleep-apnea", middle = "intermediate-example", end = "downstream-example";
-    const original = kb.find(m=>m.id===source)!.suggestions[0];
+  it.each(allCases)("legacy two-hop composer refuses restricted hops and alternative routes from %s to %s", (source,target) => {
+    const middle = "intermediate-example", end = "downstream-example";
+    // A fixed direct-causal synthetic template keeps the unaffected control hop independent of the selected source.
+    const original = kb.find(m=>m.id==="chronic-sinusitis")!.suggestions.find(s=>s.conditionId==="sleep-apnea")!;
     const make = (id:string, destinations:string[]):ConditionMapping => ({
       id,draft:false,todo:[],suggestions:destinations.map((id,i)=>({...original,conditionId:id,rank:i+1}))
     });

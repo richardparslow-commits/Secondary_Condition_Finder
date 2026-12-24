@@ -205,7 +205,7 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                         {NEXUS_THEORY_LABEL[pathway.nexusClassification]}
                       </span>
                     )}
-                    {pathway.mechanismCategory && (
+                    {pathway.mechanismCategory && !pathway.scopeLimitedResearchNote && (
                       <span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-900">
                         Via {MECHANISM_CATEGORY_LABEL[pathway.mechanismCategory]} mechanism
                         {pathway.mechanismHypothesizedOnly ? " (hypothesized)" : ""}
@@ -222,6 +222,9 @@ export function PathwayRecordChecklist({ results, summaryRecommendations }: Prop
                       </span>
                     )}
                   </div>
+                  {pathway.scopeLimitedResearchNote && (
+                    <p className="mt-2 text-sm text-slate-700"><strong>Scope-limited research — individual mechanism and nexus not established.</strong> {pathway.scopeLimitedResearchNote}</p>
+                  )}
                   <div className="mt-3 space-y-2">
                     {pathway.items.map((item) => {
                       const key = pathwayChecklistItemKey(group, pathway, item);

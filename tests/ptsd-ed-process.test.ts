@@ -90,8 +90,8 @@ describe("B. Canonical opinion contract for PTSD -> ED", () => {
     expect(ed?.bodySystem).toBe("Genitourinary & Gynecological Systems");
   });
 
-  it("5. ED etiological consensus is IATROGENIC_TREATMENT_EFFECT", () => {
-    expect(ed?.etiologicalConsensus).toBe("IATROGENIC_TREATMENT_EFFECT");
+  it("5. ED individual nexus consensus is NOT_ESTABLISHED", () => {
+    expect(ed?.etiologicalConsensus).toBe("NOT_ESTABLISHED");
   });
 
   it("6. ED score is exactly 1/rank = 0.3333", () => {
@@ -114,27 +114,27 @@ describe("B. Canonical opinion contract for PTSD -> ED", () => {
     expect(ed?.contributingPrimaries[0].rank).toBe(3);
   });
 
-  it("11. The rationale names the SSRI medication-aggravation theory", () => {
-    expect(ed?.contributingPrimaries[0].rationale.toLowerCase()).toContain("ssri");
+  it("11. The rationale names SSRI exposure without asserting PTSD-specific aggravation", () => {
+    expect(ed?.contributingPrimaries[0].rationale.toLowerCase()).toContain("ssri exposure");
+    expect(ed?.contributingPrimaries[0].rationale).toContain("not a PTSD-specific aggravation study");
   });
 
-  it("12. The nexus claim is classified AGGRAVATION, not DIRECT_CAUSATION", () => {
+  it("12. The nexus is association-only research, not causation or aggravation", () => {
     expect(ed?.contributingPrimaries[0].nexusClaim?.nexusClassification).toBe(
-      "AGGRAVATION",
+      "ASSOCIATION_ONLY",
     );
   });
 
-  it("13. The causal mechanism is PHARMACOLOGICAL_IATROGENIC and not hypothesized-only", () => {
+  it("13. Individual mechanism remains NOT_ESTABLISHED and hypothesized-only", () => {
     expect(ed?.contributingPrimaries[0].causalMechanism?.mechanismCategory).toBe(
-      "PHARMACOLOGICAL_IATROGENIC",
+      "NOT_ESTABLISHED",
     );
-    expect(ed?.contributingPrimaries[0].causalMechanism?.hypothesizedOnly).toBe(false);
+    expect(ed?.contributingPrimaries[0].causalMechanism?.hypothesizedOnly).toBe(true);
   });
 
-  it("14. Pathway intelligence lists the medication-related pathway", () => {
-    expect(ed?.contributingPrimaries[0].pathwayIntelligence?.pathways).toContain(
-      "medication-related",
-    );
+  it("14. Removes the unconditional treatment pathway and individual nexus probability", () => {
+    expect(ed?.contributingPrimaries[0].pathwayIntelligence).toBeUndefined();
+    expect(ed?.contributingPrimaries[0].evidentiaryProfile?.vaNexusProbabilityAlignment).toBe("NOT_ASSERTED");
   });
 
   it("15. Evidence gap 1: SSRI exposure and timing prescription records", () => {
@@ -206,7 +206,7 @@ describe("C. Spelling and format variants of the PTSD input resolve to the same 
       expect(ed?.score).toBe(0.3333);
       expect(ed?.contributingPrimaries[0].rank).toBe(3);
       expect(ed?.contributingPrimaries[0].id).toBe(PTSD_ID);
-      expect(ed?.etiologicalConsensus).toBe("IATROGENIC_TREATMENT_EFFECT");
+      expect(ed?.etiologicalConsensus).toBe("NOT_ESTABLISHED");
     });
   });
 });

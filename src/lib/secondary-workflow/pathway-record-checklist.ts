@@ -9,6 +9,7 @@ import type {
   SecondaryPathwayType,
 } from "@/lib/kb/schema";
 import type { NonServiceConnectedConditionResult } from "@/lib/secondary-workflow/suggestions";
+import { isScopeLimitedResearch } from "@/lib/kb/runtime-evidence-guard.mts";
 import { SPICER_PATHWAY_TYPES } from "@/lib/secondary-workflow/spicer-aggravation";
 
 /**
@@ -44,6 +45,8 @@ export interface PathwayRecordPathway {
   nexusClassification: NexusClassification | null;
   mechanismCategory: MechanismCategory | null;
   mechanismHypothesizedOnly: boolean;
+  /** Source-specific context for a scope-limited generic diagnosis pair. */
+  scopeLimitedResearchNote?: string;
   pathwayTypes: SecondaryPathwayType[];
   /** Authored Spicer treatment-interference aggravation variant (M21-1 May 2026). */
   spicerTreatmentInterference: boolean;
@@ -392,6 +395,7 @@ function dedupeByRecord(items: PathwayRecordItem[]): PathwayRecordItem[] {
 }
 
 function buildPathway(
+  conditionId: string,
   conditionName: string,
   primary: ContributingPrimary,
 ): PathwayRecordPathway {
@@ -422,6 +426,7 @@ function buildPathway(
     nexusClassification: classification,
     mechanismCategory,
     mechanismHypothesizedOnly: primary.causalMechanism?.hypothesizedOnly ?? false,
+    ...(isScopeLimitedResearch(primary.id, conditionId) ? {scopeLimitedResearchNote: primary.rationale} : {}),
     pathwayTypes: authoredPathwayTypes,
     spicerTreatmentInterference: spicerVariant,
     etiologicalConsensus: primary.evidentiaryProfile?.etiologicalConsensus ?? null,
@@ -441,7 +446,7 @@ export function buildPathwayRecordChecklist(
         conditionName: result.conditionName,
         bodySystem: result.bodySystem,
         etiologicalConsensus: rec.etiologicalConsensus,
-        pathways: rec.contributingPrimaries.map((primary) => buildPathway(result.conditionName, primary)),
+        pathways: rec.contributingPrimaries.map((primary) => buildPathway(result.conditionId, result.conditionName, primary)),
       };
     })
     .sort((a, b) => a.conditionName.localeCompare(b.conditionName));
@@ -472,7 +477,9 @@ export function formatPathwayRecordChecklist(
       if (pathway.spicerTreatmentInterference) {
         lines.push("  Spicer variant: treatment-interference aggravation (M21-1 May 2026, Spicer v. McDonough) — provider-documented interference with treatment carries this theory under 38 CFR § 3.310(b).");
       }
-      if (pathway.mechanismCategory) {
+      if (pathway.scopeLimitedResearchNote) {
+        lines.push(`  Scope-limited research — individual mechanism and nexus not established: ${pathway.scopeLimitedResearchNote}`);
+      } else if (pathway.mechanismCategory) {
         lines.push(`  Mechanism: ${MECHANISM_CATEGORY_LABEL[pathway.mechanismCategory]}${pathway.mechanismHypothesizedOnly ? " (hypothesized, not established)" : ""}`);
       }
       if (pathway.pathwayTypes.length > 0) {

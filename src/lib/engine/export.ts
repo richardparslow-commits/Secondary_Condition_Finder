@@ -1,6 +1,6 @@
 import type { Recommendation } from "./types";
 import type { EvidenceEvaluation } from "./evaluation";
-import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
+import { isAssociationRestricted, isScopeLimitedResearch } from "@/lib/kb/runtime-evidence-guard.mts";
 
 /**
  * Formats secondary claim research recommendations into a clean exportable text document
@@ -25,7 +25,7 @@ export function formatClaimSummary(
 
     for (const primary of rec.contributingPrimaries) {
       if (isAssociationRestricted(primary.id, rec.conditionId)) {
-        lines.push(`   Research-only: ${primary.name} → ${rec.condition}; ASSOCIATION_ONLY; individual causation and aggravation not established.`);
+        lines.push(`   ${isScopeLimitedResearch(primary.id, rec.conditionId) ? "Scope-limited research-only" : "Research-only"}: ${primary.name} → ${rec.condition}; ASSOCIATION_ONLY; individual causation and aggravation not established.`);
         lines.push(`       ${primary.rationale}`);
       }
     }
