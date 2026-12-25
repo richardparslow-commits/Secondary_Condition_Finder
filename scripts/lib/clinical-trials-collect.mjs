@@ -312,6 +312,7 @@ export function normalizeStudy(study, { topicDomains, checkedDate, lookbackDays,
 
   const refs = Array.isArray(refMod.references) ? refMod.references : [];
   const allPmidSet = new Set();
+  // Legacy resultPmids means registry RESULT/DERIVED links, not verified results publications.
   const resultPmidSet = new Set();
   for (const ref of refs) {
     const pmid = String(ref?.pmid ?? "").trim();

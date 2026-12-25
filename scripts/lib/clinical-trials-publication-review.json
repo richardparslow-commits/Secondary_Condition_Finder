@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-25",
+  "scope": "Source-verification only; symptom scores do not establish diagnosis or causal direction. No clinical approval.",
+  "studies": [
+    {
+      "nctId": "NCT03127826",
+      "resultsFirstPostDate": "2026-06-24",
+      "lastUpdatePostDate": "2026-06-24",
+      "recordSha256": "4396f24de003aa673adfc52a7d1447fd14dcdb1a8bec487fbb166fbe10eb823a",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "37410465",
+          "kind": "TRIAL_RESULTS_PRIMARY"
+        },
+        {
+          "pmid": "39842027",
+          "kind": "TRIAL_RESULTS_SECONDARY"
+        }
+      ],
+      "conditions": [
+        "Intervertebral Disc Disorder",
+        "Low Back Pain",
+        "Lumbago",
+        "Radiculopathy"
+      ],
+      "registryLinkedPmids": [
+        "37410465",
+        "39842027"
+      ]
+    },
+    {
+      "nctId": "NCT03799562",
+      "resultsFirstPostDate": "2026-08-26",
+      "lastUpdatePostDate": "2026-08-26",
+      "recordSha256": "03d541f93f2ccb645de9c7f5dec15753e50cd863e0c526933c670185f75ada4c",
+      "symptomContextEdges": [
+        {
+          "primaryId": "ptsd",
+          "secondaryId": "depressive-disorder"
+        }
+      ],
+      "publications": [],
+      "conditions": [
+        "Posttraumatic Stress Disorder"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04118283",
+      "resultsFirstPostDate": "2026-10-29",
+      "lastUpdatePostDate": "2026-10-29",
+      "recordSha256": "eb8f2dfac2200e839b4fab3f24a67623a06a701d8eff832d8b607a38d3d53060",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "41535739",
+          "kind": "CROSS_SECTIONAL_CONTEXT"
+        }
+      ],
+      "conditions": [
+        "Affective Disorders, Psychotic",
+        "Bipolar Disorder",
+        "Chronic Pain",
+        "Psychotic Disorders",
+        "Schizophrenia"
+      ],
+      "registryLinkedPmids": [
+        "41535739"
+      ]
+    },
+    {
+      "nctId": "NCT04207346",
+      "resultsFirstPostDate": "2026-12-10",
+      "lastUpdatePostDate": "2026-12-10",
+      "recordSha256": "b301708ca688370ab1c7b361ffb148709183dda531d3c10bb803ea3fc2aed70a",
+      "symptomContextEdges": [
+        {
+          "primaryId": "ptsd",
+          "secondaryId": "depressive-disorder"
+        }
+      ],
+      "publications": [],
+      "conditions": [
+        "PTSD"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04229134",
+      "resultsFirstPostDate": "2026-09-02",
+      "lastUpdatePostDate": "2026-09-02",
+      "recordSha256": "be41d6336066ca707e33680326f3acf3f496a9834deab4d3504f5fac493b576d",
+      "symptomContextEdges": [],
+      "publications": [],
+      "conditions": [
+        "Musculoskeletal Pain"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04407767",
+      "resultsFirstPostDate": "2026-10-29",
+      "lastUpdatePostDate": "2026-10-29",
+      "recordSha256": "648d982c77c8222eff164ac5cde5394b95cc6990fba402dc43896ba5d0ed9516",
+      "symptomContextEdges": [
+        {
+          "primaryId": "ptsd",
+          "secondaryId": "depressive-disorder"
+        }
+      ],
+      "publications": [],
+      "conditions": [
+        "Posttraumatic Stress Disorder"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04515784",
+      "resultsFirstPostDate": "2026-10-09",
+      "lastUpdatePostDate": "2026-11-17",
+      "recordSha256": "adf1928e1f5a1fab3e7227f5d19206ceb1f4577c00d89e70d0c8be5a1829734b",
+      "symptomContextEdges": [
+        {
+          "primaryId": "ptsd",
+          "secondaryId": "depressive-disorder"
+        }
+      ],
+      "publications": [],
+      "conditions": [
+        "Stress Disorders, Post-Traumatic"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04603443",
+      "resultsFirstPostDate": "2026-10-01",
+      "lastUpdatePostDate": "2026-10-28",
+      "recordSha256": "d4cd256990a33ac26bfd94a9e52c264e6fd8cd1bb0b4b3e84297eb590c8a1bc8",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "40061338",
+          "kind": "PROTOCOL_PREPRINT"
+        },
+        {
+          "pmid": "41523701",
+          "kind": "PROTOCOL"
+        }
+      ],
+      "conditions": [
+        "Traumatic Brain Injury"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT04651296",
+      "resultsFirstPostDate": "2026-09-01",
+      "lastUpdatePostDate": "2026-09-01",
+      "recordSha256": "31ff46dd3434e2fa70f2309957359436d8b03b215ef6971de8f3bb2b8f986190",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "42179864",
+          "kind": "PROTOCOL"
+        }
+      ],
+      "conditions": [
+        "Chronic Pain",
+        "Depression",
+        "Stress Disorders, Posttraumatic"
+      ],
+      "registryLinkedPmids": [
+        "42179864"
+      ]
+    },
+    {
+      "nctId": "NCT05008419",
+      "resultsFirstPostDate": "2026-11-27",
+      "lastUpdatePostDate": "2026-11-27",
+      "recordSha256": "785e6a7fc6eab0091299217f93bbc5dd91824e1291de0794a6a0709886534f08",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "42061839",
+          "kind": "PROTOCOL"
+        }
+      ],
+      "conditions": [
+        "Neurogenic Communication Disorders",
+        "Traumatic Brain Injury"
+      ],
+      "registryLinkedPmids": [
+        "42061839"
+      ]
+    },
+    {
+      "nctId": "NCT05023317",
+      "resultsFirstPostDate": "2026-11-24",
+      "lastUpdatePostDate": "2026-11-24",
+      "recordSha256": "2e3184776b4f960cfb3f5a53f9be1d5ff73e125c1272489efad49e243a6d8190",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "37592359",
+          "kind": "PROTOCOL"
+        },
+        {
+          "pmid": "38100057",
+          "kind": "QUALITATIVE_CONTEXT"
+        }
+      ],
+      "conditions": [
+        "Alcohol Drinking",
+        "Alcohol-induced Disorders",
+        "Mental Health"
+      ],
+      "registryLinkedPmids": [
+        "38100057"
+      ]
+    },
+    {
+      "nctId": "NCT05286112",
+      "resultsFirstPostDate": "2026-08-25",
+      "lastUpdatePostDate": "2026-08-25",
+      "recordSha256": "c117bd9eac59f38f426aa8a061926766efb8813674057e0df58bef0171633ebe",
+      "symptomContextEdges": [],
+      "publications": [],
+      "conditions": [
+        "Chronic Pain",
+        "Opioid Use",
+        "Suicidal Ideation",
+        "Suicide, Attempted"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT05427201",
+      "resultsFirstPostDate": "2026-07-17",
+      "lastUpdatePostDate": "2026-07-17",
+      "recordSha256": "584db7a60e4892854ee21e233c62232278df3fe90c50f267bcaf3739d183b1b9",
+      "symptomContextEdges": [],
+      "publications": [],
+      "conditions": [
+        "Chronic Pain",
+        "Depression"
+      ],
+      "registryLinkedPmids": []
+    },
+    {
+      "nctId": "NCT05979844",
+      "resultsFirstPostDate": "2026-12-03",
+      "lastUpdatePostDate": "2026-12-03",
+      "recordSha256": "30842bb24fb4837584764bacb04727c92c8d1691bba08c53029b19ee15865257",
+      "symptomContextEdges": [],
+      "publications": [
+        {
+          "pmid": "38994348",
+          "kind": "PROTOCOL"
+        }
+      ],
+      "conditions": [
+        "PTSD",
+        "Relational Problems"
+      ],
+      "registryLinkedPmids": [
+        "38994348"
+      ]
+    },
+    {
+      "nctId": "NCT06335589",
+      "resultsFirstPostDate": "2026-11-27",
+      "lastUpdatePostDate": "2026-11-27",
+      "recordSha256": "2547193bf2e0bfc3654d2a0d3326b979d1fc6cf6b0be40e2e036f7112c2c56a2",
+      "symptomContextEdges": [
+        {
+          "primaryId": "ptsd",
+          "secondaryId": "depressive-disorder"
+        }
+      ],
+      "publications": [],
+      "conditions": [
+        "Stress Disorders, Post-Traumatic"
+      ],
+      "registryLinkedPmids": []
+    }
+  ]
+}
