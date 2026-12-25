@@ -163,6 +163,9 @@ def build(root):
     # Supplemental acquisition gate: verify every dated graphic and explicitly
     # unapproved state; do not rewrite historical candidate lineage or counts.
     runpy.run_path(str(root / "scripts/regulatory/verify-step4a-pinned-graphics.py"))["verify"](root)
+    chart = runpy.run_path(str(root / "scripts/regulatory/build-step4a-visual-chart-review.py"))
+    require((root / chart["OUT"]).read_bytes() == (json.dumps(chart["build"](root), indent=2, ensure_ascii=False) + "\n").encode(),
+            "visual chart review artifact drift")
     inventory_path = PART4 / "diagnostic-codes.json"
     reconciliation_path = PART4 / "reconciliation-anomalies.json"
     provenance_path = PART4 / "source-provenance.json"

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEW_ONLY_NOT_RUNTIME_NOT_COVERAGE",
+  "source": {
+    "edition": "2026-12-11",
+    "sourceXmlSha256": "dd3e05f1952d0f4c4fc75c45423b943e048f9a45140dc455ee29ab19b864af57",
+    "pinnedPngManifestSha256": "73ec6141a72ed63b07c2b8a6dc54b1271e11a4f1d7bfe95a3343bacf3adf3379",
+    "sectionSha256": {
+      "4.76a": "19afdc67b5f5920684d5431f47c31b9dd5061783b92bd6ad834dc5a076a42321",
+      "4.77": "f24d99e0b34485e7c371cfe38d212926ea5e9a37187c05f3cbe32622caad1c59",
+      "4.78": "9e1ee3796526859b5dab5929c92c3742a9ad0c5691b96cbee8428ad859b5456a",
+      "4.79": "c062a47b31b0039090ed7d72158ad09e56ce6a0254a8863935079e3f203c6bf6"
+    }
+  },
+  "attribution": "ChatGPT Dot, 2026-12-25; AI source comparison, not qualified review.",
+  "figure1": {
+    "graphic": "https://img.federalregister.gov/EC04NO91.005/EC04NO91.005_original_size.png",
+    "sha256": "70b7225c5d674f392bbe143a2492121068401e828c82e2816b3cd935586b66ac",
+    "applicabilityLocator": "38 CFR 4.76a Table III and example; 4.77(a)-(c)",
+    "geometry": {
+      "basis": "Text-defined eight principal meridians, historical image visually corroborates eye orientation and bearings; not a raw-pixel tracing.",
+      "axisConvention": "0° right, 90° up, 180° left, 270° down; temporal orientation reverses by eye.",
+      "vertices": [
+        {
+          "meridian": "Temporally",
+          "rightEyeBearingDegrees": 0,
+          "normalRightExtentDegrees": 85,
+          "leftEyeBearingDegrees": 180,
+          "exampleLeftLossDegrees": 55,
+          "exampleLeftRemainingDegrees": 30
+        },
+        {
+          "meridian": "Down temporally",
+          "rightEyeBearingDegrees": 315,
+          "normalRightExtentDegrees": 85,
+          "leftEyeBearingDegrees": 225,
+          "exampleLeftLossDegrees": 55,
+          "exampleLeftRemainingDegrees": 30
+        },
+        {
+          "meridian": "Down",
+          "rightEyeBearingDegrees": 270,
+          "normalRightExtentDegrees": 65,
+          "leftEyeBearingDegrees": 270,
+          "exampleLeftLossDegrees": 45,
+          "exampleLeftRemainingDegrees": 20
+        },
+        {
+          "meridian": "Down nasally",
+          "rightEyeBearingDegrees": 225,
+          "normalRightExtentDegrees": 50,
+          "leftEyeBearingDegrees": 315,
+          "exampleLeftLossDegrees": 30,
+          "exampleLeftRemainingDegrees": 20
+        },
+        {
+          "meridian": "Nasally",
+          "rightEyeBearingDegrees": 180,
+          "normalRightExtentDegrees": 60,
+          "leftEyeBearingDegrees": 0,
+          "exampleLeftLossDegrees": 40,
+          "exampleLeftRemainingDegrees": 20
+        },
+        {
+          "meridian": "Up nasally",
+          "rightEyeBearingDegrees": 135,
+          "normalRightExtentDegrees": 55,
+          "leftEyeBearingDegrees": 45,
+          "exampleLeftLossDegrees": 35,
+          "exampleLeftRemainingDegrees": 20
+        },
+        {
+          "meridian": "Up",
+          "rightEyeBearingDegrees": 90,
+          "normalRightExtentDegrees": 45,
+          "leftEyeBearingDegrees": 90,
+          "exampleLeftLossDegrees": 25,
+          "exampleLeftRemainingDegrees": 20
+        },
+        {
+          "meridian": "Up temporally",
+          "rightEyeBearingDegrees": 45,
+          "normalRightExtentDegrees": 55,
+          "leftEyeBearingDegrees": 135,
+          "exampleLeftLossDegrees": 35,
+          "exampleLeftRemainingDegrees": 20
+        }
+      ],
+      "normalTotalDegrees": 500,
+      "exampleLossTotalDegrees": 320,
+      "exampleRemainingTotalDegrees": 180,
+      "exampleAverageDegrees": 22.5
+    },
+    "examinationDocumentation": {
+      "minimumMeridiansPerEye": 16,
+      "spacingDegrees": 22.5,
+      "evaluationPrincipalMeridians": 8,
+      "evaluationSpacingDegrees": 45,
+      "requiresGoldmannEquivalentDocumentation": true,
+      "reference": "4.77(a)-(b)"
+    },
+    "limits": "Do not reconstruct missing measurements, interpolate intermediate contours, infer a patient result or treat the eight reference vertices as a complete examination."
+  },
+  "figure2": {
+    "graphic": "https://img.federalregister.gov/EC04NO91.006/EC04NO91.006_original_size.png",
+    "sha256": "e6c4d78eeba1cd3507f52fce37cb94deda26893be3c49c18794f4112c90ba0bf",
+    "applicabilityLocator": "Figure 2 in 4.77; 4.78(a)-(b); 4.79 diagnostic code 6090",
+    "geometry": {
+      "basis": "Normative radial bands from DC 6090 and visible diagonal rays in the high-resolution historical Figure 2.",
+      "axisConvention": "0° right, 90° up, 180° left, 270° down.",
+      "diagonalRaysDegrees": [
+        45,
+        135,
+        225,
+        315
+      ],
+      "visualSectorInteriors": {
+        "up": [
+          45,
+          135
+        ],
+        "leftLateral": [
+          135,
+          225
+        ],
+        "down": [
+          225,
+          315
+        ],
+        "rightLateral": [
+          [
+            315,
+            360
+          ],
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      "exactBoundaryAssignment": "UNRESOLVED_NOT_INFERRED",
+      "outside40Degrees": "UNRESOLVED_NOT_INFERRED",
+      "fractionalBandHandling": "UNRESOLVED_NOT_INFERRED",
+      "zones": [
+        {
+          "radialBandDegrees": [
+            0,
+            20
+          ],
+          "quadrant": "central",
+          "equivalentVisualAcuity": "5/200 (1.5/60)"
+        },
+        {
+          "radialBandDegrees": [
+            21,
+            30
+          ],
+          "quadrant": "down",
+          "equivalentVisualAcuity": "15/200 (4.5/60)"
+        },
+        {
+          "radialBandDegrees": [
+            21,
+            30
+          ],
+          "quadrant": "lateral",
+          "equivalentVisualAcuity": "20/100 (6/30)"
+        },
+        {
+          "radialBandDegrees": [
+            21,
+            30
+          ],
+          "quadrant": "up",
+          "equivalentVisualAcuity": "20/70 (6/21)"
+        },
+        {
+          "radialBandDegrees": [
+            31,
+            40
+          ],
+          "quadrant": "down",
+          "equivalentVisualAcuity": "20/200 (6/60)"
+        },
+        {
+          "radialBandDegrees": [
+            31,
+            40
+          ],
+          "quadrant": "lateral",
+          "equivalentVisualAcuity": "20/70 (6/21)"
+        },
+        {
+          "radialBandDegrees": [
+            31,
+            40
+          ],
+          "quadrant": "up",
+          "equivalentVisualAcuity": "20/40 (6/12)"
+        }
+      ]
+    },
+    "noteLocator": "4.79 DC 6090 note",
+    "note": "Note: In accordance with 38 CFR 4.31, diplopia that is occasional or that is correctable with spectacles is evaluated at 0 percent.",
+    "applicabilityReview": [
+      {
+        "locator": "4.78(a)",
+        "topic": "Examiner documents quadrant(s), degree range(s) and test method."
+      },
+      {
+        "locator": "4.78(b)(1)",
+        "topic": "One eye only; combined visual impairment adjustment and cap require review."
+      },
+      {
+        "locator": "4.78(b)(2)",
+        "topic": "Multiple quadrants or radial ranges: select highest evaluation, not lowest or average."
+      },
+      {
+        "locator": "4.78(b)(3)",
+        "topic": "Two separate areas in same eye: next poorer equivalent acuity capped at 5/200."
+      },
+      {
+        "locator": "4.79 DC 6090 note",
+        "topic": "Occasional or spectacle-correctable diplopia note; no clinical inference."
+      }
+    ],
+    "limits": "The diagram and text define review geometry; no patient-level or exact boundary lookup, fractional-degree interpolation, or rating is authorized."
+  },
+  "reviewDecision": "PENDING",
+  "qualifiedReviewer": null,
+  "regulatoryApproval": "NOT_GRANTED",
+  "clinicalApproval": "NOT_GRANTED",
+  "runtimeEligible": false,
+  "coverageEligible": false
+}

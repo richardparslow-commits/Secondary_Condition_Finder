@@ -93,6 +93,9 @@ def build(root):
     inventory = {r["code"]: r for r in json.loads(inventory_bytes)["codes"]}
     historical = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-graphic-evidence.py"))["verify"](root)
     pinned = runpy.run_path(str(root / 'scripts/regulatory/verify-step4a-pinned-graphics.py'))['verify'](root)
+    chart = runpy.run_path(str(root / "scripts/regulatory/build-step4a-visual-chart-review.py"))
+    chart_bytes = (json.dumps(chart["build"](root), indent=2, ensure_ascii=False) + "\n").encode()
+    require((root / chart["OUT"]).read_bytes() == chart_bytes, "visual chart review artifact drift")
     lines = [
         "# Step 4A source-review packet — pending exclusions and graphic coverage",
         "",
@@ -171,7 +174,7 @@ def build(root):
         "",
         "A limited [local MedGemma public-image cross-check](regulatory-source-review/medgemma-graphic-crosscheck.json) matched DC 6100 and the first printed Table VII cell after an initial unparseable response. Model digest matched before and after inference. No patient data or claim assessment was used. This two-field check carries no approval or coverage credit and is not a full-table model benchmark.",
         "",
-        "Two visual chart geometries remain undigitized; all nine candidates require qualified review of the dated-page-linked PNG evidence or accepted legally authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.",
+        "[Visual chart review geometry](regulatory-source-review/pinned-edition-graphics/visual-chart-review.json) independently reconciles Figure 1’s eight text-defined principal meridians and published left-eye example (180 degrees / 8 = 22.5 degrees) against the normal right-eye figure and the separate 16-meridian examination requirement. Figure 2 reconciles seven DC 6090 entries and four visual sectors, plus the 4.78 applicability notes. This is polar reference geometry, not patient measurement or pixel contour digitization: exact ray boundaries, fractional-band handling and outside-40-degree cases remain unresolved; no interpolation. All nine candidates require qualified review of the dated-page-linked PNG evidence or accepted legally authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.",
         "",
         "Before Step 4A acceptance: review the nine acquired source figures and their pinned edition/URL/byte length/SHA-256, independently verify every diagnostic code, rating table, note or rule, and resolve legal-edition applicability. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.",
         "",
