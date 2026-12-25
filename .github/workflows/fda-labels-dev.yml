@@ -12,6 +12,10 @@ on:
       - "scripts/tiger-fda-labels-dev.mjs"
       - "tests/fda-labels-dev.test.mjs"
       - "tests/fda-labels-kb-crossref.test.ts"
+      - "tests/medication-label-review.test.tsx"
+      - "src/lib/secondary-workflow/medication-label-review*"
+      - "src/components/secondary/MedicationLabelReviewNotices.tsx"
+      - "docs/regulatory-source-review/issue-727-labels/**"
   schedule:
     - cron: "53 6 * * 5"
   workflow_dispatch:
@@ -38,7 +42,7 @@ jobs:
       - name: Run DailyMed & openFDA Drug Labels contract tests
         run: npm run fda-labels:test:dev
       - name: Run the read-only KB & Priority 2 intake cross-reference contract tests
-        run: npx vitest run tests/fda-labels-kb-crossref.test.ts
+        run: npx vitest run tests/fda-labels-kb-crossref.test.ts tests/medication-label-review.test.tsx
 
   collect-and-verify:
     needs: contract-tests
@@ -122,7 +126,8 @@ jobs:
           const records = Array.isArray(manifest?.records) ? manifest.records : [];
           const flagged = records.filter((row) => row.needsReview);
           const boxedHits = records.filter((row) => row.boxedWarningCohortMatch);
-          const lagHits = records.filter((row) => row.labelCurrencyLagDays > 30);
+          const lagHits = records.filter((row) => row.labelCurrencyLagDays > 30 && !(row.reviewReasons ?? []).includes("label-currency-not-comparable"));
+          const currencyUnknown = records.filter((row) => (row.reviewReasons ?? []).includes("label-currency-not-comparable"));
           const failed = outcome !== "success" || !manifest;
           // Prefer the read-only cross-reference the probe run attached to its own
           // artifact; recompute from the public manifest only when the run stopped
@@ -151,7 +156,8 @@ jobs:
             "Each queue line also carries the read-only knowledge-base cross-reference: how many published KB edges name the drug or its drug class, and whether the Priority 2 medication-intake step could recognize it.", "",
             "| metric | value |", "| --- | --- |",
             `| probe outcome | \`${outcome}\` |`, `| drugs checked | ${records.length} |`,
-            `| boxed warning cohort hits | ${boxedHits.length} |`, `| label currency lag (>30d) | ${lagHits.length} |`,
+            `| boxed warning cohort hits | ${boxedHits.length} |`, `| comparable label currency lag (>30d) | ${lagHits.length} |`,
+            `| label currency not comparable | ${currencyUnknown.length} |`,
             `| review flags | ${flagged.length} |`,
             `| published KB edges named | ${kbCrossRef.summary.distinctAffectedEdges} |`,
             `| KB or intake coverage gaps | ${kbCrossRef.summary.coverageGapRecords} |`, "",

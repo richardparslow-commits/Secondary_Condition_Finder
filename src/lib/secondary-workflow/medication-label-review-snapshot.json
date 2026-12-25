@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "issueRef": 727,
+  "retrievedDate": "2026-12-25",
+  "probeRunUrl": "https://github.com/richardparslow-commits/Secondary_Condition_Finder/actions/runs/51743310867",
+  "scope": "Exact FDA oral prescription single-ingredient representative label; no product or route inferred from veteran-entered generic name. Not medical nexus or eligibility evidence.",
+  "records": [
+    {
+      "drugGenericName": "CIPROFLOXACIN HYDROCHLORIDE",
+      "baseIngredientName": "CIPROFLOXACIN",
+      "drugClass": "FLUOROQUINOLONE",
+      "exactGenericIntakeTerms": [
+        "ciprofloxacin",
+        "ciprofloxacin hydrochloride"
+      ],
+      "source": {
+        "setId": "348e810c-e572-f3d2-e063-6394a90a0855",
+        "title": "CIPROFLOXACIN TABLET [ST. MARY'S MEDICAL PARK PHARMACY]",
+        "productType": "HUMAN PRESCRIPTION DRUG",
+        "route": "ORAL",
+        "openfdaUrl": "https://api.fda.gov/drug/label.json?search=set_id%3A%22348e810c-e572-f3d2-e063-6394a90a0855%22&sort=effective_time%3Adesc&limit=1",
+        "dailyMedUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=348e810c-e572-f3d2-e063-6394a90a0855",
+        "dailyMedHistoryUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/348e810c-e572-f3d2-e063-6394a90a0855/history.json",
+        "splVersion": 3,
+        "effectiveDate": "2026-12-18",
+        "dailyMedPublishedDate": "2026-12-22",
+        "openfdaResponseSha256": "12fdfcaf5a67f3ced7b38a0dba8bed840e31c70248502c60e71d5aaad1b97ef1",
+        "dailyMedHistoryResponseSha256": "1bccc32d29b5ae5715d62336697244a2c6cae26476a9825fe69da24e35a2a987",
+        "boxedWarningSha256": "7c2b1d6d21503e92798c4c3419f3af650c7fe69c66e358b004a8873fffc82bff",
+        "boxedWarningHashMatchesProbe": true,
+        "sameSetVersionMatches": true
+      },
+      "priorProbe": {
+        "dailyMedSelectedSetId": "0230000a-7549-4547-bd73-4dd57fae9c6b",
+        "dailyMedSelectedTitle": "CIPROFLOXACIN SOLUTION [A-S MEDICATION SOLUTIONS]",
+        "differentProduct": true,
+        "legacyCurrencyLagDays": 6,
+        "kbEdgeCount": 0,
+        "authoredIntakeRecognized": false,
+        "reviewReasons": [
+          "boxed-warning-cohort-hit"
+        ]
+      },
+      "warningTopic": "Serious adverse reactions, including peripheral neuropathy and tendon injury, are listed in the oral prescription label.",
+      "reviewStatus": "PENDING_QUALIFIED_REVIEW",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimePathwayEligible": false,
+      "blocksSilentEligibility": true
+    },
+    {
+      "drugGenericName": "LEVOFLOXACIN",
+      "baseIngredientName": "LEVOFLOXACIN",
+      "drugClass": "FLUOROQUINOLONE",
+      "exactGenericIntakeTerms": [
+        "levofloxacin"
+      ],
+      "source": {
+        "setId": "794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+        "title": "LEVOFLOXACIN TABLET, FILM COATED [A-S MEDICATION SOLUTIONS]",
+        "productType": "HUMAN PRESCRIPTION DRUG",
+        "route": "ORAL",
+        "openfdaUrl": "https://api.fda.gov/drug/label.json?search=set_id%3A%22794d69ae-5e24-49c5-a9ba-096e9128e8ca%22&sort=effective_time%3Adesc&limit=1",
+        "dailyMedUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+        "dailyMedHistoryUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/794d69ae-5e24-49c5-a9ba-096e9128e8ca/history.json",
+        "splVersion": 11,
+        "effectiveDate": "2026-11-18",
+        "dailyMedPublishedDate": "2026-11-23",
+        "openfdaResponseSha256": "cda16cead2fa57c5afaf3e6f2ad7e778821bcea9e2a6fb07bbd8e5fb06abb7b5",
+        "dailyMedHistoryResponseSha256": "b15778933dc27f655d2a9c2e7c72c8300c3ea2c9f482122ff05b86b018260c83",
+        "boxedWarningSha256": "aec8d26d4d133b0352eaaa15f0b9797e71c9bdef3e257adf3510da9c97003fb3",
+        "boxedWarningHashMatchesProbe": true,
+        "sameSetVersionMatches": true
+      },
+      "priorProbe": {
+        "dailyMedSelectedSetId": "70c87464-1806-480a-8ebd-3f02987ff436",
+        "dailyMedSelectedTitle": "LEVOFLOXACIN INJECTION, SOLUTION [BAXTER HEALTHCARE CORPORATION]",
+        "differentProduct": true,
+        "legacyCurrencyLagDays": 14,
+        "kbEdgeCount": 0,
+        "authoredIntakeRecognized": false,
+        "reviewReasons": [
+          "boxed-warning-cohort-hit"
+        ]
+      },
+      "warningTopic": "Serious adverse reactions, including peripheral neuropathy and tendon injury, are listed in the oral prescription label.",
+      "reviewStatus": "PENDING_QUALIFIED_REVIEW",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimePathwayEligible": false,
+      "blocksSilentEligibility": true
+    },
+    {
+      "drugGenericName": "MELOXICAM",
+      "baseIngredientName": "MELOXICAM",
+      "drugClass": "NSAID",
+      "exactGenericIntakeTerms": [
+        "meloxicam"
+      ],
+      "source": {
+        "setId": "58556555-ec1f-4977-8c9b-ad77606c3cbb",
+        "title": "MELOXICAM TABLET [REMEDYREPACK INC.]",
+        "productType": "HUMAN PRESCRIPTION DRUG",
+        "route": "ORAL",
+        "openfdaUrl": "https://api.fda.gov/drug/label.json?search=set_id%3A%2258556555-ec1f-4977-8c9b-ad77606c3cbb%22&sort=effective_time%3Adesc&limit=1",
+        "dailyMedUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58556555-ec1f-4977-8c9b-ad77606c3cbb",
+        "dailyMedHistoryUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/58556555-ec1f-4977-8c9b-ad77606c3cbb/history.json",
+        "splVersion": 19,
+        "effectiveDate": "2026-11-16",
+        "dailyMedPublishedDate": "2026-11-18",
+        "openfdaResponseSha256": "ead7c7d7c4ecca65130f51b2a2fa12bd26f505184cfb0b37fd81ca6d0e178ca9",
+        "dailyMedHistoryResponseSha256": "fba34f76dfd95666526489a30c3ae227ebaccfeb2a29f8fd667473fef4fbcb40",
+        "boxedWarningSha256": "d39c9dc068a7fee7bd1c430f139e8cad9456d3beb46e4d3757d5a16748b53f38",
+        "boxedWarningHashMatchesProbe": true,
+        "sameSetVersionMatches": true
+      },
+      "priorProbe": {
+        "dailyMedSelectedSetId": "26a727d3-677e-356a-e063-6394a90ab03c",
+        "dailyMedSelectedTitle": "MELOXICAM TABLET [COUPLER LLC]",
+        "differentProduct": true,
+        "legacyCurrencyLagDays": 25,
+        "kbEdgeCount": 3,
+        "authoredIntakeRecognized": false,
+        "reviewReasons": [
+          "boxed-warning-cohort-hit"
+        ]
+      },
+      "warningTopic": "Serious cardiovascular and gastrointestinal risks are listed in the oral prescription label.",
+      "reviewStatus": "PENDING_QUALIFIED_REVIEW",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimePathwayEligible": false,
+      "blocksSilentEligibility": true
+    },
+    {
+      "drugGenericName": "NAPROXEN",
+      "baseIngredientName": "NAPROXEN",
+      "drugClass": "NSAID",
+      "exactGenericIntakeTerms": [
+        "naproxen",
+        "naproxen sodium"
+      ],
+      "source": {
+        "setId": "88a548d1-97c0-46d0-825a-75ef689d6470",
+        "title": "NAPROXEN TABLET [REMEDYREPACK INC.]",
+        "productType": "HUMAN PRESCRIPTION DRUG",
+        "route": "ORAL",
+        "openfdaUrl": "https://api.fda.gov/drug/label.json?search=set_id%3A%2288a548d1-97c0-46d0-825a-75ef689d6470%22&sort=effective_time%3Adesc&limit=1",
+        "dailyMedUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88a548d1-97c0-46d0-825a-75ef689d6470",
+        "dailyMedHistoryUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/88a548d1-97c0-46d0-825a-75ef689d6470/history.json",
+        "splVersion": 20,
+        "effectiveDate": "2026-12-18",
+        "dailyMedPublishedDate": "2026-12-22",
+        "openfdaResponseSha256": "dfe8a4e68fa88c1994ac07dc2e5b967761a51024d82e01c993ba3cc43071a0e0",
+        "dailyMedHistoryResponseSha256": "a5ab1587ec5f5dde01ed96277cb71c4970b9facafbe56a5161e5e97e04d84eed",
+        "boxedWarningSha256": "645aa93d4f88a8e9c183ebc60f8d5f82258f81c655dd05675696161db44be70b",
+        "boxedWarningHashMatchesProbe": true,
+        "sameSetVersionMatches": true
+      },
+      "priorProbe": {
+        "dailyMedSelectedSetId": "c4909e43-57ba-44bc-a234-a02cc884891c",
+        "dailyMedSelectedTitle": "ALL DAY PAIN RELIEF (NAPROXEN SODIUM) TABLET, FILM COATED [WALMART INC.]",
+        "differentProduct": true,
+        "legacyCurrencyLagDays": 6,
+        "kbEdgeCount": 3,
+        "authoredIntakeRecognized": false,
+        "reviewReasons": [
+          "boxed-warning-cohort-hit"
+        ]
+      },
+      "warningTopic": "Serious cardiovascular and gastrointestinal risks are listed in the oral prescription label.",
+      "reviewStatus": "PENDING_QUALIFIED_REVIEW",
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimePathwayEligible": false,
+      "blocksSilentEligibility": true
+    }
+  ]
+}

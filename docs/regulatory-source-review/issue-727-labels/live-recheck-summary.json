@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "source": "Unauthenticated public live collector rerun December 25, 2026; no DEV write",
+  "fourBoxedWarningCohortHits": 4,
+  "sameSetVersionMatches": 4,
+  "comparableLagHits": 0,
+  "differentRepresentativeNaproxen": {
+    "setId": "727913f6-9542-4a2d-9318-4b7ff521bffd",
+    "version": 2,
+    "title": "NAPROXEN TABLET [PREFERRED PHARMACEUTICALS INC.]",
+    "labelUrl": "https://api.fda.gov/drug/label.json?search=set_id%3A%22727913f6-9542-4a2d-9318-4b7ff521bffd%22&sort=effective_time%3Adesc&limit=1",
+    "historyUrl": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/727913f6-9542-4a2d-9318-4b7ff521bffd/history.json",
+    "boxedWarningSha256": "074184d431902b68e40440245300597cd81479f4b72108eb1c93b29e08663ce4",
+    "openfdaResponseSha256": "349a1df45bff43004cc6ffdf4b2e71ee25843f2801598c2276406fb03f6095d6",
+    "dailyMedHistoryResponseSha256": "fd33fcfb50fc5de8796a540b6e1ba91a3decf99994a04bb42661d77f1a4c1d1c"
+  },
+  "scope": "The first three source snapshots matched the live collector exactly. Naproxen selected another verified oral prescription monotherapy SPL; both products carry boxed-warning cohort hits. No outcome or treatment inference."
+}
