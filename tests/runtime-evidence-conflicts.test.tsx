@@ -10,6 +10,8 @@ import { conditionMappingSchema, KbNodeMappingSchema, type ConditionMapping, typ
 import { buildClientCorpus, parseClientCorpus } from "@/lib/client-corpus";
 import { recommend } from "@/lib/engine/recommend";
 import { intakeSchema } from "@/lib/engine/types";
+import { analyzeEvidenceText } from "@/lib/evidence/extract";
+import { mapEvidenceToPathways } from "@/lib/evidence/pathway-mapper";
 import { generateClaimPathwaysBounded } from "@/lib/engine/pathway-generator";
 import { findIntermediatePathways } from "@/lib/engine/pathways";
 import { formatClaimSummary } from "@/lib/engine/export";
@@ -67,6 +69,18 @@ function pair(source: string, target: string) {
 }
 
 describe("21 source-to-render individual nexus safety restrictions", () => {
+  it("preserves the synthetic PTSD→ED aggravation excerpt as related, not theory-matched, through the real runtime mapper", () => {
+    const { rows } = pair("ptsd", "erectile-dysfunction");
+    const quote = "Clinician impression: erectile dysfunction aggravated by service-connected PTSD.";
+    const analysis = analyzeEvidenceText(quote, { sourceName: "Synthetic physician note", credential: "physician" }, ["ptsd", "erectile dysfunction"]);
+    const mapped = mapEvidenceToPathways(rows, [analysis]);
+    expect(mapped).toHaveLength(1);
+    expect(mapped[0].nexusClaim).toBe("ASSOCIATION_ONLY");
+    expect(mapped[0].status).toBe("related-excerpts");
+    expect(mapped[0].direct).toHaveLength(0);
+    expect(mapped[0].related.some(excerpt => excerpt.quote.includes("erectile dysfunction aggravated by service-connected PTSD"))).toBe(true);
+  });
+
   it.each(allCases)("keeps %s to %s research-only with cited evidence intact", (source, target, pmid, wording) => {
     const { rec, rows, primary } = pair(source, target);
     const original = kb.find(m => m.id === source)!.suggestions.find(s => s.conditionId === target)!;

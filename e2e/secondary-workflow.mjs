@@ -23,11 +23,12 @@ const DIAGNOSED_SECONDARY_IDS = [
   "Sleep Apnea (Obstructive, Central, Mixed)",
   "Erectile Dysfunction",
 ];
-// Realistic clinician-authored note: the aggravation language ("worsened",
-// "aggravated") plus the physician credential plus named condition terms make
-// the excerpts nexus-relevant. The second line names Erectile Dysfunction, the
-// fixture's published AGGRAVATION pathway, so the mapper's direct-support tier
-// is exercised; the Sleep Apnea row (ASSOCIATION_ONLY) must fail closed.
+// Synthetic clinician-authored note: aggravation language and the physician
+// credential make the excerpts nexus-relevant. The exact PTSD → ED runtime
+// pathway is restricted to scope-limited research; both that row and the
+// existing association-only OSA row must preserve the text as related language,
+// not elevate it to theory-matched support. Positive mapping coverage remains
+// in the isolated synthetic direct-support unit tests.
 const EVIDENCE_NOTE_TEXT = [
   "Physician note: patient reports sleep disturbance worsened beyond what would be expected from the natural course of the condition.",
   "Clinician impression: erectile dysfunction aggravated by service-connected PTSD.",
@@ -618,13 +619,30 @@ async function runJourney() {
   await clickXpath("//a[contains(normalize-space(.), 'Review Evidence for These Connections')]");
   await waitForPath("/secondary/evidence");
 
-  // Pathway Evidence Mapping: the stored clinician-authored aggravation excerpt
-  // must appear under the authored AGGRAVATION pathway with the theory-matched
-  // chip. React hydration + dev-server compile can lag, so poll the body text.
+  // Both fixture paths are association/scope-limited at runtime. A real local
+  // quote must still appear, but must not be escalated to individual nexus
+  // support. Assert each pathway's own article so another row cannot satisfy it.
   await waitForText("Pathway Evidence Mapping", "pathway mapper section");
-  await waitForText("Pathway: Post-Traumatic Stress Disorder (PTSD) → Erectile Dysfunction", "mapped aggravation pathway");
-  await waitForText("Theory-matched nexus excerpts found", "theory-matched status chip");
-  await waitForText("Related causal language only", "fail-closed association-only chip");
+  for (const target of DIAGNOSED_SECONDARY_IDS) {
+    const label = `Pathway: ${PRIMARY_CONDITION} → ${target}`;
+    await waitForText(label, "mapped research pathway");
+    const xpath = `//article[.//h4[normalize-space(.)='${label}']]`;
+    const deadline = Date.now() + 20_000;
+    let rowText = "";
+    while (Date.now() < deadline) {
+      const row = await findByXpath(xpath);
+      rowText = await webdriver("GET", `/session/${sessionId}/element/${row}/text`);
+      if (rowText.includes("Related causal language only")) break;
+      await delay(300);
+    }
+    if (!rowText.includes("Related causal language only") ||
+        !rowText.includes("Association only — no nexus claim asserted") ||
+        rowText.includes("Theory-matched nexus excerpts found") ||
+        !rowText.includes("erectile dysfunction aggravated by service-connected PTSD")) {
+      throw new Error(`Restricted research pathway did not retain related evidence without a theory-match: ${label}
+${rowText}`);
+    }
+  }
   const step6Text = await bodyText();
   if (!step6Text.includes("worsened beyond what would be expected")) {
     throw new Error("Pathway mapper is missing the stored excerpt quote.");
@@ -645,7 +663,7 @@ async function runJourney() {
     throw new Error("Step 6 is missing the symptom discussion panel (prompts follow 5 → 6).");
   }
   await waitForSelected(PATHWAY_CHECKBOX_XPATH, true);
-  checkpoint("pathway evidence mapping rendered with theory-matched excerpt; checklist followed 5 → 6");
+  checkpoint("both restricted research pathways retained related clinician language without theory-match; checklist followed 5 → 6");
 
   // Audit A01, second hosting surface: the same locator renders on Step 6
   // (`/secondary/evidence`), and the no-URL guarantee has to hold there too.
