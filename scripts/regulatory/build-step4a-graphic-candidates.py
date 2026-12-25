@@ -50,6 +50,8 @@ def sha(raw):
 
 def build(root=ROOT):
     historical = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-graphic-evidence.py"))["verify"](root)
+    pinned = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-pinned-graphics.py"))["verify"](root)
+    linked = {r["graphicReference"]: r for r in pinned["graphics"]}
     amendment = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-amendment-evidence.py"))["verify"](root)
     require(amendment["coverageGate"] == "BLOCKED", "unexpected release state")
     fr = (root / FR_PATH).read_bytes()
@@ -133,6 +135,13 @@ def build(root=ROOT):
             "originalRulePrintedPage":25209,"relatedSections":["4.85","4.86","4.87","3.350","3.383"],
         }, "Confirm DC 6100 operative status and all table cells; separate entitlement and applicable prerequisites remain unapproved."),
     }
+    # Independent dated-PNG transcription must agree with historical source
+    # transcription before the review-only candidate can be produced.
+    current = pinned["hearingVisualCrosscheck"]
+    require(current["VI"] == [s.split() for s in VI_ROWS] and current["VIA"] == ROMANS
+            and current["VII"] == [r+[None]*(11-len(r)) for r in VII_ROWS]
+            and current["diagnosticCode"] == "6100" and current["reviewDecision"] == "PENDING",
+            "dated PNG hearing transcription mismatch; review required")
     rows=[]
     for source in historical["graphics"]:
         identity=Path(source["graphicReference"]).stem
@@ -143,7 +152,9 @@ def build(root=ROOT):
                          kind=kind, observations=payload, holdReason=hold, reviewDecision="PENDING",
                          regulatoryApproval="NOT_GRANTED", clinicalApproval="NOT_GRANTED",
                          reviewer=None, reviewDate=None, runtimeEligible=False, coverageEligible=False,
-                         exactPinnedEditionGraphicBytesVerified=False))
+                         exactPinnedEditionGraphicBytesVerified=False,
+                         datedPageLinkedPng={k: linked[source["graphicReference"]][k] for k in
+                             ("edition", "sectionUrl", "assetUrl", "path", "sha256", "byteLength", "dimensions", "observation")}))
     require(len(rows)==len(observations)==9, "graphic observation scope mismatch")
     require(len({r["graphicReference"] for r in rows}) == 9, "duplicate graphic")
     return dict(schemaVersion=1, status="REVIEW_ONLY_NOT_RUNTIME_NOT_COVERAGE", pinnedEdition="2026-12-11",
@@ -156,10 +167,11 @@ def build(root=ROOT):
                 diagnosticCodeReconciliation=dict(code="6100",existingStatus=dc[0]["status"],
                     proposedReview="DISPUTED_REFERENCE_ONLY_EXCLUSION",observedOperativeTable="38 CFR 4.85 Table VII",
                     historicalOfficialLocators=["2025 CFR printed page 460","64 FR 25209"],
+                    datedPageLinkedPngLocator=linked["/graphics/er11my99.006.gif"]["assetUrl"],
                     requiredAction="Qualified reviewer must reconcile eligibility and edition; existing inventory unchanged.",
                     regulatoryApproval="NOT_GRANTED",coverageEligible=False),
                 summary=dict(graphicCandidateRecords=9,hearingTableCells=158,hearingTableBlankCells=55,
-                    exactPinnedEditionGraphicBytesVerified=0,qualifiedApprovals=0,coverageGate="BLOCKED"),
+                    exactPinnedEditionGraphicBytesVerified=0,datedPageLinkedPngsVerified=9,qualifiedApprovals=0,coverageGate="BLOCKED"),
                 graphics=rows)
 
 
@@ -173,4 +185,4 @@ if __name__ == "__main__":
         require(path.read_bytes()==output,"graphic candidate register drift")
     else:
         path.write_bytes(output)
-    print("9 graphic candidates; 158 hearing cells; exact current bytes 0; approvals 0; BLOCKED")
+    print("9 graphic candidates; 158 hearing cells; 9 dated-page-linked PNGs; exact legacy GIF bytes 0; approvals 0; BLOCKED")

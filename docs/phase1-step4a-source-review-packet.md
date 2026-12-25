@@ -8,29 +8,50 @@ Research leads only; no clinical or regulatory disposition is approved. This is 
 - Diagnostic inventory SHA-256: `1455c89dc4b541fb470dbad9a8783c339ae4154a8af36b9537b6a6687e397ba0`
 - Exclusion ledger SHA-256: `7b22332ef3549891f41d724118e216a4121a2ef3a959f115a514e2a0d68bbc8c`
 - Pending exclusion records: **45**; approved: **0**.
-- Graphic references located: **9**; exact pinned-edition image bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.
+- Graphic references located: **9**; exact legacy XML GIF bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.
+- Dated eCFR-linked Federal Register PNGs verified: **9**; no coverage or qualified approval inferred.
 
 ## Completeness blocker: graphical schedule content
 
 Tracked in [issue #757](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/757) and the qualified-review gate #755.
 
-The XML contains references, not embedded graphic bytes. The text-parser parity result therefore does not cover these figures. The official annual CFR and 1999 final rule identify DC 6100 in Table VII; the proposed dangling-reference exclusion is disputed by that evidence. The exact pinned-edition graphic bytes were not successfully obtained. Do not treat this as a final current-code reclassification or as verified rating coverage.
+The XML contains references, not embedded graphic bytes. The text-parser parity result therefore does not cover these figures. The official annual CFR and 1999 final rule identify DC 6100 in Table VII; the proposed dangling-reference exclusion is disputed by that evidence. The legacy XML GIF bytes remain unavailable, but the dated eCFR pages link to nine acquired Federal Register PNGs. Do not treat this as a final current-code reclassification or as verified rating coverage.
 
 | Section | Referenced graphic | Disposition |
 | --- | --- | --- |
-| 4.71 | `/graphics/ec04no91.001.gif` | Pending source-byte acquisition and review |
-| 4.71 | `/graphics/ec04no91.002.gif` | Pending source-byte acquisition and review |
-| 4.71a | `/graphics/ec04no91.004.gif` | Pending source-byte acquisition and review |
-| 4.71a | `/graphics/ec04no91.003.gif` | Pending source-byte acquisition and review |
-| 4.71a | `/graphics/er27au03.003.gif` | Pending source-byte acquisition and review |
-| 4.76a | `/graphics/ec04no91.005.gif` | Pending source-byte acquisition and review |
-| 4.77 | `/graphics/ec04no91.006.gif` | Pending source-byte acquisition and review |
-| 4.85 | `/graphics/er11my99.005.gif` | Pending source-byte acquisition and review |
-| 4.85 | `/graphics/er11my99.006.gif` | Pending source-byte acquisition and review |
+| 4.71 | `/graphics/ec04no91.001.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.71 | `/graphics/ec04no91.002.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.71a | `/graphics/ec04no91.004.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.71a | `/graphics/ec04no91.003.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.71a | `/graphics/er27au03.003.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.76a | `/graphics/ec04no91.005.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.77 | `/graphics/ec04no91.006.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.85 | `/graphics/er11my99.005.gif` | Dated-page-linked PNG acquired; qualified review pending |
+| 4.85 | `/graphics/er11my99.006.gif` | Dated-page-linked PNG acquired; qualified review pending |
+
+### Dated eCFR page-linked graphics (December 11, 2026)
+
+[Pinned PNG evidence manifest](regulatory-source-review/pinned-edition-graphics/manifest.json) records the exact dated section, publisher URL, SHA-256, byte length, pixel dimensions, and AI-attributed visual observation for all nine graphics. The files were acquired December 25, 2026 from the original-size Federal Register links displayed by the dated eCFR sections, not from guessed GIF endpoints. This is direct publisher-linked evidence for the pinned edition, not authenticated annual-edition legal acceptance or proof that original GIF bytes were identical at the pin date.
+
+| Section | Dated page-linked PNG | Observation |
+| --- | --- | --- |
+| [4.71](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71) | [EC04NO91.001.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.001.png) | Plate I upper-extremity measurement angles; no independent diagnostic code observed. |
+| [4.71](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71) | [EC04NO91.002.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.002.png) | Plate II lower-extremity measurement angles; no independent diagnostic code observed. |
+| [4.71a](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a) | [EC04NO91.004.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.004.png) | Plate III right hand, volar surface; anatomy rather than an independent rating rule. |
+| [4.71a](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a) | [EC04NO91.003.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.003.png) | Plate IV right foot, dorsal surface; anatomy rather than an independent rating rule. |
+| [4.71a](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a) | [ER27AU03.003.png](regulatory-source-review/pinned-edition-graphics/ER27AU03.003.png) | Plate V cervical and thoracolumbar motion; normal angles, not disability-rating thresholds. |
+| [4.76a](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRaef02c2cebadb31/section-4.76a) | [EC04NO91.005.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.005.png) | Figure 1 normal and contracted visual-field examples; contour geometry not digitized. |
+| [4.77](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRaef02c2cebadb31/section-4.77) | [EC04NO91.006.png](regulatory-source-review/pinned-edition-graphics/EC04NO91.006.png) | Figure 2 Goldmann perimeter chart and acuity legend; geometry and applicability remain unreviewed. |
+| [4.85](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFR378242b2776122d/section-4.85) | [ER11MY99.005.png](regulatory-source-review/pinned-edition-graphics/ER11MY99.005.png) | Tables VI and VIA, with applicability footnote referring to sections 4.85 and 4.86. |
+| [4.85](https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFR378242b2776122d/section-4.85) | [ER11MY99.006.png](regulatory-source-review/pinned-edition-graphics/ER11MY99.006.png) | Table VII explicitly displays diagnostic code 6100 and the special monthly compensation review footnote; exclusion remains disputed. |
+
+The directly linked Table VII visibly identifies DC 6100. An AI-attributed visual transcription of all 158 populated hearing-table cells and 55 blank cells in the two linked PNGs matches the prior candidate transcription. Retain its disputed exclusion and review-only status until qualified regulatory reconciliation. All nine files are source evidence, not coverage credit; no geometry or rating inference is made. Step 4B preparation now validates this supplemental manifest and all image bytes before generating candidates, with historical output and denominator unchanged.
+
+Reproduce byte, format, scope and fail-closed checks with `python3 scripts/regulatory/verify-step4a-pinned-graphics.py`.
 
 ### Historical official graphic evidence (not current-edition proof)
 
-[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired. Do not infer unchanged legal content from matching identifiers.
+[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired in that historical acquisition attempt. Do not infer unchanged legal content from matching identifiers alone.
 
 - PDF SHA-256: `5c7fd15041f7cb1088e25527ff92ec468a27a8d73a505fb555931449230b65e2` (1480578 bytes).
 - Decoded RGB pixel hashes are reproducible derivative evidence, not original GIF hashes. The PDF remains the source artifact.
@@ -67,9 +88,9 @@ Reproduce offline byte and scope verification with `python3 scripts/regulatory/v
 
 A limited [local MedGemma public-image cross-check](regulatory-source-review/medgemma-graphic-crosscheck.json) matched DC 6100 and the first printed Table VII cell after an initial unparseable response. Model digest matched before and after inference. No patient data or claim assessment was used. This two-field check carries no approval or coverage credit and is not a full-table model benchmark.
 
-Two visual chart geometries remain undigitized; all nine candidates require qualified review, exact-current-edition evidence or accepted authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.
+Two visual chart geometries remain undigitized; all nine candidates require qualified review of the dated-page-linked PNG evidence or accepted legally authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.
 
-Before Step 4A acceptance: acquire each figure from official source, pin edition/URL/byte length/SHA-256, inspect human-readable content and extract any diagnostic code, rating table, note or rule. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.
+Before Step 4A acceptance: review the nine acquired source figures and their pinned edition/URL/byte length/SHA-256, independently verify every diagnostic code, rating table, note or rule, and resolve legal-edition applicability. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.
 
 ## Official-source research groups
 

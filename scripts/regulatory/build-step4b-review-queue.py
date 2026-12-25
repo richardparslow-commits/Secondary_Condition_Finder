@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import unicodedata
 import xml.etree.ElementTree as ET
 
@@ -159,6 +160,9 @@ def prepare(catalog, queue, records, identity_records, exclusions):
 
 
 def build(root):
+    # Supplemental acquisition gate: verify every dated graphic and explicitly
+    # unapproved state; do not rewrite historical candidate lineage or counts.
+    runpy.run_path(str(root / "scripts/regulatory/verify-step4a-pinned-graphics.py"))["verify"](root)
     inventory_path = PART4 / "diagnostic-codes.json"
     reconciliation_path = PART4 / "reconciliation-anomalies.json"
     provenance_path = PART4 / "source-provenance.json"

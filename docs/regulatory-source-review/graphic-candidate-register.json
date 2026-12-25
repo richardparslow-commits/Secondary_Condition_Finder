@@ -38,6 +38,7 @@
       "2025 CFR printed page 460",
       "64 FR 25209"
     ],
+    "datedPageLinkedPngLocator": "https://img.federalregister.gov/ER11MY99.006/ER11MY99.006_original_size.png",
     "requiredAction": "Qualified reviewer must reconcile eligibility and edition; existing inventory unchanged.",
     "regulatoryApproval": "NOT_GRANTED",
     "coverageEligible": false
@@ -47,6 +48,7 @@
     "hearingTableCells": 158,
     "hearingTableBlankCells": 55,
     "exactPinnedEditionGraphicBytesVerified": 0,
+    "datedPageLinkedPngsVerified": 9,
     "qualifiedApprovals": 0,
     "coverageGate": "BLOCKED"
   },
@@ -121,7 +123,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.001/EC04NO91.001_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.001.png",
+        "sha256": "1d22282158327f9dc1a94c3143c1aea7ba9e9d8af2531f11834a1bb9280236d5",
+        "byteLength": 4353,
+        "dimensions": [
+          329,
+          470
+        ],
+        "observation": "Plate I upper-extremity measurement angles; no independent diagnostic code observed."
+      }
     },
     {
       "graphicReference": "/graphics/ec04no91.002.gif",
@@ -172,7 +187,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.002/EC04NO91.002_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.002.png",
+        "sha256": "05a1358b58ea9c7b4098825e45183e4df5fa2ffff5d287f7ff0d9257520d17c8",
+        "byteLength": 3209,
+        "dimensions": [
+          332,
+          276
+        ],
+        "observation": "Plate II lower-extremity measurement angles; no independent diagnostic code observed."
+      }
     },
     {
       "graphicReference": "/graphics/ec04no91.004.gif",
@@ -218,7 +246,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.004/EC04NO91.004_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.004.png",
+        "sha256": "1d3ee591d6c80eeebc00397e232d7f9add38ae7c8a9a4848d913951e9533892b",
+        "byteLength": 5100,
+        "dimensions": [
+          326,
+          470
+        ],
+        "observation": "Plate III right hand, volar surface; anatomy rather than an independent rating rule."
+      }
     },
     {
       "graphicReference": "/graphics/ec04no91.003.gif",
@@ -262,7 +303,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.003/EC04NO91.003_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.003.png",
+        "sha256": "00e19bf97a2e1e8c54ff26765fc0f300ef0adc0b01f39f2901a3534f536db66a",
+        "byteLength": 5500,
+        "dimensions": [
+          332,
+          470
+        ],
+        "observation": "Plate IV right foot, dorsal surface; anatomy rather than an independent rating rule."
+      }
     },
     {
       "graphicReference": "/graphics/er27au03.003.gif",
@@ -336,7 +390,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRd3005f7d828ea7b/section-4.71a",
+        "assetUrl": "https://img.federalregister.gov/ER27AU03.003/ER27AU03.003_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/ER27AU03.003.png",
+        "sha256": "91187ef8250c4227a18d0de930c92385258e26dcf4b59d471917948c04825a1a",
+        "byteLength": 10345,
+        "dimensions": [
+          425,
+          735
+        ],
+        "observation": "Plate V cervical and thoracolumbar motion; normal angles, not disability-rating thresholds."
+      }
     },
     {
       "graphicReference": "/graphics/ec04no91.005.gif",
@@ -397,7 +464,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRaef02c2cebadb31/section-4.76a",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.005/EC04NO91.005_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.005.png",
+        "sha256": "70b7225c5d674f392bbe143a2492121068401e828c82e2816b3cd935586b66ac",
+        "byteLength": 6878,
+        "dimensions": [
+          274,
+          470
+        ],
+        "observation": "Figure 1 normal and contracted visual-field examples; contour geometry not digitized."
+      }
     },
     {
       "graphicReference": "/graphics/ec04no91.006.gif",
@@ -435,7 +515,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFRaef02c2cebadb31/section-4.77",
+        "assetUrl": "https://img.federalregister.gov/EC04NO91.006/EC04NO91.006_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/EC04NO91.006.png",
+        "sha256": "e6c4d78eeba1cd3507f52fce37cb94deda26893be3c49c18794f4112c90ba0bf",
+        "byteLength": 4624,
+        "dimensions": [
+          345,
+          303
+        ],
+        "observation": "Figure 2 Goldmann perimeter chart and acuity legend; geometry and applicability remain unreviewed."
+      }
     },
     {
       "graphicReference": "/graphics/er11my99.005.gif",
@@ -709,7 +802,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFR378242b2776122d/section-4.85",
+        "assetUrl": "https://img.federalregister.gov/ER11MY99.005/ER11MY99.005_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/ER11MY99.005.png",
+        "sha256": "68959e96a5555ff0be80c5bd80bc5ebd36f94cda3f1b846cecc2d10d634484f9",
+        "byteLength": 6006,
+        "dimensions": [
+          540,
+          646
+        ],
+        "observation": "Tables VI and VIA, with applicability footnote referring to sections 4.85 and 4.86."
+      }
     },
     {
       "graphicReference": "/graphics/er11my99.006.gif",
@@ -922,7 +1028,20 @@
       "reviewDate": null,
       "runtimeEligible": false,
       "coverageEligible": false,
-      "exactPinnedEditionGraphicBytesVerified": false
+      "exactPinnedEditionGraphicBytesVerified": false,
+      "datedPageLinkedPng": {
+        "edition": "2026-12-11",
+        "sectionUrl": "https://www.ecfr.gov/on/2026-12-11/title-38/chapter-I/part-4/subpart-B/subject-group-ECFR378242b2776122d/section-4.85",
+        "assetUrl": "https://img.federalregister.gov/ER11MY99.006/ER11MY99.006_original_size.png",
+        "path": "docs/regulatory-source-review/pinned-edition-graphics/ER11MY99.006.png",
+        "sha256": "e246cd4a90a339220f416d7942f2cf7153d435171ab031086d0f0739301a5e2a",
+        "byteLength": 4724,
+        "dimensions": [
+          474,
+          532
+        ],
+        "observation": "Table VII explicitly displays diagnostic code 6100 and the special monthly compensation review footnote; exclusion remains disputed."
+      }
     }
   ]
 }

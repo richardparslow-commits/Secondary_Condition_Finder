@@ -92,6 +92,7 @@ def build(root):
     inventory_bytes = read(root, "diagnostic-codes.json")
     inventory = {r["code"]: r for r in json.loads(inventory_bytes)["codes"]}
     historical = runpy.run_path(str(root / "scripts/regulatory/verify-step4a-graphic-evidence.py"))["verify"](root)
+    pinned = runpy.run_path(str(root / 'scripts/regulatory/verify-step4a-pinned-graphics.py'))['verify'](root)
     lines = [
         "# Step 4A source-review packet — pending exclusions and graphic coverage",
         "",
@@ -103,24 +104,41 @@ def build(root):
         f"- Diagnostic inventory SHA-256: `{digest(inventory_bytes)}`",
         f"- Exclusion ledger SHA-256: `{digest(exclusions_bytes)}`",
         f"- Pending exclusion records: **{len(ids)}**; approved: **0**.",
-        f"- Graphic references located: **{len(graphics)}**; exact pinned-edition image bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.",
+        f"- Graphic references located: **{len(graphics)}**; exact legacy XML GIF bytes verified: **0**; historical graphic matches: **9**; qualified approvals: **0**.",
+        f"- Dated eCFR-linked Federal Register PNGs verified: **{pinned['summary']['datedPageLinkedPngsVerified']}**; no coverage or qualified approval inferred.",
         "",
         "## Completeness blocker: graphical schedule content",
         "",
         "Tracked in [issue #757](https://github.com/richardparslow-commits/Secondary_Condition_Finder/issues/757) and the qualified-review gate #755.",
         "",
-        "The XML contains references, not embedded graphic bytes. The text-parser parity result therefore does not cover these figures. The official annual CFR and 1999 final rule identify DC 6100 in Table VII; the proposed dangling-reference exclusion is disputed by that evidence. The exact pinned-edition graphic bytes were not successfully obtained. Do not treat this as a final current-code reclassification or as verified rating coverage.",
+        "The XML contains references, not embedded graphic bytes. The text-parser parity result therefore does not cover these figures. The official annual CFR and 1999 final rule identify DC 6100 in Table VII; the proposed dangling-reference exclusion is disputed by that evidence. The legacy XML GIF bytes remain unavailable, but the dated eCFR pages link to nine acquired Federal Register PNGs. Do not treat this as a final current-code reclassification or as verified rating coverage.",
         "",
         "| Section | Referenced graphic | Disposition |",
         "| --- | --- | --- |",
     ]
     for section, graphic in graphics:
-        lines.append(f"| {section} | `{graphic}` | Pending source-byte acquisition and review |")
+        lines.append(f"| {section} | `{graphic}` | Dated-page-linked PNG acquired; qualified review pending |")
     lines += [
+        "",
+        "### Dated eCFR page-linked graphics (December 11, 2026)",
+        "",
+        "[Pinned PNG evidence manifest](regulatory-source-review/pinned-edition-graphics/manifest.json) records the exact dated section, publisher URL, SHA-256, byte length, pixel dimensions, and AI-attributed visual observation for all nine graphics. The files were acquired December 25, 2026 from the original-size Federal Register links displayed by the dated eCFR sections, not from guessed GIF endpoints. This is direct publisher-linked evidence for the pinned edition, not authenticated annual-edition legal acceptance or proof that original GIF bytes were identical at the pin date.",
+        "",
+        "| Section | Dated page-linked PNG | Observation |",
+        "| --- | --- | --- |",
+    ]
+    for row in pinned["graphics"]:
+        label = Path(row["path"]).name
+        lines.append(f"| [{row['section']}]({row['sectionUrl']}) | [{label}](regulatory-source-review/pinned-edition-graphics/{label}) | {row['observation']} |")
+    lines += [
+        "",
+        "The directly linked Table VII visibly identifies DC 6100. An AI-attributed visual transcription of all 158 populated hearing-table cells and 55 blank cells in the two linked PNGs matches the prior candidate transcription. Retain its disputed exclusion and review-only status until qualified regulatory reconciliation. All nine files are source evidence, not coverage credit; no geometry or rating inference is made. Step 4B preparation now validates this supplemental manifest and all image bytes before generating candidates, with historical output and denominator unchanged.",
+        "",
+        "Reproduce byte, format, scope and fail-closed checks with `python3 scripts/regulatory/verify-step4a-pinned-graphics.py`.",
         "",
         "### Historical official graphic evidence (not current-edition proof)",
         "",
-        "[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired. Do not infer unchanged legal content from matching identifiers.",
+        "[GovInfo 2025 annual CFR source PDF](regulatory-source-review/CFR-2025-title38-vol1-part4.pdf) and [graphic evidence manifest](regulatory-source-review/graphic-evidence-2025.json) are pinned in Git. All nine PDF footer identifiers match the XML references; the images were visually inspected for research leads. The direct eCFR request returned an HTML access-request page and the 2026 annual PDF endpoint returned a not-found page. No exact 2026 GIF bytes were acquired in that historical acquisition attempt. Do not infer unchanged legal content from matching identifiers alone.",
         "",
         f"- PDF SHA-256: `{historical['source']['sha256']}` ({historical['source']['byteLength']} bytes).",
         "- Decoded RGB pixel hashes are reproducible derivative evidence, not original GIF hashes. The PDF remains the source artifact.",
@@ -153,9 +171,9 @@ def build(root):
         "",
         "A limited [local MedGemma public-image cross-check](regulatory-source-review/medgemma-graphic-crosscheck.json) matched DC 6100 and the first printed Table VII cell after an initial unparseable response. Model digest matched before and after inference. No patient data or claim assessment was used. This two-field check carries no approval or coverage credit and is not a full-table model benchmark.",
         "",
-        "Two visual chart geometries remain undigitized; all nine candidates require qualified review, exact-current-edition evidence or accepted authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.",
+        "Two visual chart geometries remain undigitized; all nine candidates require qualified review of the dated-page-linked PNG evidence or accepted legally authoritative equivalent scope, and rule/applicability verification. Historical comparison is not clinical approval. Reproduce the register with `python3 scripts/regulatory/build-step4a-graphic-candidates.py --check`; the offline CI tests check every populated hearing cell against the original rule transcription and preserve blank cells.",
         "",
-        "Before Step 4A acceptance: acquire each figure from official source, pin edition/URL/byte length/SHA-256, inspect human-readable content and extract any diagnostic code, rating table, note or rule. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.",
+        "Before Step 4A acceptance: review the nine acquired source figures and their pinned edition/URL/byte length/SHA-256, independently verify every diagnostic code, rating table, note or rule, and resolve legal-edition applicability. Independently reconcile against the text-only inventory and reopen affected exclusions, effective dates, tests and denominators. Do not count nine placeholder references as nine reviewed figures.",
         "",
         "## Official-source research groups",
         "",

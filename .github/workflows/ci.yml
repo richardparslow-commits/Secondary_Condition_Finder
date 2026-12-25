@@ -295,6 +295,8 @@ jobs:
           python3 scripts/regulatory/build-step4a-source-review-packet.py --check
           # Historical graphic evidence and candidate transcriptions remain review-only.
           # Offline checks never count historical bytes or AI output as current approval.
+          python3 -m unittest discover -s tests -p 'test_step4a_pinned_graphics.py'
+          python3 scripts/regulatory/verify-step4a-pinned-graphics.py
           python3 -m unittest discover -s tests -p 'test_step4a_graphic_evidence.py'
           python3 -m unittest discover -s tests -p 'test_step4a_amendment_evidence.py'
           python3 -m unittest discover -s tests -p 'test_step4a_graphic_candidates.py'
