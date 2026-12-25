@@ -220,7 +220,7 @@ export function kbCrossReferenceForManifest(doc, options = {}) {
  * Markdown review-queue lines for the maintained human-review issue.
  *
  * Each flagged study keeps the established shape and gains the compact
- * cross-reference status: `| catalog: N | KB edges: M (upgradeable: K)`.
+ * cross-reference status: `| catalog: N | co-listed KB pairs: M | verified result links: P | symptom context: S`.
  */
 export function reviewQueueLines(studies, kbCrossReference, { limit = 20 } = {}) {
   const rows = Array.isArray(studies) ? studies : [];
@@ -229,9 +229,10 @@ export function reviewQueueLines(studies, kbCrossReference, { limit = 20 } = {})
   return rows.slice(0, limit).map((row) => {
     const entry = byNct.get(row.nctId);
     const coverage = entry
-      ? ` | catalog: ${entry.matchedConditionIds.length} | KB edges: ${entry.kbEdgeCount} (upgradeable: ${entry.upgradeableEdgeCount})`
+      ? ` | catalog: ${entry.matchedConditionIds.length} | co-listed KB pairs: ${entry.kbEdgeCount} | verified result links: ${entry.verifiedTrialResultPmids.length} | symptom context: ${entry.reviewedSymptomContextEdges.length}`
       : "";
-    return `- ${row.nctId} (${row.sponsorAgency}, results ${row.resultsFirstPostDate ?? "n/a"}): ${(row.reviewReasons ?? []).join(", ")}${coverage}`;
+    const reasons = (row.reviewReasons ?? []).map((reason) => ({ "pre-pubmed-results": "no-registry-result-link", "untracked-result-pmids": "untracked-registry-links" })[reason] ?? reason);
+    return `- ${row.nctId} (${row.sponsorAgency}, results ${row.resultsFirstPostDate ?? "n/a"}): ${reasons.join(", ")}${coverage}`;
   });
 }
 

@@ -8,6 +8,7 @@ on:
       - ".github/workflows/clinical-trials-dev.yml"
       - "scripts/lib/clinical-trials-collect.mjs"
       - "scripts/lib/clinical-trials-kb-crossref.mjs"
+      - "scripts/lib/clinical-trials-publication-review.json"
       - "scripts/tiger-clinical-trials-dev.mjs"
       - "tests/clinical-trials-dev.test.mjs"
       - "tests/clinical-trials-kb-crossref.test.ts"
@@ -125,7 +126,7 @@ jobs:
           // artifact; recompute from the public manifest only when the run stopped
           // before that step, so the review queue is never published without coverage.
           const attached = readJson(process.env.KB_CROSSREF_PATH);
-          const kbCrossRef = attached?.summary?.studyRecords === records.length
+          const kbCrossRef = attached?.summary?.studyRecords === records.length && Number.isInteger(attached?.summary?.flaggedDistinctAffectedEdges)
             ? attached
             : crossReferenceClinicalTrialsWithKb(records);
           const matches = JSON.parse(gh([
@@ -145,13 +146,17 @@ jobs:
           const body = [marker,
             "The ClinicalTrials.gov VA/DoD/NIH DEV probe surfaced newly posted clinical trial results or did not complete.",
             "This issue is maintained in place and closes after a clean probe. Only public NCT identifiers and status counts are included.",
-            "Each queue line also carries the read-only knowledge-base cross-reference: how many catalog conditions match, how many KB edges are named, and how many of those edges are upgradeable (NOT_ESTABLISHED/ASSOCIATION_ONLY or unverified).", "",
+            "Each queue line reports exact co-listed condition pairs and independently source-reviewed publication and symptom context. These are not directional evidence, clinical approval or evidence upgrades.", "",
             "| metric | value |", "| --- | --- |",
             `| probe outcome | \`${outcome}\` |`, `| studies checked | ${records.length} |`,
             `| window since | ${manifest?.sinceDate ?? "unavailable"} |`,
-            `| newly resulted studies | ${flagged.length} |`, `| pre-PubMed results | ${prePubmed.length} |`,
-            `| published KB edges named | ${kbCrossRef.summary.distinctAffectedEdges} |`,
-            `| upgrade-candidate studies | ${kbCrossRef.summary.upgradeCandidateRecords} |`, "",
+            `| newly resulted studies | ${flagged.length} |`, `| flagged studies without registry RESULT/DERIVED links | ${prePubmed.length} |`,
+            `| distinct co-listed pairs across all studies | ${kbCrossRef.summary.distinctAffectedEdges} |`,
+            `| distinct co-listed pairs across flagged studies | ${kbCrossRef.summary.flaggedDistinctAffectedEdges} |`,
+            `| flagged study-pair occurrences | ${kbCrossRef.summary.flaggedStudyEdgeOccurrences} |`,
+            `| flagged studies with source-verified result publication | ${kbCrossRef.summary.flaggedVerifiedTrialResultRecords} |`,
+            `| reviewed symptom-context pairs | ${kbCrossRef.summary.flaggedSymptomContextPairs} |`,
+            `| automatic evidence upgrades | 0 |`, "",
             "## Newly resulted review queue (up to 20 NCT IDs)", ...reviewQueueLines(flagged, kbCrossRef), "", `Run: ${runUrl}`].join("\n");
           if (matches.length) gh(["issue", "edit", String(matches[0].number), "--body", body]);
           else gh(["issue", "create", "--title", title, "--body", body]);
