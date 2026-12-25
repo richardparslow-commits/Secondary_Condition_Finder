@@ -55,3 +55,7 @@ python3 -m unittest discover -s tests -p 'test_step4b_review_preparation.py'
 ```
 
 To deliberately rebuild the draft after an authorized input revision, run the builder without the check flag and review the diff. The check mode never writes. No network calls, Tiger DEV writes, clinical mapping, identity admission or regulatory approvals are performed.
+
+### Supplemental graphic acquisition gate (#757)
+
+The [dated eCFR-linked PNG manifest](regulatory-source-review/pinned-edition-graphics/manifest.json) is now a mandatory validation input to the Step 4B candidate builder. All nine source assets must be present, hash-valid, correctly bound to the pinned edition and unapproved. The frozen Step 4B candidate output and its source digest lineage are unchanged; acquired images do not approve any exclusion, mapping, code, or clinical/rating result. DC 6100 remains a disputed reference-only exclusion pending qualified regulatory reconciliation.
