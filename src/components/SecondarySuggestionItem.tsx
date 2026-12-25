@@ -1,3 +1,4 @@
+import { PopulationResearchEvidence } from "@/components/PopulationResearchEvidence";
 import Link from "next/link";
 
 import type { Recommendation } from "@/lib/engine/types";
@@ -13,7 +14,7 @@ import {
 } from "@/lib/recommendation-prevalence";
 import type { VaConditionReferenceMatch } from "@/lib/va/condition-reference";
 import type { VaApiEnvironment } from "@/lib/va/sandbox";
-import { isAssociationRestricted, isScopeLimitedResearch, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
+import { getPopulationResearchEvidence, isAssociationRestricted, isScopeLimitedResearch, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
 
 interface VaReferenceSummary {
   live: boolean;
@@ -67,7 +68,7 @@ export function SecondarySuggestionItem({ recommendation, primaryId, vaReference
           className={`shrink-0 rounded-full border px-2 py-1 text-xs font-medium ${associationRestricted ? CONSENSUS_BADGE_CLASS[consensusTone("NOT_ESTABLISHED")] : CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
           title={explanation}
         >
-          {CONSENSUS_LABEL[associationRestricted ? "NOT_ESTABLISHED" : recommendation.etiologicalConsensus]}
+          {associationRestricted ? "Individual nexus: Not established" : CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
         </span>
       </header>
       <p className="mt-1.5 text-xs text-muted">
@@ -81,7 +82,9 @@ export function SecondarySuggestionItem({ recommendation, primaryId, vaReference
         </p>
       )}
 
-      {primaryContext && (
+      {getPopulationResearchEvidence(primaryId, recommendation.conditionId) ? (
+        <PopulationResearchEvidence evidence={getPopulationResearchEvidence(primaryId, recommendation.conditionId)} />
+      ) : primaryContext && (
         <p className="mt-2 text-sm leading-relaxed text-slate-700">
           <span className="font-medium text-slate-900">
             How this could relate to your service-connected condition:{" "}

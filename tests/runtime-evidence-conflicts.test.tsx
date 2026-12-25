@@ -5,6 +5,7 @@ import { loadConditionCatalog } from "@/lib/catalog/load";
 import { indexById } from "@/lib/catalog/lookup";
 import { loadKnowledgeBase } from "@/lib/kb/load";
 import { loadKbGraph } from "@/lib/kb/graph";
+import { getPopulationResearchEvidence } from "@/lib/kb/runtime-evidence-guard.mts";
 import { publishedMappings } from "@/lib/kb/lookup";
 import { conditionMappingSchema, KbNodeMappingSchema, type ConditionMapping, type KbNodeMapping } from "@/lib/kb/schema";
 import { buildClientCorpus, parseClientCorpus } from "@/lib/client-corpus";
@@ -101,15 +102,27 @@ describe("21 source-to-render individual nexus safety restrictions", () => {
     const isScoped = scopedCases.some(([a,b]) => a === source && b === target);
     expect(html).toContain(isScoped ? "Scope-limited research" : "Association-only research");
     expect(html).toContain("Not established");
+    const population = getPopulationResearchEvidence(source, target)!;
+    expect(population.sourcePmid).toBe(pmid);
+    expect(population.individualNexus).toBe("NOT_ESTABLISHED");
+    expect(population.summary).toMatch(wording);
+    expect(html).toContain("Population-level medical evidence:");
+    expect(html).toContain(population.label);
+    expect(html).toContain("Individual nexus: Not established.");
+    expect(html).toContain(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
     expect(html).toMatch(wording);
     expect(html).not.toContain("describes an established treatment effect");
     expect(html).not.toContain("is probable but individual-dependent");
     const legacy = renderToStaticMarkup(<SecondarySuggestionItem recommendation={rec} primaryId={source} vaReference={fallback} />);
     expect(legacy).toContain("Not established");
     expect(legacy).toMatch(wording);
+    expect(legacy).toContain(population.label);
+    expect(legacy).toContain("Individual nexus: Not established.");
     const standalone = renderToStaticMarkup(<SuggestionCard recommendation={rec} position={1} />);
     expect(standalone).toContain(isScoped ? "Scope-limited research" : "Association-only research");
     expect(standalone).toMatch(wording);
+    expect(standalone).toContain(population.label);
+    expect(standalone).toContain("Individual nexus: Not established.");
     if (isScoped) {
       expect(html).toContain("population-level or conditional relationship");
       expect(legacy).toContain("population-level or conditional relationship");
@@ -129,11 +142,44 @@ describe("21 source-to-render individual nexus safety restrictions", () => {
     const comparison = formatConditionComparison(buildComparisonRows(rows, [target], byId));
     for (const value of [planHtml, planText, claim, checklist, comparison]) {
       expect(value).toContain("ASSOCIATION_ONLY");
+      expect(value).toContain(population.label);
+      expect(value).toContain("Individual nexus: Not established");
       expect(value).not.toContain("AT_LEAST_AS_LIKELY_AS_NOT");
     }
     for (const value of [planHtml, planText, claim, comparison]) expect(value).toMatch(/association-only|research-only|scope-limited/i);
     expect(actionPlanSteps(plan[0]).map(step => step.action)).toContain("Keep the Research Lead Pending");
     expect(actionPlanSteps(plan[0]).map(step => step.action)).not.toContain("File and Track on VA.gov");
+  });
+
+  it("uses distinct education categories rather than treating recognized mechanisms as mere associations", () => {
+    expect(getPopulationResearchEvidence("cushings-syndrome", "hypertension")?.kind).toBe("CONDITIONAL_MECHANISM");
+    expect(getPopulationResearchEvidence("chronic-liver-disease", "cirrhosis-of-the-liver")?.kind).toBe("CONDITIONAL_MECHANISM");
+    expect(getPopulationResearchEvidence("ovarian-cancer", "peripheral-neuropathy")?.kind).toBe("TREATMENT_SPECIFIC");
+    expect(getPopulationResearchEvidence("sleep-apnea", "depressive-disorder")?.kind).toBe("OBSERVATIONAL_ASSOCIATION");
+    expect(getPopulationResearchEvidence("chronic-sinusitis", "sleep-apnea")?.kind).toBe("DIRECTIONAL_HYPOTHESIS");
+    expect(getPopulationResearchEvidence("chronic-pyelonephritis", "chronic-kidney-disease")?.kind).toBe("LIMITED_OR_MIXED");
+    for (const [source,target] of [["hypertension","chronic-kidney-disease"], ["hypertension","congestive-heart-failure"], ["pituitary-neoplasm","visual-impairment"], ["pulmonary-hypertension","congestive-heart-failure"]]) {
+      expect(getPopulationResearchEvidence(source,target)?.kind).toBe("SOURCE_RECONCILIATION_REQUIRED");
+    }
+    expect(getPopulationResearchEvidence("hypertension","cushings-syndrome")).toBeNull();
+    expect(getPopulationResearchEvidence("synthetic-primary","synthetic-secondary")).toBeNull();
+  });
+
+  it("shows PTSD population association leads without counting them as authored/approved citations or a nexus", () => {
+    const {rec, rows} = pair("ptsd", "erectile-dysfunction");
+    const evidence = getPopulationResearchEvidence("ptsd", "erectile-dysfunction")!;
+    expect(evidence.additionalResearch?.pmids).toEqual(["23679562","12429320","34257051"]);
+    expect(evidence.additionalResearch?.summary).toContain("mixed ED-specific results");
+    expect(rec.sourceReferences).toHaveLength(1);
+    expect(rec.sourceReferences[0].sourceUrl).toContain("19473282");
+    const html = renderToStaticMarkup(<NonServiceConnectedConditionResult result={rows[0]} vaReference={fallback}/>);
+    const summary = formatClaimSummary([rec], []);
+    for (const output of [html,summary]) {
+      expect(output).toMatch(/unapproved supplementary research leads/i);
+      expect(output).toContain("34257051");
+      expect(output).toContain("Individual nexus: Not established.");
+    }
+    expect(buildComparisonRows(rows, ["erectile-dysfunction"], byId)[0].citationCount).toBe(1);
   });
 
   it("changes exactly 21 runtime suggestions without modifying authoritative records", () => {

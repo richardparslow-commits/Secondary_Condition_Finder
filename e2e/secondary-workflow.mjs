@@ -539,6 +539,12 @@ async function runJourney() {
     throw new Error("Connection review is missing the condition-specific consensus literature sentence.");
   }
 
+  for (const phrase of ["Population-level medical evidence:", "Treatment-specific research", "Unapproved supplementary research leads:", "PMID 34257051", "Individual nexus: Not established."]) {
+    if (!text.includes(phrase)) {
+      throw new Error(`Connection review is missing the distinct population-evidence and individual-nexus display: ${phrase}`);
+    }
+  }
+
   checkpoint("verify Prepare Evidence pathway checklist on Step 5");
   if (!text.includes("Prepare Evidence — Pathway-Specific Record Checklist")) {
     throw new Error("Step 5 is missing the Prepare Evidence pathway-specific record checklist.");

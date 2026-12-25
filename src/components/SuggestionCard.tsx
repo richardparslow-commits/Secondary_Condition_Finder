@@ -1,3 +1,4 @@
+import { PopulationResearchEvidence } from "@/components/PopulationResearchEvidence";
 import type { Recommendation } from "@/lib/engine/types";
 import {
   CONSENSUS_BADGE_CLASS,
@@ -7,7 +8,7 @@ import {
 } from "@/lib/recommendation-prevalence";
 import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 import type { SourceReference } from "@/lib/kb/schema";
-import { isScopeLimitedResearch, restrictionResearchLabel, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
+import { getPopulationResearchEvidence, isScopeLimitedResearch, restrictionResearchLabel, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
 
 export function SuggestionCard({
   recommendation,
@@ -32,7 +33,7 @@ export function SuggestionCard({
           className={`rounded-full border px-2.5 py-1 text-xs font-medium ${CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
           title={explanation}
         >
-          {CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
+          {recommendation.contributingPrimaries.every(primary => getPopulationResearchEvidence(primary.id, recommendation.conditionId)) && recommendation.contributingPrimaries.length > 0 ? "Individual nexus: Not established" : CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
         </span>
       </header>
       <p className="mt-2 text-xs text-muted">
@@ -50,7 +51,7 @@ export function SuggestionCard({
               {restrictionResearchLabel(primary.id, recommendation.conditionId) && (
                 <span className="font-semibold text-slate-700">{restrictionResearchLabel(primary.id, recommendation.conditionId)} </span>
               )}
-              {primary.rationale}
+              {getPopulationResearchEvidence(primary.id, recommendation.conditionId) ? <PopulationResearchEvidence evidence={getPopulationResearchEvidence(primary.id, recommendation.conditionId)} /> : primary.rationale}
             </li>
           ))}
         </ul>
