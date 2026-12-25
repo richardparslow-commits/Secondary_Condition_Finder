@@ -5,6 +5,8 @@ import {
   buildOpenFdaLabelQueries,
   collect,
   collectDrugLabelStatus,
+  compareLabelCurrency,
+  selectExactDailyMedHistory,
   daysBetweenIso,
   evaluateCohortLabelCoverage,
   fetchJson,
@@ -172,9 +174,9 @@ test("prefers HUMAN PRESCRIPTION DRUG labels over newer OTC Drug Facts SPLs and 
   const seenOpenFdaSearches = [];
   const status = await collectDrugLabelStatus(
     {
-      drugGenericName: "NAPROXEN",
-      baseIngredientName: "NAPROXEN",
-      cohortDrugClass: "NSAID",
+      drugGenericName: "OMEPRAZOLE",
+      baseIngredientName: "OMEPRAZOLE",
+      cohortDrugClass: "PPI",
       targets: [{ secondaryConditionSlug: "peptic-ulcer-disease", meddraPt: "PEPTIC ULCER" }],
     },
     {
@@ -182,6 +184,9 @@ test("prefers HUMAN PRESCRIPTION DRUG labels over newer OTC Drug Facts SPLs and 
         const url = new URL(reqUrl);
         if (url.pathname.endsWith("/spls.json")) {
           return new Response(JSON.stringify({ metadata: { total_elements: 1 }, data: [] }), { status: 200 });
+        }
+        if (url.pathname.endsWith("/history.json")) {
+          return new Response(JSON.stringify({ error: "NOT_FOUND" }), { status: 404 });
         }
         if (url.hostname === "api.fda.gov") {
           const search = url.searchParams.get("search") ?? "";
@@ -197,7 +202,7 @@ test("prefers HUMAN PRESCRIPTION DRUG labels over newer OTC Drug Facts SPLs and 
                   set_id: "otc-fallback-setid",
                   effective_time: "20261201",
                   version: "1",
-                  openfda: { product_type: ["HUMAN OTC DRUG"], generic_name: ["NAPROXEN"] },
+                  openfda: { product_type: ["HUMAN OTC DRUG"], generic_name: ["OMEPRAZOLE"] },
                   warnings: ["Stomach bleeding warning."],
                 },
               ],
@@ -214,6 +219,8 @@ test("prefers HUMAN PRESCRIPTION DRUG labels over newer OTC Drug Facts SPLs and 
   assert.match(seenOpenFdaSearches[0], /HUMAN PRESCRIPTION DRUG/);
   assert.doesNotMatch(seenOpenFdaSearches[1], /HUMAN PRESCRIPTION DRUG/);
   assert.equal(status.openfdaSetId, "otc-fallback-setid");
+  assert.ok(status.reviewReasons.includes("label-currency-not-comparable"));
+  assert.equal(status.needsReview, true);
 });
 
 test("collects full manifest, validates digests, applies append-only, and verifies parity", async () => {
@@ -239,6 +246,7 @@ test("collects full manifest, validates digests, applies append-only, and verifi
       }
       if (url.hostname === "api.fda.gov") {
         assert.equal(reqUrl.includes("%2BOR%2B"), false, "openFDA search query must not encode +OR+ literally");
+        const generic = (url.searchParams.get("search") ?? "").match(/openfda.generic_name:"([^"]+)"/)?.[1] ?? "PREDNISONE";
         return new Response(
           JSON.stringify({
             meta: { last_updated: "2026-12-06", results: { total: 1 } },
@@ -247,7 +255,8 @@ test("collects full manifest, validates digests, applies append-only, and verifi
                 set_id: "set-123",
                 effective_time: "20261025",
                 version: "3",
-                openfda: { product_type: ["HUMAN PRESCRIPTION DRUG"], generic_name: ["PREDNISONE"] },
+                openfda: { product_type: ["HUMAN PRESCRIPTION DRUG"], generic_name: [generic], route: ["ORAL"] },
+                boxed_warning: ["Reference warning"],
                 warnings_and_cautions: ["Prolonged corticosteroid use may produce osteoporosis and cataracts."],
                 adverse_reactions: ["Hyperglycemia and diabetes mellitus may develop."],
               },
@@ -330,4 +339,69 @@ test("workflow scopes PR validation and human-review issues without secrets or P
   assert.match(wf, /environment: tiger-dev-research/);
   assert.match(wf, /if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'/);
   assert.match(wf, /issues: write/);
+});
+
+test("currency comparing different products never reports a measured lag or a clean review", () => {
+  const dm={dailymedSetId:"otc",dailymedPublishedDate:"2026-12-25",dailymedSplVersion:99};
+  const fda={openfdaSetId:"rx",openfdaEffectiveTime:"2026-01-01",openfdaSplVersion:1};
+  assert.deepEqual(compareLabelCurrency(dm,fda),{labelCurrencyLagDays:0,reviewReasons:["label-currency-not-comparable"]});
+  assert.deepEqual(compareLabelCurrency({...dm,dailymedSetId:"rx",dailymedSplVersion:1},fda),{labelCurrencyLagDays:0,reviewReasons:[]});
+  assert.deepEqual(compareLabelCurrency({...dm,dailymedSetId:"rx",dailymedSplVersion:2},fda),{labelCurrencyLagDays:358,reviewReasons:["openfda-spl-version-behind","openfda-label-lag"]});
+  assert.deepEqual(compareLabelCurrency({...dm,dailymedSetId:"rx",dailymedSplVersion:null},fda),{labelCurrencyLagDays:0,reviewReasons:["label-currency-not-comparable"]});
+});
+
+test("matching FDA SPL history rebinds DailyMed product provenance, not generic latest listing", async () => {
+  const observed=[];
+  const result=await collectDrugLabelStatus({
+    drugGenericName:"NAPROXEN",baseIngredientName:"NAPROXEN",cohortDrugClass:"NSAID",
+    targets:[{secondaryConditionSlug:"peptic-ulcer-disease",meddraPt:"PEPTIC ULCER"}],
+  },{
+    fetchImpl:async(reqUrl)=>{
+      const url=new URL(reqUrl);observed.push(url.pathname);
+      const reply=(value,status=200)=>new Response(JSON.stringify(value),{status});
+      if(url.pathname.endsWith("/spls.json"))return reply({data:[{setid:"otc",title:"NAPROXEN SODIUM OTC",published_date:"Dec 25, 2026",spl_version:15}]});
+      if(url.pathname.endsWith("/otc/history.json"))return reply({data:{spl:{setid:"otc",title:"OTC"},history:[{spl_version:15,published_date:"Dec 25, 2026"}]}});
+      if(url.pathname.endsWith("/rx/history.json"))return reply({data:{spl:{setid:"rx",title:"NAPROXEN TABLET RX"},history:[{spl_version:3,published_date:"Dec 22, 2026"}]}});
+      if(url.hostname==="api.fda.gov")return reply({results:[{set_id:"rx",version:"3",effective_time:"20261218",openfda:{generic_name:["NAPROXEN"],product_type:["HUMAN PRESCRIPTION DRUG"],route:["ORAL"]},boxed_warning:["Serious gastrointestinal bleeding and ulceration."],warnings:["GI bleeding"],adverse_reactions:["GI bleeding"]}]});
+      throw new Error("unexpected endpoint");
+    }, wait:async()=>{},
+  });
+  assert.equal(result.dailymedSetId,"rx");
+  assert.equal(result.dailymedSplVersion,3);
+  assert.equal(result.dailymedPublishedDate,"2026-12-22");
+  assert.equal(result.labelCurrencyLagDays,0);
+  assert.deepEqual(result.reviewReasons,["boxed-warning-cohort-hit"]);
+  assert.equal(result.needsReview,true);
+  assert.ok(observed.some((p)=>p.endsWith("/rx/history.json")));
+});
+
+test("mismatched or incomplete DailyMed history cannot establish same-product identity", () => {
+  const payload={data:{spl:{setid:"other",title:"NAPROXEN"},history:[{spl_version:3,published_date:"2026-12-22"}]}};
+  assert.equal(selectExactDailyMedHistory(payload,"rx",1),null);
+  assert.equal(selectExactDailyMedHistory({data:{spl:{setid:"rx",title:"NAPROXEN"},history:[]}},"rx",1),null);
+});
+
+test("issue 727 refuses topical, OTC, combination, nonboxed or unknown-route product substitutions", async () => {
+  const drug={drugGenericName:"CIPROFLOXACIN HYDROCHLORIDE",baseIngredientName:"CIPROFLOXACIN",cohortDrugClass:"FLUOROQUINOLONE",targets:[]};
+  const args={drugGenericName:drug.drugGenericName,baseIngredientName:drug.baseIngredientName};
+  const oral={set_id:"oral",version:"1",effective_time:"20261101",boxed_warning:["Peripheral neuropathy"],openfda:{generic_name:["CIPROFLOXACIN"],product_type:["HUMAN PRESCRIPTION DRUG"],route:["ORAL"]}};
+  const candidates=[
+    {...oral,set_id:"topical",openfda:{...oral.openfda,route:["OPHTHALMIC"]}},
+    {...oral,set_id:"otc",openfda:{...oral.openfda,product_type:["HUMAN OTC DRUG"]}},
+    {...oral,set_id:"combo",openfda:{...oral.openfda,substance_name:["CIPROFLOXACIN","OTHER"]}},
+    {...oral,set_id:"notboxed",boxed_warning:undefined},
+    {...oral,set_id:"unknown-route",openfda:{...oral.openfda,route:[]}},
+  ];
+  assert.ok(buildOpenFdaLabelQueries({...args,dailymedSetId:"topical"}).every(q=>q.includes('openfda.route:"ORAL"')&&q.includes('HUMAN PRESCRIPTION DRUG')));
+  assert.equal(selectBestOpenFdaLabel({results:[...candidates,oral]},args).openfdaSetId,"oral");
+  assert.equal(selectBestOpenFdaLabel({results:candidates},args).openfdaSetId,null);
+  const result=await collectDrugLabelStatus(drug,{
+    fetchImpl:async(reqUrl)=>{
+      const u=new URL(reqUrl);
+      return new Response(JSON.stringify(u.hostname==="api.fda.gov"?{results:candidates}:{data:[]}),{status:200});
+    },wait:async()=>{},
+  });
+  assert.equal(result.needsReview,true);
+  assert.ok(result.reviewReasons.includes("oral-rx-monotherapy-label-unverified"));
+  assert.equal(result.openfdaSetId,null);
 });

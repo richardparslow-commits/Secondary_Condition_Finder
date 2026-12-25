@@ -164,11 +164,38 @@ export function digestSection(value) {
   return normalized ? sha256(normalized) : null;
 }
 
+/** #727: systemic safety review uses only representative oral prescription
+ * monotherapy labels for these four ingredients, not ophthalmic/otic/OTC
+ * products. Other surveillance cohort query behavior remains unchanged.
+ */
+const ORAL_RX_REVIEW_INGREDIENTS = new Set(["CIPROFLOXACIN", "LEVOFLOXACIN", "MELOXICAM", "NAPROXEN"]);
+function requiresOralRxLabel(baseIngredientName) {
+  return ORAL_RX_REVIEW_INGREDIENTS.has(String(baseIngredientName ?? "").trim().toUpperCase());
+}
+function eligibleOralRxLabel(item, drugGenericName, baseIngredientName) {
+  const strings = (field) => Array.isArray(field) ? field.map((v) => String(v).trim().toUpperCase()) : [];
+  const generics = strings(item?.openfda?.generic_name);
+  const substances = strings(item?.openfda?.substance_name);
+  const wanted = new Set([drugGenericName.toUpperCase(), baseIngredientName.toUpperCase()]);
+  if (baseIngredientName.toUpperCase() === "NAPROXEN") wanted.add("NAPROXEN SODIUM");
+  const ingredient = (values) => values.length === 0 || (values.length === 1 && wanted.has(values[0]));
+  return strings(item?.openfda?.product_type).includes(HUMAN_PRESCRIPTION_PRODUCT_TYPE)
+    && strings(item?.openfda?.route).length === 1 && strings(item?.openfda?.route)[0] === "ORAL"
+    && generics.length + substances.length > 0 && ingredient(generics) && ingredient(substances)
+    && Boolean(item?.set_id && normalizeSectionText(item?.boxed_warning));
+}
+
 export function buildOpenFdaLabelQueries({ drugGenericName, baseIngredientName, dailymedSetId = null }) {
   const rxFilter = `openfda.product_type:"${HUMAN_PRESCRIPTION_PRODUCT_TYPE}"`;
   const primaryExpr = `openfda.generic_name:"${drugGenericName}" OR openfda.substance_name:"${baseIngredientName}"`;
   const baseExpr = `openfda.generic_name:"${baseIngredientName}" OR openfda.substance_name:"${baseIngredientName}"`;
 
+  if (requiresOralRxLabel(baseIngredientName)) {
+    const oralRxFilter = `${rxFilter} AND openfda.route:"ORAL"`;
+    const queries = [`${oralRxFilter} AND (${primaryExpr})`];
+    if (baseIngredientName !== drugGenericName) queries.push(`${oralRxFilter} AND (${baseExpr})`);
+    return queries;
+  }
   const queries = [`${rxFilter} AND (${primaryExpr})`];
   if (baseIngredientName !== drugGenericName) {
     queries.push(`${rxFilter} AND (${baseExpr})`);
@@ -222,10 +249,12 @@ export function selectLatestDailyMedSpl(payload) {
 }
 
 export function selectBestOpenFdaLabel(payload, { drugGenericName, baseIngredientName }) {
-  const results = Array.isArray(payload?.results) ? payload.results : [];
+  const rawResults = Array.isArray(payload?.results) ? payload.results : [];
+  const results = requiresOralRxLabel(baseIngredientName)
+    ? rawResults.filter((item) => eligibleOralRxLabel(item, drugGenericName, baseIngredientName)) : rawResults;
   const totalCount = Number.isInteger(payload?.meta?.results?.total)
     ? payload.meta.results.total
-    : results.length;
+    : rawResults.length;
   const lastUpdated = normalizeDateIso(payload?.meta?.last_updated);
   if (results.length === 0) {
     return {
@@ -328,6 +357,55 @@ export function evaluateCohortLabelCoverage(targets, { boxedWarningText, warning
   };
 }
 
+/** Resolve currency only within one SPL set and compare version first.
+ * Published date and effective date differ even for the same SPL version.
+ * The existing DEV integer column uses zero as a sentinel if not comparable;
+ * an explicit review reason prevents an unknown comparison from appearing clean.
+ */
+export function compareLabelCurrency(dm, fda) {
+  const reasons = [];
+  const sameSet = Boolean(dm.dailymedSetId && fda.openfdaSetId && dm.dailymedSetId === fda.openfdaSetId);
+  const dmVersion = dm.dailymedSplVersion;
+  const fdaVersion = fda.openfdaSplVersion;
+  if (!sameSet || !Number.isInteger(dmVersion) || dmVersion <= 0
+      || !Number.isInteger(fdaVersion) || fdaVersion <= 0) {
+    reasons.push("label-currency-not-comparable");
+    return { labelCurrencyLagDays: 0, reviewReasons: reasons };
+  }
+  if (dmVersion === fdaVersion) return { labelCurrencyLagDays: 0, reviewReasons: reasons };
+  if (fdaVersion > dmVersion) {
+    reasons.push("openfda-spl-version-ahead");
+    return { labelCurrencyLagDays: 0, reviewReasons: reasons };
+  }
+  reasons.push("openfda-spl-version-behind");
+  const lag = daysBetweenIso(dm.dailymedPublishedDate, fda.openfdaEffectiveTime);
+  if (lag == null || lag < 0) reasons.push("label-currency-not-comparable");
+  const labelCurrencyLagDays = lag != null && lag > 0 ? lag : 0;
+  if (labelCurrencyLagDays > 30) reasons.push("openfda-label-lag");
+  return { labelCurrencyLagDays, reviewReasons: reasons };
+}
+
+/** A product-specific DailyMed history response must identify the FDA SPL set. */
+export function selectExactDailyMedHistory(payload, setId, dailymedSplCount) {
+  const spl = payload?.data?.spl;
+  if (!setId || spl?.setid !== setId || !spl.title) return null;
+  const history = Array.isArray(payload?.data?.history) ? payload.data.history : [];
+  const current = history.map((row) => ({
+    publishedDate: normalizeDateIso(row.published_date),
+    splVersion: Number(row.spl_version),
+  })).filter((row) => Number.isInteger(row.splVersion) && row.splVersion > 0 && row.publishedDate)
+    .sort((a, b) => b.splVersion - a.splVersion || b.publishedDate.localeCompare(a.publishedDate))[0];
+  if (!current) return null;
+  return {
+    dailymedSetId: setId,
+    dailymedTitle: String(spl.title),
+    dailymedPublishedDate: current.publishedDate,
+    dailymedSplVersion: current.splVersion,
+    dailymedSplCount,
+    dailymedHistoryVersions: history.length,
+  };
+}
+
 export async function collectDrugLabelStatus(
   drugEntry,
   { apiKey = "", fetchImpl = fetch, pace = async () => {}, wait = delay } = {},
@@ -335,7 +413,7 @@ export async function collectDrugLabelStatus(
   await pace();
   const dmUrl = `${DAILYMED_API}/spls.json?drug_name=${encodeURIComponent(drugEntry.baseIngredientName)}&pagesize=25&page=1`;
   const dmPayload = await fetchJson(dmUrl, { fetchImpl, wait });
-  const dm = selectLatestDailyMedSpl(dmPayload);
+  let dm = selectLatestDailyMedSpl(dmPayload);
 
   let dailymedHistoryVersions = 0;
   if (dm.dailymedSetId) {
@@ -360,6 +438,10 @@ export async function collectDrugLabelStatus(
     const url = `${OPENFDA_LABEL_API}?search=${encodeURIComponent(searchExpr)}&sort=effective_time:desc&limit=15`;
     const candidate = await fetchJson(url, { apiKey, allowNotFound: true, fetchImpl, wait });
     if (Array.isArray(candidate?.results) && candidate.results.length > 0) {
+      if (requiresOralRxLabel(drugEntry.baseIngredientName) &&
+          !candidate.results.some((item) => eligibleOralRxLabel(item, drugEntry.drugGenericName, drugEntry.baseIngredientName))) {
+        continue;
+      }
       openfdaPayload = candidate;
       break;
     }
@@ -370,6 +452,23 @@ export async function collectDrugLabelStatus(
     baseIngredientName: drugEntry.baseIngredientName,
   });
 
+  // Earlier generic-name searches independently selected the most recent
+  // DailyMed listing and an oral/Rx FDA product. These may be different SPLs
+  // (including OTC or topical formulations). Match the selected FDA set ID
+  // against the authoritative DailyMed history before comparing versions.
+  if (fda.openfdaSetId && fda.openfdaSetId !== dm.dailymedSetId) {
+    await pace();
+    const exactHistory = await fetchJson(
+      `${DAILYMED_API}/spls/${encodeURIComponent(fda.openfdaSetId)}/history.json`,
+      { allowNotFound: true, fetchImpl, wait },
+    );
+    const exact = selectExactDailyMedHistory(exactHistory, fda.openfdaSetId, dm.dailymedSplCount);
+    if (exact) {
+      dm = exact;
+      dailymedHistoryVersions = exact.dailymedHistoryVersions;
+    }
+  }
+
   const hasBoxedWarning = fda.boxedWarningText.length > 0;
   const boxedWarningSha256 = digestSection(fda.boxedWarningText);
   const warningsSha256 = digestSection(fda.warningsText);
@@ -377,13 +476,15 @@ export async function collectDrugLabelStatus(
   const drugInteractionsSha256 = digestSection(fda.interactionsText);
 
   const coverage = evaluateCohortLabelCoverage(drugEntry.targets, fda);
-  const lagDays = daysBetweenIso(dm.dailymedPublishedDate, fda.openfdaEffectiveTime);
-  const labelCurrencyLagDays = lagDays != null && lagDays > 0 ? lagDays : 0;
+  const currency = compareLabelCurrency(dm, fda);
+  const { labelCurrencyLagDays } = currency;
 
-  const reasons = [];
+  const reasons = [...currency.reviewReasons];
   if (!dm.dailymedSetId) reasons.push("missing-dailymed-spl");
-  if (!fda.openfdaSetId) reasons.push("missing-openfda-label");
-  if (labelCurrencyLagDays > 30) reasons.push("openfda-label-lag");
+  if (!fda.openfdaSetId) {
+    reasons.push("missing-openfda-label");
+    if (requiresOralRxLabel(drugEntry.baseIngredientName)) reasons.push("oral-rx-monotherapy-label-unverified");
+  }
   if (coverage.boxedWarningCohortMatch) reasons.push("boxed-warning-cohort-hit");
 
   const reviewReasons = reasons.sort((a, b) => a.localeCompare(b, "en"));

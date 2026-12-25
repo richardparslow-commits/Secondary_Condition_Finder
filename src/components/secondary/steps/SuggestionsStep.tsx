@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 
 import { SymptomDiscussionReview } from "@/components/SymptomDiscussionReview";
 import { DisclaimerFooter } from "@/components/Disclaimer";
+import { MedicationLabelReviewNotices } from "@/components/secondary/MedicationLabelReviewNotices";
 import { NonServiceConnectedConditionResult } from "@/components/NonServiceConnectedConditionResult";
 import { RegulatoryPreflightStatus } from "@/components/RegulatoryPreflightStatus";
 import { ActionPlan } from "@/components/secondary/ActionPlan";
@@ -257,6 +258,7 @@ export function SuggestionsStep({ snapshot, vaReference }: SuggestionsStepProps)
           This step compares your already service-connected conditions with the diagnoses you selected and any record-derived research topics you explicitly reviewed in Step 4. A record term match is not a confirmed diagnosis. Each published relationship is a research starting point, not a medical nexus or claim-approval prediction.
         </p>
       </header>
+      <MedicationLabelReviewNotices medications={medications} />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm" role="group" aria-label="Workflow progress"><span>✓ Diagnosed</span><span>✓ Service-connected</span><span>✓ Ratings</span><span>✓ Documents</span><strong className="text-blue-700">5 Connections</strong><span>6 Evidence</span><span className="ml-auto no-print"><PrintReportButton /></span></div>
       <RegulatoryPreflightStatus snapshot={snapshot} changes={relevantChanges} />
 
