@@ -1,9 +1,10 @@
+import { PopulationResearchEvidence } from "@/components/PopulationResearchEvidence";
 import Link from "next/link";
 
 import { CitationDeepDiveExplorer } from "@/components/secondary/CitationDeepDiveExplorer";
 import { MedicationContextExplainer } from "@/components/secondary/MedicationContextExplainer";
 import { getSpicerAggravationGuidance } from "@/lib/secondary-workflow/spicer-aggravation";
-import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
+import { getPopulationResearchEvidence, isScopeLimitedResearch, restrictionResearchLabel, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
 import {
   CONSENSUS_BADGE_CLASS,
   CONSENSUS_EXPLANATION,
@@ -70,9 +71,9 @@ export function NonServiceConnectedConditionResult({ result, vaReference }: Prop
         {recommendation && (
           <span
             className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold ${CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
-            title={CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
+            title={recommendation.etiologicalConsensus === "NOT_ESTABLISHED" && recommendation.contributingPrimaries.some(primary => isScopeLimitedResearch(primary.id, result.conditionId)) ? scopeLimitedResearchExplanation : CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
           >
-            {CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
+            {recommendation.contributingPrimaries.every(primary => getPopulationResearchEvidence(primary.id, result.conditionId)) && recommendation.contributingPrimaries.length > 0 ? "Individual nexus: Not established" : CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
           </span>
         )}
       </header>
@@ -111,20 +112,24 @@ export function NonServiceConnectedConditionResult({ result, vaReference }: Prop
                       Already service connected
                     </p>
                     <h5 className="mt-1 font-bold text-blue-950">{primary.name}</h5>
-                    {isAssociationRestricted(primary.id, result.conditionId) && (
-                      <p className="mt-1.5 text-sm font-semibold text-slate-700">Association-only research — individual causation and aggravation not established.</p>
+                    {restrictionResearchLabel(primary.id, result.conditionId) && (
+                      <p className="mt-1.5 text-sm font-semibold text-slate-700">{restrictionResearchLabel(primary.id, result.conditionId)}</p>
                     )}
                     <p className="mt-1.5 text-sm italic text-slate-700">
-                      {consensusLiteratureSentence(
+                      {isScopeLimitedResearch(primary.id, result.conditionId) ? scopeLimitedResearchExplanation : consensusLiteratureSentence(
                         primary.name,
                         result.conditionName,
                         primary.evidentiaryProfile?.etiologicalConsensus ?? recommendation.etiologicalConsensus,
                       )}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-800">
-                      <span className="font-semibold">Why this relationship is worth evaluating: </span>
-                      {primary.rationale}
-                    </p>
+                    {getPopulationResearchEvidence(primary.id, result.conditionId) ? (
+                      <PopulationResearchEvidence evidence={getPopulationResearchEvidence(primary.id, result.conditionId)} />
+                    ) : (
+                      <p className="mt-2 text-sm leading-relaxed text-slate-800">
+                        <span className="font-semibold">Why this relationship is worth evaluating: </span>
+                        {primary.rationale}
+                      </p>
+                    )}
 
                     {pathwayIntelligence && (
                       <div className="mt-3 border-t border-blue-200 pt-3">

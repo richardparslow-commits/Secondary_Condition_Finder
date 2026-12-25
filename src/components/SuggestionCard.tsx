@@ -1,3 +1,4 @@
+import { PopulationResearchEvidence } from "@/components/PopulationResearchEvidence";
 import type { Recommendation } from "@/lib/engine/types";
 import {
   CONSENSUS_BADGE_CLASS,
@@ -7,7 +8,7 @@ import {
 } from "@/lib/recommendation-prevalence";
 import { isTrustedHttpsUrl } from "@/lib/va/public-reference-schemas.mjs";
 import type { SourceReference } from "@/lib/kb/schema";
-import { isAssociationRestricted } from "@/lib/kb/runtime-evidence-guard.mts";
+import { getPopulationResearchEvidence, isScopeLimitedResearch, restrictionResearchLabel, scopeLimitedResearchExplanation } from "@/lib/kb/runtime-evidence-guard.mts";
 
 export function SuggestionCard({
   recommendation,
@@ -20,6 +21,8 @@ export function SuggestionCard({
     (reference) => !reference.verified,
   );
 
+  const explanation = recommendation.etiologicalConsensus === "NOT_ESTABLISHED" && recommendation.contributingPrimaries.some(primary => isScopeLimitedResearch(primary.id, recommendation.conditionId)) ? scopeLimitedResearchExplanation : CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus];
+
   return (
     <article className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -28,13 +31,13 @@ export function SuggestionCard({
         </h3>
         <span
           className={`rounded-full border px-2.5 py-1 text-xs font-medium ${CONSENSUS_BADGE_CLASS[consensusTone(recommendation.etiologicalConsensus)]}`}
-          title={CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
+          title={explanation}
         >
-          {CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
+          {recommendation.contributingPrimaries.every(primary => getPopulationResearchEvidence(primary.id, recommendation.conditionId)) && recommendation.contributingPrimaries.length > 0 ? "Individual nexus: Not established" : CONSENSUS_LABEL[recommendation.etiologicalConsensus]}
         </span>
       </header>
       <p className="mt-2 text-xs text-muted">
-        {CONSENSUS_EXPLANATION[recommendation.etiologicalConsensus]}
+        {explanation}
       </p>
 
       <section className="mt-4">
@@ -45,10 +48,10 @@ export function SuggestionCard({
           {recommendation.contributingPrimaries.map((primary) => (
             <li key={primary.id} className="text-sm leading-relaxed text-slate-700">
               <span className="font-medium text-slate-900">{primary.name}:</span>{" "}
-              {isAssociationRestricted(primary.id, recommendation.conditionId) && (
-                <span className="font-semibold text-slate-700">Association-only research — individual causation and aggravation not established. </span>
+              {restrictionResearchLabel(primary.id, recommendation.conditionId) && (
+                <span className="font-semibold text-slate-700">{restrictionResearchLabel(primary.id, recommendation.conditionId)} </span>
               )}
-              {primary.rationale}
+              {getPopulationResearchEvidence(primary.id, recommendation.conditionId) ? <PopulationResearchEvidence evidence={getPopulationResearchEvidence(primary.id, recommendation.conditionId)} /> : primary.rationale}
             </li>
           ))}
         </ul>
