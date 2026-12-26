@@ -1,0 +1,40 @@
+{
+  "workstream": "official-va-legal-authorities",
+  "environment": "RESEARCH_DEV_OFFLINE",
+  "source_run": "c34612f1fa1a2aeb677397a034cc4e0094177caedf91e3b616b072947cee99bc",
+  "origin_commit": "14bb55ddeddb9570a6f6125b29ae9fb8ecda5c1c",
+  "observed_at": "2026-12-26",
+  "records": 11,
+  "records_by_kind": {
+    "statute": 4,
+    "regulation": 2,
+    "manual": 2,
+    "court_case": 3
+  },
+  "reconciliation_issues": 5,
+  "flags": {
+    "LEGAL_HUMAN_REVIEW_REQUIRED": 11,
+    "EFFECTIVE_DATE_AND_AMENDMENTS_CHECK": 2,
+    "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION": 6,
+    "REVIEW_CLAIM_TYPE_STAGE_LIMITS": 1,
+    "REVIEW_TERA_APPLICABILITY_EXCEPTIONS": 1,
+    "AGGRAVATION_BASELINE_AND_NATURAL_PROGRESS_TEXT": 1,
+    "ECFR_CURRENCY_VERIFIED_2026_12_22": 2,
+    "BVA_NONPRECEDENTIAL_GUARDRAIL": 1,
+    "M21_DATED_EDITION": 2,
+    "SUBREGULATORY_NONBINDING_ON_BVA_AND_COURTS": 2,
+    "EXACT_HOLDING_SCOPE_REVIEW": 3,
+    "LATER_CASE_TREATMENT_CHECK": 3,
+    "ORIGINAL_OPINION_URL_NOT_YET_VERIFIED": 1,
+    "ORIGINAL_SLIP_OPINION_PDF_NOT_HOSTED_ON_CAVC": 1
+  },
+  "official_primary_source_records": 10,
+  "indirect_official_case_citations": 1,
+  "bva_fact_pattern_records_imported": 0,
+  "legal_human_approvals": 0,
+  "production_changes": 0,
+  "runtime_eligible": false,
+  "data_tree_untouched": true,
+  "case_law_completeness": "NOT_CLAIMED",
+  "authority_effective_dates": "HUMAN_REVIEW_PENDING"
+}

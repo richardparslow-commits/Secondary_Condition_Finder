@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "seedId": "scf-va-legal-authorities-693-20261226",
+  "originSeedId": "scf-va-authorities-initial-20261110",
+  "originCommit": "14bb55ddeddb9570a6f6125b29ae9fb8ecda5c1c",
+  "observedAt": "2026-12-26",
+  "environment": "RESEARCH_DEV_OFFLINE",
+  "approval": "NOT_GRANTED",
+  "runtimeEligible": false,
+  "bvaFactPatternRecordsImported": 0,
+  "records": [
+    {
+      "id": "usc-1110",
+      "kind": "statute",
+      "citation": "38 U.S.C. § 1110",
+      "title": "Basic entitlement—wartime service",
+      "sourceUrl": "https://uscode.house.gov/us/usc/119-124/t38/s1110/",
+      "sourceDate": "2026-10-15",
+      "summary": "Statutory basis for compensation for disability resulting from personal injury suffered or disease contracted in line of duty, or for aggravation of a preexisting injury or disease, during wartime service; construed in Spicer to require but-for causation.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "EFFECTIVE_DATE_AND_AMENDMENTS_CHECK",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION"
+      ]
+    },
+    {
+      "id": "usc-1131",
+      "kind": "statute",
+      "citation": "38 U.S.C. § 1131",
+      "title": "Basic entitlement—other than wartime service",
+      "sourceUrl": "https://uscode.house.gov/us/usc/119-124/t38/s1131/",
+      "sourceDate": "2026-10-15",
+      "summary": "Parallel statutory entitlement for disability resulting from disease or injury incurred or aggravated in other-than-wartime service.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "EFFECTIVE_DATE_AND_AMENDMENTS_CHECK"
+      ]
+    },
+    {
+      "id": "usc-5103a",
+      "kind": "statute",
+      "citation": "38 U.S.C. § 5103A",
+      "title": "Duty to assist claimants",
+      "sourceUrl": "https://uscode.house.gov/us/usc/119-124/t38/s5103A/",
+      "sourceDate": "2026-10-15",
+      "summary": "Governs VA duties to obtain relevant records and provide medical examinations or opinions when statutory triggers are met; claim-stage limits and exceptions require case-specific legal review.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "REVIEW_CLAIM_TYPE_STAGE_LIMITS"
+      ]
+    },
+    {
+      "id": "usc-1168",
+      "kind": "statute",
+      "citation": "38 U.S.C. § 1168",
+      "title": "Medical nexus examinations for toxic exposure risk activities",
+      "sourceUrl": "https://uscode.house.gov/us/usc/119-124/t38/s1168/",
+      "sourceDate": "2026-10-15",
+      "summary": "Governs medical nexus examination and opinion requirements for qualifying toxic-exposure-risk activity (TERA) claims and enumerated statutory exceptions.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "REVIEW_TERA_APPLICABILITY_EXCEPTIONS"
+      ]
+    },
+    {
+      "id": "cfr-3310",
+      "kind": "regulation",
+      "citation": "38 C.F.R. § 3.310",
+      "title": "Disabilities due to or aggravated by service-connected disease or injury",
+      "sourceUrl": "https://www.ecfr.gov/current/title-38/chapter-I/part-3/section-3.310",
+      "sourceDate": "2026-12-22",
+      "summary": "Codified secondary service-connection regulation (eCFR Title 38 up to date as of 2026-12-22, last amended 2026-08-27). Subsection (a)/(b) text still contains 'proximately due to or the result of', baseline-severity proof, and 'natural progress of the nonservice-connected disease' language; must be reconciled with Spicer, Ward, Allen, and May 1, 2026 M21-1 V.ii.2.D.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "2006-10-10",
+      "officialSupplementalRefs": [
+        {
+          "label": "71 FR 52744 (Sept. 7, 2006; effective Oct. 10, 2006 — codifying Allen v. Brown into § 3.310(b))",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2006-09-07/pdf/E6-14820.pdf"
+        }
+      ],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION",
+        "AGGRAVATION_BASELINE_AND_NATURAL_PROGRESS_TEXT",
+        "ECFR_CURRENCY_VERIFIED_2026_12_22"
+      ]
+    },
+    {
+      "id": "cfr-201303",
+      "kind": "regulation",
+      "citation": "38 C.F.R. § 20.1303",
+      "title": "Rule 1303. Nonprecedential nature of Board decisions",
+      "sourceUrl": "https://www.ecfr.gov/current/title-38/chapter-I/part-20/section-20.1303",
+      "sourceDate": "2026-12-22",
+      "summary": "Authority: 38 U.S.C. 7104(a); Source: 57 FR 4109 (Feb. 3, 1992); eCFR Title 38 up to date as of 2026-12-22. Although the Board strives for consistency, previously issued Board decisions are binding only with regard to the specific case decided and do not establish binding precedent for other veterans.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "1992-02-03",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "ECFR_CURRENCY_VERIFIED_2026_12_22",
+        "BVA_NONPRECEDENTIAL_GUARDRAIL"
+      ]
+    },
+    {
+      "id": "m21-vii2d",
+      "kind": "manual",
+      "citation": "M21-1 V.ii.2.D",
+      "title": "Secondary service connection and aggravation",
+      "sourceUrl": "https://www.knowva.ebenefits.va.gov/system/templates/selfservice/va_ssnew/help/customer/locale/en-US/portal/554400000001018/content/554400000180484/",
+      "sourceDate": "2026-05-01",
+      "summary": "May 1, 2026 VA adjudication manual revision incorporating Spicer but-for causation (including treatment interference/impediment) and instructing adjudicators not to consider natural progress in secondary aggravation while retaining baseline-severity requirements. Sub-regulatory manual guidance does not bind BVA or appellate courts and cannot silently override 38 C.F.R. § 3.310(b).",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "2026-05-01",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION",
+        "M21_DATED_EDITION",
+        "SUBREGULATORY_NONBINDING_ON_BVA_AND_COURTS"
+      ]
+    },
+    {
+      "id": "m21-ivib",
+      "kind": "manual",
+      "citation": "M21-1 IV.i.1.B",
+      "title": "Evidentiary standards for examinations and opinions",
+      "sourceUrl": "https://www.knowva.ebenefits.va.gov/system/templates/selfservice/va_ssnew/help/customer/locale/en-US/portal/554400000001018/content/554400000180495/",
+      "sourceDate": "2026-05-01",
+      "summary": "May 1, 2026 VA adjudication guidance on determining when medical examinations or nexus/aggravation opinions are warranted, including secondary-condition claims.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "NOT_APPLICABLE",
+      "court": "",
+      "docket": "",
+      "decisionDate": "",
+      "effectiveDate": "2026-05-01",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "M21_DATED_EDITION",
+        "SUBREGULATORY_NONBINDING_ON_BVA_AND_COURTS"
+      ]
+    },
+    {
+      "id": "fedcir-spicer-2023",
+      "kind": "court_case",
+      "citation": "Spicer v. McDonough, 61 F.4th 1360 (Fed. Cir. 2023)",
+      "title": "Spicer v. McDonough",
+      "sourceUrl": "https://www.cafc.uscourts.gov/03-08-2023-22-1239-spicer-v-mcdonough-opinion-22-1239-opinion-3-8-2023_2091586/",
+      "sourceDate": "2023-03-08",
+      "summary": "Federal Circuit held that 'resulting from' in 38 U.S.C. § 1110 incorporates traditional but-for causation (covering where a service-connected disability impedes or prevents treatment of a non-service-connected condition) rather than a narrower etiological proximate-cause requirement; exact holding scope and downstream regulatory reconciliation require legal review.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "PRECEDENTIAL_REPORTED",
+      "court": "Federal Circuit",
+      "docket": "22-1239",
+      "decisionDate": "2023-03-08",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "EXACT_HOLDING_SCOPE_REVIEW",
+        "LATER_CASE_TREATMENT_CHECK",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION"
+      ]
+    },
+    {
+      "id": "cavc-ward-2019",
+      "kind": "court_case",
+      "citation": "Ward v. Wilkie, 31 Vet. App. 233 (2019)",
+      "title": "Ward v. Wilkie (consolidated with Neal)",
+      "sourceUrl": "https://www.uscourts.cavc.gov/documents/WardLM_16-2157%20%283%29.pdf",
+      "sourceDate": "2019-06-14",
+      "summary": "CAVC held that secondary aggravation under 38 C.F.R. § 3.310(b) does not require permanent worsening; any incremental increase in disability beyond baseline suffices. Individual facts and later treatment require legal review.",
+      "sourceRole": "PRIMARY_OFFICIAL",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "PRECEDENTIAL_OPINION",
+      "court": "CAVC",
+      "docket": "16-2157;17-1204",
+      "decisionDate": "2019-06-14",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "EXACT_HOLDING_SCOPE_REVIEW",
+        "LATER_CASE_TREATMENT_CHECK",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION"
+      ]
+    },
+    {
+      "id": "cavc-allen-1995",
+      "kind": "court_case",
+      "citation": "Allen v. Brown, 7 Vet. App. 439 (1995) (en banc)",
+      "title": "Alfred E. Allen v. Jesse Brown",
+      "sourceUrl": "https://www.uscourts.cavc.gov/documents/WardLM_16-2157%20%283%29.pdf",
+      "sourceDate": "1995-03-17",
+      "summary": "En banc CAVC decision establishing secondary aggravation compensation over and above baseline severity under 38 U.S.C. § 1110, later codified in 38 C.F.R. § 3.310(b) via 71 FR 52744. Because uscourts.cavc.gov does not host a standalone 1995 slip-opinion PDF for docket 93-245, sourceUrl remains linked to Ward (OFFICIAL_COURT_SECONDARY_CITATION) alongside VA's official KnowVA Decision Assessment Document and Federal Register codification notice.",
+      "sourceRole": "OFFICIAL_COURT_SECONDARY_CITATION",
+      "authorityStatus": "LEGAL_HUMAN_REVIEW_REQUIRED",
+      "precedentialStatus": "EN_BANC_PRECEDENT_CITED_SECONDARILY",
+      "court": "CAVC",
+      "docket": "93-245",
+      "decisionDate": "1995-03-17",
+      "effectiveDate": "",
+      "officialSupplementalRefs": [
+        {
+          "label": "VA KnowVA Decision Assessment Document — Allen v. Brown (No. 93-245)",
+          "url": "https://www.knowva.ebenefits.va.gov/system/templates/selfservice/va_ssnew/help/customer/locale/en-US/portal/554400000001018/content/554400000061556/"
+        },
+        {
+          "label": "71 FR 52744 (Sept. 7, 2006; effective Oct. 10, 2006 — codifying Allen v. Brown into 38 C.F.R. § 3.310(b))",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2006-09-07/pdf/E6-14820.pdf"
+        }
+      ],
+      "reviewFlags": [
+        "LEGAL_HUMAN_REVIEW_REQUIRED",
+        "ORIGINAL_OPINION_URL_NOT_YET_VERIFIED",
+        "ORIGINAL_SLIP_OPINION_PDF_NOT_HOSTED_ON_CAVC",
+        "EXACT_HOLDING_SCOPE_REVIEW",
+        "LATER_CASE_TREATMENT_CHECK",
+        "CFR_M21_SPICER_AGGRAVATION_RECONCILIATION"
+      ]
+    }
+  ],
+  "reconciliationIssues": [
+    {
+      "issueId": "reconcile-spicer-but-for-and-treatment-interference",
+      "topic": "Secondary causation & treatment interference: Spicer but-for standard vs. 38 C.F.R. § 3.310(a) proximate-cause text",
+      "involvedAuthorities": [
+        "usc-1110",
+        "cfr-3310",
+        "fedcir-spicer-2023",
+        "m21-vii2d"
+      ],
+      "tensionSummary": "38 C.F.R. § 3.310(a) retains 'proximately due to or the result of' text, whereas Spicer v. McDonough (61 F.4th 1360) construed 38 U.S.C. § 1110 to require but-for causation encompassing treatment impediment/interference, and May 1, 2026 M21-1 V.ii.2.D incorporates that framework.",
+      "appMappingImplication": "Secondary-pathway taxonomy must keep TREATMENT_INTERFERENCE distinct from direct etiological CAUSATION and avoid implying either automatic entitlement or a narrower proximate-cause bar than Spicer allows.",
+      "reviewQuestionForCounsel": "Approve Veteran-safe explanatory phrasing describing but-for causation and treatment interference under Spicer without overstating scope or misstating codified § 3.310(a) text.",
+      "reviewStatus": "LEGAL_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "issueId": "reconcile-3310b-natural-progress-vs-may2026-m21",
+      "topic": "Secondary aggravation 'natural progress' exclusion: 38 C.F.R. § 3.310(b) text vs. May 1, 2026 M21-1 V.ii.2.D",
+      "involvedAuthorities": [
+        "cfr-3310",
+        "m21-vii2d",
+        "fedcir-spicer-2023"
+      ],
+      "tensionSummary": "Codified 38 C.F.R. § 3.310(b) (verified eCFR currency 2026-12-22) still excludes disability resulting from 'the natural progress of the nonservice-connected disease', while May 1, 2026 M21-1 V.ii.2.D instructs VA adjudicators not to consider natural progress in secondary aggravation claims under Spicer. M21-1 guides regional offices but does not bind BVA or appellate courts.",
+      "appMappingImplication": "Do not present M21-1's May 1, 2026 natural-progress instruction as having amended 38 C.F.R. § 3.310(b) or binding BVA/CAVC; flag the divergence transparently pending legal review.",
+      "reviewQuestionForCounsel": "Confirm whether Veteran-facing aggravation guidance should cite both the unamended § 3.310(b) text and the May 1, 2026 M21-1 adjudication practice with an explicit non-binding-manual caveat.",
+      "reviewStatus": "LEGAL_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "issueId": "reconcile-allen-baseline-vs-ward-nonpermanent-worsening",
+      "topic": "Secondary aggravation baseline severity (Allen / § 3.310(b)) vs. non-permanent worsening (Ward)",
+      "involvedAuthorities": [
+        "cfr-3310",
+        "cavc-allen-1995",
+        "cavc-ward-2019",
+        "m21-vii2d"
+      ],
+      "tensionSummary": "Allen v. Brown (7 Vet. App. 439) and 38 C.F.R. § 3.310(b) require establishing a baseline level of severity before compensating incremental aggravation, whereas Ward v. Wilkie (31 Vet. App. 233) clarifies that temporary or non-permanent worsening beyond baseline is compensable.",
+      "appMappingImplication": "Evidence-preparation checklists for aggravation pathways must prompt Veterans and clinicians to document baseline severity alongside symptom flare/worsening evidence without wrongly asserting that permanent structural worsening is required.",
+      "reviewQuestionForCounsel": "Verify exact phrasing reconciling baseline-severity documentation (Allen / § 3.310(b)), non-permanent worsening (Ward), and the pending original slip-opinion archive verification for Allen.",
+      "reviewStatus": "LEGAL_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "issueId": "reconcile-bva-201303-nonprecedential-guardrail",
+      "topic": "Non-precedential BVA decisions under 38 C.F.R. § 20.1303 (Rule 1303)",
+      "involvedAuthorities": [
+        "cfr-201303"
+      ],
+      "tensionSummary": "Verified eCFR 38 C.F.R. § 20.1303 (currency 2026-12-22; 57 FR 4109) mandates that prior BVA decisions bind only the specific appeal decided and cannot establish binding precedent or guarantee outcomes in another Veteran's claim. Zero BVA fact-pattern entries have been imported.",
+      "appMappingImplication": "Any future BVA fact-pattern indexing must remain isolated from binding precedent tiers, carry a mandatory § 20.1303 disclaimer, and never calculate claim-grant probabilities.",
+      "reviewQuestionForCounsel": "Approve mandatory non-precedential disclosure text before any BVA fact-pattern entries are staged in a later phase.",
+      "reviewStatus": "LEGAL_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "issueId": "reconcile-duty-to-assist-and-tera-exam-triggers",
+      "topic": "Duty-to-assist and TERA medical examination triggers across claim stages",
+      "involvedAuthorities": [
+        "usc-5103a",
+        "usc-1168",
+        "m21-ivib"
+      ],
+      "tensionSummary": "38 U.S.C. § 5103A, 38 U.S.C. § 1168, and May 1, 2026 M21-1 IV.i.1.B contain statutory exceptions and claim-stage limits governing when VA must provide a medical nexus or aggravation examination.",
+      "appMappingImplication": "App guidance must never promise that VA will automatically order a C&P examination or TERA nexus opinion based solely on selecting a condition pair.",
+      "reviewQuestionForCounsel": "Review exam-trigger and TERA exception disclaimers for accuracy across initial, supplemental, and higher-level review lanes.",
+      "reviewStatus": "LEGAL_HUMAN_REVIEW_REQUIRED"
+    }
+  ]
+}
