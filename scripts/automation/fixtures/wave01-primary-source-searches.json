@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-01",
+  "reviewPurpose": "WAVE01_PRIMARY_SOURCE_RETRIEVAL_PLAN_NOT_CLINICAL_VERIFICATION",
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "medgemmaQuarantined": true,
+  "conditions": [
+    {
+      "scfId": "acquired-syndactyly",
+      "kbFileSha256": "edb1f8c5723132c428f8ec7ad2a3090b4c2f39198a3b1c97ca9f9d6eb3b45c4a",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-22",
+      "terminologyAlerts": [
+        "ICD10CM_CONGENITAL_Q_CODE_WITH_ACQUIRED_LABEL (Q70/Q70.9 candidate codes are congenital; do not map acquired syndactyly as congenital)"
+      ],
+      "excludedTargets": [
+        "scars (ME-41 phenotype-identity barrier reaffirmed 2026-09-22)"
+      ],
+      "excludePriorPmids": [
+        "25154575",
+        "208092",
+        "28363298"
+      ],
+      "catalogGapNotes": "Prior D1 deferral requires a distinct residual-functional-outcome target and population/cohort-class evidence rather than surgical case series."
+    },
+    {
+      "scfId": "peritoneal-adhesions",
+      "kbFileSha256": "3a9ce70afa0bd36bd65216262e76335f5f69b7b9b639ad4cdca2b141007ab4ef",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "chronic-intestinal-pseudo-obstruction (motility disorder, not mechanical adhesive small-bowel obstruction)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Mechanical adhesive small-bowel obstruction (ASBO) is not currently a standalone catalog identity; short-bowel-syndrome captures surgical-resection residuals."
+    },
+    {
+      "scfId": "proctalgia-fugax",
+      "kbFileSha256": "b5bd868d73240758cca4bc31bc784d5647d76caf599fe39388d867ad5d1ff009",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-26",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "unexplained-chronic-pain (CONSTITUTIVE-PROXIMITY + SEMANTIC-MISMATCH)",
+        "chronic-pelvic-pain-syndrome (CONSTITUTIVE-PROXIMITY; batch-53 levator-ani boundary)"
+      ],
+      "excludePriorPmids": [
+        "23184844"
+      ],
+      "catalogGapNotes": "Reopening strictly requires validated-instrument sleep or mood cohort quantification, or longitudinal progression evidence."
+    },
+    {
+      "scfId": "sarcopenia",
+      "kbFileSha256": "bf41c321ee721583e3e6d79115a54529d9f0bf0cb60656cd2a5a069eb2f1f8f0",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate M62.84"
+      ],
+      "excludedTargets": [
+        "liver-cancer (inbound route liver-cancer -> sarcopenia is separately registered; do not invert direction)"
+      ],
+      "excludePriorPmids": [
+        "37274463",
+        "36590214",
+        "26266324"
+      ],
+      "catalogGapNotes": "CRG graph anchor target; evaluate outbound sarcopenia -> B cohorts separately from age-related confounding and reverse causation."
+    },
+    {
+      "scfId": "superior-mesenteric-artery-syndrome",
+      "kbFileSha256": "99b8d791d21a21e2c9943a0695541b894c29728045f2572aa52349dffc2befda",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0002687; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "High reverse-causation risk: severe weight loss precipitates SMA syndrome, while duodenal obstruction can perpetuate or aggravate malnutrition."
+    },
+    {
+      "scfId": "tmj-disorder",
+      "kbFileSha256": "aac85b113890894988b3239dbc467fe28a7bffe0281a39a1d39c0c846017d6ff",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate M26.6; canonical target for quarantined tmj-dysfunction"
+      ],
+      "excludedTargets": [
+        "bruxism-awake-sleep (inbound ME-34 route; do not invert without independent outbound cohort evidence)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "CRG graph anchor target; evaluate outbound TMD -> secondary headache, otologic, and sleep outcomes while checking bidirectionality."
+    },
+    {
+      "scfId": "zenker-s-diverticulum",
+      "kbFileSha256": "ccb408a0979f70c25e74cab39b52a75b0315c12a0dac82b42e51285cde8a2d37",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Separate downstream aspiration and nutritional complications from constitutive presenting dysphagia and post-myotomy procedural complications."
+    }
+  ],
+  "cases": [
+    {
+      "sourceId": "acquired-syndactyly",
+      "targetId": "contractures",
+      "queryMode": "REOPENING_CHECK",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": true,
+      "query": "(acquired syndactyly[Title/Abstract] OR burn syndactyly[Title/Abstract] OR webspace contracture[Title/Abstract]) AND (hand contracture[Title/Abstract] OR joint contracture[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR prevalence[Title/Abstract])",
+      "directionalityCheck": "Verify whether cohort-level evidence distinguishes secondary joint contracture from constitutive cicatricial webbing (ME-41); reject surgical case-series-only claims."
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "targetId": "chronic-pelvic-pain-syndrome",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(peritoneal adhesions[Title/Abstract] OR abdominal adhesions[Title/Abstract] OR pelvic adhesions[Title/Abstract]) AND chronic pelvic pain[Title/Abstract] AND (cohort[Title/Abstract] OR randomized[Title/Abstract] OR systematic review[Title/Abstract])",
+      "directionalityCheck": "Separate adhesive pain causation from endometriosis, prior pelvic inflammatory disease, and adhesiolysis trial null findings."
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "targetId": "female-infertility",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(peritoneal adhesions[Title/Abstract] OR pelvic adhesions[Title/Abstract] OR adnexal adhesions[Title/Abstract]) AND (infertility[Title/Abstract] OR subfertility[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Distinguish postoperative peritoneal adhesion effect from underlying infection, endometriosis, or ovarian pathology."
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "targetId": "short-bowel-syndrome",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "TREATMENT_MEDIATED_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(peritoneal adhesions[Title/Abstract] OR adhesive small bowel obstruction[Title/Abstract]) AND (short bowel syndrome[Title/Abstract] OR bowel resection[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR incidence[Title/Abstract])",
+      "directionalityCheck": "Model strictly as treatment/resection-mediated pathway following adhesive small-bowel obstruction; do not merge with non-adhesive ischemia or Crohn resections."
+    },
+    {
+      "sourceId": "proctalgia-fugax",
+      "targetId": "depressive-disorder",
+      "queryMode": "REOPENING_CHECK",
+      "candidatePathwayClass": "ASSOCIATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "proctalgia fugax[Title/Abstract] AND (depression[Title/Abstract] OR depressive[Title/Abstract] OR anxiety[Title/Abstract] OR quality of life[Title/Abstract])",
+      "directionalityCheck": "Reopening check only: require validated-instrument mood cohort quantification; maintain 2026-09-26 deferral if only narrative reviews or case reports exist."
+    },
+    {
+      "sourceId": "proctalgia-fugax",
+      "targetId": "insomnia",
+      "queryMode": "REOPENING_CHECK",
+      "candidatePathwayClass": "ASSOCIATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "proctalgia fugax[Title/Abstract] AND (insomnia[Title/Abstract] OR sleep disturbance[Title/Abstract] OR sleep quality[Title/Abstract])",
+      "directionalityCheck": "Reopening check only: separate episodic nocturnal pain awakening from validated secondary chronic insomnia; maintain deferral if unquantified."
+    },
+    {
+      "sourceId": "sarcopenia",
+      "targetId": "depressive-disorder",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "ASSOCIATION_OR_CAUSATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "sarcopenia[Title/Abstract] AND (incident depression[Title/Abstract] OR depressive symptoms[Title/Abstract] OR major depressive disorder[Title/Abstract]) AND (longitudinal[Title/Abstract] OR prospective[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Require prospective temporal ordering (baseline sarcopenia -> incident depression) and separate from reverse causation (depression -> sedentary loss) and shared chronic illness."
+    },
+    {
+      "sourceId": "sarcopenia",
+      "targetId": "dysphagia",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(sarcopenic dysphagia[Title/Abstract] OR (sarcopenia[Title/Abstract] AND dysphagia[Title/Abstract])) AND (cohort[Title/Abstract] OR prospective[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Separate whole-body sarcopenia causing swallowing-muscle loss from reverse causation (neurologic/structural dysphagia causing malnutrition and secondary sarcopenia)."
+    },
+    {
+      "sourceId": "sarcopenia",
+      "targetId": "osteoporosis",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "ASSOCIATION_OR_CAUSATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "sarcopenia[Title/Abstract] AND (osteoporosis[Title/Abstract] OR bone mineral density[Title/Abstract] OR osteosarcopenia[Title/Abstract]) AND (longitudinal[Title/Abstract] OR prospective[Title/Abstract] OR mendelian randomization[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Distinguish directional mechanical/endocrine muscle-to-bone loss from shared aging, immobility, hypogonadism, and corticosteroid confounding."
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "targetId": "gerd",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(superior mesenteric artery syndrome[Title/Abstract] OR Wilkie syndrome[Title/Abstract]) AND (gastroesophageal reflux[Title/Abstract] OR esophagitis[Title/Abstract] OR reflux[Title/Abstract])",
+      "directionalityCheck": "Check whether duodenal obstruction cohorts quantify secondary reflux/esophagitis versus isolated case reports or overlapping upper-GI symptoms."
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "targetId": "malnutrition-residuals",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "AGGRAVATION_OR_CAUSATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(superior mesenteric artery syndrome[Title/Abstract] OR Wilkie syndrome[Title/Abstract]) AND (malnutrition[Title/Abstract] OR nutritional deficiency[Title/Abstract] OR weight loss[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR outcomes[Title/Abstract])",
+      "directionalityCheck": "Explicit reverse-causation guard: separate pre-existing weight loss causing SMA syndrome from duodenal obstruction perpetuating or aggravating malnutrition."
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "targetId": "peptic-ulcer-disease",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "ASSOCIATION_OR_CAUSATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(superior mesenteric artery syndrome[Title/Abstract] OR Wilkie syndrome[Title/Abstract]) AND (peptic ulcer[Title/Abstract] OR duodenal ulcer[Title/Abstract] OR gastric ulcer[Title/Abstract])",
+      "directionalityCheck": "Assess whether duodenal stasis cohorts document excess ulcer risk beyond case reports and confounders (NSAIDs, H. pylori)."
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "targetId": "insomnia",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "ASSOCIATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(temporomandibular disorder[Title/Abstract] OR temporomandibular joint disorder[Title/Abstract]) AND (insomnia[Title/Abstract] OR sleep disorder[Title/Abstract]) AND (longitudinal[Title/Abstract] OR prospective[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Check bidirectional temporal ordering: separate TMD pain causing/aggravating insomnia from poor sleep/bruxism predicting incident TMD."
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "targetId": "migraine-headaches",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "AGGRAVATION_OR_ASSOCIATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(temporomandibular disorder[Title/Abstract] OR temporomandibular joint disorder[Title/Abstract]) AND migraine[Title/Abstract] AND (longitudinal[Title/Abstract] OR cohort[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Distinguish TMD-driven trigeminal aggravation of migraine frequency from bidirectional comorbidity and shared central sensitization."
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "targetId": "tension-type-headache",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(temporomandibular disorder[Title/Abstract] OR temporomandibular joint disorder[Title/Abstract]) AND (tension-type headache[Title/Abstract] OR headache attributed to TMD[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Separate ICHD-3 secondary headache attributed to TMD from independent primary tension-type headache comorbidity."
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "targetId": "tinnitus",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "ASSOCIATION_OR_CAUSATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(temporomandibular disorder[Title/Abstract] OR temporomandibular joint disorder[Title/Abstract]) AND tinnitus[Title/Abstract] AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR meta-analysis[Title/Abstract])",
+      "directionalityCheck": "Evaluate somatic-tinnitus causation and TMD-treatment response cohorts while controlling for acoustic trauma and hearing loss."
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "targetId": "dysphagia",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CONSTITUTIVE_PROXIMITY_REVIEW_REQUIRED",
+      "constitutiveProximityRisk": true,
+      "query": "(Zenker diverticulum[Title/Abstract] OR Zenker's diverticulum[Title/Abstract] OR pharyngeal pouch[Title/Abstract]) AND dysphagia[Title/Abstract] AND (systematic review[Title/Abstract] OR cohort[Title/Abstract] OR outcomes[Title/Abstract])",
+      "directionalityCheck": "Explicit constitutive-proximity screen: determine whether dysphagia is a defining diagnostic symptom of Zenker's diverticulum rather than an independent secondary condition."
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "targetId": "malnutrition-residuals",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_AGGRAVATION_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(Zenker diverticulum[Title/Abstract] OR Zenker's diverticulum[Title/Abstract]) AND (malnutrition[Title/Abstract] OR weight loss[Title/Abstract] OR nutritional[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR prevalence[Title/Abstract])",
+      "directionalityCheck": "Verify quantified nutritional-deficiency rates directly attributable to Zenker's pouch obstruction/regurgitation versus age-related frailty."
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "targetId": "pneumonia-residuals",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "candidatePathwayClass": "CAUSATION_OR_TREATMENT_UNASSESSED",
+      "constitutiveProximityRisk": false,
+      "query": "(Zenker diverticulum[Title/Abstract] OR Zenker's diverticulum[Title/Abstract]) AND (aspiration pneumonia[Title/Abstract] OR pneumonia[Title/Abstract]) AND (cohort[Title/Abstract] OR systematic review[Title/Abstract] OR incidence[Title/Abstract])",
+      "directionalityCheck": "Separate aspiration pneumonia caused by pouch retention/regurgitation from perioperative/endoscopic procedural pneumonia."
+    }
+  ]
+}
