@@ -1,0 +1,18 @@
+version: v1.0
+name: SCF supplemental - regulatory security and privacy
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2404
+execution_time_limit:
+  minutes: 15
+blocks:
+  - name: regulatory security and privacy
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF assurance
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh assurance
