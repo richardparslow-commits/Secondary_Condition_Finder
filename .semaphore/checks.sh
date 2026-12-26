@@ -11,6 +11,7 @@ case "${1:-}" in
     npm run readme:snapshot:check
     ;;
   offline)
+    node --test tests/primary-required-check.test.mjs
     npm run test:composition
     python3 -m unittest discover -s tests -p 'test_secondary_evidence_discovery.py'
     python3 -m unittest discover -s tests -p 'test_candidate_publication_preflight.py'
