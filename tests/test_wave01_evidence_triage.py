@@ -42,6 +42,8 @@ class Wave01EvidenceTriageTests(unittest.TestCase):
             mod.assert_safe_output_path(ROOT / "data/knowledge-base/sarcopenia.json")
         with self.assertRaises(ValueError):
             mod.assert_safe_output_path(ROOT / "data/conditions/musculoskeletal.json")
+        with self.assertRaises(ValueError):
+            mod.assert_safe_output_path(ROOT / "data/research/wave01-primary-source-triage/plan.json")
 
     def test_egress_allowlist_blocks_non_official_hosts_and_paths(self):
         with self.assertRaises(ValueError):

@@ -8,8 +8,8 @@ Inputs (strictly read-only):
 
 Outputs:
   - Offline staging plan (committed, deterministic, timestamp-free):
-      data/research/wave01-primary-source-triage/wave01-triage-plan.json
-      data/research/wave01-primary-source-triage/WAVE-01-TRIAGE-REPORT.md
+      docs/research-dev/wave01-primary-source-triage/wave01-triage-plan.json
+      docs/research-dev/wave01-primary-source-triage/WAVE-01-TRIAGE-REPORT.md
   - Live PubMed/PMC metadata snapshot (explicit --fetch-live only, local /tmp default):
       /tmp/scf-wave01-research/wave01-pubmed-retrieval.json
       /tmp/scf-wave01-research/wave01-pubmed-retrieval.csv
@@ -39,15 +39,13 @@ ROOT = Path(__file__).resolve().parents[2]
 STEP7_PACKETS = ROOT / "data/research/step7-no-suggestion-cohort/no-suggestion-packets.json"
 MASTER_QUEUE = ROOT / "docs/master-condition-queue.json"
 FIXTURE_PATH = ROOT / "scripts/automation/fixtures/wave01-primary-source-searches.json"
-STAGING_DIR = ROOT / "data/research/wave01-primary-source-triage"
+STAGING_DIR = ROOT / "docs/research-dev/wave01-primary-source-triage"
 PLAN_JSON = STAGING_DIR / "wave01-triage-plan.json"
 PLAN_MD = STAGING_DIR / "WAVE-01-TRIAGE-REPORT.md"
 DEFAULT_LIVE_OUT = Path("/tmp/scf-wave01-research")
 
 FORBIDDEN_WRITE_PREFIXES = (
-    (ROOT / "data/research/step7-no-suggestion-cohort").resolve(),
-    (ROOT / "data/conditions").resolve(),
-    (ROOT / "data/knowledge-base").resolve(),
+    (ROOT / "data").resolve(),
 )
 
 ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
@@ -355,7 +353,7 @@ def render_plan_markdown(plan: dict) -> str:
         f"- **Plan SHA-256:** `{plan['planSha256']}`",
         f"- **Planned queries:** `{plan['counts']['plannedSearchCases']}` (`{plan['counts']['outboundDiscoveryConditions']}` outbound discovery conditions, `{plan['counts']['reopeningCheckConditions']}` bounded reopening checks)",
         "- **Governance posture:** `clinicalApproval: \"NOT_GRANTED\"`, `terminologyApproval: \"NOT_GRANTED\"`, `regulatoryApproval: \"NOT_GRANTED\"`, `automatedMedicalApprovals: 0`, `runtimeEligible: false`, `medgemmaQuarantined: true`",
-        "- **Isolation:** Zero writes to `data/research/step7-no-suggestion-cohort/`, `data/conditions/`, or `data/knowledge-base/`.",
+        "- **Isolation:** Zero writes anywhere under `data/` (preserving `data/conditions/`, `data/knowledge-base/`, `data/research/step7-no-suggestion-cohort/`, and the frozen catalog-admission baseline).",
         "",
         "## Condition Summary",
         "",
@@ -665,7 +663,7 @@ def run_live_retrieval(out_dir: Path = DEFAULT_LIVE_OUT, fetch_fn=_open_official
     ]
     for r in results:
         pmids = ", ".join(c["pmid"] for c in r["candidates"][:5]) or "—"
-        pmcids = ", ".join(c["pmcid"] for c in r["candidates"] if c["pmcid"])[:60] or "—"
+        pmcids = ", ".join([c["pmcid"] for c in r["candidates"] if c["pmcid"]][:5]) or "—"
         md_lines.append(
             f"| `{r['sourceId']}` | `{r['targetId']}` | `{r['queryMode']}` | {r['totalPubmedHits']} | {pmids} | {pmcids} |"
         )

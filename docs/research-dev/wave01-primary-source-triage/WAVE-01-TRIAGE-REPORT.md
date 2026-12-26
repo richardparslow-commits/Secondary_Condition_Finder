@@ -4,7 +4,7 @@
 - **Plan SHA-256:** `a50d565263521ef6cd68bf66cdef392bcf64f6910344169b6d2468a4173c1185`
 - **Planned queries:** `19` (`5` outbound discovery conditions, `2` bounded reopening checks)
 - **Governance posture:** `clinicalApproval: "NOT_GRANTED"`, `terminologyApproval: "NOT_GRANTED"`, `regulatoryApproval: "NOT_GRANTED"`, `automatedMedicalApprovals: 0`, `runtimeEligible: false`, `medgemmaQuarantined: true`
-- **Isolation:** Zero writes to `data/research/step7-no-suggestion-cohort/`, `data/conditions/`, or `data/knowledge-base/`.
+- **Isolation:** Zero writes anywhere under `data/` (preserving `data/conditions/`, `data/knowledge-base/`, `data/research/step7-no-suggestion-cohort/`, and the frozen catalog-admission baseline).
 
 ## Condition Summary
 
