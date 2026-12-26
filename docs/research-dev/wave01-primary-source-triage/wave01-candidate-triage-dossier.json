@@ -1,0 +1,1345 @@
+{
+  "schemaVersion": 1,
+  "artifact": "wave01-candidate-triage-dossier",
+  "waveId": "WAVE-01",
+  "scope": "WAVE01_CANDIDATE_TRIAGE_DOSSIER_NOT_CLINICAL_VERIFICATION",
+  "generator": "scripts/automation/wave01_candidate_dossier.py",
+  "planSha256": "a50d565263521ef6cd68bf66cdef392bcf64f6910344169b6d2468a4173c1185",
+  "sourceRetrievalRunSha256": "5415f2eb7721d975abc1f462151d1e570539a32fbb87ae04cabcd79e16ff8585",
+  "sourceRetrievalUtc": "2026-12-26T02:01:22Z",
+  "sealedStep7Untouched": true,
+  "dataTreeUntouched": true,
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "publicationChanges": 0,
+  "runtimeEligible": false,
+  "abstractBodiesStored": 0,
+  "medgemmaQuarantined": true,
+  "inputHashes": {
+    "wave01TriagePlanSha256": "a1012ceb3b3d29f141c435bb31096680ff54f0fef66c27fa3009330751ca3265",
+    "wave01CandidateDecisionsSha256": "a8d45b423bc4dafed2441bd36ea9d0d4b5c0b939683d117adf183518ca22d420"
+  },
+  "summary": {
+    "wave01Conditions": 7,
+    "casesTriaged": 19,
+    "uniquePrioritizedPmids": 24,
+    "uniquePrioritizedPmcids": 17,
+    "uniqueExcludedPmids": 45,
+    "reverseDirectionExclusionEntries": 3,
+    "offTargetNoiseExclusionEntries": 21,
+    "dispositionCounts": {
+      "ACTIVE_FULL_TEXT_QUEUE": 10,
+      "CATALOG_GAP_AND_RESECTION_REVIEW": 1,
+      "DEFER_INSUFFICIENT_EVIDENCE_CANDIDATE": 3,
+      "DEFER_SCOPE_DISPOSITION_CANDIDATE": 1,
+      "HOLD_REVERSE_DIRECTION_ONLY": 1,
+      "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE": 2,
+      "REAFFIRM_DEFER_SCOPE_DISPOSITION": 1
+    },
+    "exclusionReasonCounts": {
+      "CASE_REPORT_OR_SERIES_ONLY": 14,
+      "CONFOUNDED_PRIMARY_ETIOLOGY": 2,
+      "CONSTITUTIVE_PROXIMITY": 2,
+      "NARRATIVE_REVIEW_OR_UNQUANTIFIED": 3,
+      "OFF_TARGET_NOISE": 21,
+      "PEDIATRIC_POPULATION_ONLY": 1,
+      "REVERSE_DIRECTION_ONLY": 3
+    }
+  },
+  "conditions": [
+    {
+      "scfId": "acquired-syndactyly",
+      "preferredName": "Acquired syndactyly",
+      "bodySystem": "Musculoskeletal System",
+      "graphAnchorRole": "NOT_ANCHORED",
+      "kbFileSha256": "edb1f8c5723132c428f8ec7ad2a3090b4c2f39198a3b1c97ca9f9d6eb3b45c4a",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-22",
+      "terminologyAlerts": [
+        "ICD10CM_CONGENITAL_Q_CODE_WITH_ACQUIRED_LABEL (Q70/Q70.9 candidate codes are congenital; do not map acquired syndactyly as congenital)"
+      ],
+      "conditionTriageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_SCOPE_DISPOSITION",
+      "rationale": "Reopening check returned only two 2008 post-burn surgical reconstruction series without population denominators; ME-41 scar/contracture overlap and Q70/Q70.9 congenital-code alert remain intact.",
+      "plannedQueryCount": 1,
+      "uniquePrioritizedPmids": 0,
+      "uniquePrioritizedPmcids": 0,
+      "uniqueExcludedPmids": 2,
+      "reverseDirectionExclusions": 0,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "peritoneal-adhesions",
+      "preferredName": "Peritoneal Adhesions",
+      "bodySystem": "Digestive System",
+      "graphAnchorRole": "NOT_ANCHORED",
+      "kbFileSha256": "3a9ce70afa0bd36bd65216262e76335f5f69b7b9b639ad4cdca2b141007ab4ef",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "conditionTriageStatus": "ACTIVE_PRIMARY_SOURCE_QUEUE",
+      "recommendedDisposition": "FULL_TEXT_REVIEW_REQUIRED",
+      "rationale": "Open-PMC RCT and systematic reviews identified for chronic pelvic pain and female infertility; adhesive small-bowel obstruction (ASBO) literature confirms short-bowel-syndrome is resection-mediated while standalone ASBO is absent from the catalog.",
+      "plannedQueryCount": 3,
+      "uniquePrioritizedPmids": 6,
+      "uniquePrioritizedPmcids": 5,
+      "uniqueExcludedPmids": 5,
+      "reverseDirectionExclusions": 0,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "proctalgia-fugax",
+      "preferredName": "Proctalgia fugax",
+      "bodySystem": "Digestive System",
+      "graphAnchorRole": "NOT_ANCHORED",
+      "kbFileSha256": "b5bd868d73240758cca4bc31bc784d5647d76caf599fe39388d867ad5d1ff009",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-26",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "conditionTriageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "rationale": "Reopening check returned only narrative reviews and one non-specific functional GI sleep paper; zero validated-instrument condition-specific cohorts located to reopen the 2026-09-26 deferral.",
+      "plannedQueryCount": 2,
+      "uniquePrioritizedPmids": 0,
+      "uniquePrioritizedPmcids": 0,
+      "uniqueExcludedPmids": 3,
+      "reverseDirectionExclusions": 0,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "sarcopenia",
+      "preferredName": "Sarcopenia",
+      "bodySystem": "Musculoskeletal System",
+      "graphAnchorRole": "ANCHOR_TARGET",
+      "kbFileSha256": "bf41c321ee721583e3e6d79115a54529d9f0bf0cb60656cd2a5a069eb2f1f8f0",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate M62.84"
+      ],
+      "conditionTriageStatus": "ACTIVE_PRIMARY_SOURCE_QUEUE",
+      "recommendedDisposition": "FULL_TEXT_REVIEW_REQUIRED",
+      "rationale": "CRG anchor target with open-PMC meta-analyses, an observational umbrella review (GRADE low/very low caution), and CHARLS longitudinal/mediation studies across osteoporosis, dysphagia, and depressive symptoms.",
+      "plannedQueryCount": 3,
+      "uniquePrioritizedPmids": 9,
+      "uniquePrioritizedPmcids": 7,
+      "uniqueExcludedPmids": 7,
+      "reverseDirectionExclusions": 0,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "superior-mesenteric-artery-syndrome",
+      "preferredName": "Superior mesenteric artery syndrome",
+      "bodySystem": "Digestive System",
+      "graphAnchorRole": "NOT_ANCHORED",
+      "kbFileSha256": "99b8d791d21a21e2c9943a0695541b894c29728045f2572aa52349dffc2befda",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0002687; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "conditionTriageStatus": "DEFER_INSUFFICIENT_EVIDENCE_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "rationale": "Retrieval across all three targets is dominated by case reports, pediatric or off-target vascular compression series, and reverse-causation weight-loss confounding; retain only two series for optional confirmation before deferral.",
+      "plannedQueryCount": 3,
+      "uniquePrioritizedPmids": 2,
+      "uniquePrioritizedPmcids": 1,
+      "uniqueExcludedPmids": 19,
+      "reverseDirectionExclusions": 1,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "tmj-disorder",
+      "preferredName": "Temporomandibular Joint (TMJ) Disorders",
+      "bodySystem": "Dental & Oral Conditions",
+      "graphAnchorRole": "ANCHOR_TARGET",
+      "kbFileSha256": "aac85b113890894988b3239dbc467fe28a7bffe0281a39a1d39c0c846017d6ff",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate M26.6; canonical target for quarantined tmj-dysfunction"
+      ],
+      "conditionTriageStatus": "ACTIVE_PRIMARY_SOURCE_QUEUE",
+      "recommendedDisposition": "FULL_TEXT_REVIEW_REQUIRED",
+      "rationale": "CRG anchor target with systematic reviews/meta-analyses for migraine, tinnitus, and tension-type headache; reverse-direction studies (sleep-to-TMD and OPPERA headache-to-TMD) explicitly excluded from outbound claims.",
+      "plannedQueryCount": 4,
+      "uniquePrioritizedPmids": 4,
+      "uniquePrioritizedPmcids": 2,
+      "uniqueExcludedPmids": 7,
+      "reverseDirectionExclusions": 2,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    },
+    {
+      "scfId": "zenker-s-diverticulum",
+      "preferredName": "Zenker's diverticulum",
+      "bodySystem": "Digestive System",
+      "graphAnchorRole": "NOT_ANCHORED",
+      "kbFileSha256": "ccb408a0979f70c25e74cab39b52a75b0315c12a0dac82b42e51285cde8a2d37",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "conditionTriageStatus": "ACTIVE_PRIMARY_SOURCE_QUEUE",
+      "recommendedDisposition": "FULL_TEXT_REVIEW_REQUIRED",
+      "rationale": "Open-PMC multicenter weight-loss cohort and comparative/observational aspiration studies queued for malnutrition and pneumonia residuals; dysphagia held as constitutive proximity.",
+      "plannedQueryCount": 3,
+      "uniquePrioritizedPmids": 3,
+      "uniquePrioritizedPmcids": 2,
+      "uniqueExcludedPmids": 2,
+      "reverseDirectionExclusions": 0,
+      "clinicalApproval": "NOT_GRANTED",
+      "runtimeEligible": false
+    }
+  ],
+  "cases": [
+    {
+      "sourceId": "acquired-syndactyly",
+      "sourcePreferredName": "Acquired syndactyly",
+      "targetId": "contractures",
+      "targetPreferredName": "Contractures",
+      "targetRelationshipCohort": "no_suggestion",
+      "queryMode": "REOPENING_CHECK",
+      "constitutiveProximityRisk": true,
+      "planRowSha256": "c34551d3c6ea44718e832f7e3d7fa7fabbfa8a96e44fdb60fb949409d96c05e0",
+      "triageDisposition": "REAFFIRM_DEFER_SCOPE_DISPOSITION",
+      "catalogGapFlag": null,
+      "triageNotes": "Both retrieved records are 2008 post-burn surgical reconstruction case series lacking population denominators; reaffirm 2026-09-22 deferral and ME-41 phenotype-identity barrier.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "21991117",
+          "pmcid": "PMC3188156",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/21991117/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "2008 post-burn hand surgical reconstruction series; no cohort denominator separating secondary joint contracture from constitutive webbing.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "21991127",
+          "pmcid": "PMC3188171",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/21991127/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Companion 2008 post-burn surgical reconstruction series; does not satisfy reopening criteria.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "f16459e4989ea48b5592693a22729404bf9c2dc66470843f58136522468f0a1a"
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "sourcePreferredName": "Peritoneal Adhesions",
+      "targetId": "chronic-pelvic-pain-syndrome",
+      "targetPreferredName": "Chronic pelvic pain syndrome",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "12624c430cc01030e08e7e431fbfc75e7db9d396dc250f9151d4074fe52b169d",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Prioritize open-PMC adhesiolysis RCT to evaluate null/contradictory causal evidence before drafting any edge; separate endometriosis-confounded surgical trials.",
+      "prioritizedReading": [
+        {
+          "pmid": "24588989",
+          "pmcid": "PMC3996009",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24588989/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3996009/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Randomized Controlled Trial",
+          "reviewPrompt": "Check whether laparoscopic adhesiolysis improved chronic pelvic pain versus diagnostic laparoscopy and note incidental-adhesion rates.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "10962639",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/10962639/",
+          "exclusionReason": "CONFOUNDED_PRIMARY_ETIOLOGY",
+          "note": "Surgical management of endometriosis; underlying endometriosis confounds adhesion-specific attribution.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "24491296",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24491296/",
+          "exclusionReason": "CONFOUNDED_PRIMARY_ETIOLOGY",
+          "note": "Ovarian suspension RCT following laparoscopic surgery for endometriosis; primary disease confounds pain attribution.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "f0900062ec0d5d8ec4a2ea7d8d6b8ca86a01b0edff4ca61ccef2f7374e32dfb6"
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "sourcePreferredName": "Peritoneal Adhesions",
+      "targetId": "female-infertility",
+      "targetPreferredName": "Female infertility",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "9d00d27f75e6df69cfaf42f52d64e22bc6f2cb318be294fa4ee0b24b1173a90f",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Verify whether gynecological adhesion-prevention systematic reviews report clinical pregnancy/live-birth endpoints rather than adhesion-score surrogates alone.",
+      "prioritizedReading": [
+        {
+          "pmid": "32199406",
+          "pmcid": "PMC7085418",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32199406/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7085418/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Extract fertility and live-birth outcomes separately from anatomical adhesion scores; check underlying gynecologic confounders.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "38878233",
+          "pmcid": "PMC11258159",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38878233/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11258159/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Systematic Review",
+          "reviewPrompt": "Check 2024 synthesis of postoperative peritoneal adhesions and subsequent subfertility outcomes.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "cd83f9f425474ea88bf9c53730c9771f63cfbbe7bb5e185cee8c0273a0b12e33"
+    },
+    {
+      "sourceId": "peritoneal-adhesions",
+      "sourcePreferredName": "Peritoneal Adhesions",
+      "targetId": "short-bowel-syndrome",
+      "targetPreferredName": "Short Bowel Syndrome",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "d320db5e4497751ea4e6cbbe7a3c8eb84843d174079a2a9d57b89bda21cb9d76",
+      "triageDisposition": "CATALOG_GAP_AND_RESECTION_REVIEW",
+      "catalogGapFlag": "MISSING_CATALOG_IDENTITY_ADHESIVE_SMALL_BOWEL_OBSTRUCTION",
+      "triageNotes": "Retained cohorts quantify adhesive small-bowel obstruction (ASBO) and bowel-resection risk rather than short-bowel-syndrome incidence directly; treat strictly as resection-mediated and log missing ASBO catalog identity.",
+      "prioritizedReading": [
+        {
+          "pmid": "30907786",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30907786/",
+          "pmcUrl": null,
+          "readingPriority": "P1_NON_PMC",
+          "studyDesignTag": "Comparative Database Study",
+          "reviewPrompt": "Check statewide ASBO cohort rates of recurrent obstruction and bowel resection.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "30788717",
+          "pmcid": "PMC6988581",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30788717/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6988581/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Systematic Review",
+          "reviewPrompt": "Extract surgical bowel-resection frequency in expectant vs. operative ASBO management.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "32252752",
+          "pmcid": "PMC7137409",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32252752/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7137409/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Population-Based Study",
+          "reviewPrompt": "Verify population-level resection rates in adhesive small-bowel obstruction and check whether short-bowel-syndrome residuals are quantified.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "22592734",
+          "pmcid": "PMC11844736",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/22592734/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Oral traditional Chinese medication meta-analysis; off-target intervention for short-bowel-syndrome pathway.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "34739599",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34739599/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Internal hernia after gastrectomy for gastric cancer; off-target mechanism.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "36350946",
+          "pmcid": "PMC9645564",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36350946/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Cardiovascular and mortality outcomes after emergency surgery in kidney failure patients; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "fc1a7bd12ddd91a9bde80d175ce56c30eebf8e03276b9b3bb29351bff9675e3e"
+    },
+    {
+      "sourceId": "proctalgia-fugax",
+      "sourcePreferredName": "Proctalgia fugax",
+      "targetId": "depressive-disorder",
+      "targetPreferredName": "Major Depressive Disorder",
+      "targetRelationshipCohort": "published",
+      "queryMode": "REOPENING_CHECK",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "16d137b44deccbc0333e65946660da76697249b707c85e5da0a50d0375969ea6",
+      "triageDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "catalogGapFlag": null,
+      "triageNotes": "No validated-instrument depression or anxiety cohort for proctalgia fugax located; reaffirm 2026-09-26 deferral.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "11394033",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/11394033/",
+          "exclusionReason": "NARRATIVE_REVIEW_OR_UNQUANTIFIED",
+          "note": "2001 functional anorectal pain review; no quantified mood outcomes.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "27712641",
+          "pmcid": "PMC5123821",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27712641/",
+          "exclusionReason": "NARRATIVE_REVIEW_OR_UNQUANTIFIED",
+          "note": "General anorectal and pelvic pain review; no proctalgia-fugax-specific quantified mood cohort.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "bc64111b6e45bf5fd9bace3978de4cf716af1bec35de1129e059dabfbf85fdca"
+    },
+    {
+      "sourceId": "proctalgia-fugax",
+      "sourcePreferredName": "Proctalgia fugax",
+      "targetId": "insomnia",
+      "targetPreferredName": "Chronic insomnia",
+      "targetRelationshipCohort": "published",
+      "queryMode": "REOPENING_CHECK",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "9611c5ac396b383617fab91c476a800f92ec414435fd73de2a99eb4cb10964dc",
+      "triageDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "catalogGapFlag": null,
+      "triageNotes": "Single broad functional GI sleep article lacks condition-specific insomnia cohort quantification; reaffirm 2026-09-26 deferral.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "29316246",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29316246/",
+          "exclusionReason": "NARRATIVE_REVIEW_OR_UNQUANTIFIED",
+          "note": "Broad functional gastrointestinal disorder sleep study without proctalgia-fugax-specific chronic insomnia cohort quantification.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "d331afde5ed81b7cd316bb64cbbffaaacfeeeed2a453f44af03fb23834be5198"
+    },
+    {
+      "sourceId": "sarcopenia",
+      "sourcePreferredName": "Sarcopenia",
+      "targetId": "depressive-disorder",
+      "targetPreferredName": "Major Depressive Disorder",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "c5770cc692bf888e78a7bfedc8a84720e289285cba5e19f3c097b5cd907bb92a",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Screen open-PMC CHARLS longitudinal/mediation articles for temporal direction (baseline sarcopenia -> incident depression vs. depression -> sarcopenia) and isolate general sarcopenia from sarcopenic-obesity-only cohorts.",
+      "prioritizedReading": [
+        {
+          "pmid": "38858698",
+          "pmcid": "PMC11165901",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38858698/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11165901/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Observational / Mediation Study",
+          "reviewPrompt": "Check study design (cross-sectional vs. longitudinal) and ADL-disability mediation direction.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "41803781",
+          "pmcid": "PMC13085359",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41803781/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13085359/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Longitudinal Cohort (CHARLS)",
+          "reviewPrompt": "Verify temporal ordering in full text: confirm whether baseline sarcopenia predicted incident depression or reverse direction was modeled.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "35122091",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35122091/",
+          "pmcUrl": null,
+          "readingPriority": "P2_CONFIRMATION_CHECK",
+          "studyDesignTag": "Systematic Review",
+          "reviewPrompt": "Scope-check sarcopenic obesity restriction; do not extrapolate obese-subgroup effects to general sarcopenia without support.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "40770131",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/40770131/",
+          "pmcUrl": null,
+          "readingPriority": "P2_CONFIRMATION_CHECK",
+          "studyDesignTag": "Longitudinal Trajectory Study (CHARLS)",
+          "reviewPrompt": "Scope-check sarcopenic obesity subgroup versus isolated sarcopenia trajectories.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "15123757",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/15123757/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "DHEAS effect on skeletal muscle (InCHIANTI); off-target endpoint.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "24886743",
+          "pmcid": "PMC12880480",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24886743/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "EWGSOP sarcopenia vs. dynapenia for physical disability; off-target endpoint.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "31526610",
+          "pmcid": "PMC8454415",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31526610/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Rapid sarcopenia measure prognosis in acutely ill older adults; not incident depression.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "35063201",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35063201/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Appetite loss, frailty, and psychosocial factors; not sarcopenia-to-depression cohort.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "36413820",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36413820/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "SARC-F remote questionnaire validation study; not a depression outcome cohort.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "41530483",
+          "pmcid": "PMC12819534",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41530483/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Dementia outcome of sarcopenic obesity; off-target endpoint.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "c94c8740c655abaf2f1529d1c34ede54d34b45f4db839d85f6a3503cd2264f26"
+    },
+    {
+      "sourceId": "sarcopenia",
+      "sourcePreferredName": "Sarcopenia",
+      "targetId": "dysphagia",
+      "targetPreferredName": "Dysphagia",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "d0c5601a205590844850cdf1bbedc9d260f7bd12c8cb224c6b31c82e0f94e3fb",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Prioritize open-PMC meta-analysis and observational umbrella review; check GRADE certainty (most umbrella outcomes rated low/very low) and reverse causation from malnutrition-driven sarcopenia.",
+      "prioritizedReading": [
+        {
+          "pmid": "32924316",
+          "pmcid": "PMC7643685",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32924316/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643685/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Umbrella Review of Observational Meta-Analyses",
+          "reviewPrompt": "Verify GRADE/AMSTAR ratings (low/very low observational certainty) and extract dysphagia-specific effect size separately from tumor cohorts.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "35883642",
+          "pmcid": "PMC9316124",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35883642/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9316124/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Separate cross-sectional prevalence odds from prospective incidence of sarcopenic dysphagia in community-dwelling adults.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "39659210",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/39659210/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Hydration in dementia review; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "e71ec0bb466848ffe1ecbea176fd47a402e648f6a62b158dd3946ef1af4125a3"
+    },
+    {
+      "sourceId": "sarcopenia",
+      "sourcePreferredName": "Sarcopenia",
+      "targetId": "osteoporosis",
+      "targetPreferredName": "Osteoporosis, Residuals of",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "606193417a3436a34ba730dfd0644e3acc833a0aa38591f8c8acdede72933701",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Three open-PMC systematic reviews/meta-analyses available; verify whether evidence supports ASSOCIATION_ONLY comorbidity (osteosarcopenia) versus directional muscle-to-bone causation.",
+      "prioritizedReading": [
+        {
+          "pmid": "34959843",
+          "pmcid": "PMC8707132",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34959843/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707132/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Check whether osteoporosis is modeled as a cross-sectional correlate or longitudinal outcome of sarcopenia.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "37322416",
+          "pmcid": "PMC10273636",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/37322416/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10273636/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Verify pooled risk-factor adjustments and observational design limits.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "38086772",
+          "pmcid": "PMC10834350",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38086772/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834350/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Separate co-occurring osteosarcopenia epidemiology from directional causal inference and shared age/steroid confounders.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "0b44666b67cb1d0ae8881aaac4e67f11858e6b0befadfcb4c9cab97e98309734"
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "sourcePreferredName": "Superior mesenteric artery syndrome",
+      "targetId": "gerd",
+      "targetPreferredName": "Gastroesophageal Reflux Disease (GERD)",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "aa53aec13be8a801edc67d35d7fafbc830e6eb689ad9010e5cc4071fe76c25d2",
+      "triageDisposition": "DEFER_INSUFFICIENT_EVIDENCE_CANDIDATE",
+      "catalogGapFlag": null,
+      "triageNotes": "Dominated by single case reports and non-GERD complications; optional quick check of one single-institution prospective study before staging DEFER_INSUFFICIENT_EVIDENCE.",
+      "prioritizedReading": [
+        {
+          "pmid": "30291587",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30291587/",
+          "pmcUrl": null,
+          "readingPriority": "P2_CONFIRMATION_CHECK",
+          "studyDesignTag": "Single-Institution Prospective Study",
+          "reviewPrompt": "Confirm whether secondary GERD/esophagitis incidence is quantified separately from presenting upper-GI symptoms; otherwise defer.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "31726254",
+          "pmcid": "PMC6854068",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31726254/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Adolescent eating-disorder mimic case report; reverse-causation weight-loss context.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "32983690",
+          "pmcid": "PMC7511069",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32983690/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Single case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "38605691",
+          "pmcid": "PMC11007637",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38605691/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Robotic surgical management case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "39140029",
+          "pmcid": "PMC11320703",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/39140029/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Single case report of SMA-syndrome-induced pancreatitis.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "25868962",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/25868962/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Acute pancreatitis after Nissen fundoplication case report; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "f6030b4f7da9699f06ccfea284483f2bb861b2093d3ed8559e9afd261cf2149a"
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "sourcePreferredName": "Superior mesenteric artery syndrome",
+      "targetId": "malnutrition-residuals",
+      "targetPreferredName": "Malnutrition residuals",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "c6c5f0dc6086dd10a30d554be8ae32c5b0f36ef5da368aa4f71dc30c0aa76b28",
+      "triageDisposition": "DEFER_INSUFFICIENT_EVIDENCE_CANDIDATE",
+      "catalogGapFlag": null,
+      "triageNotes": "High reverse-causation risk (weight loss precipitates SMA syndrome) and off-target MALS/celiac compression hits; check one open-PMC surgical series only to confirm deferral.",
+      "prioritizedReading": [
+        {
+          "pmid": "24426403",
+          "pmcid": "PMC3644149",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24426403/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3644149/",
+          "readingPriority": "P2_CONFIRMATION_CHECK",
+          "studyDesignTag": "Observational / Surgical Series",
+          "reviewPrompt": "Verify whether post-onset malnutrition residuals are separated from pre-existing weight loss precipitating SMA syndrome; otherwise defer.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "32695548",
+          "pmcid": "PMC7355361",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32695548/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Systemic sclerosis single case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "35047254",
+          "pmcid": "PMC8757635",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35047254/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Single case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "41181766",
+          "pmcid": "PMC12576496",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41181766/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Adolescent triple vascular compression single case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "41661164",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41661164/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Laparoscopic duodenojejunostomy case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "22988453",
+          "pmcid": "PMC3439958",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/22988453/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Celiac artery compression syndrome, not SMA syndrome.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "29185149",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29185149/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Median arcuate ligament syndrome (celiac axis), not SMA syndrome.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "20601910",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/20601910/",
+          "exclusionReason": "PEDIATRIC_POPULATION_ONLY",
+          "note": "Pediatric idiopathic SMA syndrome series; not adult/veteran cohort evidence.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "58929a88f3e76681b71916b7702ac9e313b82b440a1b3bfe1466248368552e9a"
+    },
+    {
+      "sourceId": "superior-mesenteric-artery-syndrome",
+      "sourcePreferredName": "Superior mesenteric artery syndrome",
+      "targetId": "peptic-ulcer-disease",
+      "targetPreferredName": "Peptic Ulcer Disease (Gastric / Duodenal)",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "e1b63df90e242e493784e774105ad0f167fb1e97a75162d0b2669bcadbbd352b",
+      "triageDisposition": "DEFER_INSUFFICIENT_EVIDENCE_CANDIDATE",
+      "catalogGapFlag": null,
+      "triageNotes": "Zero adult cohort studies quantifying peptic ulcer incidence attributable to SMA syndrome; all screened hits are case reports, off-target obstructions, or reverse-causation weight loss.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "24349841",
+          "pmcid": "PMC3853600",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24349841/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Single case report mimicking gastric outlet obstruction.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "32328326",
+          "pmcid": "PMC7171609",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32328326/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Acute kidney injury single case report; off-target endpoint.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "33655184",
+          "pmcid": "PMC7746062",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33655184/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Small case series without controlled ulcer-incidence denominator.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "43157817",
+          "pmcid": "PMC13847215",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43157817/",
+          "exclusionReason": "CASE_REPORT_OR_SERIES_ONLY",
+          "note": "Single CT diagnosis case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "28002540",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28002540/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Gallbladder carcinoma causing pyloric-duodenal stenosis; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "37492813",
+          "pmcid": "PMC10363655",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/37492813/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Uretero-jejunal fistula case report; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "32629635",
+          "pmcid": "PMC7337452",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32629635/",
+          "exclusionReason": "REVERSE_DIRECTION_ONLY",
+          "note": "Weight loss from fasting in ALS precipitating SMA syndrome (reverse causation) and single case report.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "465810c3aaf544156eacaf5eab52095ee4ddddf79ff345d7a53ed00adf043e0c"
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "sourcePreferredName": "Temporomandibular Joint (TMJ) Disorders",
+      "targetId": "insomnia",
+      "targetPreferredName": "Chronic insomnia",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "6a7b1cd798b40f1bf9abfaba8b7d1e3e82365f38936b53457eb7d7d275cda494",
+      "triageDisposition": "HOLD_REVERSE_DIRECTION_ONLY",
+      "catalogGapFlag": null,
+      "triageNotes": "The sole high-signal systematic review tests sleep dysfunction predicting onset/progression of painful TMD (reverse direction); hold pending outbound prospective TMD -> incident insomnia cohorts.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "33211331",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33211331/",
+          "exclusionReason": "REVERSE_DIRECTION_ONLY",
+          "note": "2021 systematic review/meta-analysis evaluating sleep dysfunction (PSQI) predicting TMD onset and progression (sleep -> TMD, not TMD -> insomnia).",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "e19a68a755e41c9aeacb4c2806febf76b92164c9d0f6747fdc522306b4d2d6d1"
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "sourcePreferredName": "Temporomandibular Joint (TMJ) Disorders",
+      "targetId": "migraine-headaches",
+      "targetPreferredName": "Migraine Headaches",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "084d23a4cc43be48c3e16f333241103217dbc576297808e6bc7b0f27ce85a47a",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Review March 2026 open-PMC bidirectional meta-analysis and 2022 primary-headache meta-analysis; expect ASSOCIATION_ONLY or AGGRAVATION framing unless outbound longitudinal temporal ordering is demonstrated.",
+      "prioritizedReading": [
+        {
+          "pmid": "34649707",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34649707/",
+          "pmcUrl": null,
+          "readingPriority": "P1_NON_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Extract migraine-specific odds ratios and check cross-sectional vs. cohort study mix.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "41439318",
+          "pmcid": "PMC12902198",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41439318/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12902198/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Separate TMD -> migraine risk/aggravation estimates from migraine -> TMD and cross-sectional bidirectional comorbidity.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "30932866",
+          "pmcid": "PMC6462888",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30932866/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Ecological momentary assessment methodology review; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "b664b3479cda023bb378e0a5f51d426f5b754a3a74e719816353b01e8ba9a08d"
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "sourcePreferredName": "Temporomandibular Joint (TMJ) Disorders",
+      "targetId": "tension-type-headache",
+      "targetPreferredName": "Tension-Type Headache",
+      "targetRelationshipCohort": "no_suggestion",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "a14ee386260ea4b115560dcbfb9a8df2c2df1881ba806c4b611af9fd7c7f2eb2",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Explicitly exclude OPPERA prospective cohort (headache -> first-onset TMD reverse direction) and four off-target pain reviews; retain 2022 meta-analysis strictly as an ASSOCIATION_ONLY check.",
+      "prioritizedReading": [
+        {
+          "pmid": "34649707",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34649707/",
+          "pmcUrl": null,
+          "readingPriority": "P1_NON_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Extract tension-type headache subgroup estimates separately from ICHD-3 secondary headache attributed to TMD.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "26313056",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/26313056/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Chronic pain prevalence in low- and middle-income countries; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "27537761",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27537761/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Global burden of chronic pain without clear etiology in LMICs; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "30782933",
+          "pmcid": "PMC6368161",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30782933/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Child maltreatment and central sensitivity systematic review protocol; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "34205244",
+          "pmcid": "PMC8235706",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34205244/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Acceptance and Commitment Therapy systematic review; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "27984525",
+          "pmcid": "PMC5639910",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27984525/",
+          "exclusionReason": "REVERSE_DIRECTION_ONLY",
+          "note": "OPPERA prospective cohort tests temporal change in headache predicting first-onset TMD (headache -> TMD, reverse direction).",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "6c3da1f6ed412732cdba62b1f1615cfea17e7f0de673ae423e8c91be6bf93be9"
+    },
+    {
+      "sourceId": "tmj-disorder",
+      "sourcePreferredName": "Temporomandibular Joint (TMJ) Disorders",
+      "targetId": "tinnitus",
+      "targetPreferredName": "Tinnitus",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "b2644bc87e68606b3b593b08f37b3bb125d9db66bac8d7deaa66b5c33df7c2c9",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Two systematic reviews/meta-analyses (one open PMC) evaluate TMD-tinnitus association and somatic tinnitus; check adjustment for acoustic trauma and hearing loss.",
+      "prioritizedReading": [
+        {
+          "pmid": "30991812",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30991812/",
+          "pmcUrl": null,
+          "readingPriority": "P1_NON_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Check pooled observational association and any TMD-treatment tinnitus-response trials.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "30269683",
+          "pmcid": "PMC6168723",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30269683/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168723/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Meta-Analysis / Systematic Review",
+          "reviewPrompt": "Extract TMD-specific tinnitus association estimates separately from cervical spine disorders and check audiologic confounding.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [
+        {
+          "pmid": "30932866",
+          "pmcid": "PMC6462888",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30932866/",
+          "exclusionReason": "OFF_TARGET_NOISE",
+          "note": "Ecological momentary assessment methodology review; off-target.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "a708ba330b5e2c52d678f395f688586c51919799b96f1f3a12b0ed58c4018968"
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "sourcePreferredName": "Zenker's diverticulum",
+      "targetId": "dysphagia",
+      "targetPreferredName": "Dysphagia",
+      "targetRelationshipCohort": "published",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": true,
+      "planRowSha256": "44682c15878c65667a0fc336ec6e90b5fcb94d7179ab01eb4907d6cf5e2461f4",
+      "triageDisposition": "DEFER_SCOPE_DISPOSITION_CANDIDATE",
+      "catalogGapFlag": null,
+      "triageNotes": "Dysphagia is the primary defining symptom of cricopharyngeal pouch obstruction (constitutive proximity) rather than an independent secondary condition; stage for DEFER_SCOPE_DISPOSITION.",
+      "prioritizedReading": [],
+      "excludedRecords": [
+        {
+          "pmid": "27522437",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27522437/",
+          "exclusionReason": "CONSTITUTIVE_PROXIMITY",
+          "note": "Surgical cricopharyngeal bar series treats dysphagia as the index condition presentation.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "34495387",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34495387/",
+          "exclusionReason": "CONSTITUTIVE_PROXIMITY",
+          "note": "Natural history of cricopharyngeus muscle dysfunction symptomatology confirms dysphagia as presenting symptom.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "0a3860e3352fb5929f8b0d69d183b75bae5e942a4d0e16a0cb40dc84e8a080c9"
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "sourcePreferredName": "Zenker's diverticulum",
+      "targetId": "malnutrition-residuals",
+      "targetPreferredName": "Malnutrition residuals",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "7c004fa9479a552dda95524be0c7beb832bf6e328739360465f427aa039d1135",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Open-PMC November 2026 multicenter observational study directly evaluates unintentional weight loss prevalence and outcomes in Zenker's diverticulum.",
+      "prioritizedReading": [
+        {
+          "pmid": "42470432",
+          "pmcid": "PMC13669967",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/42470432/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13669967/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "Multicenter Observational Study",
+          "reviewPrompt": "Extract baseline prevalence of unintentional weight loss/malnutrition and note null surgical-outcome finding.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "dfaea59a43c473406881e2e7050a62d66f6ee4aab26261d6ec91e63ba3206936"
+    },
+    {
+      "sourceId": "zenker-s-diverticulum",
+      "sourcePreferredName": "Zenker's diverticulum",
+      "targetId": "pneumonia-residuals",
+      "targetPreferredName": "Pneumonia (Residuals)",
+      "targetRelationshipCohort": "draft",
+      "queryMode": "OUTBOUND_DISCOVERY",
+      "constitutiveProximityRisk": false,
+      "planRowSha256": "43b2904900a91aa170341ae820139d00342e77809f2fe81b04269a4f73b2b60f",
+      "triageDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "catalogGapFlag": null,
+      "triageNotes": "Separate baseline pouch-retention aspiration pneumonia from perioperative/post-diverticulotomy pneumonia across observational and comparative cohorts.",
+      "prioritizedReading": [
+        {
+          "pmid": "28470561",
+          "pmcid": null,
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28470561/",
+          "pmcUrl": null,
+          "readingPriority": "P1_NON_PMC",
+          "studyDesignTag": "Observational Study",
+          "reviewPrompt": "Extract respiratory symptom and aspiration-pneumonia incidence before and after trans-oral septum stapling.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        },
+        {
+          "pmid": "24990870",
+          "pmcid": "PMC4273732",
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24990870/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4273732/",
+          "readingPriority": "P1_OPEN_PMC",
+          "studyDesignTag": "NIH-Supported Comparative Study",
+          "reviewPrompt": "Distinguish preoperative aspiration pneumonia rates from procedural complications across endoscopic vs. external approaches.",
+          "fullTextReviewed": false,
+          "abstractRetainedInArtifact": false
+        }
+      ],
+      "excludedRecords": [],
+      "directionalityClassification": "NOT_ASSESSED",
+      "medicalClaimVerification": "NOT_ASSESSED",
+      "individualVaNexusAssessment": "NOT_ASSESSED",
+      "publicationAuthorization": "NOT_GRANTED",
+      "humanReviewerDecision": "PENDING",
+      "medgemmaUsed": false,
+      "rowSha256": "fcd1f8dae2cdaa8ddf762911b5edd26165cb1f1522312725e388987fdf0716e4"
+    }
+  ],
+  "dossierSha256": "4ba34d1dfeb48418df11e9f351caf9af54f007b1b920ac2bc47c78e9625c52d6"
+}
