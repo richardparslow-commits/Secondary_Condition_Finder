@@ -1,5 +1,9 @@
 name: Production Runtime Readiness
 
+# Preserve this exact-main-SHA CI completion dependency during PR cutover.
+# A green PR-head Semaphore result is not a successful merged-main run.
+# Keep CI push verification until a main-only Semaphore trigger and equivalent
+# post-merge readiness handoff are verified separately.
 on:
   workflow_run:
     workflows:
