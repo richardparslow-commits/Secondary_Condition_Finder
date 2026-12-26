@@ -5,21 +5,14 @@ agent:
     type: f1-standard-2
     os_image: ubuntu2404
 execution_time_limit:
-  minutes: 15
+  minutes: 3
 blocks:
-  - name: Quality and knowledge base
-    dependencies: []
+  - name: Failure propagation
     task:
       jobs:
-        - name: SCF quality pilot
+        - name: Intentional failure only
           commands:
             - checkout
-            - source .semaphore/setup-node.sh
-            - bash .semaphore/checks.sh quality
-promotions:
-  - name: Manual offline unit and reproducibility
-    pipeline_file: offline.yml
-  - name: Manual regulatory security and privacy
-    pipeline_file: assurance.yml
-  - name: Manual browser and accessibility
-    pipeline_file: browser.yml
+            - 'test "$(git rev-parse HEAD)" = "$SEMAPHORE_GIT_SHA"'
+            - echo "Intentional isolated CI failure; expected exit 23"
+            - exit 23
