@@ -106,6 +106,21 @@ case "${1:-}" in
     npm run openfda-faers:test:dev
     npm run rxnorm-taxonomy:test:dev
     ;;
+  security)
+    # The scan must reach every ancestor of the exact commit, not only a shallow diff.
+    if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow origin; fi
+    test "$(git rev-parse --is-shallow-repository)" = false
+    test "$(git rev-parse HEAD)" = "$SEMAPHORE_GIT_SHA"
+    archive=/tmp/gitleaks_8.30.1_linux_x64.tar.gz
+    if ! curl --fail --silent --show-error --location --retry 3 --output "$archive" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz; then
+      curl --fail --silent --show-error --location --retry 3 --header 'Accept: application/octet-stream' --header 'X-GitHub-Api-Version: 2022-11-28' --output "$archive" https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332058
+    fi
+    echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $archive" | sha256sum --check --strict -
+    tar --extract --gzip --file "$archive" --directory /tmp gitleaks
+    /tmp/gitleaks git --config .gitleaks.toml --redact --verbose --exit-code 1 --report-format json --report-path /tmp/gitleaks-report.json
+    # Semgrep runs without CI or deployment secrets. Never publish matched source.
+    docker run --rm -v "$PWD:/src:ro" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/typescript --severity ERROR --error --json --exclude 'tmp/' --exclude 'data/' --exclude 'tests/' --metrics=off src scripts > /tmp/semgrep-report.json
+    ;;
   *) echo "Unknown CI stage" >&2; exit 2 ;;
 esac
 artifact push job "$evidence"
