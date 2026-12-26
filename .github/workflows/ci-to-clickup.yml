@@ -12,6 +12,7 @@ on:
   workflow_run:
     workflows: [CI]
     types: [completed]
+  status:
 
 # `cancelled` is deliberately still passed to the job so the reporter can log
 # WHY it is not escalated. ci.yml sets cancel-in-progress: true per ref, so a
@@ -25,7 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-to-clickup-${{ github.event.workflow_run.id }}
+  group: ci-to-clickup-${{ github.event.workflow_run.id || github.event.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -38,6 +39,7 @@ jobs:
     # tests/ci-failure-report.test.ts keeps this list in sync with the script's
     # documented exemptions — do not edit one without the other.
     if: >-
+      github.event_name == 'workflow_run' &&
       !contains(fromJSON('["success", "skipped", "neutral", "stale", "action_required"]'),
       github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
@@ -87,3 +89,45 @@ jobs:
           set -euo pipefail
           printf '%s' "$RUN" > run.json
           npm run ci:failure-report -- --run-file run.json --jobs-file jobs.json
+
+  # Only authenticated, current PR failures once Semaphore is a required source.
+  # Status events run trusted default-branch code; no PR checkout or API writes.
+  post-semaphore-to-clickup:
+    if: >-
+      github.event_name == 'status' &&
+      github.event.context == 'ci/semaphoreci/pr: SCF primary verification' &&
+      github.event.sender.id == 30660198 &&
+      (github.event.state == 'failure' || github.event.state == 'error')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+    steps:
+      - name: Checkout trusted reporter from the default branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Set up Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Authenticate status and resolve the current PR head
+        id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api --paginate --slurp "/repos/${GITHUB_REPOSITORY}/commits/${SHA}/statuses" > statuses.json
+          gh api --paginate --slurp "/repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls" > pulls.json
+          gh api "/repos/${GITHUB_REPOSITORY}/rules/branches/main" > main-rules.json
+          gh api "/repos/${GITHUB_REPOSITORY}/rules/branches/research-dev" > dev-rules.json
+          node scripts/ci/semaphore-notification.mjs "$GITHUB_EVENT_PATH" statuses.json pulls.json main-rules.json dev-rules.json
+          if [[ -f run.json && -f jobs.json ]]; then echo "eligible=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Report authenticated Semaphore failure
+        if: steps.status.outputs.eligible == 'true'
+        env:
+          CLICKUP_API_TOKEN: ${{ secrets.CLICKUP_API_TOKEN }}
+          CLICKUP_LIST_ID: ${{ secrets.CLICKUP_LIST_ID }}
+        run: npm run ci:failure-report -- --run-file run.json --jobs-file jobs.json
