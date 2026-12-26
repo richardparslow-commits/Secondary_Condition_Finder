@@ -606,7 +606,7 @@ describe("ci-to-clickup workflow wiring", () => {
     expect(workflow).not.toMatch(/pull-requests:\s*write/);
     expect(workflow).not.toMatch(/id-token:\s*write/);
     expect(workflow).toMatch(/timeout-minutes:\s*\d+/);
-    expect(workflow).toMatch(/concurrency:\n\s+group:\s*ci-to-clickup-\$\{\{ github\.event\.workflow_run\.id \}\}/);
+    expect(workflow).toMatch(/concurrency:\n\s+group:\s*ci-to-clickup-\$\{\{ github\.event\.workflow_run\.id \|\| github\.event\.sha \}\}/);
   });
 
   it("pins the ci.yml behaviour that justifies exempting cancelled runs", () => {
