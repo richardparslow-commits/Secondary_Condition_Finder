@@ -746,9 +746,16 @@ def check_offline_plan(out_dir: Path = STAGING_DIR) -> dict:
         raise FileNotFoundError(
             f"Missing committed WAVE-01 staging artifacts in {out_dir}; run --build-plan first"
         )
+    declared_files = {
+        "WAVE-01-CANDIDATE-TRIAGE-DOSSIER.md",
+        "WAVE-01-TRIAGE-REPORT.md",
+        "wave01-candidate-triage-dossier.json",
+        "wave01-triage-plan.json",
+    }
     actual_files = sorted(p.name for p in out_dir.iterdir())
-    if actual_files != ["WAVE-01-TRIAGE-REPORT.md", "wave01-triage-plan.json"]:
-        raise ValueError(f"Undeclared files in {out_dir}: {actual_files}")
+    undeclared = sorted(set(actual_files) - declared_files)
+    if undeclared:
+        raise ValueError(f"Undeclared files in {out_dir}: {undeclared}")
     if json_path.read_text(encoding="utf8") != expected_json:
         raise ValueError("wave01-triage-plan.json drifted from deterministic regeneration")
     if md_path.read_text(encoding="utf8") != expected_md:
