@@ -20,7 +20,17 @@ describe("repository governance contract", () => {
     expect(ci).toContain('"required_status_checks"');
     expect(ci).toContain('"non_fast_forward"');
     expect(ci).toContain('"deletion"');
-    expect(ci).toContain('check?.context === "verify"');
+    // The workflow must call the reviewed fail-closed provider predicate, not
+    // simply accept an arbitrary context with the former Actions name.
+    expect(ci).toContain('await import("./scripts/ci/primary-required-check.mjs")');
+    expect(ci).toContain("requiredPrimaryProvider(requiredChecks)");
+    expect(ci).toContain("if (!primaryProvider)");
+    const provider = read("scripts/ci/primary-required-check.mjs");
+    expect(provider).toContain('has("verify", 15368)');
+    expect(provider).toContain('has("verify-doc-lint", 15368)');
+    expect(provider).toContain('has("ci/semaphoreci/pr: SCF primary verification", 4187)');
+    expect(provider).toContain("check?.integration_id === integrationId");
+    expect(read(".semaphore/checks.sh")).toContain("node --test tests/primary-required-check.test.mjs");
     expect(ci).toContain("steps.branch_rules.outcome");
   });
 
