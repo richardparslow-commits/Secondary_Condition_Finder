@@ -1,25 +1,90 @@
 version: v1.0
-name: SCF supplemental - quality pilot
+name: SCF primary verification
 agent:
   machine:
     type: f1-standard-2
     os_image: ubuntu2404
 execution_time_limit:
-  minutes: 15
+  minutes: 35
 blocks:
-  - name: Quality and knowledge base
+  - name: Quality and documentation
     dependencies: []
     task:
       jobs:
-        - name: SCF quality pilot
+        - name: SCF quality
           commands:
             - checkout
             - source .semaphore/setup-node.sh
             - bash .semaphore/checks.sh quality
-promotions:
-  - name: Manual offline unit and reproducibility
-    pipeline_file: offline.yml
-  - name: Manual regulatory security and privacy
-    pipeline_file: assurance.yml
-  - name: Manual browser and accessibility
-    pipeline_file: browser.yml
+  - name: Offline tests and fleet budget
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF offline
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh offline
+  - name: Regulatory and dependency assurance
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF assurance
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh assurance
+  - name: Browser journeys and accessibility
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF browser
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh browser
+  - name: Synthetic privacy sentinel
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF sentinel
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh sentinel
+  - name: Sites Worker smoke
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF worker
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh worker
+  - name: 508 contract tests
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF a11y
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh a11y
+  - name: Offline research contracts
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF research
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh research
+  - name: Full-history secret scan and SAST
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF security
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh security
