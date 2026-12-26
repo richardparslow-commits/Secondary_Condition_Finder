@@ -22,6 +22,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wave01_evidence_triage as base
@@ -466,7 +467,7 @@ def check_dossier(out_dir: Path = STAGING_DIR) -> dict:
     return dossier
 
 
-def reconcile_with_live_retrieval(live_path: Path, dossier: dict | None = None) -> dict:
+def reconcile_with_live_retrieval(live_path: Path, dossier: Optional[dict] = None) -> dict:
     dossier_doc = dossier or build_dossier()
     live_doc = base.validate_retrieval_artifact(live_path)
     if live_doc["runSha256"] != dossier_doc["sourceRetrievalRunSha256"]:
