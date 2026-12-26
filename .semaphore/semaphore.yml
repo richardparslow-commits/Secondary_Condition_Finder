@@ -79,3 +79,12 @@ blocks:
             - checkout
             - source .semaphore/setup-node.sh
             - bash .semaphore/checks.sh research
+  - name: Full-history secret scan and SAST
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF security
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh security
