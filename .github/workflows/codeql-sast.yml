@@ -8,7 +8,7 @@
 # **Semgrep with a TypeScript ruleset**.
 #
 # This workflow therefore runs Semgrep (OSS engine, no GitHub feature gate)
-# with the p/typescript ruleset on PRs touching code, on a weekly schedule, and
+# with the p/typescript ruleset on every PR, on a weekly schedule, and
 # on demand. It gates on ERROR-severity findings only — findings of that
 # severity fail the job.
 #
@@ -41,11 +41,9 @@
 name: Semgrep SAST
 
 on:
+  # research-dev requires this exact independently authenticated check on every PR.
+  # Path filtering can leave a configuration-only or documentation-only PR blocked forever.
   pull_request:
-    paths:
-      - "src/**"
-      - "scripts/**"
-      - ".github/workflows/codeql-sast.yml"
   schedule:
     - cron: "33 3 * * 3" # Wednesday 03:33 UTC, offset from other scheduled workflows
   workflow_dispatch:
