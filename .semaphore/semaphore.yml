@@ -1,0 +1,25 @@
+version: v1.0
+name: SCF supplemental - quality pilot
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2404
+execution_time_limit:
+  minutes: 15
+blocks:
+  - name: Quality and knowledge base
+    dependencies: []
+    task:
+      jobs:
+        - name: SCF quality pilot
+          commands:
+            - checkout
+            - source .semaphore/setup-node.sh
+            - bash .semaphore/checks.sh quality
+promotions:
+  - name: Manual offline unit and reproducibility
+    pipeline_file: offline.yml
+  - name: Manual regulatory security and privacy
+    pipeline_file: assurance.yml
+  - name: Manual browser and accessibility
+    pipeline_file: browser.yml
