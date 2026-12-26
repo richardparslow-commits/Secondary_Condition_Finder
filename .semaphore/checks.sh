@@ -48,6 +48,7 @@ case "${1:-}" in
     node scripts/reconciliation/build-step9-phase1-reconciliation.mjs --check
     node --test tests/reconciliation-step9-builder.test.mjs
     npm test
+    npm run test:fleet -- --record
     ;;
   assurance)
     npm run evidence:architecture
@@ -58,6 +59,8 @@ case "${1:-}" in
     npm run audit:crg
     npm run audit:crg:graph
     npm run audit:high
+    # Full-tree inventory remains informational; disposition is mandatory.
+    npm run audit:high:all || true
     npm run audit:disposition
     npm run audit:phi-logging
     ./node_modules/.bin/vitest run tests/privacy-channel-verification.test.ts tests/regulatory-preflight.test.ts tests/evidence-architecture.test.ts tests/regulatory-intelligence.test.ts
@@ -65,9 +68,43 @@ case "${1:-}" in
   browser)
     npm run build
     npm run audit:traces -- --json="$evidence/artifact-traces.json"
+    export CHROME_PATH=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+    test -x "$CHROME_PATH"
+    if ! command -v chromedriver >/dev/null; then
+      test -x "${CHROMEWEBDRIVER:-/nonexistent}/chromedriver"
+      export CHROMEDRIVER_PATH="$CHROMEWEBDRIVER/chromedriver"
+    fi
+    node e2e/secondary-workflow.mjs
+    node e2e/validation-errors.mjs
+    node e2e/coi-isolation.mjs
     node e2e/pathways-smoke.mjs
+    node e2e/va-oauth-lifecycle.mjs
+    A11Y_EVIDENCE_DIR="$evidence/contrast" node e2e/a11y-contrast.mjs
     ./node_modules/.bin/playwright install --with-deps chromium
     A11Y_FULL_BROWSER=chromium A11Y_EVIDENCE_DIR="$evidence/a11y" npm run a11y:full
+    npm run stress:hostile
+    ;;
+  sentinel)
+    # Run on every candidate commit; never skip due to a missing PR diff.
+    export CHROME_PATH=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+    test -x "$CHROME_PATH"
+    timeout 18m npm run acceptance:sentinel -- --port 3117 --server-log "$evidence/sentinel-server.log" --report "$evidence/sentinel-report.json"
+    # Only synthetic report, not application/server logs, leaves the VM.
+    rm -f "$evidence/sentinel-server.log"
+    ;;
+  worker)
+    npm run smoke:worker -- --sites --sites-config scripts/ci/sites-open-next.config.ts
+    ;;
+  a11y)
+    ./node_modules/.bin/vitest run tests/accessibility-automation.test.tsx tests/accessibility-form-page.test.tsx tests/accessibility-ux-reliability.test.ts tests/workflow-validation-accessibility.test.ts src/components/__tests__/accessibility.test.tsx src/app/secondary/__tests__/page.accessibility.test.tsx
+    ;;
+  research)
+    npm run clinical-trials:test:dev
+    npm run ecfr-title38:test:dev
+    npm run fda-labels:test:dev
+    npm run federal-register:test:dev
+    npm run openfda-faers:test:dev
+    npm run rxnorm-taxonomy:test:dev
     ;;
   *) echo "Unknown CI stage" >&2; exit 2 ;;
 esac
