@@ -1,0 +1,2092 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-02",
+  "sourcePlanSha256": "6ac7fee91e434ac1b35e1eb61bffe4ab287e1d02bfee0e487924a53ea174b17f",
+  "sourceRetrievalRunSha256": "23bd922a100de7f4709ecc3866822a2203e60f7f1ee2536689cf3fb3d2842f0d",
+  "sourceRetrievalUtc": "2026-12-27T02:02:52Z",
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "medgemmaQuarantined": true,
+  "abstractBodiesStored": 0,
+  "conditions": [
+    {
+      "scfId": "anosmia",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "summaryRationale": "All 24 retained citations across depression, malnutrition, and dementia fail reopening bars (COVID-19 manifestation duplicates, congenital anosmia, retracted PMID 32441370, and prodromal neurodegeneration/aging-olfaction reverse direction); ME-32 and D1 batch-24 deferral stands."
+    },
+    {
+      "scfId": "color-blindness",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_SCOPE_DISPOSITION",
+      "summaryRationale": "Zero controlled PubMed hits returned on W02-04; D1 batch-13 deferral (marker-versus-outcome inversion, static congenital X-linked phenotype, and ME-41 overlap on visual-impairment) stands."
+    },
+    {
+      "scfId": "diplopia",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "summaryRationale": "All 24 retained citations across depression, anxiety, and tension-type headache are confounded by upstream etiologies (MG, Graves, TBI, IIH, pituitary apoplexy, SCA), antiepileptic drug AE trials, or surgical QoL; D1 batch-23 symptom-identity deferral stands."
+    },
+    {
+      "scfId": "iritis",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_SCOPE_DISPOSITION",
+      "summaryRationale": "D1 batch-49 duplicate-scope deferral relative to published uveitis stands; however, 2 corneal-complication cohorts (PMIDs 26133756, 34780793) are flagged under W02-08 for qualified-human governance review to decide whether corneal scarring belongs on uveitis or a separated iritis identity."
+    },
+    {
+      "scfId": "loss-of-auricle",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "summaryRationale": "No controlled acquired auricular-loss psychiatric or audiometric cohort located (only auricular AVM management and a single canal-stenosis case report); D1 batch-55 deferral stands."
+    },
+    {
+      "scfId": "loss-of-eyebrow",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "summaryRationale": "No controlled acquired eyebrow-loss ocular-surface or psychiatric cohort located (only blepharitis RCT, FFA case report, cosmetic mesotherapy, and surgical reconstruction SOP); D1 batch-55 deferral stands."
+    },
+    {
+      "scfId": "loss-of-eyelashes",
+      "triageStatus": "REAFFIRM_DEFERRAL_CANDIDATE",
+      "recommendedDisposition": "DEFER_INSUFFICIENT_EVIDENCE",
+      "summaryRationale": "Zero keratitis hits and 8 excluded dry-eye hits (blepharitis/MGD treatments, radiation complications, progeria, single post-COVID pediatric case); D1 batch-56 deferral stands."
+    },
+    {
+      "scfId": "macular-degeneration",
+      "triageStatus": "ACTIVE_PRIMARY_SOURCE_QUEUE",
+      "recommendedDisposition": "FULL_TEXT_REVIEW_REQUIRED",
+      "summaryRationale": "Unscreened WAVE-02 outbound discovery target yielded 17 unique prioritized PMIDs across all 5 planned targets — strongest support for Charles Bonnet syndrome (meta-analysis 31654492 + AMD cohorts) and longitudinal mood/anxiety onset (32179798, 36075924, 32279886), with confounding/directionality gates documented for dementia and insomnia."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "W02-01",
+      "sourceScfId": "anosmia",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 40,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "No non-COVID longitudinal anosmia -> incident depression cohort retrieved; retracted PMID 32441370 and prodromal PD/COVID-19 duplicates excluded.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "42592766",
+          "pmcid": null,
+          "doi": "10.61409/A10250867",
+          "title": "Congenital anosmia.",
+          "journal": "Danish medical journal",
+          "pubDate": "2026 Jun 9",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/42592766/",
+          "pmcUrl": null,
+          "exclusionReason": "CONGENITAL_SCOPE_MISMATCH: congenital anosmia rather than acquired service-connected olfactory loss."
+        },
+        {
+          "pmid": "33676069",
+          "pmcid": null,
+          "doi": "10.1016/j.amjoto.2021.102989",
+          "title": "Outcomes of olfaction in patients with empty nose syndrome after submucosal implantation.",
+          "journal": "American journal of otolaryngology",
+          "pubDate": "2021 Jul-Aug",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33676069/",
+          "pmcUrl": null,
+          "exclusionReason": "TREATMENT_PROCEDURE_SCOPE: empty nose syndrome submucosal implantation surgical outcomes."
+        },
+        {
+          "pmid": "24330257",
+          "pmcid": null,
+          "doi": "10.1111/resp.12224",
+          "title": "Association of chronic nasal symptoms with dyspnoea and quality-of-life impairment in chronic obstructive pulmonary disease.",
+          "journal": "Respirology (Carlton, Vic.)",
+          "pubDate": "2014 Apr",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24330257/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_COPD: chronic nasal symptoms in COPD rather than anosmia cohort."
+        },
+        {
+          "pmid": "35633158",
+          "pmcid": null,
+          "doi": "10.31083/j.jin2103077",
+          "title": "Neurological Sequelae of COVID-19.",
+          "journal": "Journal of integrative neuroscience",
+          "pubDate": "2022 Apr 6",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35633158/",
+          "pmcUrl": null,
+          "exclusionReason": "COVID19_MANIFESTATION_DUPLICATE: broad COVID-19 neurological sequelae review covered under covid-19-residuals."
+        },
+        {
+          "pmid": "32617983",
+          "pmcid": "PMC7361512",
+          "doi": "10.1002/lary.28964",
+          "title": "Mood, Anxiety and Olfactory Dysfunction in COVID-19: Evidence of Central Nervous System Involvement?",
+          "journal": "The Laryngoscope",
+          "pubDate": "2020 Nov",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32617983/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7361512/",
+          "exclusionReason": "COVID19_CROSS_SECTIONAL_SCOPE: COVID-19 CNS olfactory/mood study covered under covid-19-residuals; not non-COVID longitudinal anosmia."
+        },
+        {
+          "pmid": "33682276",
+          "pmcid": "PMC8250725",
+          "doi": "10.1111/ene.14803",
+          "title": "Neurological outcome and quality of life 3 months after COVID-19: A prospective observational cohort study.",
+          "journal": "European journal of neurology",
+          "pubDate": "2021 Oct",
+          "pubTypes": [
+            "Journal Article",
+            "Multicenter Study",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33682276/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8250725/",
+          "exclusionReason": "COVID19_MANIFESTATION_DUPLICATE: 3-month post-COVID neurological/QoL cohort covered under covid-19-residuals."
+        },
+        {
+          "pmid": "27003780",
+          "pmcid": "PMC4927926",
+          "doi": "10.3233/JPD-150741",
+          "title": "Variation in Recent Onset Parkinson's Disease: Implications for Prodromal Detection.",
+          "journal": "Journal of Parkinson's disease",
+          "pubDate": "2016 Mar 19",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27003780/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927926/",
+          "exclusionReason": "REVERSE_DIRECTION_PRODROMAL_PD: prodromal detection in recent-onset Parkinson disease."
+        },
+        {
+          "pmid": "32441370",
+          "pmcid": null,
+          "doi": "10.1002/ana.25788",
+          "title": "Gut Microbiome Signatures of Risk and Prodromal Markers of Parkinson Disease.",
+          "journal": "Annals of neurology",
+          "pubDate": "2020 Aug",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Retracted Publication"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32441370/",
+          "pmcUrl": null,
+          "exclusionReason": "RETRACTED_PUBLICATION_AND_PRODROMAL_PD_TRAP: formally retracted publication (Retracted Publication pubType) on prodromal Parkinson markers."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-02",
+      "sourceScfId": "anosmia",
+      "targetScfId": "malnutrition-residuals",
+      "totalPubmedHits": 9,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "No controlled anosmia -> malnutrition cohort retrieved; all 8 hits are post-COVID, radiotherapy-upstream, CKD reverse-direction, or taste-mortality.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "28242521",
+          "pmcid": null,
+          "doi": "10.1016/j.ctrv.2017.02.003",
+          "title": "A systematic review of smell alterations after radiotherapy for head and neck cancer.",
+          "journal": "Cancer treatment reviews",
+          "pubDate": "2017 Mar",
+          "pubTypes": [
+            "Journal Article",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28242521/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_TREATMENT_ETIOLOGY: smell alterations caused by head-and-neck cancer radiotherapy."
+        },
+        {
+          "pmid": "33893570",
+          "pmcid": "PMC8064701",
+          "doi": "10.1007/s10096-021-04261-y",
+          "title": "Prevalence and characteristics of persistent symptoms after non-severe COVID-19: a prospective cohort study.",
+          "journal": "European journal of clinical microbiology & infectious diseases : official publication of the European Society of Clinical Microbiology",
+          "pubDate": "2021 Nov",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33893570/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8064701/",
+          "exclusionReason": "COVID19_MANIFESTATION_DUPLICATE: post-COVID persistent symptoms cohort covered under covid-19-residuals."
+        },
+        {
+          "pmid": "35294748",
+          "pmcid": "PMC8924724",
+          "doi": "10.1007/s40620-022-01295-z",
+          "title": "Long-lasting clinical symptoms 6 months after COVID-19 infection in the French national cohort of patients on dialysis.",
+          "journal": "Journal of nephrology",
+          "pubDate": "2022 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35294748/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8924724/",
+          "exclusionReason": "COVID19_DIALYSIS_CONFOUNDED: 6-month post-COVID symptoms in dialysis cohort."
+        },
+        {
+          "pmid": "34903448",
+          "pmcid": "PMC8648678",
+          "doi": "10.1016/j.ejim.2021.11.018",
+          "title": "Factors associated with persistence of symptoms 1 year after COVID-19: A longitudinal, prospective phone-based interview follow-up cohort study.",
+          "journal": "European journal of internal medicine",
+          "pubDate": "2022 Mar",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34903448/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8648678/",
+          "exclusionReason": "COVID19_MANIFESTATION_DUPLICATE: 1-year post-COVID symptom persistence cohort."
+        },
+        {
+          "pmid": "33617293",
+          "pmcid": null,
+          "doi": "10.1177/0145561321996628",
+          "title": "Effect of Chronic Kidney Disease on Olfactory Function: A Case-Control Study.",
+          "journal": "Ear, nose, & throat journal",
+          "pubDate": "2023 Mar",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33617293/",
+          "pmcUrl": null,
+          "exclusionReason": "REVERSE_DIRECTION_CKD_TO_ANOSMIA: effect of chronic kidney disease on olfactory function."
+        },
+        {
+          "pmid": "34716898",
+          "pmcid": "PMC8556836",
+          "doi": "10.1007/s11695-021-05761-8",
+          "title": "Bariatric Surgery and COVID-19: What We Have Learned from the Pandemic in Iran: a Retrospective Observational Cohort Study.",
+          "journal": "Obesity surgery",
+          "pubDate": "2022 Jan",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34716898/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8556836/",
+          "exclusionReason": "WRONG_EXPOSURE_BARIATRIC_COVID: bariatric surgery and COVID-19 retrospective cohort."
+        },
+        {
+          "pmid": "37526704",
+          "pmcid": null,
+          "doi": "10.1007/s00431-023-05134-6",
+          "title": "Evaluation of post-COVID symptoms of the SARS-CoV-2 Delta and Omicron variants in children: a prospective study.",
+          "journal": "European journal of pediatrics",
+          "pubDate": "2023 Oct",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/37526704/",
+          "pmcUrl": null,
+          "exclusionReason": "PEDIATRIC_COVID19_SCOPE: pediatric post-COVID symptom persistence cohort."
+        },
+        {
+          "pmid": "41133670",
+          "pmcid": null,
+          "doi": "10.1093/chemse/bjaf037",
+          "title": "Gustatory dysfunction is associated with increased mortality Among US adults.",
+          "journal": "Chemical senses",
+          "pubDate": "2025 Jan 22",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41133670/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_AND_OUTCOME: gustatory (taste) dysfunction and all-cause mortality, not anosmia -> malnutrition."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-03",
+      "sourceScfId": "anosmia",
+      "targetScfId": "dementia",
+      "totalPubmedHits": 34,
+      "retainedCitationCount": 8,
+      "caseDisposition": "HOLD_REVERSE_DIRECTION_ONLY",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 8 dementia hits reflect prodromal neurodegeneration markers (PD/iRBD), predictors OF olfactory decline, or COVID-19 brain changes.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "32018190",
+          "pmcid": null,
+          "doi": "10.1016/j.sleep.2019.09.008",
+          "title": "Relationship of substantia nigra hyperechogenicity to risk of Lewy body disease in idiopathic REM sleep behavior disorder patients: a longitudinal study.",
+          "journal": "Sleep medicine",
+          "pubDate": "2020 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32018190/",
+          "pmcUrl": null,
+          "exclusionReason": "PRODROMAL_SYNUCLEINOPATHY_MARKER: idiopathic RBD Lewy body risk cohort (prodromal neurodegeneration)."
+        },
+        {
+          "pmid": "35255491",
+          "pmcid": "PMC9046077",
+          "doi": "10.1038/s41586-022-04569-5",
+          "title": "SARS-CoV-2 is associated with changes in brain structure in UK Biobank.",
+          "journal": "Nature",
+          "pubDate": "2022 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35255491/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9046077/",
+          "exclusionReason": "COVID19_MANIFESTATION_DUPLICATE: UK Biobank SARS-CoV-2 brain structure study covered under covid-19-residuals."
+        },
+        {
+          "pmid": "28651678",
+          "pmcid": "PMC6435330",
+          "doi": "10.1017/S1355617717000406",
+          "title": "Latent Cognitive Phenotypes in De Novo Parkinson's Disease: A Person-Centered Approach.",
+          "journal": "Journal of the International Neuropsychological Society : JINS",
+          "pubDate": "2017 Aug",
+          "pubTypes": [
+            "Journal Article",
+            "Multicenter Study",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28651678/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435330/",
+          "exclusionReason": "REVERSE_DIRECTION_PRODROMAL_PD: cognitive phenotypes in de novo Parkinson disease."
+        },
+        {
+          "pmid": "28803382",
+          "pmcid": null,
+          "doi": "10.1007/s00702-017-1775-y",
+          "title": "Cortical afferent inhibition abnormalities reveal cholinergic dysfunction in Parkinson's disease: a reappraisal.",
+          "journal": "Journal of neural transmission (Vienna, Austria : 1996)",
+          "pubDate": "2017 Nov",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28803382/",
+          "pmcUrl": null,
+          "exclusionReason": "REVERSE_DIRECTION_PRODROMAL_PD: cholinergic dysfunction review in Parkinson disease."
+        },
+        {
+          "pmid": "31724031",
+          "pmcid": "PMC7021638",
+          "doi": "10.1093/gerona/glz265",
+          "title": "A Prospective Study on Risk Factors for Olfactory Dysfunction in Aging.",
+          "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+          "pubDate": "2020 Feb 14",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31724031/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7021638/",
+          "exclusionReason": "REVERSE_DIRECTION_RISK_FACTORS_FOR_OLFACTION: predictors OF olfactory dysfunction in aging, not anosmia -> dementia."
+        },
+        {
+          "pmid": "36000774",
+          "pmcid": "PMC9890914",
+          "doi": "10.1093/geronb/gbac124",
+          "title": "Subjective Impairments in Olfaction and Cognition Predict Dissociated Behavioral Outcomes.",
+          "journal": "The journals of gerontology. Series B, Psychological sciences and social sciences",
+          "pubDate": "2023 Jan 28",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36000774/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9890914/",
+          "exclusionReason": "PRODROMAL_MARKER_NON_CAUSAL: subjective olfaction/cognition co-impairment behavioral study without causal anosmia -> dementia design."
+        },
+        {
+          "pmid": "32886741",
+          "pmcid": "PMC7662159",
+          "doi": "10.1093/gerona/glaa221",
+          "title": "Predictors of Olfactory Decline in Aging: A Longitudinal Population-Based Study.",
+          "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+          "pubDate": "2020 Nov 13",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32886741/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7662159/",
+          "exclusionReason": "REVERSE_DIRECTION_PREDICTORS_OF_OLFACTION: longitudinal predictors OF olfactory decline in aging."
+        },
+        {
+          "pmid": "26923521",
+          "pmcid": "PMC4825674",
+          "doi": "10.1016/j.parkreldis.2016.02.013",
+          "title": "Olfactory impairment predicts cognitive decline in early Parkinson's disease.",
+          "journal": "Parkinsonism & related disorders",
+          "pubDate": "2016 Apr",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/26923521/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4825674/",
+          "exclusionReason": "REVERSE_DIRECTION_PRODROMAL_PD: olfactory impairment as prodromal biomarker of cognitive decline in early Parkinson disease."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-04",
+      "sourceScfId": "color-blindness",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 0,
+      "retainedCitationCount": 0,
+      "caseDisposition": "REAFFIRM_DEFER_SCOPE_DISPOSITION",
+      "provisionalDirectionality": "DEFER_SCOPE_DISPOSITION",
+      "triageRationale": "Zero PubMed hits; D1 batch-13 marker-versus-outcome and static congenital phenotype deferral reaffirmed.",
+      "prioritizedCitations": [],
+      "excludedCitations": []
+    },
+    {
+      "caseId": "W02-05",
+      "sourceScfId": "diplopia",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 32,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 8 hits are upstream conditions (MG, TBI, SCA), drug AEs, off-topic surgery, or strabismus-surgery QoL; no quantified diplopia -> depression cohort.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "9118787",
+          "pmcid": null,
+          "doi": "10.1016/s0011-5029(97)90033-x",
+          "title": "Myasthenia gravis.",
+          "journal": "Disease-a-month : DM",
+          "pubDate": "1997 Feb",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/9118787/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_DISEASE_CONFOUNDING: general myasthenia gravis review."
+        },
+        {
+          "pmid": "28112129",
+          "pmcid": "PMC5322703",
+          "doi": "10.4103/0301-4738.198855",
+          "title": "Transconjunctival dacryocystorhinostomy: An aesthetic approach.",
+          "journal": "Indian journal of ophthalmology",
+          "pubDate": "2016 Dec",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28112129/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322703/",
+          "exclusionReason": "OFF_TOPIC_SURGERY: transconjunctival dacryocystorhinostomy surgical technique."
+        },
+        {
+          "pmid": "32730657",
+          "pmcid": "PMC8211760",
+          "doi": "10.1002/14651858.CD007302.pub3",
+          "title": "Vigabatrin add-on therapy for drug-resistant focal epilepsy.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubDate": "2020 Jul 30",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32730657/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8211760/",
+          "exclusionReason": "DRUG_ADVERSE_EVENT_TRIAL: vigabatrin add-on therapy for focal epilepsy."
+        },
+        {
+          "pmid": "27689244",
+          "pmcid": null,
+          "doi": "10.3171/2016.7.PEDS16310",
+          "title": "Clinical predictors of vestibulo-ocular dysfunction in pediatric sports-related concussion.",
+          "journal": "Journal of neurosurgery. Pediatrics",
+          "pubDate": "2017 Jan",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27689244/",
+          "pmcUrl": null,
+          "exclusionReason": "PEDIATRIC_CONCUSSION_UPSTREAM: pediatric sports-related concussion vestibulo-ocular dysfunction."
+        },
+        {
+          "pmid": "29167898",
+          "pmcid": "PMC5833608",
+          "doi": "10.1001/jamaophthalmol.2017.5088",
+          "title": "Factors Associated With Failure of Adult Strabismus-20 Questionnaire Scores to Improve Following Strabismus Surgery.",
+          "journal": "JAMA ophthalmology",
+          "pubDate": "2018 Jan 1",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29167898/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5833608/",
+          "exclusionReason": "SURGICAL_QOL_NOT_INCIDENT_DEPRESSION: failure of Adult Strabismus-20 QoL scores after strabismus surgery rather than quantified diplopia -> depressive disorder cohort."
+        },
+        {
+          "pmid": "29894224",
+          "pmcid": null,
+          "doi": "10.1080/09273972.2018.1483952",
+          "title": "Efficacy of Botulinum Toxin in the Treatment of Convergence Spasm.",
+          "journal": "Strabismus",
+          "pubDate": "2018 Sep",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29894224/",
+          "pmcUrl": null,
+          "exclusionReason": "TREATMENT_SERIES: botulinum toxin efficacy for convergence spasm."
+        },
+        {
+          "pmid": "24136237",
+          "pmcid": null,
+          "doi": "10.1001/jamaophthalmol.2013.5028",
+          "title": "Visual quality of life in veterans with blast-induced traumatic brain injury.",
+          "journal": "JAMA ophthalmology",
+          "pubDate": "2013 Dec",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24136237/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_TBI_AND_QOL_ONLY: visual QoL in veterans with blast-induced TBI (covered under TBI identities)."
+        },
+        {
+          "pmid": "36797067",
+          "pmcid": "PMC10136009",
+          "doi": "10.1212/WNL.0000000000207088",
+          "title": "Baseline Clinical and Blood Biomarkers in Patients With Preataxic and Early-Stage Disease Spinocerebellar Ataxia 1 and 3.",
+          "journal": "Neurology",
+          "pubDate": "2023 Apr 25",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36797067/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10136009/",
+          "exclusionReason": "UPSTREAM_HEREDITARY_ATAXIA: spinocerebellar ataxia 1 and 3 baseline biomarkers."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-06",
+      "sourceScfId": "diplopia",
+      "targetScfId": "anxiety-disorder",
+      "totalPubmedHits": 12,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 8 hits are upstream conditions (Graves orbitopathy, MG, PD, pediatric HSCT) or antiepileptic drug AEs.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "28112129",
+          "pmcid": "PMC5322703",
+          "doi": "10.4103/0301-4738.198855",
+          "title": "Transconjunctival dacryocystorhinostomy: An aesthetic approach.",
+          "journal": "Indian journal of ophthalmology",
+          "pubDate": "2016 Dec",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28112129/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322703/",
+          "exclusionReason": "OFF_TOPIC_SURGERY: transconjunctival dacryocystorhinostomy surgical technique."
+        },
+        {
+          "pmid": "16181231",
+          "pmcid": null,
+          "doi": "10.1111/j.1365-2265.2005.02352.x",
+          "title": "Psychosocial morbidity of Graves' orbitopathy.",
+          "journal": "Clinical endocrinology",
+          "pubDate": "2005 Oct",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/16181231/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_GRAVES_ORBITOPATHY_CONFOUNDING: psychosocial morbidity driven by thyroid eye disease rather than isolated diplopia."
+        },
+        {
+          "pmid": "22271298",
+          "pmcid": null,
+          "doi": "10.1007/s00228-012-1213-x",
+          "title": "The adverse event profile of pregabalin across different disorders: a meta-analysis.",
+          "journal": "European journal of clinical pharmacology",
+          "pubDate": "2012 Jun",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/22271298/",
+          "pmcUrl": null,
+          "exclusionReason": "DRUG_ADVERSE_EVENT_META_ANALYSIS: pregabalin adverse-event profile across disorders."
+        },
+        {
+          "pmid": "32337898",
+          "pmcid": null,
+          "doi": "10.3897/folmed.62.e47762",
+          "title": "Various Aspects of Tiagabine Effectiveness as Add-on Therapy in Patients with Refractory Epilepsy.",
+          "journal": "Folia medica",
+          "pubDate": "2020 Mar 31",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32337898/",
+          "pmcUrl": null,
+          "exclusionReason": "DRUG_ADVERSE_EVENT_STUDY: tiagabine add-on therapy in refractory epilepsy."
+        },
+        {
+          "pmid": "27420144",
+          "pmcid": null,
+          "doi": null,
+          "title": "[Non-motor symptoms in Parkinson's disease patients].",
+          "journal": "Revista de la Facultad de Ciencias Medicas (Cordoba, Argentina)",
+          "pubDate": "2016",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27420144/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_PARKINSON_CONFOUNDING: non-motor symptoms in Parkinson disease."
+        },
+        {
+          "pmid": "20205145",
+          "pmcid": null,
+          "doi": null,
+          "title": "[Sensory symptoms in Parkinson's disease].",
+          "journal": "Revista de neurologia",
+          "pubDate": "2010 Feb 8",
+          "pubTypes": [
+            "English Abstract",
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/20205145/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_PARKINSON_CONFOUNDING: sensory symptoms review in Parkinson disease."
+        },
+        {
+          "pmid": "32243495",
+          "pmcid": "PMC7243142",
+          "doi": "10.1182/blood.2019003858",
+          "title": "Patient-reported outcomes in survivors of childhood hematologic malignancies with hematopoietic stem cell transplant.",
+          "journal": "Blood",
+          "pubDate": "2020 May 21",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32243495/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7243142/",
+          "exclusionReason": "PEDIATRIC_ONCOLOGY_HSCT_CONFOUNDING: patient-reported outcomes in childhood hematologic malignancy HSCT survivors."
+        },
+        {
+          "pmid": "17521227",
+          "pmcid": null,
+          "doi": "10.2165/00023210-200721060-00004",
+          "title": "Mood and anxiety disorders in patients with myasthenia gravis: aetiology, diagnosis and treatment.",
+          "journal": "CNS drugs",
+          "pubDate": "2007",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/17521227/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_MYASTHENIA_CONFOUNDING: mood and anxiety disorders in myasthenia gravis."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-07",
+      "sourceScfId": "diplopia",
+      "targetScfId": "tension-type-headache",
+      "totalPubmedHits": 85,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 8 hits are shared intracranial etiologies (pituitary apoplexy, IIH, petroclival chondrosarcoma) or antiepileptic drug trials.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "31471052",
+          "pmcid": null,
+          "doi": "10.1016/j.nec.2019.06.001",
+          "title": "Pituitary Apoplexy.",
+          "journal": "Neurosurgery clinics of North America",
+          "pubDate": "2019 Oct",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31471052/",
+          "pmcUrl": null,
+          "exclusionReason": "SHARED_INTRACRANIAL_ETIOLOGY: pituitary apoplexy review simultaneously causing headache and diplopia."
+        },
+        {
+          "pmid": "27940011",
+          "pmcid": null,
+          "doi": "10.1016/j.pediatrneurol.2016.08.010",
+          "title": "Pediatric Intracranial Hypertension.",
+          "journal": "Pediatric neurology",
+          "pubDate": "2017 Jan",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27940011/",
+          "pmcUrl": null,
+          "exclusionReason": "SHARED_INTRACRANIAL_ETIOLOGY: pediatric intracranial hypertension review."
+        },
+        {
+          "pmid": "30278294",
+          "pmcid": null,
+          "doi": "10.1016/j.eplepsyres.2018.08.011",
+          "title": "Tolerability of adjunctive eslicarbazepine acetate according to concomitant lamotrigine or carbamazepine use: A subgroup analysis of three phase III trials in adults with focal (partial-onset) seizures.",
+          "journal": "Epilepsy research",
+          "pubDate": "2018 Nov",
+          "pubTypes": [
+            "Clinical Trial, Phase III",
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30278294/",
+          "pmcUrl": null,
+          "exclusionReason": "DRUG_ADVERSE_EVENT_TRIAL: eslicarbazepine acetate phase III seizure tolerability."
+        },
+        {
+          "pmid": "30782528",
+          "pmcid": null,
+          "doi": "10.1016/j.jns.2019.02.006",
+          "title": "Predictive role of presenting symptoms and clinical findings in idiopathic intracranial hypertension.",
+          "journal": "Journal of the neurological sciences",
+          "pubDate": "2019 Apr 15",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/30782528/",
+          "pmcUrl": null,
+          "exclusionReason": "SHARED_INTRACRANIAL_ETIOLOGY: idiopathic intracranial hypertension presenting symptoms."
+        },
+        {
+          "pmid": "8951213",
+          "pmcid": null,
+          "doi": "10.1017/s0317167100020904",
+          "title": "Lamotrigine--an update.",
+          "journal": "The Canadian journal of neurological sciences. Le journal canadien des sciences neurologiques",
+          "pubDate": "1996 Nov",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/8951213/",
+          "pmcUrl": null,
+          "exclusionReason": "DRUG_ADVERSE_EVENT_REVIEW: lamotrigine pharmacology/adverse-event update."
+        },
+        {
+          "pmid": "32730657",
+          "pmcid": "PMC8211760",
+          "doi": "10.1002/14651858.CD007302.pub3",
+          "title": "Vigabatrin add-on therapy for drug-resistant focal epilepsy.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubDate": "2020 Jul 30",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32730657/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8211760/",
+          "exclusionReason": "DRUG_ADVERSE_EVENT_TRIAL: vigabatrin add-on therapy for focal epilepsy."
+        },
+        {
+          "pmid": "25528898",
+          "pmcid": "PMC4354260",
+          "doi": "10.1111/epi.12894",
+          "title": "Eslicarbazepine acetate as adjunctive therapy in patients with uncontrolled partial-onset seizures: Results of a phase III, double-blind, randomized, placebo-controlled trial.",
+          "journal": "Epilepsia",
+          "pubDate": "2015 Feb",
+          "pubTypes": [
+            "Clinical Trial, Phase III",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/25528898/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4354260/",
+          "exclusionReason": "DRUG_ADVERSE_EVENT_TRIAL: eslicarbazepine acetate phase III RCT in focal seizures."
+        },
+        {
+          "pmid": "27273403",
+          "pmcid": null,
+          "doi": "10.1097/MAO.0000000000001037",
+          "title": "Petroclival Chondrosarcoma: A Multicenter Review of 55 Cases and New Staging System.",
+          "journal": "Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology",
+          "pubDate": "2016 Aug",
+          "pubTypes": [
+            "Journal Article",
+            "Multicenter Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27273403/",
+          "pmcUrl": null,
+          "exclusionReason": "SHARED_INTRACRANIAL_ETIOLOGY: petroclival chondrosarcoma multicenter surgical review."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-08",
+      "sourceScfId": "iritis",
+      "targetScfId": "corneal-scarring",
+      "totalPubmedHits": 28,
+      "retainedCitationCount": 8,
+      "caseDisposition": "DEFER_SCOPE_DISPOSITION_CANDIDATE",
+      "provisionalDirectionality": "DEFER_SCOPE_DISPOSITION",
+      "triageRationale": "2 corneal-complication cohorts (26133756, 34780793) merit qualified-human review strictly gated on whether governance routes corneal scarring onto published uveitis rather than creating a parallel iritis pathway.",
+      "prioritizedCitations": [
+        {
+          "pmid": "26133756",
+          "pmcid": null,
+          "doi": "10.3109/09273948.2015.1005237",
+          "title": "Visual Prognosis and Ocular Complications in Herpetic versus HLA-B27- or Ankylosing Spondylitis-associated Anterior Uveitis.",
+          "journal": "Ocular immunology and inflammation",
+          "pubDate": "2016 Jun",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/26133756/",
+          "pmcUrl": null,
+          "triageNote": "Compares ocular complications in non-infectious HLA-B27/AS vs. herpetic anterior uveitis; inspect full text for corneal scarring rates only if governance separates iritis from uveitis or routes corneal complications onto uveitis."
+        },
+        {
+          "pmid": "34780793",
+          "pmcid": "PMC8957566",
+          "doi": "10.1016/j.ajo.2021.10.031",
+          "title": "Corneal Endothelial Transplantation in Uveitis: Incidence and Risk Factors.",
+          "journal": "American journal of ophthalmology",
+          "pubDate": "2022 Apr",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34780793/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8957566/",
+          "triageNote": "PMC8957566 (AJO 2022) quantifies corneal endothelial transplantation incidence and risk factors in uveitis; inspect full text for anterior-uveitis subgroup and uveitis-vs-iritis catalog placement."
+        }
+      ],
+      "excludedCitations": [
+        {
+          "pmid": "23813111",
+          "pmcid": null,
+          "doi": "10.5301/ejo.5000331",
+          "title": "Presumed herpetic anterior uveitis: a study with retrospective analysis of 79 cases.",
+          "journal": "European journal of ophthalmology",
+          "pubDate": "2014 Jan-Feb",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/23813111/",
+          "pmcUrl": null,
+          "exclusionReason": "INFECTIOUS_HERPETIC_SUBTYPE_CONFOUNDING: presumed HSV anterior uveitis retrospective series (herpetic keratitis directly causes corneal scarring)."
+        },
+        {
+          "pmid": "20857175",
+          "pmcid": null,
+          "doi": "10.1007/s10792-010-9394-8",
+          "title": "Clinical features and prognosis of herpetic anterior uveitis: a retrospective study of 111 cases.",
+          "journal": "International ophthalmology",
+          "pubDate": "2010 Oct",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/20857175/",
+          "pmcUrl": null,
+          "exclusionReason": "INFECTIOUS_HERPETIC_SUBTYPE_CONFOUNDING: herpetic anterior uveitis retrospective series where HSV keratitis confounds corneal pathology."
+        },
+        {
+          "pmid": "15582090",
+          "pmcid": null,
+          "doi": "10.1016/j.ophtha.2004.06.014",
+          "title": "Ocular complications of pediatric uveitis.",
+          "journal": "Ophthalmology",
+          "pubDate": "2004 Dec",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/15582090/",
+          "pmcUrl": null,
+          "exclusionReason": "PEDIATRIC_GENERAL_UVEITIS_SCOPE: pediatric uveitis complications belonging to general uveitis scope."
+        },
+        {
+          "pmid": "20006905",
+          "pmcid": "PMC2819583",
+          "doi": "10.1016/j.ophtha.2009.07.025",
+          "title": "Hypopyon in patients with uveitis.",
+          "journal": "Ophthalmology",
+          "pubDate": "2010 Feb",
+          "pubTypes": [
+            "Journal Article",
+            "Multicenter Study",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/20006905/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2819583/",
+          "exclusionReason": "WRONG_OUTCOME_HYPOPYON: hypopyon incidence/risk factors in uveitis rather than corneal scarring."
+        },
+        {
+          "pmid": "34261983",
+          "pmcid": null,
+          "doi": "10.1097/j.jcrs.0000000000000745",
+          "title": "Cataract surgery in herpes simplex virus ocular disease.",
+          "journal": "Journal of cataract and refractive surgery",
+          "pubDate": "2022 Mar 1",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/34261983/",
+          "pmcUrl": null,
+          "exclusionReason": "SURGICAL_CATARACT_HSV_SCOPE: cataract surgery in HSV ocular disease (cataract/treatment-state overlap)."
+        },
+        {
+          "pmid": "12648640",
+          "pmcid": null,
+          "doi": "10.1016/s0886-3350(02)01531-6",
+          "title": "Four-point fixation of posterior chamber intraocular lenses in children with unilateral aphakia.",
+          "journal": "Journal of cataract and refractive surgery",
+          "pubDate": "2003 Feb",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/12648640/",
+          "pmcUrl": null,
+          "exclusionReason": "OFF_TOPIC_PEDIATRIC_SURGERY: posterior chamber IOL fixation in pediatric unilateral aphakia."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-09",
+      "sourceScfId": "iritis",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 2,
+      "retainedCitationCount": 2,
+      "caseDisposition": "REAFFIRM_DEFER_SCOPE_DISPOSITION",
+      "provisionalDirectionality": "DEFER_SCOPE_DISPOSITION",
+      "triageRationale": "Only pediatric adalimumab series and herpetic anterior uveitis QoL survey located; synonym-scope deferral stands.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "27079596",
+          "pmcid": null,
+          "doi": "10.1016/j.jaapos.2015.12.006",
+          "title": "Treatment of pediatric uveitis with adalimumab: the MERSI experience.",
+          "journal": "Journal of AAPOS : the official publication of the American Association for Pediatric Ophthalmology and Strabismus",
+          "pubDate": "2016 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27079596/",
+          "pmcUrl": null,
+          "exclusionReason": "PEDIATRIC_TREATMENT_SERIES: pediatric uveitis treated with adalimumab."
+        },
+        {
+          "pmid": "24392164",
+          "pmcid": "PMC3879366",
+          "doi": "10.1371/journal.pone.0085224",
+          "title": "Vision-related quality of life in herpetic anterior uveitis patients.",
+          "journal": "PloS one",
+          "pubDate": "2014",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24392164/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3879366/",
+          "exclusionReason": "QOL_ONLY_AND_HERPETIC_SUBTYPE: vision-related QoL survey in herpetic anterior uveitis without clinical depressive disorder incidence."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-10",
+      "sourceScfId": "loss-of-auricle",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 1,
+      "retainedCitationCount": 1,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "Single hit (auricular AVM management) fails acquired auricular-loss psychiatric reopening criteria.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "15793434",
+          "pmcid": null,
+          "doi": "10.1097/01.prs.0000154207.87313.de",
+          "title": "Auricular arteriovenous malformation: evaluation, management, and outcome.",
+          "journal": "Plastic and reconstructive surgery",
+          "pubDate": "2005 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/15793434/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_CONDITION_AVM: auricular arteriovenous malformation evaluation/management rather than acquired auricular amputation psychiatric cohort."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-11",
+      "sourceScfId": "loss-of-auricle",
+      "targetScfId": "conductive-hearing-loss",
+      "totalPubmedHits": 2,
+      "retainedCitationCount": 2,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "Only auricular AVM management and one traumatic canal-stenosis case report located; no controlled acquired-loss audiometry cohort.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "15793434",
+          "pmcid": null,
+          "doi": "10.1097/01.prs.0000154207.87313.de",
+          "title": "Auricular arteriovenous malformation: evaluation, management, and outcome.",
+          "journal": "Plastic and reconstructive surgery",
+          "pubDate": "2005 Apr",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/15793434/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_CONDITION_AVM: auricular arteriovenous malformation evaluation/management."
+        },
+        {
+          "pmid": "27662558",
+          "pmcid": null,
+          "doi": "10.1097/SCS.0000000000002891",
+          "title": "External Auditory Canal Stenosis After Traumatic Auricular Amputation.",
+          "journal": "The Journal of craniofacial surgery",
+          "pubDate": "2017 Jan",
+          "pubTypes": [
+            "Case Reports",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27662558/",
+          "pmcUrl": null,
+          "exclusionReason": "SINGLE_CASE_REPORT: single case report of external auditory canal stenosis after traumatic auricular amputation; insufficient cohort class."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-12",
+      "sourceScfId": "loss-of-eyebrow",
+      "targetScfId": "dry-eye-syndrome",
+      "totalPubmedHits": 1,
+      "retainedCitationCount": 1,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "Single hit (blepharitis castor oil RCT) fails acquired eyebrow-loss dry-eye reopening criteria.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "32422285",
+          "pmcid": null,
+          "doi": "10.1016/j.jtos.2020.05.007",
+          "title": "Randomized trial of topical periocular castor oil treatment for blepharitis.",
+          "journal": "The ocular surface",
+          "pubDate": "2021 Jan",
+          "pubTypes": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32422285/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_BLEPHARITIS_RCT: topical periocular castor oil trial for blepharitis rather than eyebrow-loss cohort."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-13",
+      "sourceScfId": "loss-of-eyebrow",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 3,
+      "retainedCitationCount": 3,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 3 hits are FFA case report, cosmetic mesotherapy survey, and surgical reconstruction SOP.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "33422174",
+          "pmcid": null,
+          "doi": null,
+          "title": "Frontal Fibrosing Alopecia: Successfully Treated with Methotrexate or Just the Natural Disease Progression?",
+          "journal": "Acta dermatovenerologica Croatica : ADC",
+          "pubDate": "2020 Dec",
+          "pubTypes": [
+            "Case Reports",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33422174/",
+          "pmcUrl": null,
+          "exclusionReason": "SINGLE_CASE_REPORT_AND_UPSTREAM_FFA: single case report of frontal fibrosing alopecia treated with methotrexate."
+        },
+        {
+          "pmid": "39604272",
+          "pmcid": "PMC11845935",
+          "doi": "10.1111/jocd.16699",
+          "title": "Assessment of Clients' Perceptions and Satisfaction With Eyebrow Mesotherapy Treatment.",
+          "journal": "Journal of cosmetic dermatology",
+          "pubDate": "2025 Feb",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/39604272/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845935/",
+          "exclusionReason": "COSMETIC_PROCEDURE_SATISFACTION: client satisfaction with eyebrow mesotherapy rather than controlled psychiatric cohort."
+        },
+        {
+          "pmid": "35939643",
+          "pmcid": "PMC9512239",
+          "doi": "10.1097/PRS.0000000000009564",
+          "title": "Natural Reconstruction: A Comprehensive Standardized Operating Procedure for Restoring Eyebrow Loss Due to Scarring.",
+          "journal": "Plastic and reconstructive surgery",
+          "pubDate": "2022 Oct 1",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35939643/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9512239/",
+          "exclusionReason": "SURGICAL_TECHNIQUE_SERIES: surgical reconstruction SOP for eyebrow scarring."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-14",
+      "sourceScfId": "loss-of-eyelashes",
+      "targetScfId": "dry-eye-syndrome",
+      "totalPubmedHits": 14,
+      "retainedCitationCount": 8,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "All 8 hits are blepharitis/MGD treatments, ocular radiation complications, progeria, or a single pediatric case report.",
+      "prioritizedCitations": [],
+      "excludedCitations": [
+        {
+          "pmid": "20590417",
+          "pmcid": null,
+          "doi": "10.3109/08820538.2010.488562",
+          "title": "Blepharitis.",
+          "journal": "Seminars in ophthalmology",
+          "pubDate": "2010 May",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/20590417/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_ETIOLOGY_REVIEW: general blepharitis review."
+        },
+        {
+          "pmid": "29688838",
+          "pmcid": null,
+          "doi": "10.1089/pho.2017.4402",
+          "title": "Intense Pulsed Light Applied Directly on Eyelids Combined with Meibomian Gland Expression to Treat Meibomian Gland Dysfunction.",
+          "journal": "Photomedicine and laser surgery",
+          "pubDate": "2018 Jun",
+          "pubTypes": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29688838/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_MGD_TREATMENT: intense pulsed light RCT for meibomian gland dysfunction."
+        },
+        {
+          "pmid": "36269887",
+          "pmcid": "PMC9809536",
+          "doi": "10.1097/IOP.0000000000002295",
+          "title": "Unilateral Ciliary Madarosis in a Child After Coronavirus Disease 2019 (COVID-19) Infection.",
+          "journal": "Ophthalmic plastic and reconstructive surgery",
+          "pubDate": "2023 Jan-Feb 01",
+          "pubTypes": [
+            "Case Reports",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36269887/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9809536/",
+          "exclusionReason": "PEDIATRIC_SINGLE_CASE_REPORT: single pediatric post-COVID unilateral ciliary madarosis case report."
+        },
+        {
+          "pmid": "32327256",
+          "pmcid": null,
+          "doi": "10.1016/j.ophtha.2020.03.009",
+          "title": "Intense Pulsed Light for Meibomian Gland Disease: A Report by the American Academy of Ophthalmology.",
+          "journal": "Ophthalmology",
+          "pubDate": "2020 Sep",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32327256/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_MGD_REVIEW: AAO report on intense pulsed light for meibomian gland disease."
+        },
+        {
+          "pmid": "35803860",
+          "pmcid": null,
+          "doi": "10.1016/j.canrad.2022.03.004",
+          "title": "30 years of ocular proton therapy, the Nice view.",
+          "journal": "Cancer radiotherapie : journal de la Societe francaise de radiotherapie oncologique",
+          "pubDate": "2022 Nov",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35803860/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_RADIATION_COMPLICATION: ocular proton therapy oncology series."
+        },
+        {
+          "pmid": "32422285",
+          "pmcid": null,
+          "doi": "10.1016/j.jtos.2020.05.007",
+          "title": "Randomized trial of topical periocular castor oil treatment for blepharitis.",
+          "journal": "The ocular surface",
+          "pubDate": "2021 Jan",
+          "pubTypes": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32422285/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_EXPOSURE_BLEPHARITIS_RCT: topical castor oil RCT for blepharitis."
+        },
+        {
+          "pmid": "28756152",
+          "pmcid": null,
+          "doi": "10.1016/j.ajo.2017.07.020",
+          "title": "Ophthalmologic Features of Progeria.",
+          "journal": "American journal of ophthalmology",
+          "pubDate": "2017 Oct",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28756152/",
+          "pmcUrl": null,
+          "exclusionReason": "RARE_CONGENITAL_SYNDROME: ophthalmologic features of progeria."
+        },
+        {
+          "pmid": "29409899",
+          "pmcid": null,
+          "doi": "10.1016/j.ajo.2018.01.025",
+          "title": "A 12-Year Study of Slotted Palladium-103 Plaque Radiation Therapy for Choroidal Melanoma: Near, Touching, or Surrounding the Optic Nerve.",
+          "journal": "American journal of ophthalmology",
+          "pubDate": "2018 Apr",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29409899/",
+          "pmcUrl": null,
+          "exclusionReason": "UPSTREAM_RADIATION_COMPLICATION: plaque radiation therapy for choroidal melanoma."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-15",
+      "sourceScfId": "loss-of-eyelashes",
+      "targetScfId": "keratitis",
+      "totalPubmedHits": 0,
+      "retainedCitationCount": 0,
+      "caseDisposition": "REAFFIRM_DEFER_INSUFFICIENT_EVIDENCE",
+      "provisionalDirectionality": "DEFER_INSUFFICIENT_EVIDENCE",
+      "triageRationale": "Zero PubMed hits for acquired eyelash loss -> keratitis.",
+      "prioritizedCitations": [],
+      "excludedCitations": []
+    },
+    {
+      "caseId": "W02-16",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "depressive-disorder",
+      "totalPubmedHits": 54,
+      "retainedCitationCount": 10,
+      "caseDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "provisionalDirectionality": "NOT_ASSESSED",
+      "triageRationale": "3 AMD depression/psychological cohorts prioritized here (plus cross-reference to longitudinal AMD mood cohorts 36075924 and 32179798 retrieved in W02-17) for human full-text verification.",
+      "prioritizedCitations": [
+        {
+          "pmid": "27913556",
+          "pmcid": "PMC5168634",
+          "doi": "10.1136/bmjopen-2016-011504",
+          "title": "How does age-related macular degeneration affect real-world visual ability and quality of life? A systematic review.",
+          "journal": "BMJ open",
+          "pubDate": "2016 Dec 2",
+          "pubTypes": [
+            "Journal Article",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27913556/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5168634/",
+          "triageNote": "PMC5168634 (BMJ Open 2016) systematic review of AMD impact on real-world visual ability and psychosocial outcomes; inspect depression-specific findings alongside W02-17 longitudinal mood cohorts (36075924, 32179798)."
+        },
+        {
+          "pmid": "18497530",
+          "pmcid": null,
+          "doi": "10.1159/000126084",
+          "title": "Subretinal hemorrhages secondary to age-related macular degeneration: psychological and vision-related functional perspectives.",
+          "journal": "Ophthalmologica. Journal international d'ophtalmologie. International journal of ophthalmology. Zeitschrift fur Augenheilkunde",
+          "pubDate": "2008",
+          "pubTypes": [
+            "Comparative Study",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/18497530/",
+          "pmcUrl": null,
+          "triageNote": "Comparative study of psychological and vision-related functional outcomes in subretinal hemorrhage secondary to AMD; inspect validated depression endpoints in full text."
+        },
+        {
+          "pmid": "32981226",
+          "pmcid": null,
+          "doi": "10.1111/aos.14635",
+          "title": "Prevalence and risk factors for depressive symptoms in patients with neovascular age-related macular degeneration who present for anti-VEGF therapy.",
+          "journal": "Acta ophthalmologica",
+          "pubDate": "2021 Jun",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32981226/",
+          "pmcUrl": null,
+          "triageNote": "Cohort quantifying prevalence and risk factors for depressive symptoms in neovascular AMD presenting for anti-VEGF therapy; inspect baseline timing and clinical depression instruments in full text."
+        }
+      ],
+      "excludedCitations": [
+        {
+          "pmid": "31985055",
+          "pmcid": "PMC6984642",
+          "doi": "10.1002/14651858.CD006543.pub2",
+          "title": "Low vision rehabilitation for better quality of life in visually impaired adults.",
+          "journal": "The Cochrane database of systematic reviews",
+          "pubDate": "2020 Jan 27",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31985055/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6984642/",
+          "exclusionReason": "INTERVENTION_REVIEW_NOT_RISK_COHORT: Cochrane review of low-vision rehabilitation interventions across mixed visual impairment."
+        },
+        {
+          "pmid": "17184527",
+          "pmcid": "PMC1780057",
+          "doi": "10.1186/1477-7525-4-97",
+          "title": "Quality of life in age-related macular degeneration: a review of the literature.",
+          "journal": "Health and quality of life outcomes",
+          "pubDate": "2006 Dec 21",
+          "pubTypes": [
+            "Journal Article",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/17184527/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1780057/",
+          "exclusionReason": "OLDER_NARRATIVE_QOL_REVIEW: 2006 QoL review superseded by contemporary AMD depression cohorts/reviews."
+        },
+        {
+          "pmid": "24388736",
+          "pmcid": null,
+          "doi": "10.1016/j.maturitas.2013.12.001",
+          "title": "Age-related macular degeneration and 5-year incidence of impaired activities of daily living.",
+          "journal": "Maturitas",
+          "pubDate": "2014 Mar",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24388736/",
+          "pmcUrl": null,
+          "exclusionReason": "WRONG_OUTCOME_ADL: 5-year incidence of impaired activities of daily living rather than depressive disorder."
+        },
+        {
+          "pmid": "18179676",
+          "pmcid": null,
+          "doi": "10.1111/j.1524-4733.2007.00283.x",
+          "title": "Cost-effectiveness model for neovascular age-related macular degeneration: comparing early and late treatment with pegaptanib sodium based on visual acuity.",
+          "journal": "Value in health : the journal of the International Society for Pharmacoeconomics and Outcomes Research",
+          "pubDate": "2008 Jul-Aug",
+          "pubTypes": [
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/18179676/",
+          "pmcUrl": null,
+          "exclusionReason": "ECONOMIC_MODEL: pegaptanib sodium cost-effectiveness model."
+        },
+        {
+          "pmid": "26845507",
+          "pmcid": null,
+          "doi": "10.1037/dev0000099",
+          "title": "Developmental regulation with progressive vision loss: Use of control strategies and affective well-being.",
+          "journal": "Developmental psychology",
+          "pubDate": "2016 Apr",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/26845507/",
+          "pmcUrl": null,
+          "exclusionReason": "NON_DIAGNOSTIC_AFFECTIVE_COPING: developmental control strategies and affective well-being rather than clinical depressive disorder."
+        },
+        {
+          "pmid": "33251871",
+          "pmcid": null,
+          "doi": "10.1080/09286586.2020.1853179",
+          "title": "Impact of the Improper Adjustment for Age in Research on Age-Related Macular Degeneration: An Example Using Data from the Canadian Longitudinal Study on Aging.",
+          "journal": "Ophthalmic epidemiology",
+          "pubDate": "2021 Feb",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/33251871/",
+          "pmcUrl": null,
+          "exclusionReason": "METHODOLOGY_PAPER: statistical commentary on improper age adjustment in AMD research."
+        },
+        {
+          "pmid": "17197522",
+          "pmcid": null,
+          "doi": "10.1167/iovs.06-0283",
+          "title": "Public health impact of neovascular age-related macular degeneration treatments extrapolated from visual acuity.",
+          "journal": "Investigative ophthalmology & visual science",
+          "pubDate": "2007 Jan",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/17197522/",
+          "pmcUrl": null,
+          "exclusionReason": "PUBLIC_HEALTH_EXTRAPOLATION: neovascular AMD treatment impact model extrapolated from visual acuity."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-17",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "anxiety-disorder",
+      "totalPubmedHits": 26,
+      "retainedCitationCount": 10,
+      "caseDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "provisionalDirectionality": "NOT_ASSESSED",
+      "triageRationale": "4 population/longitudinal AMD mood and anxiety cohorts prioritized (including new-onset cohort 32179798 and post-AMD cohort 36075924); verify anxiety-specific vs. depressive estimates in full text.",
+      "prioritizedCitations": [
+        {
+          "pmid": "32279886",
+          "pmcid": null,
+          "doi": "10.1016/j.psym.2020.03.001",
+          "title": "Association Between Posterior Segment Eye Diseases, Common Mental Disorders, and Depression: Cross-Sectional and Longitudinal Analyses of Brazilian Longitudinal Study of Adult Health Cohort.",
+          "journal": "Journal of the Academy of Consultation-Liaison Psychiatry",
+          "pubDate": "2021 Jan-Feb",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32279886/",
+          "pmcUrl": null,
+          "triageNote": "ELSA-Brasil cross-sectional and longitudinal cohort examining posterior segment eye diseases, common mental disorders, and depression; inspect AMD-stratified anxiety/CMD estimates in full text."
+        },
+        {
+          "pmid": "36075924",
+          "pmcid": "PMC9458640",
+          "doi": "10.1038/s41598-022-19429-5",
+          "title": "Increased probability of mood disorders after age-related macular degeneration: a population-based cohort study.",
+          "journal": "Scientific reports",
+          "pubDate": "2022 Sep 8",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36075924/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458640/",
+          "triageNote": "PMC9458640 (Sci Rep 2022) population-based cohort quantifying increased probability of incident mood disorders AFTER AMD diagnosis; inspect anxiety vs. depressive disorder stratification in full text."
+        },
+        {
+          "pmid": "32179798",
+          "pmcid": "PMC7075932",
+          "doi": "10.1038/s41598-020-61706-8",
+          "title": "Prevalence and new onset of depression and anxiety among participants with AMD in a European cohort.",
+          "journal": "Scientific reports",
+          "pubDate": "2020 Mar 16",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/32179798/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075932/",
+          "triageNote": "PMC7075932 (Sci Rep 2020) European cohort directly quantifying prevalence and NEW ONSET of both depression and anxiety among participants with AMD; high-priority longitudinal evidence for both W02-16 and W02-17."
+        },
+        {
+          "pmid": "38718102",
+          "pmcid": "PMC11543918",
+          "doi": "10.1080/09286586.2024.2343725",
+          "title": "Self-reported Visual Difficulty, Age-related Eye Disease, and Neuropsychiatric Outcomes in Older Adults.",
+          "journal": "Ophthalmic epidemiology",
+          "pubDate": "2025 Feb",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38718102/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11543918/",
+          "triageNote": "PMC11543918 (Ophthalmic Epidemiol 2025) examines age-related eye disease and neuropsychiatric outcomes in older adults; inspect AMD-specific anxiety/psychiatric subgroup estimates in full text."
+        }
+      ],
+      "excludedCitations": [
+        {
+          "pmid": "24727261",
+          "pmcid": "PMC4301065",
+          "doi": "10.1016/j.ajo.2014.04.004",
+          "title": "Sporadic visual acuity loss in the Comparison of Age-Related Macular Degeneration Treatments Trials (CATT).",
+          "journal": "American journal of ophthalmology",
+          "pubDate": "2014 Jul",
+          "pubTypes": [
+            "Comparative Study",
+            "Journal Article",
+            "Randomized Controlled Trial",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24727261/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301065/",
+          "exclusionReason": "WRONG_OUTCOME_VISUAL_ACUITY: CATT trial analysis of sporadic visual acuity loss."
+        },
+        {
+          "pmid": "29954361",
+          "pmcid": "PMC6022512",
+          "doi": "10.1186/s12886-018-0831-1",
+          "title": "Prevalence of depression and anxiety among participants with glaucoma in a population-based cohort study: The Gutenberg Health Study.",
+          "journal": "BMC ophthalmology",
+          "pubDate": "2018 Jun 28",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29954361/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6022512/",
+          "exclusionReason": "WRONG_EXPOSURE_GLAUCOMA: Gutenberg Health Study depression/anxiety prevalence in glaucoma, not AMD."
+        },
+        {
+          "pmid": "27881145",
+          "pmcid": "PMC5122007",
+          "doi": "10.1186/s13063-016-1622-8",
+          "title": "Evaluation of efficacy and efficiency of a pragmatic intervention by a social worker to support informal caregivers of elderly patients (The ICE Study): study protocol for a randomized controlled trial.",
+          "journal": "Trials",
+          "pubDate": "2016 Nov 3",
+          "pubTypes": [
+            "Clinical Trial Protocol",
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27881145/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5122007/",
+          "exclusionReason": "STUDY_PROTOCOL_CAREGIVERS: pragmatic social-worker caregiver trial protocol."
+        },
+        {
+          "pmid": "25034616",
+          "pmcid": null,
+          "doi": "10.1080/13548506.2014.936886",
+          "title": "Experiences of patients undergoing anti-VEGF treatment for neovascular age-related macular degeneration: a systematic review.",
+          "journal": "Psychology, health & medicine",
+          "pubDate": "2015",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/25034616/",
+          "pmcUrl": null,
+          "exclusionReason": "QUALITATIVE_TREATMENT_EXPERIENCE: qualitative systematic review of anti-VEGF injection experiences (treatment-state scoped)."
+        },
+        {
+          "pmid": "42343583",
+          "pmcid": "PMC13294650",
+          "doi": "10.4274/tjo.galenos.2026.26641",
+          "title": "Assessment of Dietary Nutritional Profile in Turkish Patients with Age-Related Macular Degeneration.",
+          "journal": "Turkish journal of ophthalmology",
+          "pubDate": "2026 Jun 24",
+          "pubTypes": [
+            "Journal Article",
+            "Multicenter Study",
+            "Observational Study"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/42343583/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13294650/",
+          "exclusionReason": "WRONG_OUTCOME_DIET: dietary nutritional profile in Turkish AMD patients."
+        },
+        {
+          "pmid": "31005495",
+          "pmcid": null,
+          "doi": "10.1016/j.jagp.2019.03.001",
+          "title": "Psychological and Psychosocial Interventions for Depression and Anxiety in Patients With Age-Related Macular Degeneration: A Systematic Review.",
+          "journal": "The American journal of geriatric psychiatry : official journal of the American Association for Geriatric Psychiatry",
+          "pubDate": "2019 Aug",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31005495/",
+          "pmcUrl": null,
+          "exclusionReason": "INTERVENTION_REVIEW_NOT_RISK_COHORT: systematic review of psychological/psychosocial interventions in AMD."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-18",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "charles-bonnet-syndrome",
+      "totalPubmedHits": 19,
+      "retainedCitationCount": 10,
+      "caseDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "provisionalDirectionality": "NOT_ASSESSED",
+      "triageRationale": "4 AMD-specific Charles Bonnet syndrome records prioritized (led by meta-analysis 31654492); strong mechanistic deafferentation candidate pending human full-text verification.",
+      "prioritizedCitations": [
+        {
+          "pmid": "28829845",
+          "pmcid": null,
+          "doi": "10.1167/iovs.16-21270",
+          "title": "The Charles Bonnet Syndrome in Patients With Neovascular Age-Related Macular Degeneration: Association With Proton Pump Inhibitors.",
+          "journal": "Investigative ophthalmology & visual science",
+          "pubDate": "2017 Aug 1",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/28829845/",
+          "pmcUrl": null,
+          "triageNote": "IOVS 2017 cohort of Charles Bonnet syndrome in neovascular AMD; inspect baseline prevalence and separate AMD deafferentation effect from PPI medication covariate in full text."
+        },
+        {
+          "pmid": "31654492",
+          "pmcid": null,
+          "doi": "10.1111/aos.14287",
+          "title": "Prevalence of Charles Bonnet syndrome in patients with age-related macular degeneration: systematic review and meta-analysis.",
+          "journal": "Acta ophthalmologica",
+          "pubDate": "2020 Mar",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31654492/",
+          "pmcUrl": null,
+          "triageNote": "Acta Ophthalmol 2020 systematic review and meta-analysis directly quantifying Charles Bonnet syndrome prevalence in AMD; primary anchor candidate for macular-degeneration -> charles-bonnet-syndrome."
+        },
+        {
+          "pmid": "17325191",
+          "pmcid": null,
+          "doi": "10.1167/iovs.06-0942",
+          "title": "Visual loss and visual hallucinations in patients with age-related macular degeneration (Charles Bonnet syndrome).",
+          "journal": "Investigative ophthalmology & visual science",
+          "pubDate": "2007 Mar",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/17325191/",
+          "pmcUrl": null,
+          "triageNote": "IOVS 2007 cohort quantifying visual loss and Charles Bonnet visual hallucinations specifically in AMD patients; inspect acuity thresholds and insight criteria in full text."
+        },
+        {
+          "pmid": "18569816",
+          "pmcid": null,
+          "doi": "10.1080/09286580801939320",
+          "title": "Charles Bonnet syndrome in age-related macular degeneration: the nature and frequency of images in subjects with end-stage disease.",
+          "journal": "Ophthalmic epidemiology",
+          "pubDate": "2008 May-Jun",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/18569816/",
+          "pmcUrl": null,
+          "triageNote": "Ophthalmic Epidemiol 2008 cohort characterizing Charles Bonnet syndrome in end-stage AMD; verify differential exclusion of cognitive/psychotic mimics in full text."
+        }
+      ],
+      "excludedCitations": [
+        {
+          "pmid": "24846623",
+          "pmcid": null,
+          "doi": "10.5301/ejo.5000483",
+          "title": "Prevalence and clinical characteristics of Charles Bonnet syndrome in Madrid, Spain.",
+          "journal": "European journal of ophthalmology",
+          "pubDate": "2014 Nov-Dec",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/24846623/",
+          "pmcUrl": null,
+          "exclusionReason": "MIXED_OCULAR_ETIOLOGIES: general CBS clinic characteristics across mixed causes in Madrid; superseded by AMD-specific meta-analysis 31654492."
+        },
+        {
+          "pmid": "36130849",
+          "pmcid": null,
+          "doi": "10.1016/j.jfo.2021.12.013",
+          "title": "[Value of systematic screening for depressive symptoms and Charles-Bonnet syndrome in AMD patients].",
+          "journal": "Journal francais d'ophtalmologie",
+          "pubDate": "2022 Nov",
+          "pubTypes": [
+            "English Abstract",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36130849/",
+          "pmcUrl": null,
+          "exclusionReason": "NON_ENGLISH_SCREENING_COMMENTARY: French-language clinical screening note without primary English cohort data."
+        },
+        {
+          "pmid": "29930220",
+          "pmcid": null,
+          "doi": "10.24869/psyd.2018.122",
+          "title": "Hallucinatory experiences in visually impaired individuals: Charles Bonnet syndrome - implications for research and clinical practice.",
+          "journal": "Psychiatria Danubina",
+          "pubDate": "2018 Jun",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29930220/",
+          "pmcUrl": null,
+          "exclusionReason": "NARRATIVE_REVIEW_GENERAL_CBS: general visual-impairment CBS narrative review."
+        },
+        {
+          "pmid": "29727112",
+          "pmcid": null,
+          "doi": null,
+          "title": "Charles Bonnet syndrome secondary to exudative age-related macular degeneration - a case report.",
+          "journal": "Klinika oczna",
+          "pubDate": "2016 Sep",
+          "pubTypes": [
+            "Case Reports",
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/29727112/",
+          "pmcUrl": null,
+          "exclusionReason": "SINGLE_CASE_REPORT: single case report of CBS secondary to exudative AMD."
+        },
+        {
+          "pmid": "40588359",
+          "pmcid": "PMC12211829",
+          "doi": "10.1136/bmjophth-2024-002104",
+          "title": "Charles Bonnet syndrome in adults with inherited retinal disease: prevalence and patient perspectives.",
+          "journal": "BMJ open ophthalmology",
+          "pubDate": "2025 Jun 30",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/40588359/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211829/",
+          "exclusionReason": "WRONG_EXPOSURE_INHERITED_RETINAL_DISEASE: CBS prevalence in inherited retinal disease rather than AMD."
+        },
+        {
+          "pmid": "19349864",
+          "pmcid": null,
+          "doi": "10.1097/ICU.0b013e328329b643",
+          "title": "Charles Bonnet syndrome: a review.",
+          "journal": "Current opinion in ophthalmology",
+          "pubDate": "2009 May",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/19349864/",
+          "pmcUrl": null,
+          "exclusionReason": "OLDER_NARRATIVE_REVIEW: 2009 general CBS narrative review."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-19",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "dementia",
+      "totalPubmedHits": 53,
+      "retainedCitationCount": 10,
+      "caseDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "provisionalDirectionality": "NOT_ASSESSED",
+      "triageRationale": "3 AMD-dementia meta-analysis/cohort records prioritized after excluding reverse-direction AD-treatment-to-AMD (38175625) and APOE pleiotropy (36394841); evaluate shared vascular confounding (likely ASSOCIATION_ONLY ceiling).",
+      "prioritizedCitations": [
+        {
+          "pmid": "31712068",
+          "pmcid": null,
+          "doi": "10.1016/j.ajo.2019.11.001",
+          "title": "Association of Age-Related Macular Degeneration on Alzheimer or Parkinson Disease: A Retrospective Cohort Study.",
+          "journal": "American journal of ophthalmology",
+          "pubDate": "2020 Feb",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31712068/",
+          "pmcUrl": null,
+          "triageNote": "Am J Ophthalmol 2020 retrospective cohort examining AMD and subsequent Alzheimer or Parkinson disease; inspect temporal ordering and vascular/smoking adjustment in full text."
+        },
+        {
+          "pmid": "31000510",
+          "pmcid": null,
+          "doi": "10.1136/bjophthalmol-2018-313277",
+          "title": "Comorbidity of dementia and age-related macular degeneration calls for clinical awareness: a meta-analysis.",
+          "journal": "The British journal of ophthalmology",
+          "pubDate": "2019 Dec",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31000510/",
+          "pmcUrl": null,
+          "triageNote": "Br J Ophthalmol 2019 meta-analysis quantifying comorbidity of dementia and AMD; inspect longitudinal vs. cross-sectional pooling and shared vascular confounding (likely ASSOCIATION_ONLY ceiling)."
+        },
+        {
+          "pmid": "38718102",
+          "pmcid": "PMC11543918",
+          "doi": "10.1080/09286586.2024.2343725",
+          "title": "Self-reported Visual Difficulty, Age-related Eye Disease, and Neuropsychiatric Outcomes in Older Adults.",
+          "journal": "Ophthalmic epidemiology",
+          "pubDate": "2025 Feb",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38718102/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11543918/",
+          "triageNote": "PMC11543918 (Ophthalmic Epidemiol 2025) neuropsychiatric outcomes in older adults with age-related eye disease; inspect AMD-stratified cognitive/dementia endpoints in full text."
+        }
+      ],
+      "excludedCitations": [
+        {
+          "pmid": "15110128",
+          "pmcid": null,
+          "doi": "10.1016/s0149-2918(04)90031-8",
+          "title": "Association of dyslipidemia and effects of statins on nonmacrovascular diseases.",
+          "journal": "Clinical therapeutics",
+          "pubDate": "2004 Mar",
+          "pubTypes": [
+            "Journal Article",
+            "Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/15110128/",
+          "pmcUrl": null,
+          "exclusionReason": "OFF_TOPIC_DYSLIPIDEMIA: statins and nonmacrovascular diseases review."
+        },
+        {
+          "pmid": "12730251",
+          "pmcid": null,
+          "doi": "10.1093/gerona/58.5.m425",
+          "title": "Cardiovascular advantages among the offspring of centenarians.",
+          "journal": "The journals of gerontology. Series A, Biological sciences and medical sciences",
+          "pubDate": "2003 May",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/12730251/",
+          "pmcUrl": null,
+          "exclusionReason": "OFF_TOPIC_CENTENARIANS: cardiovascular advantages in offspring of centenarians."
+        },
+        {
+          "pmid": "26444785",
+          "pmcid": null,
+          "doi": "10.3233/JAD-150457",
+          "title": "Retinal oximetry imaging in Alzheimer's disease.",
+          "journal": "Journal of Alzheimer's disease : JAD",
+          "pubDate": "2016",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/26444785/",
+          "pmcUrl": null,
+          "exclusionReason": "BIOMARKER_IN_AD: retinal oximetry imaging in Alzheimer disease (not AMD -> dementia)."
+        },
+        {
+          "pmid": "27519183",
+          "pmcid": "PMC4983010",
+          "doi": "10.1186/s13063-016-1524-9",
+          "title": "Opportunities and challenges in incorporating ancillary studies into a cancer prevention randomized clinical trial.",
+          "journal": "Trials",
+          "pubDate": "2016 Aug 12",
+          "pubTypes": [
+            "Journal Article",
+            "Randomized Controlled Trial",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/27519183/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4983010/",
+          "exclusionReason": "OFF_TOPIC_TRIAL_DESIGN: ancillary studies in a cancer prevention RCT."
+        },
+        {
+          "pmid": "36394841",
+          "pmcid": "PMC9673029",
+          "doi": "10.1001/jamaophthalmol.2022.4602",
+          "title": "Associations of Alzheimer Disease-Protective APOE Variants With Age-Related Macular Degeneration.",
+          "journal": "JAMA ophthalmology",
+          "pubDate": "2023 Jan 1",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36394841/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9673029/",
+          "exclusionReason": "SHARED_GENETIC_PLEIOTROPY_APOE: AD-protective APOE variants associated with AMD (shared genetic confounder, not causal AMD -> dementia)."
+        },
+        {
+          "pmid": "35563884",
+          "pmcid": "PMC9099707",
+          "doi": "10.3390/cells11091578",
+          "title": "Glatiramer Acetate Immunomodulation: Evidence of Neuroprotection and Cognitive Preservation.",
+          "journal": "Cells",
+          "pubDate": "2022 May 7",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35563884/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9099707/",
+          "exclusionReason": "OFF_TOPIC_IMMUNOMODULATION: glatiramer acetate neuroprotection review."
+        },
+        {
+          "pmid": "38175625",
+          "pmcid": "PMC10767642",
+          "doi": "10.1001/jamaophthalmol.2023.6014",
+          "title": "Alzheimer Disease Treatment With Acetylcholinesterase Inhibitors and Incident Age-Related Macular Degeneration.",
+          "journal": "JAMA ophthalmology",
+          "pubDate": "2024 Feb 1",
+          "pubTypes": [
+            "Journal Article",
+            "Observational Study",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/38175625/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767642/",
+          "exclusionReason": "REVERSE_DIRECTION_AD_TREATMENT_TO_AMD: Alzheimer disease acetylcholinesterase inhibitor treatment and incident AMD (opposite causal direction)."
+        }
+      ]
+    },
+    {
+      "caseId": "W02-20",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "insomnia",
+      "totalPubmedHits": 4,
+      "retainedCitationCount": 4,
+      "caseDisposition": "ACTIVE_FULL_TEXT_QUEUE",
+      "provisionalDirectionality": "NOT_ASSESSED",
+      "triageRationale": "4 systematic reviews/cohorts prioritized (including 2026 meta-analysis 41687120 and 2025 longitudinal mediation study 40767441); full-text verification must confirm AMD -> insomnia direction rather than reverse sleep-disorder -> AMD.",
+      "prioritizedCitations": [
+        {
+          "pmid": "31496121",
+          "pmcid": null,
+          "doi": "10.1111/aos.14238",
+          "title": "The association between clinically diagnosed insomnia and age-related macular degeneration: a population-based cohort study.",
+          "journal": "Acta ophthalmologica",
+          "pubDate": "2020 Mar",
+          "pubTypes": [
+            "Journal Article"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/31496121/",
+          "pmcUrl": null,
+          "triageNote": "Acta Ophthalmol 2020 population-based cohort on clinically diagnosed insomnia and AMD; verify whether cohort tracks AMD -> insomnia or insomnia -> incident AMD (reverse direction) in full text."
+        },
+        {
+          "pmid": "41687120",
+          "pmcid": null,
+          "doi": "10.1097/IAE.0000000000004800",
+          "title": "ASSOCIATIONS BETWEEN SLEEP DISORDERS AND AGE-RELATED MACULAR DEGENERATION: A Systematic Review and Meta-Analysis.",
+          "journal": "Retina (Philadelphia, Pa.)",
+          "pubDate": "2026 Jul 1",
+          "pubTypes": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41687120/",
+          "pmcUrl": null,
+          "triageNote": "Retina 2026 systematic review and meta-analysis of sleep disorders and AMD; full-text verification required to separate AMD -> incident insomnia from reverse sleep-disorder -> AMD direction."
+        },
+        {
+          "pmid": "40767441",
+          "pmcid": "PMC12347150",
+          "doi": "10.1167/iovs.66.11.15",
+          "title": "Associations Among Sleep Duration, Sleep Quality, and Age-Related Ocular Diseases: Insights From Longitudinal and Mediation Analyses.",
+          "journal": "Investigative ophthalmology & visual science",
+          "pubDate": "2025 Aug 1",
+          "pubTypes": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/40767441/",
+          "pmcUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12347150/",
+          "triageNote": "PMC12347150 (IOVS 2025) longitudinal and mediation analyses of sleep duration/quality and age-related ocular diseases; verify directionality (AMD -> sleep vs. sleep -> AMD) in full text."
+        },
+        {
+          "pmid": "36054031",
+          "pmcid": null,
+          "doi": "10.1111/ceo.14146",
+          "title": "Associations between age-related macular degeneration and sleep dysfunction: A systematic review.",
+          "journal": "Clinical & experimental ophthalmology",
+          "pubDate": "2022 Dec",
+          "pubTypes": [
+            "Journal Article",
+            "Systematic Review"
+          ],
+          "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/36054031/",
+          "pmcUrl": null,
+          "triageNote": "Clin Exp Ophthalmol 2022 systematic review of AMD and sleep dysfunction; verify directional ordering and circadian/melanopsin vs. sleep-apnea confounding in full text."
+        }
+      ],
+      "excludedCitations": []
+    }
+  ]
+}
