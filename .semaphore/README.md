@@ -5,3 +5,5 @@ Based on the exact PR #799 nine-block pipeline, adapted to the current research-
 Before cutover: verify all nine blocks on an automatic positive PR and an isolated negative PR, authenticate the exact-head status to Semaphore App 4187, compare against all existing research-dev Actions results, retain independent gitleaks and SAST, preserve strict updating and other rules, and check free credits. Never merge a negative control or remove a required check on the basis of this local preview.
 
 The independently required Semgrep Actions workflow must not be filtered by PR paths on research-dev: a configuration-only PR otherwise never receives its mandatory SAST context. The candidate updates only that trigger, retaining the exact scanner, required context, scheduled/manual events and all scanner commands.
+
+<!-- Disposable Research DEV enforcement control; DO NOT MERGE. -->
