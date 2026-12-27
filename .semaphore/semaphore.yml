@@ -4,6 +4,9 @@ agent:
   machine:
     type: f1-standard-2
     os_image: ubuntu2404
+auto_cancel:
+  running:
+    when: "true"
 execution_time_limit:
   minutes: 35
 blocks:

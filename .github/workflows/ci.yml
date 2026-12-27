@@ -153,13 +153,14 @@ jobs:
           const requiredChecks = rules
             .filter((rule) => rule?.type === "required_status_checks")
             .flatMap((rule) => rule?.parameters?.required_status_checks ?? []);
-          const verifyRequired = requiredChecks.some((check) => check?.context === "verify");
-          if (!verifyRequired) {
-            console.error('main governance rules failed: required status check "verify" is not active for main.');
+          const { requiredPrimaryProvider } = await import("./scripts/ci/primary-required-check.mjs");
+          const primaryProvider = requiredPrimaryProvider(requiredChecks);
+          if (!primaryProvider) {
+            console.error("main governance rules failed: neither authenticated CI configuration is active for main.");
             process.exit(1);
           }
 
-          console.log('main governance rules passed: PR-only changes, required "verify", force-push blocking, and deletion blocking are active.');
+          console.log(`main governance rules passed: PR-only changes, authenticated ${primaryProvider}, force-push blocking, and deletion blocking are active.`);
           NODE
       - name: Install dependencies
         run: |
