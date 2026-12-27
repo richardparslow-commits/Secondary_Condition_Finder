@@ -128,10 +128,12 @@ describe("R-03.3 — SAST via Semgrep (the report's listed alternative)", () => 
   const source = read(SAST);
   const on = triggersBlock(source);
 
-  it("runs on src/scripts PR paths, on a schedule, and on demand", () => {
+  it("runs on every PR, on a schedule, and on demand", () => {
     expect(on).toContain("workflow_dispatch:");
     expect(on).toMatch(/cron:\s*"33 3 \* \* 3"/);
-    expect(source).toMatch(/paths:\n\s+- "src\/\*\*"\n\s+- "scripts\/\*\*"/);
+    // A required independent status must be emitted even for a config/docs-only PR.
+    expect(on).toMatch(/^  pull_request:[ \t]*\n(?=  schedule:)/m);
+    expect(on).not.toMatch(/^\s+(?:paths|paths-ignore|branches|branches-ignore|types):/m);
   });
 
   it("scans the application source with the TypeScript ruleset and gates on ERROR", () => {
