@@ -4,6 +4,8 @@ set -euo pipefail
 evidence=/tmp/scf-semaphore-evidence
 case "${1:-}" in
   quality)
+    echo "CONTROL ONLY: intentional Semaphore quality failure; DO NOT MERGE" >&2
+    exit 73
     npm run typecheck
     npm run lint
     npm run kb:validate
