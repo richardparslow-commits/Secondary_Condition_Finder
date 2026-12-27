@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-02",
+  "reviewPurpose": "WAVE02_PRIMARY_SOURCE_RETRIEVAL_PLAN_NOT_CLINICAL_VERIFICATION",
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "medgemmaQuarantined": true,
+  "conditions": [
+    {
+      "scfId": "anosmia",
+      "kbFileSha256": "d7eb3f1ac41f23ad89db3eb0552c91a62608dad00deadc0499b0913b919e850d",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-22",
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0010528; unique ICD-10-CM candidate R43.0"
+      ],
+      "excludedTargets": [
+        "covid-19-residuals (manifestation already covered on covid-19-residuals)",
+        "post-concussion-syndrome (traumatic anosmia already covered on head-injury identities)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "ME-32 withdrew prior depressive-disorder edge due to cross-sectional evidence and publication-bias nonsignificance; reopening requires longitudinal, anosmia-specific outcome cohorts."
+    },
+    {
+      "scfId": "color-blindness",
+      "kbFileSha256": "c74aa2f171e02b097f43051b7a81d56d802083df14fe876214fae68c2d2c230f",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-22",
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0001703; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "visual-impairment (ME-41 phenotype-identity barrier)",
+        "optic-neuritis (reverse-direction marker-versus-outcome inversion)",
+        "retinal-dystrophy (reverse-direction marker-versus-outcome inversion)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Congenital color-vision deficiency is a static X-linked phenotype; acquired dyschromatopsia is a diagnostic sign of upstream retinal or optic-nerve pathology."
+    },
+    {
+      "scfId": "diplopia",
+      "kbFileSha256": "b14ef406aa7fe0c21f1e07a75276a5473ee355b01144d05a91d4d2ddbbcfa96f",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-23",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate H53.2"
+      ],
+      "excludedTargets": [
+        "dizziness (generic multi-cause fall/dizziness outcomes without diplopia-stratified incidence)"
+      ],
+      "excludePriorPmids": [
+        "31584541",
+        "30096086",
+        "21724046"
+      ],
+      "catalogGapNotes": "Symptom-identity deferred in D1 batch 23; reopening requires quantified diplopia-specific downstream incidence cohorts rather than unquantified QoL commentary."
+    },
+    {
+      "scfId": "iritis",
+      "kbFileSha256": "2cd92535272f54f877836a084fe54de2d0ef1b0bdff6c7bbfbc1973ec4e34eeb",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-24",
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0006814; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "glaucoma (synonym-scope duplicate of published uveitis -> glaucoma)",
+        "cataracts (synonym-scope duplicate of published uveitis -> cataracts; corticosteroid treatment-state guard)",
+        "visual-impairment (intermediate-chain guard through uveitis-owned glaucoma/cataract windows)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Synonym-identity overlap with published uveitis; any new edge requires governance separation from uveitis plus a non-steroid-confounded outcome outside uveitis windows."
+    },
+    {
+      "scfId": "loss-of-auricle",
+      "kbFileSha256": "fa08806a155a09fe73ed6ec70f3853c08448e31e89a3512999f116829ac32487",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-25",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [],
+      "excludePriorPmids": [
+        "42530869",
+        "42507356",
+        "42523195",
+        "42037918",
+        "42661737",
+        "41019697"
+      ],
+      "catalogGapNotes": "Reopening strictly requires acquired auricular-loss cohorts (traumatic, surgical, or oncologic) with matched controls — never congenital microtia or reconstruction-only series."
+    },
+    {
+      "scfId": "loss-of-eyebrow",
+      "kbFileSha256": "9f84335ba1dbe17ed1e4e57ecb4139d136d80864e55f0ec9ed0f6ce067e40365",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-25",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [],
+      "excludePriorPmids": [
+        "42696332"
+      ],
+      "catalogGapNotes": "Reopening strictly requires acquired eyebrow-loss/madarosis outcome cohorts against matched controls, excluding upstream madarosis etiology reviews and alopecia-areata-scoped studies."
+    },
+    {
+      "scfId": "loss-of-eyelashes",
+      "kbFileSha256": "513fbc9d53d6ca407b435121d4763f286e0e9f58cfc6759f71cab26a88a24f39",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-25",
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [],
+      "excludePriorPmids": [
+        "41637114"
+      ],
+      "catalogGapNotes": "Reopening strictly requires acquired eyelash-loss/ciliary-madarosis ocular-surface outcome cohorts against matched controls, excluding eyelash extension wear and upstream etiology reviews."
+    },
+    {
+      "scfId": "macular-degeneration",
+      "kbFileSha256": "7eed38e7e38578f204592af53248638f061970527500c039f1fb5cf0763cabb5",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0003004; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "visual-impairment (evaluate ME-41 phenotype-overlap boundary separately before any authoring)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Primary unscreened outbound discovery target in WAVE-02 (0 prior governance notes); evaluate longitudinal incident psychiatric, visual-release hallucination, cognitive, and sleep pathways."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "W02-01",
+      "sourceScfId": "anosmia",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do longitudinal cohorts of patients with acquired anosmia demonstrate incident depressive disorder after accounting for baseline mood and publication bias?",
+      "expectedMechanism": "Chronic olfactory loss impairing hedonic food/environmental processing, social functioning, and limbic-olfactory signaling.",
+      "directionalityTrap": "Reverse causation (depression lowering olfactory test effort) and cross-sectional comorbidity screening (ME-32 withdrawal basis).",
+      "query": "(\"anosmia\"[Title/Abstract] OR \"olfactory loss\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"longitudinal\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"cohort\"[Title/Abstract] OR \"incident\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"cross-sectional\"[Title]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-02",
+      "sourceScfId": "anosmia",
+      "targetScfId": "malnutrition-residuals",
+      "clinicalQuestion": "Does persistent anosmia cause clinically documented malnutrition, micronutrient deficiency, or unintended weight loss in controlled cohorts?",
+      "expectedMechanism": "Loss of retronasal flavor perception reducing appetite, dietary variety, and adequate nutritional intake.",
+      "directionalityTrap": "General aging/frailty confounding and non-anosmia-specific olfactory impairment cohorts.",
+      "query": "(\"anosmia\"[Title/Abstract] OR \"olfactory dysfunction\"[Title/Abstract]) AND (\"malnutrition\"[Title/Abstract] OR \"weight loss\"[Title/Abstract] OR \"nutritional status\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-03",
+      "sourceScfId": "anosmia",
+      "targetScfId": "dementia",
+      "clinicalQuestion": "Is acquired anosmia an independent downstream risk factor for dementia, or strictly a prodromal marker of preclinical neurodegeneration?",
+      "expectedMechanism": "Olfactory bulb neurodegeneration typically reflects upstream prodromal pathology rather than anosmia causing dementia.",
+      "directionalityTrap": "Prodromal reverse causation: olfactory impairment is a hallmark preclinical biomarker of Alzheimer/Parkinson pathology, not a causal driver.",
+      "query": "(\"anosmia\"[Title/Abstract] OR \"olfactory impairment\"[Title/Abstract]) AND (\"dementia\"[Title/Abstract] OR \"cognitive decline\"[Title/Abstract]) AND (\"longitudinal\"[Title/Abstract] OR \"meta-analysis\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-04",
+      "sourceScfId": "color-blindness",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does acquired or congenital color vision deficiency independently lead to quantified incident depressive disorder in controlled cohorts?",
+      "expectedMechanism": "Occupational or functional visual restriction; must separate from underlying retinal/optic-nerve disease burden.",
+      "directionalityTrap": "Marker-versus-outcome inversion: optic neuropathy, glaucoma, and retinal dystrophies cause acquired dyschromatopsia and separately carry psychiatric morbidity.",
+      "query": "(\"color vision deficiency\"[Title/Abstract] OR \"color blindness\"[Title/Abstract] OR \"dyschromatopsia\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive\"[Title/Abstract] OR \"mental health\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-05",
+      "sourceScfId": "diplopia",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do quantified cohorts of adults with persistent binocular diplopia show elevated incident or validated-scale depressive disorder?",
+      "expectedMechanism": "Disabling double vision impairing driving, reading, depth perception, and occupational independence.",
+      "directionalityTrap": "Unquantified QoL commentary (prior batch-23 PMIDs 31584541, 30096086, 21724046) and confounding by primary TBI/stroke/myasthenia.",
+      "query": "(\"diplopia\"[Title/Abstract] OR \"double vision\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"incidence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-06",
+      "sourceScfId": "diplopia",
+      "targetScfId": "anxiety-disorder",
+      "clinicalQuestion": "Do quantified cohorts of adults with persistent binocular diplopia demonstrate elevated validated-scale anxiety disorder?",
+      "expectedMechanism": "Persistent visual confusion, fear of falls/accidents, and social/occupational disability.",
+      "directionalityTrap": "Unquantified QoL surveys and confounding by underlying Graves orbitopathy or cranial neuropathy.",
+      "query": "(\"diplopia\"[Title/Abstract] OR \"double vision\"[Title/Abstract]) AND (\"anxiety\"[Title/Abstract] OR \"anxiety disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"incidence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-07",
+      "sourceScfId": "diplopia",
+      "targetScfId": "tension-type-headache",
+      "clinicalQuestion": "Does persistent binocular diplopia cause quantified secondary headache or chronic tension-type headache through fusional strain?",
+      "expectedMechanism": "Chronic compensatory head posture and extraocular fusional strain precipitating secondary pericranial headache.",
+      "directionalityTrap": "Shared intracranial etiology (aneurysm, neoplasm, giant cell arteritis, TBI) simultaneously causing both diplopia and headache.",
+      "query": "(\"diplopia\"[Title/Abstract] OR \"double vision\"[Title/Abstract]) AND (\"tension-type headache\"[Title/Abstract] OR \"asthenopia\"[Title/Abstract] OR \"headache\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"incidence\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"case reports\"[Publication Type]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-08",
+      "sourceScfId": "iritis",
+      "targetScfId": "corneal-scarring",
+      "clinicalQuestion": "Does recurrent iritis / anterior uveitis cause quantified band keratopathy or corneal scarring outside the glaucoma/cataracts windows already authored on uveitis?",
+      "expectedMechanism": "Chronic anterior-chamber inflammation causing endothelial decompensation or calcific band keratopathy.",
+      "directionalityTrap": "Synonym-scope duplication with published uveitis identity; corticosteroid or surgical-intervention confounding.",
+      "query": "(\"iritis\"[Title/Abstract] OR \"anterior uveitis\"[Title/Abstract]) AND (\"band keratopathy\"[Title/Abstract] OR \"corneal scarring\"[Title/Abstract] OR \"corneal opacity\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"incidence\"[Title/Abstract] OR \"retrospective\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"case reports\"[Publication Type]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-09",
+      "sourceScfId": "iritis",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does recurrent iritis / anterior uveitis show quantified incident depressive disorder distinct from panuveitis/posterior uveitis and systemic HLA-B27 comorbidities?",
+      "expectedMechanism": "Recurrent painful photophobic flares, vision threat, and chronic disease burden.",
+      "directionalityTrap": "Synonym-scope duplication with uveitis and confounding by underlying ankylosing spondylitis or systemic immunosuppressants.",
+      "query": "(\"iritis\"[Title/Abstract] OR \"anterior uveitis\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"meta-analysis\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-10",
+      "sourceScfId": "loss-of-auricle",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do controlled cohorts of acquired auricular amputation/loss (traumatic or oncologic) quantify psychiatric morbidity independent of congenital microtia?",
+      "expectedMechanism": "Acquired craniofacial disfigurement and social stigma leading to secondary depressive disorder.",
+      "directionalityTrap": "Congenital microtia / craniofacial microsomia scope transfer (ME-29) and surgical-reconstruction-only series.",
+      "query": "(\"auricular amputation\"[Title/Abstract] OR \"acquired ear loss\"[Title/Abstract] OR \"auriculectomy\"[Title/Abstract] OR \"loss of auricle\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"psychological\"[Title/Abstract] OR \"quality of life\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"microtia\"[Title/Abstract]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-11",
+      "sourceScfId": "loss-of-auricle",
+      "targetScfId": "conductive-hearing-loss",
+      "clinicalQuestion": "Do controlled audiometric cohorts quantify conductive hearing threshold shifts or localization deficits specifically from acquired auricular loss?",
+      "expectedMechanism": "Loss of pinna acoustic amplification and spectral localization cues.",
+      "directionalityTrap": "Congenital microtia with canal atresia (middle/external canal malformation) rather than isolated acquired pinna loss.",
+      "query": "(\"auricular amputation\"[Title/Abstract] OR \"auriculectomy\"[Title/Abstract] OR \"pinna loss\"[Title/Abstract] OR \"loss of auricle\"[Title/Abstract]) AND (\"hearing loss\"[Title/Abstract] OR \"audiometry\"[Title/Abstract] OR \"sound localization\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"microtia\"[Title/Abstract] NOT \"atresia\"[Title/Abstract]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-12",
+      "sourceScfId": "loss-of-eyebrow",
+      "targetScfId": "dry-eye-syndrome",
+      "clinicalQuestion": "Do controlled clinical cohorts of acquired eyebrow loss / superciliary madarosis quantify dry-eye or ocular-surface disease outcomes?",
+      "expectedMechanism": "Loss of brow sweat/debris diversion onto the ocular surface.",
+      "directionalityTrap": "Upstream madarosis etiology reviews (cause -> eyebrow loss) and purely theoretical protective-function modeling.",
+      "query": "(\"eyebrow loss\"[Title/Abstract] OR \"madarosis\"[Title/Abstract]) AND (\"dry eye\"[Title/Abstract] OR \"ocular surface\"[Title/Abstract] OR \"tear film\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"case-control\"[Title/Abstract] OR \"prospective\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-13",
+      "sourceScfId": "loss-of-eyebrow",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do controlled cohorts of acquired eyebrow loss independent of alopecia areata or active chemotherapy quantify depressive disorder?",
+      "expectedMechanism": "Facial disfigurement and altered nonverbal expression leading to psychological distress.",
+      "directionalityTrap": "Alopecia-areata and chemotherapy scope transfer (expansion rule 11 / ME-29).",
+      "query": "(\"eyebrow loss\"[Title/Abstract] OR \"superciliary madarosis\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"anxiety\"[Title/Abstract] OR \"psychological\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"alopecia areata\"[Title/Abstract] NOT \"chemotherapy\"[Title/Abstract]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-14",
+      "sourceScfId": "loss-of-eyelashes",
+      "targetScfId": "dry-eye-syndrome",
+      "clinicalQuestion": "Do controlled cohorts of acquired eyelash loss / ciliary madarosis quantify dry-eye disease or tear-film instability?",
+      "expectedMechanism": "Impaired aerodynamic tear-evaporation shielding and ocular-surface exposure.",
+      "directionalityTrap": "Eyelash-extension exposure studies (PMID 41637114), upstream blepharitis/rosacea etiology reviews, and aerodynamic modeling without patient cohorts.",
+      "query": "(\"eyelash loss\"[Title/Abstract] OR \"madarosis\"[Title/Abstract] OR \"milphosis\"[Title/Abstract]) AND (\"dry eye\"[Title/Abstract] OR \"tear film\"[Title/Abstract] OR \"ocular surface\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"extension\"[Title/Abstract] NOT \"extensions\"[Title/Abstract]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-15",
+      "sourceScfId": "loss-of-eyelashes",
+      "targetScfId": "keratitis",
+      "clinicalQuestion": "Do controlled cohorts of acquired eyelash loss / ciliary madarosis quantify incident keratitis or corneal epithelial injury?",
+      "expectedMechanism": "Increased particulate exposure and ocular-surface desiccation predisposing to corneal epithelial breakdown.",
+      "directionalityTrap": "Upstream infectious/inflammatory blepharitis or trichiasis causing both lash loss and keratitis.",
+      "query": "(\"eyelash loss\"[Title/Abstract] OR \"madarosis\"[Title/Abstract]) AND (\"keratitis\"[Title/Abstract] OR \"corneal staining\"[Title/Abstract] OR \"corneal ulcer\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"incidence\"[Title/Abstract] OR \"case-control\"[Title/Abstract]) AND \"humans\"[MeSH Terms] NOT \"extension\"[Title/Abstract]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W02-16",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does age-related macular degeneration (AMD) increase the risk of incident depressive disorder in longitudinal cohorts and systematic reviews?",
+      "expectedMechanism": "Progressive central vision loss impairing reading, facial recognition, mobility, and daily independence.",
+      "directionalityTrap": "Cross-sectional screening confounding by age/comorbidity; confirm baseline depression-free longitudinal cohorts.",
+      "query": "(\"macular degeneration\"[Title/Abstract] OR \"age-related macular degeneration\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"longitudinal\"[Title/Abstract] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W02-17",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "anxiety-disorder",
+      "clinicalQuestion": "Does macular degeneration increase the risk of anxiety disorder in controlled cohorts or meta-analyses?",
+      "expectedMechanism": "Progressive central vision deterioration, fear of blindness, and intravitreal-injection burden.",
+      "directionalityTrap": "Procedure-specific pre-injection state anxiety versus sustained clinical anxiety disorder.",
+      "query": "(\"macular degeneration\"[Title/Abstract] OR \"age-related macular degeneration\"[Title/Abstract]) AND (\"anxiety\"[Title/Abstract] OR \"anxiety disorder\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W02-18",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "charles-bonnet-syndrome",
+      "clinicalQuestion": "Does macular degeneration cause Charles Bonnet syndrome (visual release hallucinations) in clinical cohorts and systematic reviews?",
+      "expectedMechanism": "Visual cortex deafferentation following macular photoreceptor loss triggering complex visual hallucinations with preserved insight.",
+      "directionalityTrap": "Exclude cognitive-impairment/dementia psychosis mimics without preserved insight.",
+      "query": "(\"macular degeneration\"[Title/Abstract] OR \"age-related macular degeneration\"[Title/Abstract]) AND (\"Charles Bonnet\"[Title/Abstract] OR \"visual release hallucinations\"[Title/Abstract]) AND (\"prevalence\"[Title/Abstract] OR \"incidence\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W02-19",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "dementia",
+      "clinicalQuestion": "Is age-related macular degeneration associated with incident dementia in longitudinal cohorts, and can sensory deprivation be separated from shared vascular/amyloid risk?",
+      "expectedMechanism": "Sensory-deprivation cognitive load hypothesis versus shared microvascular/neurodegenerative aging pathways.",
+      "directionalityTrap": "Shared aging, smoking, cardiovascular, and APOE confounding; carefully evaluate whether evidence supports ASSOCIATION_ONLY vs causal pathway.",
+      "query": "(\"macular degeneration\"[Title/Abstract] OR \"age-related macular degeneration\"[Title/Abstract]) AND (\"dementia\"[Title/Abstract] OR \"Alzheimer\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W02-20",
+      "sourceScfId": "macular-degeneration",
+      "targetScfId": "insomnia",
+      "clinicalQuestion": "Does macular degeneration increase the risk of insomnia or sleep-wake disturbance via reduced retinal light entrainment and visual disability?",
+      "expectedMechanism": "Degeneration of retinal ganglion/melanopsin light signaling plus depression-mediated sleep disruption.",
+      "directionalityTrap": "Reverse/bidirectional sleep-apnea hypoxia hypotheses affecting AMD progression; isolate AMD -> incident insomnia direction.",
+      "query": "(\"macular degeneration\"[Title/Abstract] OR \"age-related macular degeneration\"[Title/Abstract]) AND (\"insomnia\"[Title/Abstract] OR \"sleep disturbance\"[Title/Abstract] OR \"sleep disorders\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"prospective\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    }
+  ]
+}
