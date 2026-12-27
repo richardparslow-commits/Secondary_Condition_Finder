@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "waveId": "WAVE-03",
+  "reviewPurpose": "WAVE03_PRIMARY_SOURCE_RETRIEVAL_PLAN_NOT_CLINICAL_VERIFICATION",
+  "clinicalApproval": "NOT_GRANTED",
+  "terminologyApproval": "NOT_GRANTED",
+  "regulatoryApproval": "NOT_GRANTED",
+  "automatedMedicalApprovals": 0,
+  "runtimeEligible": false,
+  "medgemmaQuarantined": true,
+  "conditions": [
+    {
+      "scfId": "menieres-disease",
+      "kbFileSha256": "136239d26c2d9ba1e54259be8ce80a5f72d9041ae07b5e94d810b40781592b35",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate H81.0"
+      ],
+      "excludedTargets": [
+        "tinnitus (constitutive diagnostic triad manifestation of Meniere's disease; ME-41 boundary)",
+        "hearing-loss (constitutive fluctuating/progressive sensorineural triad feature of Meniere's disease; ME-41 boundary)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened WAVE-03 target (0 prior governance notes); evaluate longitudinal psychiatric, PPPD, and migraine comorbidity cohorts while enforcing constitutive-triad boundaries."
+    },
+    {
+      "scfId": "night-blindness",
+      "kbFileSha256": "58f91c94c3523bf9f33158d4add3d27233027a4a205fc0932e5d45b40d7d884a",
+      "triageMode": "REOPENING_CHECK",
+      "priorDeferralDate": "2026-09-26",
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0004588; unique ICD-10-CM candidate H53.6"
+      ],
+      "excludedTargets": [
+        "visual-impairment (duplicates published retinal-dystrophy -> visual-impairment window; ME-29/identity-duplication guard)",
+        "retinal-dystrophy (reverse-direction upstream etiology)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "D1 batch-64 deferral (MANIFESTATION-IDENTITY / DIRECTION-INVERSION); reopening requires a nyctalopia-indexed outcome cohort adjusted for retinal-disease severity and visual field."
+    },
+    {
+      "scfId": "noise-induced-hearing-loss",
+      "kbFileSha256": "5a7657db62e534e7c7be9c95e1d76342118627e2bd50f4138e5869d30b308983",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0013098; NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "hearing-loss (synonym/parent phenotype overlap; evaluate NIHL-specific acoustic trauma scope separately)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened WAVE-03 target (0 prior governance notes); separate NIHL-specific cochlear synaptopathy/tinnitus and psychiatric cohorts from general presbycusis and shared occupational-noise cardiovascular confounding."
+    },
+    {
+      "scfId": "nystagmus",
+      "kbFileSha256": "c4533191813d4b08aeed47bc5e05f6c7f94ecc6b4dc60bbefc9c578f15261d8f",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO); unique ICD-10-CM candidate H55.0"
+      ],
+      "excludedTargets": [
+        "multiple-sclerosis (reverse-direction upstream demyelinating etiology)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened sign/symptom-identity risk; rigorously separate acquired nystagmus/oscillopsia downstream outcomes from infantile/congenital nystagmus and upstream cerebellar/brainstem pathology."
+    },
+    {
+      "scfId": "optic-neuritis",
+      "kbFileSha256": "9320d3f9a95e0ca7436c668931b47e15505ad29249a9b03b30ba08b8769d7936",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "Unique MONDO candidate MONDO:0005885; unique ICD-10-CM candidate H46"
+      ],
+      "excludedTargets": [
+        "multiple-sclerosis (direction-inversion guard: optic neuritis is a presenting manifestation/clinically isolated syndrome of MS, not an etiological cause of MS)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened WAVE-03 target (0 prior governance notes); evaluate post-optic-neuritis axonal loss (optic-atrophy), persistent acquired dyschromatopsia (color-blindness), and mood outcomes while isolating MS/steroid confounding."
+    },
+    {
+      "scfId": "vestibular-disorder",
+      "kbFileSha256": "e03949a89d042cb32cb4181e809ad5708b7c1a79228a09eeec8abaa1e023c903",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "dizziness (constitutive symptom identity of vertigo/vestibular disorder; ME-41 boundary)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened broad umbrella identity; evaluate chronic vestibulopathy -> anxiety, depression, PPPD, and spatial cognitive impairment while checking scope boundaries against BPPV, labyrinthitis, and Meniere's disease."
+    },
+    {
+      "scfId": "vestibular-migraine",
+      "kbFileSha256": "3fd85bac462bb35ffdbd540b120645f059951bf07760741c459ce50d09617312",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "migraine-headaches (parent/subtype phenotype overlap; ME-41 boundary)",
+        "dizziness (constitutive vestibular attack manifestation; ME-41 boundary)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened WAVE-03 target (0 prior governance notes); evaluate vestibular-migraine-specific psychiatric and PPPD progression cohorts separately from generic migraine-headaches edges."
+    },
+    {
+      "scfId": "visual-impairment",
+      "kbFileSha256": "fe3680090fc05ae1469f6b520be802c7ed77d6052e912b53ddf29e83efb71eed",
+      "triageMode": "OUTBOUND_DISCOVERY",
+      "priorDeferralDate": null,
+      "terminologyAlerts": [
+        "NO_EXACT_ONTOLOGY_MATCH (MONDO) and NO_EXACT_ICD10CM_MATCH"
+      ],
+      "excludedTargets": [
+        "blindness (severity-spectrum constitutive overlap; ME-41 boundary)"
+      ],
+      "excludePriorPmids": [],
+      "catalogGapNotes": "Unscreened broad visual-disability umbrella; evaluate longitudinal depression, Charles Bonnet syndrome, dementia, and sleep/insomnia evidence while documenting overlap boundaries with macular-degeneration and other retinal identities."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "W03-01",
+      "sourceScfId": "menieres-disease",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does Meniere's disease increase the risk of clinically diagnosed or validated-scale depressive disorder in controlled cohorts or meta-analyses?",
+      "expectedMechanism": "Unpredictable recurrent vertigo attacks, progressive auditory disability, and functional restriction precipitating secondary depressive disorder.",
+      "directionalityTrap": "Cross-sectional QoL/DHI correlations without clinical depression diagnosis and reverse-causation psychogenic dizziness.",
+      "query": "(\"Meniere's disease\"[Title/Abstract] OR \"Meniere disease\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"case-control\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-02",
+      "sourceScfId": "menieres-disease",
+      "targetScfId": "anxiety-disorder",
+      "clinicalQuestion": "Does Meniere's disease increase the risk of clinical anxiety or panic disorder in controlled cohorts or systematic reviews?",
+      "expectedMechanism": "Anticipatory fear of unpredictable vertigo/drop attacks and vestibulo-limbic autonomic activation.",
+      "directionalityTrap": "Bidirectional anxiety-vestibular interaction and anxiety mimicking episodic vertigo.",
+      "query": "(\"Meniere's disease\"[Title/Abstract] OR \"Meniere disease\"[Title/Abstract]) AND (\"anxiety\"[Title/Abstract] OR \"anxiety disorder\"[Title/Abstract] OR \"panic disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"case-control\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-03",
+      "sourceScfId": "menieres-disease",
+      "targetScfId": "persistent-postural-perceptual-dizziness",
+      "clinicalQuestion": "Does Meniere's disease precipitate persistent postural-perceptual dizziness (PPPD) in clinical cohorts?",
+      "expectedMechanism": "Recurrent acute peripheral vestibular episodes triggering maladaptive visual-postural sensory reweighting and chronic functional PPPD.",
+      "directionalityTrap": "Diagnostic overlap between interictal Meniere's disequilibrium and formal Barany Society PPPD criteria.",
+      "query": "(\"Meniere's disease\"[Title/Abstract] OR \"Meniere disease\"[Title/Abstract]) AND (\"persistent postural-perceptual dizziness\"[Title/Abstract] OR \"PPPD\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-04",
+      "sourceScfId": "menieres-disease",
+      "targetScfId": "migraine-headaches",
+      "clinicalQuestion": "What is the epidemiological relationship between Meniere's disease and migraine headaches, and does evidence exceed bidirectional association?",
+      "expectedMechanism": "Shared trigeminovascular and inner-ear neurovascular vulnerability (likely bidirectional comorbidity rather than unidirectional causation).",
+      "directionalityTrap": "Diagnostic misclassification with vestibular migraine and bidirectional association (enforce ASSOCIATION_ONLY ceiling unless directional evidence exists).",
+      "query": "(\"Meniere's disease\"[Title/Abstract] OR \"Meniere disease\"[Title/Abstract]) AND \"migraine\"[Title/Abstract] AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-05",
+      "sourceScfId": "night-blindness",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do any controlled cohorts indexed by acquired night blindness / nyctalopia (adjusted for underlying retinal dystrophy) quantify secondary depressive disorder?",
+      "expectedMechanism": "Nocturnal mobility restriction and driving loss; must be separated from progressive inherited retinal disease burden.",
+      "directionalityTrap": "D1 batch-64 MANIFESTATION-IDENTITY / DIRECTION-INVERSION guard (retinitis pigmentosa and vitamin A deficiency are upstream causes).",
+      "query": "(\"night blindness\"[Title/Abstract] OR \"nyctalopia\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive\"[Title/Abstract] OR \"anxiety\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-06",
+      "sourceScfId": "noise-induced-hearing-loss",
+      "targetScfId": "tinnitus",
+      "clinicalQuestion": "Does noise-induced hearing loss (NIHL) cause or strongly associate with chronic subjective tinnitus in occupational and military cohorts?",
+      "expectedMechanism": "Acoustic trauma causing cochlear outer hair-cell/ribbon-synapse deafferentation and central auditory gain hyperactivity.",
+      "directionalityTrap": "Evaluate sibling hearing-loss -> tinnitus scope overlap and separate acoustic-trauma NIHL cohorts from general presbycusis.",
+      "query": "(\"noise-induced hearing loss\"[Title/Abstract] OR \"acoustic trauma\"[Title/Abstract]) AND \"tinnitus\"[Title/Abstract] AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract] OR \"prevalence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-07",
+      "sourceScfId": "noise-induced-hearing-loss",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does noise-induced hearing loss independently increase depressive disorder risk in occupational or military cohorts?",
+      "expectedMechanism": "Communication barriers, social isolation, and chronic tinnitus/auditory fatigue following acoustic injury.",
+      "directionalityTrap": "Confounding by general age-related hearing loss (presbycusis), PTSD/combat exposure, and sibling hearing-loss overlap.",
+      "query": "(\"noise-induced hearing loss\"[Title/Abstract] OR \"occupational hearing loss\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"cross-sectional\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-08",
+      "sourceScfId": "noise-induced-hearing-loss",
+      "targetScfId": "dementia",
+      "clinicalQuestion": "Do longitudinal human cohorts isolate noise-induced hearing loss (rather than all-cause presbycusis) as a risk factor for cognitive decline or dementia?",
+      "expectedMechanism": "Chronic auditory deafferentation increasing cognitive load and social isolation.",
+      "directionalityTrap": "All-cause presbycusis extrapolation (ME-29 scope transfer) and shared aging/vascular confounding.",
+      "query": "(\"noise-induced hearing loss\"[Title/Abstract] OR \"occupational hearing loss\"[Title/Abstract]) AND (\"dementia\"[Title/Abstract] OR \"cognitive decline\"[Title/Abstract] OR \"cognitive impairment\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"longitudinal\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-09",
+      "sourceScfId": "noise-induced-hearing-loss",
+      "targetScfId": "hypertension",
+      "clinicalQuestion": "Is hypertension caused by noise-induced hearing loss itself, or do both share upstream occupational noise exposure as a common cause?",
+      "expectedMechanism": "Chronic high-decibel noise activates sympathetic/HPA cardiovascular stress pathways in parallel with cochlear injury.",
+      "directionalityTrap": "SHARED-EXPOSURE CONFOUNDING: occupational noise directly causes both NIHL and hypertension; NIHL is a dosimeter biomarker unless causal mediation is shown.",
+      "query": "(\"noise-induced hearing loss\"[Title/Abstract]) AND (\"hypertension\"[Title/Abstract] OR \"blood pressure\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-10",
+      "sourceScfId": "nystagmus",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do controlled cohorts of adults with acquired nystagmus quantify depressive disorder independent of underlying CNS or infantile etiology?",
+      "expectedMechanism": "Persistent oscillopsia and visual instability causing functional disability and secondary mood symptoms.",
+      "directionalityTrap": "Sign/symptom-identity confounding by underlying MS/cerebellar/stroke etiology or congenital infantile nystagmus.",
+      "query": "(\"acquired nystagmus\"[Title/Abstract] OR \"nystagmus\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive\"[Title/Abstract] OR \"mental health\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms] NOT \"infantile\"[Title]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-11",
+      "sourceScfId": "nystagmus",
+      "targetScfId": "dizziness",
+      "clinicalQuestion": "Is dizziness a distinct downstream secondary condition of nystagmus, or a constitutive co-manifestation of shared vestibular/brainstem pathology?",
+      "expectedMechanism": "Oscillopsia and vestibulo-ocular reflex asymmetry typically co-occur as manifestations of the same vestibular/CNS lesion.",
+      "directionalityTrap": "CONSTITUTIVE CO-MANIFESTATION: nystagmus and vertigo/dizziness are simultaneous signs of peripheral or central vestibulopathy.",
+      "query": "(\"acquired nystagmus\"[Title/Abstract] OR \"oscillopsia\"[Title/Abstract]) AND (\"dizziness\"[Title/Abstract] OR \"vertigo\"[Title/Abstract] OR \"imbalance\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-12",
+      "sourceScfId": "optic-neuritis",
+      "targetScfId": "optic-atrophy",
+      "clinicalQuestion": "Does acute optic neuritis cause measurable retrograde axonal degeneration and secondary optic atrophy in longitudinal cohorts?",
+      "expectedMechanism": "Inflammatory demyelination of the optic nerve triggers retrograde retinal ganglion cell loss and RNFL thinning culminating in optic atrophy.",
+      "directionalityTrap": "Differentiate post-neuritic optic atrophy from ischemic/compressive/hereditary optic neuropathies and check MS-associated vs. isolated optic neuritis.",
+      "query": "(\"optic neuritis\"[Title/Abstract]) AND (\"optic atrophy\"[Title/Abstract] OR \"optic nerve atrophy\"[Title/Abstract] OR \"retinal nerve fiber layer thinning\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"longitudinal\"[Title/Abstract] OR \"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-13",
+      "sourceScfId": "optic-neuritis",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does optic neuritis independently increase depressive disorder risk apart from underlying multiple sclerosis or corticosteroid treatment?",
+      "expectedMechanism": "Acute vision loss and uncertainty over neurologic prognosis precipitating mood disturbance.",
+      "directionalityTrap": "Confounding by underlying MS/NMOSD/MOGAD CNS disease and high-dose IV methylprednisolone treatment-state psychiatric effects.",
+      "query": "(\"optic neuritis\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract] OR \"anxiety\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"prevalence\"[Title/Abstract] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-14",
+      "sourceScfId": "optic-neuritis",
+      "targetScfId": "color-blindness",
+      "clinicalQuestion": "Does optic neuritis cause persistent acquired color vision deficiency (dyschromatopsia) even after visual acuity recovery?",
+      "expectedMechanism": "Parvocellular optic nerve fiber demyelination and axonal loss impairing chromatic discrimination long-term.",
+      "directionalityTrap": "Distinguish acute transient dyschromatopsia during active inflammation from persistent post-recovery residual color vision loss.",
+      "query": "(\"optic neuritis\"[Title/Abstract]) AND (\"dyschromatopsia\"[Title/Abstract] OR \"color vision\"[Title/Abstract] OR \"colour vision\"[Title/Abstract]) AND (\"longitudinal\"[Title/Abstract] OR \"follow-up\"[Title/Abstract] OR \"cohort\"[Title/Abstract] OR \"recovery\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-15",
+      "sourceScfId": "vestibular-disorder",
+      "targetScfId": "anxiety-disorder",
+      "clinicalQuestion": "Do controlled cohorts and systematic reviews show increased incident anxiety or panic disorder secondary to peripheral or central vestibular disorders?",
+      "expectedMechanism": "Vestibulo-parabrachial-amygdala projections and fear of vertigo/falls driving secondary anxiety disorders.",
+      "directionalityTrap": "Bidirectional anxiety-dizziness comorbidity and umbrella-identity overlap with BPPV/Meniere's/labyrinthitis.",
+      "query": "(\"vestibular disorder\"[Title/Abstract] OR \"vestibular disorders\"[Title/Abstract] OR \"vestibular dysfunction\"[Title/Abstract] OR \"vestibulopathy\"[Title/Abstract]) AND (\"anxiety\"[Title/Abstract] OR \"anxiety disorder\"[Title/Abstract] OR \"panic disorder\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract] OR \"longitudinal\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-16",
+      "sourceScfId": "vestibular-disorder",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do controlled cohorts or meta-analyses show elevated depressive disorder secondary to chronic vestibular disorders?",
+      "expectedMechanism": "Chronic disequilibrium, mobility limitation, and social withdrawal leading to secondary depression.",
+      "directionalityTrap": "Cross-sectional screening confounding and umbrella-scope overlap with specific vestibular identities.",
+      "query": "(\"vestibular disorder\"[Title/Abstract] OR \"vestibular disorders\"[Title/Abstract] OR \"vestibular dysfunction\"[Title/Abstract] OR \"vestibulopathy\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract] OR \"longitudinal\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-17",
+      "sourceScfId": "vestibular-disorder",
+      "targetScfId": "persistent-postural-perceptual-dizziness",
+      "clinicalQuestion": "Do prospective clinical cohorts quantify the incidence of persistent postural-perceptual dizziness (PPPD) triggered by acute peripheral vestibular disorders?",
+      "expectedMechanism": "Acute vestibular insult initiating sustained high-risk postural stiffness and visual dependence that persists as functional PPPD.",
+      "directionalityTrap": "Ensure prospective onset AFTER documented structural vestibular insult rather than primary psychiatric dizziness.",
+      "query": "(\"vestibular\"[Title/Abstract] OR \"vestibulopathy\"[Title/Abstract] OR \"vestibular neuritis\"[Title/Abstract]) AND (\"persistent postural-perceptual dizziness\"[Title/Abstract] OR \"PPPD\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"prospective\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"incidence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-18",
+      "sourceScfId": "vestibular-disorder",
+      "targetScfId": "cognitive-disorder",
+      "clinicalQuestion": "Does chronic peripheral vestibular loss cause measurable visuospatial and executive cognitive impairment in human cohorts?",
+      "expectedMechanism": "Loss of vestibular afferents to hippocampus and parieto-insular cortex impairing spatial navigation and working memory.",
+      "directionalityTrap": "Aging and cerebrovascular confounding; separate objective cognitive impairment in bilateral/unilateral vestibulopathy from dementia.",
+      "query": "(\"vestibular loss\"[Title/Abstract] OR \"vestibulopathy\"[Title/Abstract] OR \"vestibular dysfunction\"[Title/Abstract]) AND (\"cognitive impairment\"[Title/Abstract] OR \"spatial memory\"[Title/Abstract] OR \"cognitive dysfunction\"[Title/Abstract]) AND (\"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-19",
+      "sourceScfId": "vestibular-migraine",
+      "targetScfId": "anxiety-disorder",
+      "clinicalQuestion": "Do controlled cohorts quantify anxiety or panic disorder specifically in vestibular migraine relative to non-vestibular migraine or controls?",
+      "expectedMechanism": "Recurrent unpredictable migrainous vertigo engaging vestibulo-limbic anxiety circuits.",
+      "directionalityTrap": "Sibling migraine-headaches overlap and bidirectional anxiety-migraine comorbidity.",
+      "query": "(\"vestibular migraine\"[Title/Abstract]) AND (\"anxiety\"[Title/Abstract] OR \"anxiety disorder\"[Title/Abstract] OR \"panic\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"case-control\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"prevalence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-20",
+      "sourceScfId": "vestibular-migraine",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Do controlled cohorts quantify depressive disorder specifically in vestibular migraine?",
+      "expectedMechanism": "Chronic recurrent vestibular and headache disability leading to secondary depressive disorder.",
+      "directionalityTrap": "Sibling migraine-headaches overlap and cross-sectional psychiatric comorbidity confounding.",
+      "query": "(\"vestibular migraine\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"cohort\"[Title/Abstract] OR \"case-control\"[Title/Abstract] OR \"systematic review\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"prevalence\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-21",
+      "sourceScfId": "vestibular-migraine",
+      "targetScfId": "persistent-postural-perceptual-dizziness",
+      "clinicalQuestion": "Does vestibular migraine act as a quantified precipitant of persistent postural-perceptual dizziness (PPPD)?",
+      "expectedMechanism": "Recurrent episodic migrainous vertigo precipitating chronic visual-motion hypersensitivity and PPPD.",
+      "directionalityTrap": "Distinguishing chronic interictal PPPD from frequent episodic vestibular migraine attacks.",
+      "query": "(\"vestibular migraine\"[Title/Abstract]) AND (\"persistent postural-perceptual dizziness\"[Title/Abstract] OR \"PPPD\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-22",
+      "sourceScfId": "visual-impairment",
+      "targetScfId": "depressive-disorder",
+      "clinicalQuestion": "Does visual acuity/field impairment increase incident depressive disorder in longitudinal cohorts and meta-analyses?",
+      "expectedMechanism": "Functional visual disability restricting reading, mobility, employment, and social engagement.",
+      "directionalityTrap": "Umbrella-phenotype overlap with macular-degeneration/glaucoma/cataracts and bidirectional depression->poor eye care.",
+      "query": "(\"visual impairment\"[Title/Abstract] OR \"low vision\"[Title/Abstract]) AND (\"depression\"[Title/Abstract] OR \"depressive disorder\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W03-23",
+      "sourceScfId": "visual-impairment",
+      "targetScfId": "charles-bonnet-syndrome",
+      "clinicalQuestion": "Does visual impairment cause Charles Bonnet syndrome (visual release hallucinations) across low-vision systematic reviews and cohorts?",
+      "expectedMechanism": "Visual pathway deafferentation triggering spontaneous visual cortex excitation with preserved insight.",
+      "directionalityTrap": "Umbrella overlap with macular-degeneration and exclusion of dementia/delirium psychosis mimics.",
+      "query": "(\"visual impairment\"[Title/Abstract] OR \"low vision\"[Title/Abstract]) AND (\"Charles Bonnet syndrome\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"prevalence\"[Title/Abstract] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    },
+    {
+      "caseId": "W03-24",
+      "sourceScfId": "visual-impairment",
+      "targetScfId": "dementia",
+      "clinicalQuestion": "Is visual impairment longitudinally associated with incident dementia after adjusting for vascular comorbidities and visually dependent cognitive tests?",
+      "expectedMechanism": "Sensory deprivation, cognitive load, and social withdrawal vs. shared microvascular/neurodegenerative aging.",
+      "directionalityTrap": "Shared aging/vascular confounding and visual-item testing bias (assess ASSOCIATION_ONLY ceiling carefully).",
+      "query": "(\"visual impairment\"[Title/Abstract] OR \"vision loss\"[Title/Abstract]) AND (\"dementia\"[Title/Abstract] OR \"cognitive decline\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 10
+    },
+    {
+      "caseId": "W03-25",
+      "sourceScfId": "visual-impairment",
+      "targetScfId": "insomnia",
+      "clinicalQuestion": "Does visual impairment increase insomnia or sleep-wake disorders through impaired retinal circadian light entrainment?",
+      "expectedMechanism": "Reduced photic input to melanopsin retinal ganglion cells disrupting suprachiasmatic circadian entrainment.",
+      "directionalityTrap": "Confounding by comorbid depression/aging and scope distinction vs. circadian-rhythm-sleep-wake-phase-disorders.",
+      "query": "(\"visual impairment\"[Title/Abstract] OR \"low vision\"[Title/Abstract]) AND (\"insomnia\"[Title/Abstract] OR \"sleep disorders\"[Title/Abstract] OR \"sleep disturbance\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"systematic review\"[Publication Type] OR \"cohort\"[Title/Abstract]) AND \"humans\"[MeSH Terms]",
+      "maxResults": 8
+    }
+  ]
+}
