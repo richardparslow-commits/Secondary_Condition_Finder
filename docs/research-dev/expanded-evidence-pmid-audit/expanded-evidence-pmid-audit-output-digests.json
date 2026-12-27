@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": {
+    "expandedEvidenceTriage": "7948238304caa57a3bb19c09ab5dd9acdd4f369ec2d31af09f3798e13af04f83",
+    "masterSources": "c0ee2ef3166a8255860faa11b9f076991d8cd6e9afb6ee8971025114e03c8ae4",
+    "citationDecay518Dispositions": "780ec201cd56bd25fc2a5856b727bde2edae811799d2977804b1a08cd6f849e3",
+    "citationDecay518ReviewInputs": "55fb4f062236b39f4b1b2f75d1e0547a56a88328b63eabef13d52fe402a98a6a",
+    "citationDecay518Evidence": "301d535318f44e5e588665e6bc9690ced6ed9abf1cce1b4a758f553de36b55b1"
+  },
+  "outputSha256": {
+    "EXPANDED-EVIDENCE-PMID-AUDIT-REPORT.md": "5a3c1fed59664427272c43122ef70a06ac523eca9a7afe3ac3a3cc53b0f8021c",
+    "expanded-evidence-pmid-audit.csv": "96f4289b8815f83569edcf95f6b7c2e231d77bc555639e76062f1168bd0bf93e",
+    "expanded-evidence-pmid-audit.json": "b129165f32b38b4ec6e26a7586c05cfa0cd61741b136c77810c520a277bc0dcf"
+  }
+}
