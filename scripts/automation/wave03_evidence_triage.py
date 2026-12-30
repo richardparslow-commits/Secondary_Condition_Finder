@@ -383,8 +383,27 @@ def _fetch_official_bytes(url: str, max_bytes: int, timeout: int = 30) -> bytes:
 
 def parse_esearch_xml(xml_bytes: bytes) -> Tuple[int, List[str]]:
     root = ET.fromstring(xml_bytes)
+    if root.tag.strip().upper() == "ERROR":
+        raise ValueError(
+            f"NCBI ESearch returned an error payload: {(root.text or '').strip() or 'unknown error'}"
+        )
+    err_el = next(root.iter("ERROR"), None)
+    if err_el is not None:
+        raise ValueError(
+            f"NCBI ESearch returned an error payload: {(err_el.text or '').strip() or 'unknown error'}"
+        )
     count_el = root.find("Count")
-    total_count = int(count_el.text.strip()) if count_el is not None and count_el.text else 0
+    count_text = (count_el.text or "").strip() if count_el is not None else ""
+    if not count_text:
+        raise ValueError(
+            "NCBI ESearch response is missing Count; refusing to record an API failure as zero hits"
+        )
+    try:
+        total_count = int(count_text)
+    except ValueError as exc:
+        raise ValueError(f"NCBI ESearch response has a non-numeric Count: {count_text!r}") from exc
+    if total_count < 0:
+        raise ValueError(f"NCBI ESearch response has a negative Count: {total_count}")
     pmids: List[str] = []
     for el in root.findall("./IdList/Id"):
         if el.text:
@@ -396,7 +415,17 @@ def parse_esearch_xml(xml_bytes: bytes) -> Tuple[int, List[str]]:
 
 def parse_esummary_json(json_bytes: bytes, ordered_pmids: List[str]) -> List[dict]:
     payload = json.loads(json_bytes.decode("utf8"))
-    result = payload.get("result") or {}
+    if not isinstance(payload, dict):
+        raise ValueError("NCBI ESummary response is not a JSON object")
+    for error_key in ("error", "ERROR"):
+        error_value = payload.get(error_key)
+        if error_value:
+            raise ValueError(f"NCBI ESummary returned an error payload: {error_value}")
+    result = payload.get("result")
+    if not isinstance(result, dict) or not result:
+        raise ValueError(
+            "NCBI ESummary response is missing result; refusing to record an API failure as zero citations"
+        )
     records: List[dict] = []
     for pmid in ordered_pmids:
         item = result.get(pmid)
@@ -613,6 +642,8 @@ def validate_retrieval_artifact(json_path: Path) -> dict:
         raise ValueError("Retrieval artifact planSha256 does not match current WAVE-03 plan")
     if (
         doc.get("clinicalApproval") != "NOT_GRANTED"
+        or doc.get("terminologyApproval") != "NOT_GRANTED"
+        or doc.get("regulatoryApproval") != "NOT_GRANTED"
         or doc.get("automatedMedicalApprovals") != 0
         or doc.get("runtimeEligible") is not False
         or doc.get("abstractBodiesStored") != 0
@@ -623,6 +654,8 @@ def validate_retrieval_artifact(json_path: Path) -> dict:
     seen_pairs = set()
     for case in doc.get("cases") or []:
         seen_pairs.add((case["caseId"], case["sourceScfId"], case["targetScfId"]))
+        if case.get("clinicalApproval") != "NOT_GRANTED":
+            raise ValueError("Retrieval artifact case violated fail-closed clinicalApproval invariant")
         for cit in case.get("citations") or []:
             if "abstract" in cit or "abstractText" in cit:
                 raise ValueError("Abstract bodies must never be stored")
