@@ -5,12 +5,12 @@ import { describe, expect, it } from "vitest";
 
 // R-06 (report §5.6, blocker B-04): "Every scope named in the submission maps
 // to a real, tested, wired integration. No reviewer can find a mismatch
-// between claimed and shipped." The submission package's shipped-scope block
-// must therefore name EXACTLY the scopes the code assembles, and the
-// restricted Claims/Intake client must stay documented as no-caller
-// groundwork. This pins the contract both directions: the document cannot
-// start naming scopes the code never wires, and a future scope addition
-// cannot go undocumented.
+// between claimed and shipped." The submission package must separate the
+// approved account target from the Forms/Reference Data history, name exactly
+// the two account scopes the code assembles, and keep the restricted
+// Claims/Intake client documented as no-caller groundwork. This pins the
+// contract both directions: requested account scopes cannot drift from code,
+// and unavailable public-reference access cannot be presented as requested.
 
 const PACKAGE = readFileSync(
   resolve(process.cwd(), "docs/phase3-production-access-package.md"),
@@ -30,9 +30,16 @@ const API_CLIENT = readFileSync(
 );
 
 describe("submission scope narrative vs wired scopes (R-06 / B-04)", () => {
-  it("names the two public APIs and the sandbox account services the code wires", () => {
-    expect(PACKAGE).toContain("va_forms");
-    expect(PACKAGE).toContain("benefits-reference-data");
+  it("requests the two account services and keeps Forms/Reference Data only as excluded history", () => {
+    const requested = PACKAGE.split("## Production APIs requested")[1]?.split("\n## ")[0] ?? "";
+    const excluded = PACKAGE.split("## APIs deliberately not requested")[1]?.split("\n## ")[0] ?? "";
+
+    expect(requested).toContain("disability_rating_summary.read");
+    expect(requested).toContain("claim.read");
+    expect(requested).not.toContain("va_forms");
+    expect(requested).not.toContain("benefits-reference-data");
+    expect(excluded).toContain("va_forms");
+    expect(excluded).toContain("benefits-reference-data");
     for (const service of ["ratings", "claims"]) {
       expect(CONFIG).toMatch(new RegExp(`"?"?${service}\\"??:`));
     }

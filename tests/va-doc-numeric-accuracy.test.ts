@@ -506,6 +506,30 @@ const LEGACY_ALIASES: ReadonlyMap<string, string> = new Map([
   ["VA_SANDBOX_TIMEOUT_MS", "sandbox-era timeout fallback, superseded by VA_API_TIMEOUT_MS"],
 ]);
 
+/**
+ * Exact L-02 production-account names that the Phase 3 package must be able to
+ * quote while the production implementation is still a proposal. The exemption
+ * is intentionally narrow: each name must remain unread by source, absent from
+ * .env.example, and contained only inside the package's explicit
+ * not-implemented proposal block. L-02 implementation must remove the name
+ * from this set when source starts reading it.
+ */
+const PROPOSED_L02_ACCOUNT_NAMES = new Set([
+  "VA_ACCOUNT_PRODUCTION_ENABLED",
+  "VA_ACCOUNT_PRODUCTION_SESSION_SECRET",
+  "VA_ACCOUNT_PRODUCTION_RATINGS_CLIENT_ID",
+  "VA_ACCOUNT_PRODUCTION_RATINGS_AUTH_METHOD",
+  "VA_ACCOUNT_PRODUCTION_RATINGS_CLIENT_SECRET",
+  "VA_ACCOUNT_PRODUCTION_CLAIMS_CLIENT_ID",
+  "VA_ACCOUNT_PRODUCTION_CLAIMS_AUTH_METHOD",
+  "VA_ACCOUNT_PRODUCTION_CLAIMS_CLIENT_SECRET",
+  "VA_ACCOUNT_PRODUCTION_STORE_URL",
+  "VA_ACCOUNT_PRODUCTION_STORE_TOKEN",
+]);
+
+const L02_PROPOSAL_HEADING =
+  "### Proposed production account configuration (L-02 draft; not implemented)";
+
 const envDocSources: Record<string, string> = Object.fromEntries(
   ENV_DOCS.map((doc) => [doc, read(doc)]),
 );
@@ -533,6 +557,23 @@ describe("VA documented configuration names match real configuration", () => {
 
     for (const [name, docs] of documentedEnvNames) {
       const where = docs.join(", ");
+      if (PROPOSED_L02_ACCOUNT_NAMES.has(name)) {
+        expect(
+          docs,
+          `\`${name}\` is a proposed L-02 name and may appear only in the Phase 3 package proposal`,
+        ).toEqual(["docs/phase3-production-access-package.md"]);
+        const proposal =
+          envDocSources["docs/phase3-production-access-package.md"]
+            .split(L02_PROPOSAL_HEADING)[1]
+            ?.split("\n## ")[0] ?? "";
+        expect(
+          proposal,
+          `\`${name}\` must stay inside the explicit not-implemented L-02 proposal block`,
+        ).toContain(name);
+        expect(proposal).toMatch(/not implemented/i);
+        expect(proposal).toContain("L-02");
+        continue;
+      }
       expect(
         readBySource(name),
         `${where}: \`${name}\` is presented as configuration but nothing under src/ reads it — a renamed or removed variable the docs never caught up with`,
@@ -542,6 +583,29 @@ describe("VA documented configuration names match real configuration", () => {
         envExampleNames.has(name),
         `${where}: \`${name}\` is documented configuration but missing from .env.example — add it there, or record it in LEGACY_ALIASES with a reason`,
       ).toBe(true);
+    }
+  });
+
+  it("keeps every L-02 proposal exemption unimplemented and inside the package proposal", () => {
+    const packageText = envDocSources["docs/phase3-production-access-package.md"];
+    const proposal = packageText.split(L02_PROPOSAL_HEADING)[1]?.split("\n## ")[0] ?? "";
+
+    expect(proposal, "the explicit L-02 proposal block is missing").not.toBe("");
+    expect(proposal).toMatch(/not implemented/i);
+    expect(proposal).toContain("L-02");
+    for (const name of PROPOSED_L02_ACCOUNT_NAMES) {
+      expect(
+        readBySource(name),
+        `\`${name}\` is now read by source; remove it from PROPOSED_L02_ACCOUNT_NAMES and document its real configuration`,
+      ).toBe(false);
+      expect(
+        envExampleNames.has(name),
+        `\`${name}\` is now in .env.example; remove it from PROPOSED_L02_ACCOUNT_NAMES`,
+      ).toBe(false);
+      expect(proposal, `the package proposal lost ${name}`).toContain(name);
+      expect(documentedEnvNames.get(name), `${name} leaked outside the package proposal`).toEqual([
+        "docs/phase3-production-access-package.md",
+      ]);
     }
   });
 

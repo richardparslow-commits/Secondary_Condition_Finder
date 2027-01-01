@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provide a repeatable 30–60 minute walkthrough showing the product's bounded claim-preparation value, safety framing, privacy controls, graceful fallback behavior, and why the initial production request is limited to VA Forms and Benefits Reference Data.
+Provide a repeatable 30–60 minute walkthrough showing the product's bounded claim-preparation value, safety framing, privacy controls, graceful retained fallback behavior, and the approved Option A production target: read-only `disability_rating_summary.read` from Veteran Verification v2 and `claim.read` from Benefits Claims v1, one service per connection. The sandbox `/va-account` demonstration is a rehearsal of that target, not production connectivity, and does not prove production access.
 
 ## Demo prerequisites
 
@@ -10,9 +10,10 @@ Before the demo:
 
 - Use the deployed application on the exact green `main` commit selected for review.
 - Confirm repository CI, Vercel production deployment, canonical alias convergence, and Production Runtime Readiness are all green for that same exact commit.
-- Confirm `/about`, `/privacy`, `/terms`, `/va-forms`, `/va-forms/finder`, `/va-reference`, `/va-reference/service-branches`, and `/runtime-readiness` render.
+- Confirm `/about`, `/privacy`, `/terms`, `/va-forms`, `/va-forms/finder`, `/va-reference`, `/va-reference/service-branches`, `/va-account`, and `/runtime-readiness` render.
 - Require `/runtime-readiness` HTTP 200 with `data-runtime-readiness="ready"`; never inspect/display the workflow-session secret.
-- If demonstrating live sandbox-backed responses, issue #189 must already contain objective successful credentialed evidence. Never display or print either service key.
+- If demonstrating live sandbox-backed public-reference responses, issue #189 must already contain objective successful credentialed evidence. Never display or print either service key.
+- For `/va-account`, use the gated synthetic provider or a VA-approved sandbox test account only. Do not sign in with a real Veteran account. Credentialed account sandbox evidence, if used, must be sanitized and must not display tokens, callback values, identity, or records.
 - Use synthetic/sample conditions and service history only. Do not use real Veteran PII, PHI, claim numbers, SSNs, medical records, or service-history records.
 
 ## Recommended agenda
@@ -25,7 +26,8 @@ Show `/about` and explain:
 - The tool supports research and organization; it does not diagnose, determine eligibility, promise ratings, file claims, or provide legal representation.
 - Core secondary/presumptive workflows remain usable when VA APIs are disabled or unavailable.
 - VA reference data is administrative enrichment only and does not influence medical/evidence scoring or presumptive matching.
-- The initial production request is limited to two open-data services.
+- The approved Option A production target is limited to two read-only account services, one connection each, and production access is not implemented on `main`.
+- Forms and Benefits Reference Data remain available only as retained local-fallback and bounded public-reference surfaces; they are not requested in the Option A production request.
 
 ### 5–17 minutes — Secondary workflow and per-result VA reference information
 
@@ -62,9 +64,9 @@ Show:
 - versioned, schema-bounded browser-local workflow state is used; no workflow cookie is set;
 - `matchPresumptives()` does not read the optional service-branch codes, so branch reference data cannot change the presumptive result.
 
-### 25–34 minutes — VA Forms Finder
+### 25–34 minutes — VA Forms Finder (retained fallback, not requested)
 
-Open `/va-forms`, then `/va-forms/finder`.
+Open `/va-forms`, then `/va-forms/finder`. State that this segment demonstrates the retained public-reference surface; VA Forms and Benefits Reference Data are not requested in the Option A production target.
 
 Demonstrate a public form-number/title/keyword query.
 
@@ -78,9 +80,9 @@ Explain:
 
 If live sandbox proof is available, show only the user-facing result/status. Do not show raw response payloads or keys.
 
-### 34–43 minutes — Benefits Reference Data
+### 34–43 minutes — Benefits Reference Data (retained fallback, not requested)
 
-Open `/va-reference` and `/va-reference/service-branches`.
+Open `/va-reference` and `/va-reference/service-branches`. State that this is retained public-reference fallback, not a requested production service.
 
 Explain:
 
@@ -108,8 +110,9 @@ Explain runtime configuration:
 - `VA_API_ENV=sandbox|production` selects intended upstream environment;
 - `VA_API_ENABLED=true` is the explicit environment-neutral enable flag;
 - `VA_SANDBOX_ENABLED=true` remains the Phase 2 compatibility gate;
-- Forms and Benefits Reference Data use separate sandbox and production credentials;
-- production mode remains disabled until VA grants production access;
+- Forms and Benefits Reference Data use separate sandbox and production credentials in the retained public-reference adapter, which is not the production account contract;
+- the approved Option A production account path uses separate read-only scopes and one connection per service; production account access is not implemented on `main`, and its L-02 configuration is a draft only;
+- production mode remains disabled until VA grants production access and a separately authorized activation occurs;
 - no VA key is exposed through `NEXT_PUBLIC_*`, logs, URLs, or artifacts.
 
 ### 48–52 minutes — Reliability and rate limiting
@@ -127,9 +130,9 @@ Explain:
 
 ### 52–58 minutes — Sandbox authenticated account flow: PKCE, read, revocation, and keyboard-only proof
 
-This segment demonstrates the **sandbox read-only account phase**, which is a separate track from the production request in the next section. Say so before starting: it is not part of the two-service request.
+This segment demonstrates the **sandbox read-only account phase**, which previews the approved Option A production target in the next section. Say clearly before starting: it is sandbox rehearsal, not production connectivity, and it does not prove production access. Production access is not implemented on `main` and production remains disabled.
 
-Never sign in with a real Veteran account. Use a VA sandbox test account, or the gated fixture described under Setup.
+Do not sign in with a real Veteran account. Use a VA sandbox test account, or the gated fixture described under Setup. The demonstrated ratings and claims reads are synthetic or sandbox-only; never present them as production data.
 
 #### Setup before the reviewer joins
 
@@ -182,24 +185,25 @@ From an isolated checkout with dependencies and generated runtime assets install
 - status changes are exposed through `role="status"` and failures through `role="alert"`;
 - no state change depends on colour, hover, or a pointer-only affordance.
 
-### 58–60 minutes — Why only two APIs and known limitations
+### 58–60 minutes — Why Option A has two APIs and known limitations
 
 Show the API request section in `docs/phase3-production-access-package.md`.
 
-Explain that the first request contains only:
+Explain that the approved Option A first request contains only two read-only account services, one service per connection:
 
-1. VA Forms API;
-2. Benefits Reference Data API.
+1. Veteran Verification v2 with `disability_rating_summary.read` only;
+2. Benefits Claims v1 with `claim.read` only.
 
-Explicitly defer Benefits Intake, Benefits Claims, Benefits Documents, Veteran health APIs, and other authenticated Veteran-specific APIs because they are not required for the current user value and would expand privacy/auth obligations.
+Explicitly exclude restricted Benefits Claims, Benefits Intake, Benefits Documents, Veteran health APIs, representative access, uploads, representative headers, and every `.write` scope. Forms and Benefits Reference Data are retained fallback surfaces and are not requested; #287 remains closed as not pursued.
 
-The sandbox account flow demonstrated in the previous segment is not part of this production request. It is read-only (no `.write` scope), sandbox-only (production endpoints are not selectable), disabled by default, and externally blocked pending VA's decision.
+The sandbox account flow demonstrated in the previous segment is a rehearsal of the approved Option A production target, not production connectivity. It is read-only (no `.write` scope), sandbox-only (production endpoints are not selectable), disabled by default, and blocked pending production registration, authoritative evidence, and a separate owner decision. Do not describe the sandbox flow or its recorded results as production proof.
 
 Acknowledge:
 
-- sandbox data may not be current;
-- issue #189 remains pending until objective credentialed workflow evidence exists;
-- issue #195 remains pending until manual accessibility evidence exists;
+- sandbox data may not be current; the production account path is not implemented on `main`, and production remains disabled;
+- issue #189's historical public-reference sandbox evidence is distinct from account evidence; required account sandbox evidence remains pending;
+- issue #195 remains pending until manual accessibility evidence exists, including `/va-account`;
+- issue #537/#538 hosted-use residuals and the live product-copy blocker remain open;
 - production API configuration readiness is not proof that production access has been granted;
 - citation verification remains source-specific and should not be generalized as universally verified.
 
@@ -207,7 +211,7 @@ Acknowledge:
 
 ### What Veteran data is sent to these VA APIs?
 
-For the initial integrations, no Veteran-specific PII/PHI is required. Forms receives only public form lookup text. Benefits Reference Data list requests do not require the user's selected condition or branch as a matching parameter. Disability filtering and Secondary terminology matching occur after the reference list is loaded.
+For the approved Option A account services, the user signs in with VA OAuth and the token's signed-in Veteran context resolves the rating summary and existing claim statuses; no user-supplied ICN, SSN, claim ID selector, representative headers, uploaded records or diagnosis text are accepted. Account responses are not persisted or sent into the research workflow. Forms and Benefits Reference Data are retained public-reference fallback only and are not requested; their list requests do not require the user's selected condition or branch as a matching parameter.
 
 ### Does VA terminology change the recommendation?
 
@@ -238,8 +242,9 @@ The demo is ready when:
 - Production Runtime Readiness reports success and `/runtime-readiness` is ready;
 - all planned routes render without manual fixes;
 - Secondary and presumptive scenarios complete without sensitive URL propagation;
-- Forms Finder and Benefits Reference Data surfaces show API-backed or clearly labeled fallback behavior;
+- Forms Finder and Benefits Reference Data surfaces show retained local-fallback or clearly labeled public-reference behavior and are identified as not requested;
+- `/va-account` shows the disabled or synthetic/sandbox state truthfully, with no production data or production connectivity claim;
 - per-result VA reference blocks and service-branch context preserve their algorithm-isolation boundaries;
-- privacy/terms/product-scope pages match actual behavior;
-- the presenter can explain the necessity of each requested API and why authenticated APIs are deferred;
+- privacy/terms/product-scope pages match actual behavior, or the demo states the recorded live-copy blocker instead of claiming alignment;
+- the presenter can explain the necessity of the two requested Option A APIs, each exclusion, and why sandbox rehearsal is not production proof;
 - no real Veteran PII/PHI or credential appears on screen, in logs, developer tools, screenshots, or demo artifacts.

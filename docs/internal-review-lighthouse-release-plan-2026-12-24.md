@@ -4,6 +4,8 @@
 
 **Status:** preparation may continue; submission and activation remain gated. No external referral outreach is authorized. No changes to runtime, reviewer identity, evidence ledger, corpus, VA endpoints, production secrets, or publication are made by this document.
 
+**2026-12-31 scope amendment (prospective).** The owner approved Option A for the first Lighthouse production request: production OAuth authorization-code grant with PKCE for **Veteran Verification v2** (`disability_rating_summary.read`) and **Benefits Claims v1** (`claim.read`), one service per connection. This supersedes the December 24 Open-Data-only Track A limit prospectively; the original Track A text below is retained as the historical record. Production account access is not implemented on `main`, and this plan does not submit a request, enable production, register credentials, or approve activation. Forms/Benefits Reference Data and the restricted Claims/Intake/Documents/representative/health/write surfaces are not requested, and #287 remains closed as not pursued. Data-handling, accessibility (#195), hosted-use residual (#537/#538) and live product-copy gates must be satisfied before submission; see the [Phase 3 production-access package](phase3-production-access-package.md) and [submission checklist](phase3-submission-checklist.md).
+
 ## 1. Separate the two tracks
 
 | Track | Permitted work now | Decision boundary |
@@ -11,9 +13,26 @@
 | A. Lighthouse public-reference readiness | Internal engineering, safety, privacy and accessibility preflight, synthetic demonstration, accurate application preparation | Existing submission checklist and #195 remain open where applicable; #287 remains closed as not pursued. No production request or activation without a separate explicit owner decision and applicable VA approval. |
 | B. Medical, terminology and regulatory research | Source retrieval, citation verification, conservative research triage, synthetic testing, correction proposals and withheld candidate results | Existing qualified-human and license gates remain unsatisfied; no release of the expanded research edition, clinical approval, individual nexus, new diagnoses, rating determination, or coverage claim. |
 
+### Historical December 24 Track A scope (retained as the historical record)
+
+The text in this subsection is the original December 24 position. It is retained as the historical record and superseded prospectively by the 2026-12-31 scope amendment above.
+
 Track A is limited to **VA Forms and Benefits Reference Data (Open Data)**, as described in the [Phase 3 production-access package](phase3-production-access-package.md). The current product's research workflow is veteran-entered and non-diagnostic; VA reference lists are administrative annotations, not medical evidence or scoring inputs. The locally labelled fallback remains the current intended mode. Do not request or enable the separate sandbox-only VA account experiment, Veteran-specific production data, Benefits Intake, Claims, Documents, health APIs, or writes.
 
 VA's [production-access form guidance](https://developer.va.gov/production-access/request-prod-access) encourages Section 508 compliance and requests use cases, app/business details and applicable technical safeguards. Its [demo guidance](https://developer.va.gov/production-access/prepare-for-and-complete-a-demo) describes user/data flow review and API-specific topics. These public descriptions do not identify a universal outside clinical-review attestation for public reference APIs. This is a limited reading of the published guidance, not a legal opinion, exemption, or assurance of acceptance. Recheck the actual form and applicable requirements before considering submission. An affirmative compliance response must never be inferred from automation or owner approval. If required evidence cannot be supplied internally, remain no-go for that claim or request; do not seek a reviewer or special exception without new owner direction.
+
+### Current Track A target (2026-12-31 amendment)
+
+Track A now targets the two Option A read-only Veteran account services:
+
+- **Veteran Verification v2:** `disability_rating_summary.read` only.
+- **Benefits Claims v1:** `claim.read` only, the Veteran's own claim status.
+
+Each service is a separate OAuth connection with its own registration; one connection does not establish identity equivalence with, or merge records into, the other or the research workflow. The target excludes `va_forms`, `benefits-reference-data`, restricted Benefits Claims, Benefits Intake, Benefits Documents, health APIs, representative access, uploads, representative headers and every `.write` scope. #287 remains closed as not pursued and is not reopened by this amendment.
+
+Current `main` remains sandbox-only for `/va-account`. Production access is not implemented, production remains disabled, and any production request or activation requires a separate explicit owner decision and applicable VA approval. The existing manual accessibility gate (#195), the hosted-use residual gate (#537/#538), the live product-copy blocker recorded in the package, and the sandbox demonstration/synthetic rehearsal remain prerequisites before submission.
+
+VA's [production-access form guidance](https://developer.va.gov/production-access/request-prod-access) encourages Section 508 compliance and requests use cases, app/business details and applicable technical safeguards. Its [demo guidance](https://developer.va.gov/production-access/prepare-for-and-complete-a-demo) describes user/data flow review and API-specific topics. These public descriptions do not establish application compliance or acceptance. This is a limited reading of the published guidance, not a legal opinion, exemption, or assurance of acceptance. Recheck the actual form and applicable requirements before considering submission. An affirmative compliance response must never be inferred from automation or owner approval.
 
 ## 2. Track A — internal technical readiness
 
