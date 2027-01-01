@@ -1,5 +1,7 @@
 # VA Lighthouse Production-Readiness Report
 
+> **Scope amendment — December 31, 2026.** This dated report is retained as historical evidence and does not rewrite the dated evidence below. Its bottom-line recommendation reflects the 2026-10-10 audited revision and the then-current narrow public Forms / Benefits Reference Data scope only. The owner has since approved Option A as the prospective first production target: production OAuth authorization-code grant with PKCE for Veteran Verification v2 (`disability_rating_summary.read`) and Benefits Claims v1 (`claim.read`), one service per connection, with production access not implemented on `main` and production disabled. Forms/Benefits Reference Data are no longer requested; #287 remains closed as not pursued and is not reopened. The historical blockers and evidence remain as recorded, and the current controlling scope, gates and open blockers are in the [Phase 3 production-access package](docs/phase3-production-access-package.md), [submission checklist](docs/phase3-submission-checklist.md) and [December 24 plan amendment](docs/internal-review-lighthouse-release-plan-2026-12-24.md). Issues/production transitions: #287 remains closed and this banner is not a submission, VA approval, activation, credential, or live-change authorization.
+
 **Project:** Secondary Condition Finder
 **Report date:** 2026-10-10
 **Audited revision:** `main` @ `ecca75741313eeaa4e26b3251fad8018ca766078` (merge of PR #523, 2026-10-10 17:01 -0500)

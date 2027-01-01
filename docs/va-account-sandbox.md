@@ -11,6 +11,12 @@ This phase implements `/va-account` for **Veterans acting for themselves using V
 
 No release operation is required to exercise local tests. Preserve the October 11 release freeze; do not commit/push/deploy or submit a production request without authorization.
 
+## 2026-12-31 approved target amendment (documentation only)
+
+The owner approved Option A as the prospective first production request: `disability_rating_summary.read` from Veteran Verification v2 and `claim.read` from Benefits Claims v1, one service per connection. This runbook remains the sandbox runbook. The current code remains sandbox-only, `VA_ACCOUNT_ENV` must be exactly `sandbox` (production is rejected), and the production path is not implemented on `main`; this amendment changes no runtime, configuration, credential or endpoint behavior and authorizes no submission.
+
+The production account configuration is still an L-02 draft (not implemented) recorded only in the [Phase 3 production-access package](phase3-production-access-package.md); no production variable is added to this runbook's setup table. Restricted Claims, Benefits Intake, Benefits Documents, health APIs, representative access, uploads and all `.write` scopes remain excluded, Forms/Benefits Reference Data are not requested, and #287 remains closed as not pursued rather than reopened. Production registration, hosted-use residuals (#537/#538), the manual accessibility gate (#195), live product-copy alignment and a separately authorized activation remain prerequisites.
+
 ## Official contracts used
 
 Checked October 4, 2026:
