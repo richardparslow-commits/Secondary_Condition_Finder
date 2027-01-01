@@ -27,13 +27,21 @@ describe("Phase 3 production-access package contracts", () => {
     expect(home).toContain('href="/about"');
   });
 
-  it("limits the production request to the two implemented open-data services", () => {
+  it("limits the production request to the two approved read-only VA Account services", () => {
     const request = readRepoFile("docs/phase3-production-access-package.md");
+    const requested = request.split("## Production APIs requested")[1]?.split("\n## ")[0] ?? "";
 
-    expect(request).toContain("VA Forms API — Open Data");
-    expect(request).toContain("Benefits Reference Data API — Open Data");
+    expect(requested).toContain("Veteran Verification v2");
+    expect(requested).toContain("disability_rating_summary.read");
+    expect(requested).toContain("Benefits Claims v1");
+    expect(requested).toContain("claim.read");
+    expect(requested).not.toContain("VA Forms API — Open Data");
+    expect(requested).not.toContain("Benefits Reference Data API — Open Data");
+    expect(requested).not.toContain("va_forms");
+    expect(requested).not.toContain("benefits-reference-data");
     expect(request).toContain("APIs deliberately not requested");
-    expect(request).toContain("Benefits Intake, Benefits Claims, Benefits Documents");
+    expect(request).toContain("Benefits Intake");
+    expect(request).toContain("Benefits Documents");
   });
 
   it("describes the current VA product surfaces and preserves algorithm isolation", () => {
@@ -60,7 +68,8 @@ describe("Phase 3 production-access package contracts", () => {
     const gates = readRepoFile("docs/external-manual-gates-status.md");
 
     expect(request).toContain("evidence recorded for closed issue #189");
-    expect(request).toContain("not part of this production request");
+    expect(request).toContain("production account path is not implemented on `main`");
+    expect(request).not.toContain("not part of this production request");
     expect(gates).toContain("Synthetic provider tests establish code behavior only");
     expect(checklist).toContain("- [x] Issue #189 is closed with sanitized credentialed sandbox success evidence for VA Forms and Benefits Reference Data.");
     expect(gates).toMatch(/Issue #189[\s\S]*COMPLETE \/ CLOSED/i);
@@ -110,6 +119,13 @@ describe("Phase 3 production-access package contracts", () => {
       expect(text).toContain("VA_BENEFITS_REFERENCE_SANDBOX_API_KEY");
       expect(text).toContain("VA_FORMS_PRODUCTION_API_KEY");
       expect(text).toContain("VA_BENEFITS_REFERENCE_PRODUCTION_API_KEY");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_ENABLED");
+      expect(text).toContain("VA_ACCOUNT_ENV=production");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_SESSION_SECRET");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_RATINGS_CLIENT_ID");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_CLAIMS_CLIENT_ID");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_STORE_URL");
+      expect(text).toContain("VA_ACCOUNT_PRODUCTION_STORE_TOKEN");
     }
   });
 
@@ -120,7 +136,9 @@ describe("Phase 3 production-access package contracts", () => {
 
     expect(request).toContain("not a conformance certification");
     expect(request).toContain("complete issue #195");
+    expect(request).toContain("/va-account");
     expect(checklist).toContain("- [ ] Issue #195 is closed with recorded manual Section 508/accessibility evidence");
+    expect(checklist).toContain("/va-account");
     expect(accessibility).toContain("PARTIAL EVIDENCE — MANUAL CONFORMANCE REVIEW PENDING");
     expect(accessibility).toContain("https://secondary-condition-finder.vercel.app");
   });

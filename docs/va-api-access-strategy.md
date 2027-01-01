@@ -14,7 +14,17 @@ Use a sandbox-first approach to validate real product value, then submit a narro
 
 ---
 
-## Initial API Shortlist (First Production Request Candidate Set)
+## 2026-12-31 approved Option A amendment (prospective)
+
+The owner approved Option A as the first production-access target: production OAuth authorization-code grant with PKCE for **Veteran Verification v2** (`disability_rating_summary.read`) and **Benefits Claims v1** (`claim.read`), one service per connection. This amendment supersedes the initial public-reference shortlist below prospectively while retaining that shortlist as the historical record. Production access is not implemented on `main`; no submission, credential registration, production enablement or activation is authorized by this strategy.
+
+The request excludes `va_forms`, `benefits-reference-data`, restricted Benefits Claims, Benefits Intake, Benefits Documents, health APIs, representative access, uploads, representative headers and every `.write` scope. #287 remains closed as not pursued and this amendment does not reopen #287. The [Phase 3 production-access package](phase3-production-access-package.md) and [submission checklist](phase3-submission-checklist.md) control the current gates, required evidence and demo; live product copy, hosted-use residuals (#537/#538), the manual accessibility gate (#195), account data-handling limits and the sandbox-only code truth must be reconciled before any submission. The decision rule below now applies to expansion beyond these approved Option A APIs, not to the initial request.
+
+---
+
+## Historical initial API shortlist (superseded prospectively)
+
+The shortlist in this section is retained as the historical record. It is superseded prospectively by the 2026-12-31 amendment above and is not the current production request.
 
 ### Priority 1 (start in sandbox, target earliest production request)
 
@@ -104,9 +114,9 @@ Use a sandbox-first approach to validate real product value, then submit a narro
 
 ## Decision Rule for Expanding API Scope
 
-Expand beyond initial APIs only when all are true:
+Expand beyond the approved Option A initial APIs only when all are true:
 
-1. Existing production APIs are fully utilized in a validated user workflow.
+1. Existing production APIs from the 2026-12-31 amendment above are fully utilized in a validated user workflow.
 2. New API provides clear incremental user benefit not achievable otherwise.
 3. Privacy and authorization implications are documented and acceptable.
 4. Demo can show the new API in a bounded, policy-compliant scenario.

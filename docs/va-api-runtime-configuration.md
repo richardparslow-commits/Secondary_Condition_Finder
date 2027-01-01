@@ -1,5 +1,7 @@
 # VA public-reference runtime configuration
 
+> **Boundary note (2026-12-31).** This document governs only the retained public-reference adapter for Forms and Benefits Reference Data local fallback/optional adapter behavior. It is not the production account contract and does not implement production account access. The approved prospective production target uses the separate `/va-account` path and two read-only scopes (`disability_rating_summary.read`, `claim.read`) described in the [Phase 3 production-access package](phase3-production-access-package.md); its configuration is an explicit L-02 draft that is not implemented on `main`. Issue #287 remains closed as not pursued, and no review of this document reopens it.
+
 This contract covers low-sensitivity VA Forms and Benefits Reference Data only. These administrative references do not participate in medical evidence scoring, secondary recommendations, or presumptive matching. Veteran-account OAuth and the optional accredited-representative locator have separate approval boundaries.
 
 ## Safe default and mode resolution
