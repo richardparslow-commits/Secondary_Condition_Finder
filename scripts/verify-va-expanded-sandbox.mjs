@@ -28,14 +28,22 @@ function parseToken(raw, scope) {
 }
 
 function confirmationInput(env) {
-  // Only the two documented sandbox matching fields; never accept names, SSNs
-  // or free-form request bodies. The operator must use VA-provided test data.
-  const { VA_CONFIRMATION_TEST_BIRTH_DATE: birthDate, VA_CONFIRMATION_TEST_ZIP: zipCode } = env;
-  if (!text(birthDate, 10) || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) ||
-      !text(zipCode, 5) || !/^\d{5}$/.test(zipCode)) return null;
-  const date = new Date(birthDate + "T00:00:00Z");
-  if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== birthDate) return null;
-  return { birthDate, zipCode };
+  // The current sandbox returned HTTP 400 for the two matching fields alone.
+  // The live contract required all eight request fields on VA's official
+  // synthetic test user. Never pass real demographics or arbitrary JSON.
+  const raw = env.VA_VETERAN_CONFIRMATION_TEST_FIXTURE;
+  if (!text(raw, 4096)) return null;
+  try {
+    const value = JSON.parse(raw);
+    const fields = ["birthDate", "zipCode", "firstName", "lastName", "city", "country", "state", "streetAddressLine1"];
+    if (!record(value) || Object.keys(value).length !== fields.length ||
+        !fields.every((field) => text(value[field], 256) && !/[\u0000-\u001f\u007f]/.test(value[field]))) return null;
+    const { birthDate, zipCode } = value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || !/^\d{5}$/.test(zipCode)) return null;
+    const date = new Date(birthDate + "T00:00:00Z");
+    if (!Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== birthDate) return null;
+    return Object.fromEntries(fields.map((field) => [field, value[field]]));
+  } catch { return null; }
 }
 
 function plan(service, env) {

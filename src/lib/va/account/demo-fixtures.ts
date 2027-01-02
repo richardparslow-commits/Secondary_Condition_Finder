@@ -291,6 +291,9 @@ export async function accountDemoFixtureResponse(
   init?: RequestInit,
 ): Promise<Response | null> {
   if (!accountDemoFixturesEnabled(env)) return null;
+  // Existing demo fixtures cover only ratings and claims. Never substitute
+  // their token/data responses for the expanded health services.
+  if (config.service !== "ratings" && config.service !== "claims") return new Response(null, { status: 503 });
   const fault = parseAccountDemoFault(env.VA_ACCOUNT_DEMO_FAULT);
   const url =
     typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;

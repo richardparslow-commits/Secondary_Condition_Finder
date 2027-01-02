@@ -5,12 +5,12 @@ import { MAX_BYTES, SERVICES, TIMEOUT_MS, verifyExpandedSandbox } from "../scrip
 
 const token = (scope) => JSON.stringify({ access_token: "fictional-token", token_type: "Bearer",
   patient: "fictional-patient", scope: "openid launch/patient " + scope });
+const fixture = { birthDate: "1900-01-01", zipCode: "00000", firstName: "Synthetic", lastName: "Fixture", city: "Test", country: "USA", state: "TX", streetAddressLine1: "Synthetic Street" };
 const env = {
   VA_EXPANDED_SANDBOX_ENV: "sandbox",
   VA_FACILITIES_SANDBOX_API_KEY: "fictional-facilities-key",
   VA_VETERAN_CONFIRMATION_SANDBOX_API_KEY: "fictional-confirmation-key",
-  VA_CONFIRMATION_TEST_BIRTH_DATE: "1900-01-01",
-  VA_CONFIRMATION_TEST_ZIP: "00000",
+  VA_VETERAN_CONFIRMATION_TEST_FIXTURE: JSON.stringify(fixture),
   VA_PATIENT_HEALTH_SANDBOX_TOKEN_RESPONSE: token("patient/Condition.read"),
   VA_COMMUNITY_CARE_SANDBOX_TOKEN_RESPONSE: token("patient/CommunityCareEligibility.read"),
 };
@@ -42,7 +42,7 @@ for (const [i, service] of SERVICES.entries()) {
       assert.ok(init.signal instanceof AbortSignal);
       if (i < 2) assert.equal(init.headers.apikey, i === 0 ? env.VA_FACILITIES_SANDBOX_API_KEY : env.VA_VETERAN_CONFIRMATION_SANDBOX_API_KEY);
       else assert.equal(init.headers.Authorization, "Bearer fictional-token");
-      if (i === 1) assert.deepEqual(JSON.parse(init.body), { birthDate: "1900-01-01", zipCode: "00000" });
+      if (i === 1) assert.deepEqual(JSON.parse(init.body), fixture);
       else assert.equal(init.body, undefined);
       return Response.json(payloads[service]);
     } });
@@ -63,8 +63,10 @@ test("fail closed before network without opt-in, sandbox mode, correct credentia
     { service: "facilities", env: { ...env, VA_API_ENABLED: "true" } },
     { service: "facilities", env: { ...env, VA_ACCOUNT_SANDBOX_ENABLED: "true" } },
     { service: "facilities", env: { ...env, VA_FACILITIES_SANDBOX_API_KEY: "", VA_FACILITIES_PRODUCTION_API_KEY: "production" } },
-    { service: "veteran-confirmation", env: { ...env, VA_CONFIRMATION_TEST_BIRTH_DATE: "1900-02-31" } },
-    { service: "veteran-confirmation", env: { ...env, VA_CONFIRMATION_TEST_ZIP: "invalid" } },
+    { service: "veteran-confirmation", env: { ...env, VA_VETERAN_CONFIRMATION_TEST_FIXTURE: JSON.stringify({ ...fixture, birthDate: "1900-02-31" }) } },
+    { service: "veteran-confirmation", env: { ...env, VA_VETERAN_CONFIRMATION_TEST_FIXTURE: JSON.stringify({ ...fixture, zipCode: "invalid" }) } },
+    { service: "veteran-confirmation", env: { ...env, VA_VETERAN_CONFIRMATION_TEST_FIXTURE: JSON.stringify({ ...fixture, ssn: "unexpected" }) } },
+    { service: "veteran-confirmation", env: { ...env, VA_VETERAN_CONFIRMATION_TEST_FIXTURE: JSON.stringify({ birthDate: "1900-01-01", zipCode: "00000" }) } },
     { service: "patient-health", env: { ...env, VA_PATIENT_HEALTH_SANDBOX_TOKEN_RESPONSE: token("patient/Condition.write") } },
     { service: "patient-health", env: { ...env, VA_PATIENT_HEALTH_SANDBOX_TOKEN_RESPONSE: token("patient/Condition.read patient/*.read") } },
     { service: "community-care", env: { ...env, VA_COMMUNITY_CARE_SANDBOX_TOKEN_RESPONSE: token("patient/Condition.read") } },
