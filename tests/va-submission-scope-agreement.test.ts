@@ -3,6 +3,10 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { loadVaAccountConfig } from "@/lib/va/account/config";
+import { startAccountLogin } from "@/lib/va/account/oauth";
+import { createMemoryAccountStore } from "@/lib/va/account/store";
+
 // R-06 (report §5.6, blocker B-04): "Every scope named in the submission maps
 // to a real, tested, wired integration. No reviewer can find a mismatch
 // between claimed and shipped." The submission package must separate the
@@ -28,6 +32,15 @@ const API_CLIENT = readFileSync(
   resolve(process.cwd(), "src/lib/va/api-client.ts"),
   "utf8",
 );
+const secret = "synthetic-account-encryption-secret-32-plus-characters";
+const env = {
+  VA_ACCOUNT_SANDBOX_ENABLED: "true",
+  VA_ACCOUNT_ENV: "sandbox",
+  VA_ACCOUNT_SESSION_SECRET: secret,
+  APP_URL: "http://localhost:3141",
+  VA_ACCOUNT_RATINGS_CLIENT_ID: "synthetic-ratings-client",
+  VA_ACCOUNT_CLAIMS_CLIENT_ID: "synthetic-claims-client",
+};
 
 describe("submission scope narrative vs wired scopes (R-06 / B-04)", () => {
   it("requests the two account services and keeps Forms/Reference Data only as excluded history", () => {
@@ -53,25 +66,19 @@ describe("submission scope narrative vs wired scopes (R-06 / B-04)", () => {
     expect(CONFIG).toContain('scope: "claim.read"');
   });
 
-  it("states the exact authorization assembly and the one-service-per-connection rule", () => {
+  it("states the exact authorization assembly and the one-service-per-connection rule", async () => {
     expect(PACKAGE).toMatch(/openid offline_access/);
     expect(PACKAGE).toMatch(/one service per connection/);
-    // The code's real assembly, so the prose cannot drift from it:
-    expect(OAUTH).toContain('scope: `openid offline_access ${config.scope}`');
-  });
-
-  it("claims no scope that does not exist in the codebase (profile/email/benefits.claims.read)", () => {
-    for (const forbidden of ["profile", "email", "benefits.claims.read"]) {
-      expect(CONFIG).not.toContain(forbidden);
-      expect(OAUTH).not.toContain(forbidden);
-      if (PACKAGE.includes(forbidden)) {
-        // The document may only mention them inside the one negation sentence
-        // that lists all three together.
-        expect(PACKAGE).toContain(
-          "no `profile`, `email`, or `benefits.claims.read` scope",
-        );
-      }
+    for (const [service, scope] of [
+      ["ratings", "disability_rating_summary.read"],
+      ["claims", "claim.read"],
+    ] as const) {
+      const config = loadVaAccountConfig(service, env);
+      expect(config).not.toBeNull();
+      const login = await startAccountLogin(config!, createMemoryAccountStore(secret));
+      expect(new URL(login.url).searchParams.get("scope")).toBe(`openid offline_access ${scope}`);
     }
+    expect(PACKAGE).toContain("no `profile`, `email`, or `benefits.claims.read` scope");
   });
 
   it("documents the token validator's least-privilege refusal as evidence", () => {
