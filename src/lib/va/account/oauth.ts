@@ -4,13 +4,14 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createLocalJWKSet, jwtVerify, type JSONWebKeySet } from "jose";
 import { z } from "zod";
 
-import { ACCOUNT_HTTP_TIMEOUT_MS, ACCOUNT_SESSION_SECONDS, ACCOUNT_TRANSACTION_SECONDS, type VaAccountConfig } from "./config";
+import { ACCOUNT_HTTP_TIMEOUT_MS, ACCOUNT_SESSION_SECONDS, ACCOUNT_TRANSACTION_SECONDS, isExpandedAccountService, type VaAccountConfig } from "./config";
 import { boundedAccountJson, type AccountStore } from "./store";
 import { accountTransport, rememberDemoNonce } from "./transport";
 
 const random = () => randomBytes(32).toString("base64url");
 const digest = (value: string) => createHash("sha256").update(value).digest("base64url");
 const handleSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+const launchPatientSchema = z.string().regex(/^[A-Za-z0-9.-]{1,64}$/);
 const tokensSchema = z.object({
   access_token: z.string().min(1).max(16_384),
   token_type: z.string().refine((value) => value.toLowerCase() === "bearer"),
@@ -18,6 +19,7 @@ const tokensSchema = z.object({
   refresh_token: z.string().min(1).max(16_384).optional(),
   id_token: z.string().min(1).max(32_768).optional(),
   scope: z.string().max(2_000),
+  patient: launchPatientSchema.optional(),
 });
 const transactionSchema = z.object({
   kind: z.literal("transaction"), service: z.string(), fingerprint: z.string(),
@@ -26,6 +28,7 @@ const transactionSchema = z.object({
 });
 const sessionSchema = z.object({
   kind: z.literal("session"), service: z.string(), fingerprint: z.string(), subject: z.string().min(1).max(256),
+  patient: launchPatientSchema.optional(),
   accessToken: z.string().min(1).max(16_384), refreshToken: z.string().min(1).max(16_384).optional(),
   accessExpiresAt: z.number().int(), expiresAt: z.number().int(),
 });
@@ -66,6 +69,11 @@ async function postTokens(config: VaAccountConfig, body: URLSearchParams) {
     if (!parsed.success) throw new AccountUnavailable();
     const scopes = new Set(parsed.data.scope.split(/\s+/));
     if (!scopes.has(config.scope) || !scopes.has("openid") || [...scopes].some((scope) => scope.endsWith(".write"))) throw new AccountUnavailable();
+    if (isExpandedAccountService(config.service)) {
+      const allowed = new Set(["openid", "profile", "launch/patient", config.scope]);
+      if (!parsed.data.patient || !scopes.has("launch/patient") ||
+          [...scopes].some((scope) => !allowed.has(scope)) || parsed.data.refresh_token) throw new AccountUnavailable();
+    }
     return parsed.data;
   } catch { throw new AccountUnavailable(); }
   finally { clearTimeout(timer); }
@@ -108,7 +116,7 @@ export async function startAccountLogin(config: VaAccountConfig, store: AccountS
   const url = new URL(config.authorizationUrl);
   url.search = new URLSearchParams({
     response_type: "code", response_mode: "query", client_id: config.clientId,
-    redirect_uri: config.callbackUrl, scope: `openid offline_access ${config.scope}`,
+    redirect_uri: config.callbackUrl, scope: isExpandedAccountService(config.service) ? `openid launch/patient ${config.scope}` : `openid offline_access ${config.scope}`,
     state, nonce, code_challenge: digest(verifier), code_challenge_method: "S256",
   }).toString();
   return { url: url.toString(), binding };
@@ -133,6 +141,7 @@ export async function completeAccountLogin(config: VaAccountConfig, store: Accou
   const handle = random();
   const session: AccountSession = {
     kind: "session", service: config.service, fingerprint: config.fingerprint, subject,
+    ...(isExpandedAccountService(config.service) ? { patient: tokens.patient } : {}),
     accessToken: tokens.access_token, refreshToken: tokens.refresh_token,
     accessExpiresAt: Date.now() + tokens.expires_in * 1000,
     expiresAt: Date.now() + ACCOUNT_SESSION_SECONDS * 1000,
@@ -152,6 +161,13 @@ export async function readAccountSession(
   const parsed = sessionSchema.safeParse(await store.read(key));
   if (!parsed.success || parsed.data.service !== config.service || parsed.data.fingerprint !== config.fingerprint || parsed.data.expiresAt <= Date.now()) return null;
   const session = parsed.data;
+  if (isExpandedAccountService(config.service)) {
+    if (!session.patient || session.refreshToken) return null;
+    if (!options.force && session.accessExpiresAt > Date.now() + 30_000) return session;
+    // No offline access for health scopes; refuse reads instead of refreshing.
+    // Retain the bounded session for an explicit disconnect and revocation.
+    return null;
+  }
   // `force` is how a caller that was just handed a 401 re-uses this path
   // instead of refreshing on its own: the compare-and-swap below is the only
   // place a refresh may happen, so a token the API rejected while our clock

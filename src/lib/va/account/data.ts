@@ -44,6 +44,8 @@ export type ClaimStatuses = z.infer<typeof claimStatusesSchema>;
 export type AccountDataResult =
   | { status: "connected"; service: "ratings"; data: RatingSummary }
   | { status: "connected"; service: "claims"; data: ClaimStatuses }
+  | { status: "connected"; service: "patient-health"; data: { count: number } }
+  | { status: "connected"; service: "community-care"; data: { result: "likely-eligible" | "unlikely-eligible" | "indeterminate" } }
   | { status: "disconnected" | "unavailable" | "rate-limited" };/**
  * Maps a failed platform outcome onto this module's result vocabulary.
  *
@@ -105,6 +107,37 @@ export async function loadAccountData(config: VaAccountConfig, store: AccountSto
   if (config.service === "ratings") {
     const outcome = await callVaApi(config, store, handle, config.apiUrl, ratingSummarySchema);
     if (outcome.ok) return { status: "connected", service: "ratings", data: outcome.data };
+    return failure(outcome, config, store, handle, session);
+  }
+  if (config.service === "patient-health" || config.service === "community-care") {
+    if (!session.patient) return { status: "disconnected" };
+    const patient = session.patient;
+    const url = new URL(config.apiUrl);
+    url.searchParams.set("patient", patient);
+    if (config.service === "patient-health") {
+      url.searchParams.set("_count", "10");
+      const schema = z.object({
+        resourceType: z.literal("Bundle"), type: z.literal("searchset"), errors: z.never().optional(),
+        entry: z.array(z.object({ resource: z.object({
+          resourceType: z.literal("Condition"),
+          subject: z.object({ reference: z.literal(`Patient/${patient}`) }),
+        }) })).max(100).optional(),
+      }).transform((value) => ({ count: value.entry?.length ?? 0 }));
+      const outcome = await callVaApi(config, store, handle, url.toString(), schema);
+      if (outcome.ok) return { status: "connected", service: "patient-health", data: outcome.data };
+      return failure(outcome, config, store, handle, session);
+    }
+    url.searchParams.set("serviceType", "PrimaryCare");
+    const schema = z.object({
+      errors: z.never().optional(),
+      patientRequest: z.object({ patientIcn: z.literal(patient), serviceType: z.literal("PrimaryCare") }),
+      processingStatus: z.enum(["successful", "geocoding-not-available", "geocoding-out-of-date", "geocoding-incomplete"]),
+      eligible: z.boolean(),
+    }).transform((value): { result: "likely-eligible" | "unlikely-eligible" | "indeterminate" } => ({
+      result: value.processingStatus !== "successful" ? "indeterminate" : value.eligible ? "likely-eligible" : "unlikely-eligible",
+    }));
+    const outcome = await callVaApi(config, store, handle, url.toString(), schema);
+    if (outcome.ok) return { status: "connected", service: "community-care", data: outcome.data };
     return failure(outcome, config, store, handle, session);
   }
   const outcome = await callVaApi(config, store, handle, config.apiUrl, claimStatusesSchema);

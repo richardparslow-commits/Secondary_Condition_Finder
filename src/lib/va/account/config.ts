@@ -3,7 +3,12 @@ import "server-only";
 import { createHash } from "node:crypto";
 
 export const VA_ACCOUNT_SERVICES = ["ratings", "claims"] as const;
-export type VaAccountService = (typeof VA_ACCOUNT_SERVICES)[number];
+export const VA_ACCOUNT_EXPANDED_SERVICES = ["patient-health", "community-care"] as const;
+export type VaAccountService = (typeof VA_ACCOUNT_SERVICES)[number] | (typeof VA_ACCOUNT_EXPANDED_SERVICES)[number];
+
+export function isExpandedAccountService(service: VaAccountService): boolean {
+  return service === "patient-health" || service === "community-care";
+}
 export type AccountEnv = Record<string, string | undefined>;
 
 // Official provider registry + ACG discovery, verified October 4, 2026.
@@ -16,6 +21,22 @@ const SERVICES = {
     scope: "disability_rating_summary.read",
     apiPath: "/services/veteran_verification/v2/summary/disability_rating",
     envPrefix: "VA_ACCOUNT_RATINGS",
+  },
+  "patient-health": {
+    label: "Patient Health — condition record count",
+    authPath: "/oauth2/health/v1",
+    issuer: "https://deptva-eval.okta.com/oauth2/default",
+    scope: "patient/Condition.read",
+    apiPath: "/services/fhir/v0/r4/Condition",
+    envPrefix: "VA_ACCOUNT_PATIENT_HEALTH",
+  },
+  "community-care": {
+    label: "Community care — provisional eligibility",
+    authPath: "/oauth2/community-care/v1",
+    issuer: "https://deptva-eval.okta.com/oauth2/aus89xnh1xznM13SK2p7",
+    scope: "patient/CommunityCareEligibility.read",
+    apiPath: "/services/community-care/v0/eligibility/search",
+    envPrefix: "VA_ACCOUNT_COMMUNITY_CARE",
   },
   claims: {
     label: "Claim status",
@@ -64,7 +85,7 @@ export interface VaAccountConfig {
 }
 
 export function parseAccountService(value: string): VaAccountService | null {
-  return VA_ACCOUNT_SERVICES.find((service) => service === value) ?? null;
+  return [...VA_ACCOUNT_SERVICES, ...VA_ACCOUNT_EXPANDED_SERVICES].find((service) => service === value) ?? null;
 }
 
 export function accountAppOrigin(env: AccountEnv = process.env): string | null {
@@ -87,11 +108,25 @@ export function loadVaAccountConfig(
   const appOrigin = accountAppOrigin(env);
   const encryptionSecret = env.VA_ACCOUNT_SESSION_SECRET;
   const details = SERVICES[service];
+  if (!details) return null;
+  if (isExpandedAccountService(service)) {
+    // The existing two-service hosted flow is not expanded by default. These
+    // additional health scopes can only be exercised on loopback or a
+    // separately approved preview origin, never a production deployment.
+    if (env.VA_ACCOUNT_EXPANDED_SANDBOX_ENABLED !== "true" || !appOrigin ||
+        env.VERCEL_ENV === "production" || env.VA_ACCOUNT_DEMO_FIXTURES === "true") return null;
+    const local = ["localhost", "127.0.0.1", "[::1]"].includes(new URL(appOrigin).hostname);
+    if (!local && (env.VERCEL_ENV !== "preview" ||
+        env.VA_ACCOUNT_EXPANDED_SANDBOX_PREVIEW_ORIGIN !== appOrigin ||
+        appOrigin === "https://secondary-condition-finder.vercel.app" ||
+        !new URL(appOrigin).hostname.endsWith(".vercel.app"))) return null;
+  }
   const clientId = env[`${details.envPrefix}_CLIENT_ID`]?.trim();
   const authMethod = env[`${details.envPrefix}_AUTH_METHOD`] ?? "none";
   const clientSecret = env[`${details.envPrefix}_CLIENT_SECRET`]?.trim();
   if (!appOrigin || !encryptionSecret || encryptionSecret.length < 32 || !clientId || clientId.length > 256) return null;
   if (authMethod !== "none" && authMethod !== "client_secret_basic") return null;
+  if (isExpandedAccountService(service) && authMethod !== "client_secret_basic") return null;
   if (authMethod === "client_secret_basic" && !clientSecret) return null;
   // An accidentally supplied secret cannot silently be ignored for a public client.
   if (authMethod === "none" && clientSecret) return null;
